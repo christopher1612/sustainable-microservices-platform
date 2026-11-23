@@ -1,0 +1,4428 @@
+{
+  "fuente": "kepler_pod_cpu_joules_total",
+  "clase": "estimacion",
+  "no_es_regla": true,
+  "puntos": [
+    {
+      "condicion": "con",
+      "usuarios": 1,
+      "pedidos_201": 51,
+      "pedidos": 51,
+      "deltas": [
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules": 0.5802460000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules": 0.048399,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules": 0.6330820000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "uncore",
+          "joules": 0.009819000000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 86.84662900000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 7.358171999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 94.699792,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules": 1.502752,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 1.9487039999999993,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.1691180000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 2.131920000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "joules": 0.040421,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 0.247699,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.019891,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 0.2691620000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "joules": 0.003434,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 0.7148659999999989,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.05963200000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 0.77867,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules": 0.010662000000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 23.109232,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 1.9252470000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 25.183121999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules": 0.3768370000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 82.11540200000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 7.129944000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 89.67451699999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules": 1.554678,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 2.860441999999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.24128599999999878,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 3.1202029999999894,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules": 0.049938999999999956,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 1.321075999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.11114500000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 1.4405709999999985,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules": 0.02224400000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.4500489999999786,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.037067000000000405,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.49056099999995695,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "joules": 0.008022999999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 283.58415800000057,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 24.25203799999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 309.7613799999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "joules": 5.381903,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 1.3759119999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.11515399999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 1.4998290000000054,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules": 0.022846000000000033,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 21.09747900000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 1.8049549999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 23.016405000000077,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules": 0.3637510000000006,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 3.0419279999999986,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 0.2521580000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 3.3138769999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "joules": 0.048163999999999985,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 3.105721000000017,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 0.2569449999999982,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 3.384806000000026,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules": 0.051607999999999876,
+          "valido": true,
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "condicion": "con",
+      "usuarios": 5,
+      "pedidos_201": 224,
+      "pedidos": 224,
+      "deltas": [
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules": 2.169945,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules": 0.181765,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules": 2.3581110000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 143.91766800000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 12.051841999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 156.7540130000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules": 2.9445359999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 6.523234000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.5424529999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 7.089330999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 1.3338459999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.10715799999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 1.4441030000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 1.8927840000000007,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.15080899999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 2.045828,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules": 0.026873000000000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 51.763306,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 4.235086999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 56.181499,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules": 0.9139329999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 86.42963999999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 7.110547999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 93.807094,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules": 1.5008599999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 2.5036759999999987,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.2076999999999991,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 2.724318999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules": 0.049992999999999954,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 1.3785170000000022,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.11569200000000013,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 1.5024529999999956,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules": 0.02948799999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.4027980000000184,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.03408500000000103,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.43895099999997456,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 344.6049519999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 28.262089000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 373.9069729999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 1.9077260000000038,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.15942299999999987,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 2.079166999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules": 0.04037299999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 36.58336700000007,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 2.9708050000000057,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 39.59658400000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules": 0.5625410000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 8.30713,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 0.6765160000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 9.010335000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "joules": 0.14233100000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 4.292605999999978,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 0.34884999999999877,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 4.655155000000036,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules": 0.07299900000000004,
+          "valido": true,
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "condicion": "con",
+      "usuarios": 10,
+      "pedidos_201": 412,
+      "pedidos": 412,
+      "deltas": [
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules": 3.6565900000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules": 0.289875,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules": 3.9158940000000007,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "jaeger",
+          "pod": "jaeger-9c9894dcf-rlfgv",
+          "servicio": "jaeger",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 119.11873600000013,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 9.546218999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 127.71845000000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-868d4c566b-w5qkc",
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules": 0.6852680000000007,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 10.710752,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.8561480000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 11.473568999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 2.777828,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.22250299999999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 2.9780589999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 2.9762760000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.23820099999999989,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 3.190536999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules": 0.01692100000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 67.21655899999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 5.365524000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 72.02729599999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules": 0.355283,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 69.90783899999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 5.523577999999986,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 74.77897699999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-6b974bbb96-p6n5j",
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules": 0.2514050000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 2.4821950000000044,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.19919100000000078,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 2.6621259999999722,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules": 0.015058000000000016,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 1.7004340000000013,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.13556900000000027,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 1.8233389999999972,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-786979f975-hbncv",
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules": 0.010454999999999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.5929849999999988,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.04528399999999877,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.6333809999999858,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-7f55d97566-6kzn6",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 351.9542879999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 28.149640999999974,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 377.243821,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 2.083388999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.16637600000000052,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 2.2331959999999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules": 0.011647999999999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 22.175598000000036,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 1.7930740000000043,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 23.79508899999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-56745d7cc5-cp9ns",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules": 0.14581200000000027,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 12.721242,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 1.0148710000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 13.633316999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "joules": 0.06926499999999991,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 5.753379999999993,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 0.46033999999999864,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 6.166851000000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules": 0.03186500000000003,
+          "valido": true,
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "condicion": "sin",
+      "usuarios": 1,
+      "pedidos_201": 13,
+      "pedidos": 47,
+      "deltas": [
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 63.364855000000006,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 5.699931000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 71.12529599999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 0.8419240000000059,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.07037099999999974,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 0.9391759999999962,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 0.223306,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.018994999999999984,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 0.25728499999999954,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 2.149471000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.18580799999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 2.341826000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 57.19366199999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 5.284627,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 64.491007,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 19.342543999999975,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 2.0169449999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 22.284509000000014,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 7.653889000000021,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.6709019999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 8.597277999999989,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 0.5631059999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.06708,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 0.650976,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules": 0.0,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.2845180000000056,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.025185000000000457,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.3130380000000059,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "joules": 0.0015329999999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 237.19080099999974,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 20.68261199999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 264.85412199999973,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 5.038631999999993,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.4451099999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 5.635189999999994,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 14.33306300000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 1.3909400000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 15.63026099999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 9.324843999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 0.887632,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 10.625397,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 8.879876999999965,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 0.8315359999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 9.996079000000009,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "condicion": "sin",
+      "usuarios": 5,
+      "pedidos_201": 213,
+      "pedidos": 213,
+      "deltas": [
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 62.66134200000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 4.981201000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 67.48656499999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 4.296163999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.337796,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 4.6219660000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 0.9134280000000006,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.07288899999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 0.9847289999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 3.9073709999999977,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.3031570000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 4.1999749999999985,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 101.32998300000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 7.848147000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 108.81574599999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 34.855462999999986,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 2.798095,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 37.58915999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 5.580165000000022,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.43745999999999974,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 5.999616000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 1.6264760000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.13295600000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 1.7590209999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.30895399999999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.02365299999999948,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.3312029999999879,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 233.69449299999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 18.286910000000034,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 251.3222139999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 4.0292010000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.311928,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 4.324784000000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 8.768225999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 0.6962870000000017,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 9.445112999999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 17.750765,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 1.3823170000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 19.070232000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 9.56935599999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 0.7419140000000013,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 10.281092999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "valido": false,
+          "motivo": "contador_reiniciado",
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "condicion": "sin",
+      "usuarios": 10,
+      "pedidos_201": 442,
+      "pedidos": 442,
+      "deltas": [
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "core",
+          "joules": 71.506845,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "dram",
+          "joules": 6.899179000000004,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "package",
+          "joules": 78.28146399999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-77b8989fdc-st74m",
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules": 1.556466,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules": 9.753126999999992,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules": 0.9397079999999995,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules": 10.670276000000001,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "carts-db-dfcfb67b4-5hvt8",
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "joules": 0.20613,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules": 2.382277,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules": 0.22734900000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules": 2.6014079999999993,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-d45f998bf-crwx7",
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "joules": 0.04629,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules": 6.617941999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules": 0.6135959999999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules": 7.202629999999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "catalogue-db-869ccd9c9-krnrv",
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules": 0.11175,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "core",
+          "joules": 150.09944500000006,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules": 13.898381,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "package",
+          "joules": 163.32504899999998,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "front-end-5bb7f4768c-p5d8t",
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules": 2.484164,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "core",
+          "joules": 49.45559099999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "dram",
+          "joules": 4.722305000000002,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "package",
+          "joules": 53.94472099999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-7f7b76d44f-zp97z",
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules": 0.903383,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules": 5.814993000000015,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules": 0.544416,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules": 6.333495999999997,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "orders-db-5654887966-rzdrp",
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules": 0.098363,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "core",
+          "joules": 2.099984,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "dram",
+          "joules": 0.19669200000000003,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "package",
+          "joules": 2.2892280000000005,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "payment-67f94cc7b8-t7pqx",
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules": 0.037407,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules": 0.4087859999999921,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules": 0.04347399999999979,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules": 0.45537900000000775,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "queue-master-697bb85757-4pxqp",
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "joules": 0.015397,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules": 287.79268200000024,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules": 27.38765699999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules": 314.4732040000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "rabbitmq-5c6f77d9dd-74zsf",
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "joules": 5.826712,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "core",
+          "joules": 4.70249299999999,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules": 0.44299900000000036,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "package",
+          "joules": 5.1302260000000075,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "session-db-76d658cbf8-7xk2s",
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules": 0.089258,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "core",
+          "joules": 15.053199000000006,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules": 1.4608019999999975,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "package",
+          "joules": 16.472909999999985,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "shipping-8bb896c76-q2j8f",
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules": 0.318674,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "core",
+          "joules": 28.752065,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "dram",
+          "joules": 2.6563190000000008,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "package",
+          "joules": 31.282849999999996,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-745766f4f8-x7dxv",
+          "servicio": "user",
+          "zone": "uncore",
+          "joules": 0.474973,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "core",
+          "joules": 12.909111000000053,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules": 1.1935849999999988,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "package",
+          "joules": 14.046275999999978,
+          "valido": true,
+          "clase": "estimacion"
+        },
+        {
+          "namespace": "sock-shop",
+          "pod": "user-db-5bfb568f5b-jdv69",
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules": 0.213302,
+          "valido": true,
+          "clase": "estimacion"
+        }
+      ]
+    }
+  ],
+  "comparacion": [
+    {
+      "usuarios": 1,
+      "pedidos_con": 51,
+      "pedidos_sin": 13,
+      "lado_a_lado": [
+        {
+          "servicio": "carts",
+          "zone": "core",
+          "joules_con": 86.84662900000001,
+          "joules_sin": 63.364855000000006,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "dram",
+          "joules_con": 7.358171999999996,
+          "joules_sin": 5.699931000000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "package",
+          "joules_con": 94.699792,
+          "joules_sin": 71.12529599999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules_con": 1.502752,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules_con": 1.9487039999999993,
+          "joules_sin": 0.8419240000000059,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules_con": 0.1691180000000001,
+          "joules_sin": 0.07037099999999974,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules_con": 2.131920000000001,
+          "joules_sin": 0.9391759999999962,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "joules_con": 0.040421,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules_con": 0.247699,
+          "joules_sin": 0.223306,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules_con": 0.019891,
+          "joules_sin": 0.018994999999999984,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules_con": 0.2691620000000001,
+          "joules_sin": 0.25728499999999954,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "joules_con": 0.003434,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules_con": 0.7148659999999989,
+          "joules_sin": 2.149471000000002,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules_con": 0.05963200000000002,
+          "joules_sin": 0.18580799999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules_con": 0.77867,
+          "joules_sin": 2.341826000000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules_con": 0.010662000000000005,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "core",
+          "joules_con": 23.109232,
+          "joules_sin": 57.19366199999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules_con": 1.9252470000000002,
+          "joules_sin": 5.284627,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "package",
+          "joules_con": 25.183121999999997,
+          "joules_sin": 64.491007,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules_con": 0.3768370000000001,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules_con": 0.5802460000000003,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules_con": 0.048399,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules_con": 0.6330820000000004,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "uncore",
+          "joules_con": 0.009819000000000001,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "core",
+          "joules_con": 82.11540200000002,
+          "joules_sin": 19.342543999999975,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "dram",
+          "joules_con": 7.129944000000002,
+          "joules_sin": 2.0169449999999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "package",
+          "joules_con": 89.67451699999992,
+          "joules_sin": 22.284509000000014,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules_con": 1.554678,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules_con": 2.860441999999992,
+          "joules_sin": 7.653889000000021,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules_con": 0.24128599999999878,
+          "joules_sin": 0.6709019999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules_con": 3.1202029999999894,
+          "joules_sin": 8.597277999999989,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules_con": 0.049938999999999956,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "core",
+          "joules_con": 1.321075999999998,
+          "joules_sin": 0.5631059999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "dram",
+          "joules_con": 0.11114500000000005,
+          "joules_sin": 0.06708,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "package",
+          "joules_con": 1.4405709999999985,
+          "joules_sin": 0.650976,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules_con": 0.02224400000000004,
+          "joules_sin": 0.0,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules_con": 0.4500489999999786,
+          "joules_sin": 0.2845180000000056,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules_con": 0.037067000000000405,
+          "joules_sin": 0.025185000000000457,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules_con": 0.49056099999995695,
+          "joules_sin": 0.3130380000000059,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "joules_con": 0.008022999999999999,
+          "joules_sin": 0.0015329999999999996,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules_con": 283.58415800000057,
+          "joules_sin": 237.19080099999974,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules_con": 24.25203799999997,
+          "joules_sin": 20.68261199999995,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules_con": 309.7613799999999,
+          "joules_sin": 264.85412199999973,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "joules_con": 5.381903,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "core",
+          "joules_con": 1.3759119999999996,
+          "joules_sin": 5.038631999999993,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules_con": 0.11515399999999998,
+          "joules_sin": 0.4451099999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "package",
+          "joules_con": 1.4998290000000054,
+          "joules_sin": 5.635189999999994,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules_con": 0.022846000000000033,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "core",
+          "joules_con": 21.09747900000002,
+          "joules_sin": 14.33306300000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules_con": 1.8049549999999996,
+          "joules_sin": 1.3909400000000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "package",
+          "joules_con": 23.016405000000077,
+          "joules_sin": 15.63026099999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules_con": 0.3637510000000006,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "core",
+          "joules_con": 3.0419279999999986,
+          "joules_sin": 9.324843999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "dram",
+          "joules_con": 0.2521580000000001,
+          "joules_sin": 0.887632,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "package",
+          "joules_con": 3.3138769999999997,
+          "joules_sin": 10.625397,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "uncore",
+          "joules_con": 0.048163999999999985,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "core",
+          "joules_con": 3.105721000000017,
+          "joules_sin": 8.879876999999965,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules_con": 0.2569449999999982,
+          "joules_sin": 0.8315359999999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "package",
+          "joules_con": 3.384806000000026,
+          "joules_sin": 9.996079000000009,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules_con": 0.051607999999999876,
+          "joules_sin": null,
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "usuarios": 5,
+      "pedidos_con": 224,
+      "pedidos_sin": 213,
+      "lado_a_lado": [
+        {
+          "servicio": "carts",
+          "zone": "core",
+          "joules_con": 143.91766800000005,
+          "joules_sin": 62.66134200000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "dram",
+          "joules_con": 12.051841999999994,
+          "joules_sin": 4.981201000000002,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "package",
+          "joules_con": 156.7540130000001,
+          "joules_sin": 67.48656499999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules_con": 2.9445359999999994,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules_con": 6.523234000000002,
+          "joules_sin": 4.296163999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules_con": 0.5424529999999996,
+          "joules_sin": 0.337796,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules_con": 7.089330999999994,
+          "joules_sin": 4.6219660000000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules_con": 1.3338459999999999,
+          "joules_sin": 0.9134280000000006,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules_con": 0.10715799999999999,
+          "joules_sin": 0.07288899999999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules_con": 1.4441030000000001,
+          "joules_sin": 0.9847289999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules_con": 1.8927840000000007,
+          "joules_sin": 3.9073709999999977,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules_con": 0.15080899999999997,
+          "joules_sin": 0.3031570000000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules_con": 2.045828,
+          "joules_sin": 4.1999749999999985,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules_con": 0.026873000000000008,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "core",
+          "joules_con": 51.763306,
+          "joules_sin": 101.32998300000003,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules_con": 4.235086999999999,
+          "joules_sin": 7.848147000000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "package",
+          "joules_con": 56.181499,
+          "joules_sin": 108.81574599999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules_con": 0.9139329999999999,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules_con": 2.169945,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules_con": 0.181765,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules_con": 2.3581110000000005,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "core",
+          "joules_con": 86.42963999999995,
+          "joules_sin": 34.855462999999986,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "dram",
+          "joules_con": 7.110547999999994,
+          "joules_sin": 2.798095,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "package",
+          "joules_con": 93.807094,
+          "joules_sin": 37.58915999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules_con": 1.5008599999999994,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules_con": 2.5036759999999987,
+          "joules_sin": 5.580165000000022,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules_con": 0.2076999999999991,
+          "joules_sin": 0.43745999999999974,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules_con": 2.724318999999994,
+          "joules_sin": 5.999616000000003,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules_con": 0.049992999999999954,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "core",
+          "joules_con": 1.3785170000000022,
+          "joules_sin": 1.6264760000000003,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "dram",
+          "joules_con": 0.11569200000000013,
+          "joules_sin": 0.13295600000000002,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "package",
+          "joules_con": 1.5024529999999956,
+          "joules_sin": 1.7590209999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules_con": 0.02948799999999996,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules_con": 0.4027980000000184,
+          "joules_sin": 0.30895399999999995,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules_con": 0.03408500000000103,
+          "joules_sin": 0.02365299999999948,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules_con": 0.43895099999997456,
+          "joules_sin": 0.3312029999999879,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules_con": 344.6049519999997,
+          "joules_sin": 233.69449299999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules_con": 28.262089000000003,
+          "joules_sin": 18.286910000000034,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules_con": 373.9069729999992,
+          "joules_sin": 251.3222139999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "core",
+          "joules_con": 1.9077260000000038,
+          "joules_sin": 4.0292010000000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules_con": 0.15942299999999987,
+          "joules_sin": 0.311928,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "package",
+          "joules_con": 2.079166999999998,
+          "joules_sin": 4.324784000000008,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules_con": 0.04037299999999999,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "core",
+          "joules_con": 36.58336700000007,
+          "joules_sin": 8.768225999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules_con": 2.9708050000000057,
+          "joules_sin": 0.6962870000000017,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "package",
+          "joules_con": 39.59658400000001,
+          "joules_sin": 9.445112999999992,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules_con": 0.5625410000000004,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "core",
+          "joules_con": 8.30713,
+          "joules_sin": 17.750765,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "dram",
+          "joules_con": 0.6765160000000001,
+          "joules_sin": 1.3823170000000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "package",
+          "joules_con": 9.010335000000001,
+          "joules_sin": 19.070232000000004,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "uncore",
+          "joules_con": 0.14233100000000004,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "core",
+          "joules_con": 4.292605999999978,
+          "joules_sin": 9.56935599999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules_con": 0.34884999999999877,
+          "joules_sin": 0.7419140000000013,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "package",
+          "joules_con": 4.655155000000036,
+          "joules_sin": 10.281092999999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules_con": 0.07299900000000004,
+          "joules_sin": null,
+          "clase": "estimacion"
+        }
+      ]
+    },
+    {
+      "usuarios": 10,
+      "pedidos_con": 412,
+      "pedidos_sin": 442,
+      "lado_a_lado": [
+        {
+          "servicio": "carts",
+          "zone": "core",
+          "joules_con": 119.11873600000013,
+          "joules_sin": 71.506845,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "dram",
+          "joules_con": 9.546218999999994,
+          "joules_sin": 6.899179000000004,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "package",
+          "joules_con": 127.71845000000008,
+          "joules_sin": 78.28146399999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts",
+          "zone": "uncore",
+          "joules_con": 0.6852680000000007,
+          "joules_sin": 1.556466,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "core",
+          "joules_con": 10.710752,
+          "joules_sin": 9.753126999999992,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "dram",
+          "joules_con": 0.8561480000000001,
+          "joules_sin": 0.9397079999999995,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "package",
+          "joules_con": 11.473568999999998,
+          "joules_sin": 10.670276000000001,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "carts-db",
+          "zone": "uncore",
+          "joules_con": null,
+          "joules_sin": 0.20613,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "core",
+          "joules_con": 2.777828,
+          "joules_sin": 2.382277,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "dram",
+          "joules_con": 0.22250299999999995,
+          "joules_sin": 0.22734900000000002,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "package",
+          "joules_con": 2.9780589999999996,
+          "joules_sin": 2.6014079999999993,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue",
+          "zone": "uncore",
+          "joules_con": null,
+          "joules_sin": 0.04629,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "core",
+          "joules_con": 2.9762760000000004,
+          "joules_sin": 6.617941999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "dram",
+          "joules_con": 0.23820099999999989,
+          "joules_sin": 0.6135959999999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "package",
+          "joules_con": 3.190536999999999,
+          "joules_sin": 7.202629999999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "catalogue-db",
+          "zone": "uncore",
+          "joules_con": 0.01692100000000002,
+          "joules_sin": 0.11175,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "core",
+          "joules_con": 67.21655899999999,
+          "joules_sin": 150.09944500000006,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "dram",
+          "joules_con": 5.365524000000001,
+          "joules_sin": 13.898381,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "package",
+          "joules_con": 72.02729599999998,
+          "joules_sin": 163.32504899999998,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "front-end",
+          "zone": "uncore",
+          "joules_con": 0.355283,
+          "joules_sin": 2.484164,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "core",
+          "joules_con": 3.6565900000000005,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "dram",
+          "joules_con": 0.289875,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "jaeger",
+          "zone": "package",
+          "joules_con": 3.9158940000000007,
+          "joules_sin": null,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "core",
+          "joules_con": 69.90783899999997,
+          "joules_sin": 49.45559099999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "dram",
+          "joules_con": 5.523577999999986,
+          "joules_sin": 4.722305000000002,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "package",
+          "joules_con": 74.77897699999994,
+          "joules_sin": 53.94472099999996,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders",
+          "zone": "uncore",
+          "joules_con": 0.2514050000000001,
+          "joules_sin": 0.903383,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "core",
+          "joules_con": 2.4821950000000044,
+          "joules_sin": 5.814993000000015,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "dram",
+          "joules_con": 0.19919100000000078,
+          "joules_sin": 0.544416,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "package",
+          "joules_con": 2.6621259999999722,
+          "joules_sin": 6.333495999999997,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "orders-db",
+          "zone": "uncore",
+          "joules_con": 0.015058000000000016,
+          "joules_sin": 0.098363,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "core",
+          "joules_con": 1.7004340000000013,
+          "joules_sin": 2.099984,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "dram",
+          "joules_con": 0.13556900000000027,
+          "joules_sin": 0.19669200000000003,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "package",
+          "joules_con": 1.8233389999999972,
+          "joules_sin": 2.2892280000000005,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "payment",
+          "zone": "uncore",
+          "joules_con": 0.010454999999999992,
+          "joules_sin": 0.037407,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "core",
+          "joules_con": 0.5929849999999988,
+          "joules_sin": 0.4087859999999921,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "dram",
+          "joules_con": 0.04528399999999877,
+          "joules_sin": 0.04347399999999979,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "package",
+          "joules_con": 0.6333809999999858,
+          "joules_sin": 0.45537900000000775,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "queue-master",
+          "zone": "uncore",
+          "joules_con": null,
+          "joules_sin": 0.015397,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "core",
+          "joules_con": 351.9542879999999,
+          "joules_sin": 287.79268200000024,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "dram",
+          "joules_con": 28.149640999999974,
+          "joules_sin": 27.38765699999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "package",
+          "joules_con": 377.243821,
+          "joules_sin": 314.4732040000008,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "rabbitmq",
+          "zone": "uncore",
+          "joules_con": null,
+          "joules_sin": 5.826712,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "core",
+          "joules_con": 2.083388999999997,
+          "joules_sin": 4.70249299999999,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "dram",
+          "joules_con": 0.16637600000000052,
+          "joules_sin": 0.44299900000000036,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "package",
+          "joules_con": 2.2331959999999995,
+          "joules_sin": 5.1302260000000075,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "session-db",
+          "zone": "uncore",
+          "joules_con": 0.011647999999999992,
+          "joules_sin": 0.089258,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "core",
+          "joules_con": 22.175598000000036,
+          "joules_sin": 15.053199000000006,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "dram",
+          "joules_con": 1.7930740000000043,
+          "joules_sin": 1.4608019999999975,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "package",
+          "joules_con": 23.79508899999996,
+          "joules_sin": 16.472909999999985,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "shipping",
+          "zone": "uncore",
+          "joules_con": 0.14581200000000027,
+          "joules_sin": 0.318674,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "core",
+          "joules_con": 12.721242,
+          "joules_sin": 28.752065,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "dram",
+          "joules_con": 1.0148710000000003,
+          "joules_sin": 2.6563190000000008,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "package",
+          "joules_con": 13.633316999999998,
+          "joules_sin": 31.282849999999996,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user",
+          "zone": "uncore",
+          "joules_con": 0.06926499999999991,
+          "joules_sin": 0.474973,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "core",
+          "joules_con": 5.753379999999993,
+          "joules_sin": 12.909111000000053,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "dram",
+          "joules_con": 0.46033999999999864,
+          "joules_sin": 1.1935849999999988,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "package",
+          "joules_con": 6.166851000000008,
+          "joules_sin": 14.046275999999978,
+          "clase": "estimacion"
+        },
+        {
+          "servicio": "user-db",
+          "zone": "uncore",
+          "joules_con": 0.03186500000000003,
+          "joules_sin": 0.213302,
+          "clase": "estimacion"
+        }
+      ]
+    }
+  ]
+}

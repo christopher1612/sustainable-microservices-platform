@@ -1,0 +1,33 @@
+# Parche estratégico para el Deployment rabbitmq de un Sock Shop exportado tal
+# cual (espacio de nombres sock-shop). Aplica al broker el mismo envoltorio que
+# ya llevan las copias de campaña (campana2/componente/kustomization.yaml):
+#
+#   ulimit -n 65536 && exec docker-entrypoint.sh rabbitmq-server
+#
+# Motivo: el límite de descriptores que heredan los contenedores en los nodos
+# kind es 2147483584. erl_child_setup cierra todos los descriptores posibles en
+# cada proceso hijo que lanza el broker (por ejemplo, la consulta periódica de
+# espacio en disco), de modo que el broker gasta CPU sin carga y su memoria
+# crece hasta 1,6 GiB. Con 65536 el broker vuelve al reposo.
+#
+# También fija imagePullPolicy IfNotPresent en el exportador para que el pod
+# arranque con la imagen ya cargada en los nodos, sin depender de la red.
+#
+# Aplicar:   kubectl -n sock-shop patch deploy rabbitmq --type strategic \
+#              --patch-file plataforma/entorno/saneamiento/rabbitmq-descriptores.yaml
+# Revertir:  kubectl -n sock-shop rollout undo deploy/rabbitmq
+# Comprobar: kubectl -n sock-shop exec deploy/rabbitmq -c rabbitmq -- \
+#              grep "open files" /proc/1/limits
+#            (un `sh -c 'ulimit -n'` lanzado con exec no hereda el envoltorio y
+#            sigue mostrando el valor del nodo).
+spec:
+  template:
+    spec:
+      containers:
+      - name: rabbitmq
+        command:
+        - sh
+        - -c
+        - ulimit -n 65536 && exec docker-entrypoint.sh rabbitmq-server
+      - name: rabbitmq-exporter
+        imagePullPolicy: IfNotPresent

@@ -1,0 +1,213 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.1.0",
+ "sistema": "sock-shop",
+ "descripcion": "Declaraciones de V1 para sock-shop: las del sistema (plataforma/entorno/campana/declaraciones/sock-shop.json) con el par ajeno del control metamórfico (v1-ajeno-a, actividad propia) y los tamaños del espécimen y, para R4 en orders → user, los bytes usados medidos con la proyección (protocoloS3.md §10: 136, 159 y 133 B) en lugar de la muestra de cuerpos sin relleno; seguimiento (caso construido de S4) como servicio con actividad propia en las celdas de sondeo.",
+ "clasificacion_servicios": {
+  "clases": {
+   "carts-db": "almacen",
+   "catalogue-db": "almacen",
+   "orders-db": "almacen",
+   "user-db": "almacen",
+   "session-db": "almacen",
+   "rabbitmq": "intermediario",
+   "zipkin": "telemetria",
+   "jaeger": "telemetria"
+  },
+  "servicio_entrada": "front-end",
+  "servicios_con_actividad_propia": [
+   "seguimiento",
+   "v1-ajeno-a"
+  ],
+  "almacenes_de": {
+   "carts": [
+    "carts-db"
+   ],
+   "catalogue": [
+    "catalogue-db"
+   ],
+   "orders": [
+    "orders-db"
+   ],
+   "user": [
+    "user-db"
+   ],
+   "front-end": [
+    "session-db"
+   ],
+   "shipping": [
+    "rabbitmq"
+   ],
+   "queue-master": [
+    "rabbitmq"
+   ]
+  }
+ },
+ "evidencia_clasificacion": [
+  "plataforma/entorno/campana2/base/sock-shop.yaml: despliegues carts-db, catalogue-db, orders-db, user-db (mongo y MySQL), session-db (Redis del front-end), rabbitmq (cola de shipping y queue-master); el colector Zipkin de Jaeger es telemetría",
+  "01 §1.2.6 y 06 §6.3: entrada front-end",
+  "plataforma/refactor/v1/especimen.py: v1-ajeno-a abre una traza propia (raíz sin tipo) por cada GET /ajeno/viaje",
+  "plataforma/refactor/s4/envio.py: con la bandera modo sondeo, seguimiento abre una traza por consulta (span CLIENT raíz) a GET /envios/estado; solo corre en las celdas de sondeo de V1 con el overlay v1-ss-x-s4"
+ ],
+ "puntos_de_acceso": {
+  "plantillas_ruta": [],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": []
+ },
+ "evidencia_puntos_de_acceso": [
+  "La regla por defecto de 01 §1.1 basta: los identificadores son de 24 cifras hexadecimales (mongo), UUID (catálogo) o dígitos; trazas.js normaliza igual el nombre del span de entrada",
+  "Sock Shop solo usa HTTP: no hay métodos gRPC de lectura que declarar"
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "front-end",
+   "metodo": "POST",
+   "ruta_plantilla": "/orders"
+  },
+  "criterio_exito": 201
+ },
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "origen_muestreo": "analisis_estatico",
+  "evidencia_muestreo": [
+   "plataforma/entorno/frontend_trazas/trazas.js: toda petición entrante abre traza y toda saliente propaga X-B3-Sampled: 1; Sleuth (Java) y zipkin-go-opentracing (Go) continúan la decisión propagada"
+  ],
+  "resolucion_us": {}
+ },
+ "tamanos": [
+  {
+   "servicios": [
+    "front-end"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/entorno/frontend_trazas/trazas.js: http.request.size y http.response.size cuentan los bytes del cuerpo escritos y leídos, sin cabeceras; Node no descomprime",
+    "documentacion/solucion/protocoloS3.md §10: las lecturas del front-end a /customers/{id}, /address y /card pesan 389, 258 y 17 B, el tamaño del cuerpo sin comprimir"
+   ]
+  },
+  {
+   "servicios": [
+    "orders"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "documentacion/solucion/protocoloS3.md §3: con la imagen de observación de orders los tamaños son de carga útil sin comprimir",
+    "06 §6.3 y f1-cierre, decisión 8: la relectura leyó así http.request.size y http.response.size de orders"
+   ]
+  },
+  {
+   "servicios": [
+    "v1-entrada",
+    "v1-medio",
+    "v1-prov",
+    "v1-excl",
+    "v1-panel",
+    "v1-sonda",
+    "v1-ajeno-a",
+    "v1-ajeno-b"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/v1/especimen.py: http.request.size y http.response.size son la longitud del cuerpo enviado y recibido, sin cabeceras ni compresión (los servicios no comprimen)"
+   ]
+  }
+ ],
+ "huellas_respuesta": [
+  {
+   "proveedor": "catalogue",
+   "punto_de_acceso": null,
+   "forma": "canonica",
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "documentacion/solucion/protocoloS5.md: catalogue devuelve las etiquetas de cada producto en orden variable; con la huella de los bytes δ ≈ 0,22–0,27 y con la canónica δ = 0, y el candidato de R5 se evalúa con la canónica",
+    "plataforma/entorno/frontend_trazas/trazas.js: http.response.hash.canonico, SHA-256 de la forma canónica (claves ordenadas, listas de valores simples ordenadas, la misma de refactor/s5/cache.js) si la respuesta declara un Content-Type JSON"
+   ]
+  }
+ ],
+ "declaraciones": {
+  "proyecciones": [
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": "respuesta",
+    "bytes_usados": 136,
+    "metodo": "respuesta de user con la bandera proyeccion encendida (campos que orders lee y enlace self)",
+    "origen": "medida",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3 y §10: con la proyección, 136, 159 y 133 B por respuesta en las cuatro dosis; el relleno (campo relleno) no se transfiere con la proyección y orders no lo lee",
+     "La muestra de cuerpos de sock-shop.json se tomó con relleno 0: con relleno no representa los cuerpos de la dosis"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": "respuesta",
+    "bytes_usados": 159,
+    "metodo": "respuesta de user con la bandera proyeccion encendida (campos que orders lee y enlace self)",
+    "origen": "medida",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3 y §10: con la proyección, 136, 159 y 133 B por respuesta en las cuatro dosis; el relleno (campo relleno) no se transfiere con la proyección y orders no lo lee",
+     "La muestra de cuerpos de sock-shop.json se tomó con relleno 0: con relleno no representa los cuerpos de la dosis"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": "respuesta",
+    "bytes_usados": 133,
+    "metodo": "respuesta de user con la bandera proyeccion encendida (campos que orders lee y enlace self)",
+    "origen": "medida",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3 y §10: con la proyección, 136, 159 y 133 B por respuesta en las cuatro dosis; el relleno (campo relleno) no se transfiere con la proyección y orders no lo lee",
+     "La muestra de cuerpos de sock-shop.json se tomó con relleno 0: con relleno no representa los cuerpos de la dosis"
+    ]
+   }
+  ],
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  },
+  "operacional": {
+   "sin_politicas_operacionales": true,
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/solucion/protocoloV1.md §4: declarada antes de capturar; los overlays de V1 (v1-ss-x, v1-ss-x-s4, v1-ob-x) no crean HPA, ScaledObject ni VPA y fijan una réplica por despliegue",
+    "Se contrasta en cada celda con los volcados de manifiestos del censo y de las ventanas (una evidencia de cambio prevalece: conflicto, 02 §2.8)"
+   ]
+  }
+ },
+ "pendientes": [
+  "sin_estado: ningún protocolo declara proveedores sin estado; R1-biblioteca se abstiene",
+  "tolerancia_obsolescencia (G5): ningún protocolo la declara; R5 se abstiene con tolerancia_no_declarada",
+  "alpha: la calibración de E0 aún no se ha hecho; la energía asignada se abstiene",
+  "servicios_con_actividad_propia: no se ha verificado si queue-master o shipping abren trazas propias"
+ ]
+}

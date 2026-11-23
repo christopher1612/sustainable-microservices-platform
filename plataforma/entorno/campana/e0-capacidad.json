@@ -1,0 +1,137 @@
+{
+ "nombre": "e0-capacidad",
+ "descripcion": "E0, parte A: escalera ascendente de tasas en ss-x para fijar la capacidad C (protocoloE0.md §4). Una ventana por tasa; el refinamiento de 5 en 5 se hace con un plan aparte entre la última tasa que pasa y la primera que falla.",
+ "regla_generador": "emision",
+ "out": "material-local/campanas/e0/e0-capacidad.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "ref": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "C20",
+   "tasa": 20
+  },
+  {
+   "nombre": "C30",
+   "tasa": 30
+  },
+  {
+   "nombre": "C40",
+   "tasa": 40
+  },
+  {
+   "nombre": "C50",
+   "tasa": 50
+  },
+  {
+   "nombre": "C60",
+   "tasa": 60
+  },
+  {
+   "nombre": "C70",
+   "tasa": 70
+  },
+  {
+   "nombre": "C80",
+   "tasa": 80
+  },
+  {
+   "nombre": "C90",
+   "tasa": 90
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 60,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 1
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "calentar",
+   "tipo": "calentar",
+   "tasa": 10,
+   "segundos": 900
+  },
+  {
+   "id": "cap-C20",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C20",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C30",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C30",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C40",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C40",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C50",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C50",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C60",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C60",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C70",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C70",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C80",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C80",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C90",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C90",
+   "etiqueta": "capacidad"
+  }
+ ]
+}

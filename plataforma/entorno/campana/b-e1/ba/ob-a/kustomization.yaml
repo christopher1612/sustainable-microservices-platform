@@ -1,0 +1,17 @@
+# B-E1, orientación BA: ob-a corre el brazo B (imágenes con bandera, banderas apagadas).
+# Igual que plataforma/entorno/campana/ob-a salvo las cuatro imágenes construidas por
+# plataforma/refactor/boutique/construir.sh (protocoloBE1.md §2). Las de referencia se cargan con
+# plataforma/refactor/boutique/construir.sh --cargar referencias.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../../ob-a
+images:
+- name: tesis-ob-frontend
+  newTag: 0.10.7-x
+- name: tesis-ob-checkoutservice
+  newTag: 0.10.7-x
+- name: tesis-ob-productcatalogservice
+  newTag: 0.10.7-x
+- name: tesis-ob-recommendationservice
+  newTag: 0.10.7-x

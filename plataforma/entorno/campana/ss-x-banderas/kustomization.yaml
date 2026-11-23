@@ -1,0 +1,19 @@
+# ss-x con las imágenes con bandera (tesis-orders-x y tesis-user-x, plataforma/refactor/x/),
+# para las campañas que conmutan el tratamiento por bandera en una sola copia (S2 y S3).
+# Todo lo demás es ss-x: mismos límites, nodos, puertos (orders en 8080) y NodePort 30103.
+# Las banderas arrancan en su valor por defecto (comportamiento de las imágenes de referencia)
+# y se cambian en ejecución con POST /admin/brazo; GET /admin/estado devuelve el estado vigente.
+#
+#   kubectl apply -k plataforma/entorno/campana/ss-x-banderas
+#   kubectl apply -k plataforma/entorno/campana/ss-x            # volver a las imágenes de referencia
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../ss-x
+images:
+- name: tesis-orders-ref
+  newName: tesis-orders-x
+  newTag: 0.4.7
+- name: tesis-user-ref
+  newName: tesis-user-x
+  newTag: 0.4.7

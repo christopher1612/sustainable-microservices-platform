@@ -1,0 +1,26 @@
+# Copia única de Online Boutique para B0, B1 y B2 (diseño por bandera) y para las comprobaciones de
+# los tratamientos. Base: plataforma/entorno/segundo_sistema/boutique-x. NodePort 30110.
+#
+#   kubectl apply -k plataforma/entorno/campana/ob-x                     # trazado apagado
+#   kubectl apply -k plataforma/entorno/campana/ob-x-trazas              # censo (trazado y Jaeger propios)
+#   kubectl apply -k plataforma/entorno/campana/ob-x-sin-divisas         # brazo tratado de B3, y además:
+#   kubectl -n ob-x delete deploy/currencyservice svc/currencyservice sa/currencyservice
+#       (apply no borra lo que el overlay deja de declarar; al volver a ob-x, apply lo recrea)
+#   Al pasar de un overlay con trazas a uno sin ellas, borrar también jaeger, opentelemetrycollector
+#   (deploy y svc) y el ConfigMap otel-collector-config.
+#   kubectl -n ob-x scale deploy --all --replicas=0                      # en reposo, sin consumir
+#   kubectl delete namespace ob-x                                        # retirar
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-x
+resources:
+- namespace.yaml
+- ../../segundo_sistema/boutique-x
+patches:
+- target:
+    kind: Service
+    name: frontend
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30110

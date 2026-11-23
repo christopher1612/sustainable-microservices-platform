@@ -1,0 +1,75 @@
+{
+ "nombre": "e0-replica-c3",
+ "descripcion": "E0, parte D.2: R2 nativo frente a la referencia con el arnés nuevo, brazos por imagen en ss-a y ss-b, carga abierta a L40, un bloque ABBA.",
+ "regla_generador": "emision",
+ "borrador": true,
+ "out": "material-local/campanas/e0/e0-replica-c3.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-a": {
+   "nodeport": 30101
+  },
+  "ss-b": {
+   "nodeport": 30102
+  }
+ },
+ "brazos": {
+  "A": {
+   "imagenes": {
+    "orders": "tesis-orders-ref:0.4.7",
+    "user": "tesis-user-ref:0.4.7"
+   }
+  },
+  "B": {
+   "imagenes": {
+    "orders": "tesis-orders-r2n:0.4.7",
+    "user": "tesis-user-r2n:0.4.7"
+   }
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 2
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "bloque",
+   "tipo": "bloques",
+   "bloques": 1,
+   "semilla": 20261115,
+   "niveles": [
+    "L40"
+   ],
+   "diseno": "abba"
+  }
+ ],
+ "freq_ref_khz": 2547567,
+ "capacidad": {
+  "C": 45,
+  "fuente": "E0 parte A: e0-capacidad.json (20, 30 y 40 pasan; 50 a 90 abortan) y e0-capacidad-fina.json (45 pasa, p95 0,981 s); misma C con la regla de emisión y con la anterior",
+  "freq_ref": "mediana de la frecuencia media de las ventanas que pasan en A (20, 30, 40 y 45)"
+ }
+}

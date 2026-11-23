@@ -1,0 +1,373 @@
+{
+ "sock-shop": {
+  "fuente": "Censo de la captura completa (documentacion/mejora/entorno/captura.md §3.3): ss-x con ss-x-banderas-obs, 150 viajes a 1,5 viajes/s, silencio trazado de 65 s y una ventana medida; declaraciones plataforma/entorno/campana/declaraciones/sock-shop.json",
+  "observacion_sha256": "087c3a3374b6e5e3af4f514e901e97a62aa706492ed3d5415f4b6a9f96adeb95",
+  "catalogo": "1.0.0",
+  "estados": {
+   "R1|front-end->carts": "no_emitida",
+   "R1|front-end->catalogue": "no_emitida",
+   "R1|front-end->orders": "no_emitida",
+   "R1|front-end->user": "no_emitida",
+   "R1|orders->carts": "no_emitida",
+   "R1|orders->payment": "no_emitida",
+   "R1|orders->shipping": "no_emitida",
+   "R1|orders->user": "no_emitida",
+   "R2|DELETE /cart|front-end->carts": "no_emitida",
+   "R2|GET /catalogue|front-end->catalogue": "no_emitida",
+   "R2|GET /login|front-end->carts": "no_emitida",
+   "R2|GET /login|front-end->user": "no_emitida",
+   "R2|POST /cart|front-end->carts": "no_emitida",
+   "R2|POST /cart|front-end->catalogue": "no_emitida",
+   "R2|POST /orders|front-end->orders": "no_emitida",
+   "R2|POST /orders|front-end->user": "emitida",
+   "R2|POST /orders|orders->carts": "no_emitida",
+   "R2|POST /orders|orders->payment": "no_emitida",
+   "R2|POST /orders|orders->shipping": "no_emitida",
+   "R2|POST /orders|orders->user": "emitida",
+   "R3|front-end->carts|DELETE /carts/{id}": "no_emitida",
+   "R3|front-end->carts|GET /carts/{id}/merge": "no_emitida",
+   "R3|front-end->carts|POST /carts/{id}/items": "no_emitida",
+   "R3|front-end->catalogue|GET /catalogue": "no_emitida",
+   "R3|front-end->catalogue|GET /catalogue/{id}": "no_emitida",
+   "R3|front-end->orders|POST /orders": "no_emitida",
+   "R3|front-end->user|GET /customers/{id}": "no_emitida",
+   "R3|front-end->user|GET /customers/{id}/addresses": "no_emitida",
+   "R3|front-end->user|GET /customers/{id}/cards": "no_emitida",
+   "R3|front-end->user|GET /login": "no_emitida",
+   "R3|orders->carts|GET /carts/{id}/items": "no_emitida",
+   "R3|orders->payment|POST /paymentAuth": "no_emitida",
+   "R3|orders->shipping|POST /shipping": "no_emitida",
+   "R3|orders->user|GET /addresses/{id}": "no_emitida",
+   "R3|orders->user|GET /cards/{id}": "no_emitida",
+   "R3|orders->user|GET /customers/{id}": "no_emitida",
+   "R4|front-end->carts|POST /carts/{id}/items|peticion": "no_emitida",
+   "R4|front-end->carts|POST /carts/{id}/items|respuesta": "no_emitida",
+   "R4|front-end->catalogue|GET /catalogue/{id}|respuesta": "no_emitida",
+   "R4|front-end->catalogue|GET /catalogue|respuesta": "abstenida",
+   "R4|front-end->orders|POST /orders|peticion": "no_emitida",
+   "R4|front-end->orders|POST /orders|respuesta": "no_emitida",
+   "R4|front-end->user|GET /customers/{id}/addresses|respuesta": "no_emitida",
+   "R4|front-end->user|GET /customers/{id}/cards|respuesta": "no_emitida",
+   "R4|front-end->user|GET /customers/{id}|respuesta": "no_emitida",
+   "R4|front-end->user|GET /login|respuesta": "no_emitida",
+   "R4|orders->carts|GET /carts/{id}/items|respuesta": "no_emitida",
+   "R4|orders->payment|POST /paymentAuth|peticion": "no_emitida",
+   "R4|orders->payment|POST /paymentAuth|respuesta": "no_emitida",
+   "R4|orders->shipping|POST /shipping|peticion": "no_emitida",
+   "R4|orders->shipping|POST /shipping|respuesta": "no_emitida",
+   "R4|orders->user|GET /addresses/{id}|respuesta": "no_emitida",
+   "R4|orders->user|GET /cards/{id}|respuesta": "no_emitida",
+   "R4|orders->user|GET /customers/{id}|respuesta": "no_emitida",
+   "R5|front-end->carts|GET /carts/{id}/merge": "no_emitida",
+   "R5|front-end->catalogue|GET /catalogue": "abstenida",
+   "R5|front-end->catalogue|GET /catalogue/{id}": "abstenida",
+   "R5|front-end->user|GET /customers/{id}": "abstenida",
+   "R5|front-end->user|GET /customers/{id}/addresses": "abstenida",
+   "R5|front-end->user|GET /customers/{id}/cards": "abstenida",
+   "R5|front-end->user|GET /login": "abstenida",
+   "R5|orders->carts|GET /carts/{id}/items": "no_emitida",
+   "R5|orders->user|GET /addresses/{id}": "abstenida",
+   "R5|orders->user|GET /cards/{id}": "abstenida",
+   "R5|orders->user|GET /customers/{id}": "abstenida"
+  },
+  "motivos_abstencion": {
+   "R4|front-end->catalogue|GET /catalogue|respuesta": "proyeccion_no_declarada",
+   "R5|front-end->catalogue|GET /catalogue": "tolerancia_no_declarada",
+   "R5|front-end->catalogue|GET /catalogue/{id}": "tolerancia_no_declarada",
+   "R5|front-end->user|GET /customers/{id}": "tolerancia_no_declarada",
+   "R5|front-end->user|GET /customers/{id}/addresses": "tolerancia_no_declarada",
+   "R5|front-end->user|GET /customers/{id}/cards": "tolerancia_no_declarada",
+   "R5|front-end->user|GET /login": "tolerancia_no_declarada",
+   "R5|orders->user|GET /addresses/{id}": "tolerancia_no_declarada",
+   "R5|orders->user|GET /cards/{id}": "tolerancia_no_declarada",
+   "R5|orders->user|GET /customers/{id}": "tolerancia_no_declarada"
+  },
+  "k_n": [
+   {
+    "u": "front-end",
+    "v": "carts",
+    "k": []
+   },
+   {
+    "u": "front-end",
+    "v": "catalogue",
+    "k": []
+   },
+   {
+    "u": "front-end",
+    "v": "orders",
+    "k": []
+   },
+   {
+    "u": "front-end",
+    "v": "user",
+    "k": []
+   },
+   {
+    "u": "orders",
+    "v": "carts",
+    "k": []
+   },
+   {
+    "u": "orders",
+    "v": "payment",
+    "k": []
+   },
+   {
+    "u": "orders",
+    "v": "shipping",
+    "k": []
+   },
+   {
+    "u": "orders",
+    "v": "user",
+    "k": []
+   }
+  ],
+  "ingenua": {
+   "elige": [
+    {
+     "u": "front-end",
+     "v": "user"
+    }
+   ],
+   "eleccion_unica": true
+  }
+ },
+ "online-boutique": {
+  "fuente": "Censo ref de la prueba de extremo a extremo de Online Boutique (documentacion/mejora/entorno/online-boutique.md §2.2): ob-x-trazas, 40 viajes a 2 viajes/s, solo censo; declaraciones plataforma/entorno/campana/declaraciones/online-boutique.json; rediagnosticado con el motor actual",
+  "observacion_sha256": "3c8b31bf271e714500a95d2f55dfaeb89b06bb2598e5bb31042c12b10368ec47",
+  "catalogo": "1.1.0",
+  "estados": {
+   "R1|checkoutservice->cartservice": "no_emitida",
+   "R1|checkoutservice->currencyservice": "abstenida",
+   "R1|checkoutservice->emailservice": "no_emitida",
+   "R1|checkoutservice->paymentservice": "no_emitida",
+   "R1|checkoutservice->productcatalogservice": "abstenida",
+   "R1|checkoutservice->shippingservice": "abstenida",
+   "R1|frontend->adservice": "no_emitida",
+   "R1|frontend->cartservice": "no_emitida",
+   "R1|frontend->checkoutservice": "no_emitida",
+   "R1|frontend->currencyservice": "abstenida",
+   "R1|frontend->productcatalogservice": "abstenida",
+   "R1|frontend->recommendationservice": "no_emitida",
+   "R1|frontend->shippingservice": "no_emitida",
+   "R1|recommendationservice->productcatalogservice": "no_emitida",
+   "R2|-|checkoutservice->currencyservice": "abstenida",
+   "R2|GET /cart|frontend->cartservice": "no_emitida",
+   "R2|GET /cart|frontend->currencyservice": "emitida",
+   "R2|GET /cart|frontend->productcatalogservice": "emitida",
+   "R2|GET /cart|frontend->recommendationservice": "no_emitida",
+   "R2|GET /cart|frontend->shippingservice": "no_emitida",
+   "R2|GET /cart|recommendationservice->productcatalogservice": "no_emitida",
+   "R2|GET /product/{id}|frontend->adservice": "no_emitida",
+   "R2|GET /product/{id}|frontend->cartservice": "no_emitida",
+   "R2|GET /product/{id}|frontend->currencyservice": "emitida",
+   "R2|GET /product/{id}|frontend->productcatalogservice": "emitida",
+   "R2|GET /product/{id}|frontend->recommendationservice": "no_emitida",
+   "R2|GET /product/{id}|recommendationservice->productcatalogservice": "no_emitida",
+   "R2|GET /|frontend->adservice": "no_emitida",
+   "R2|GET /|frontend->cartservice": "no_emitida",
+   "R2|GET /|frontend->currencyservice": "emitida",
+   "R2|GET /|frontend->productcatalogservice": "no_emitida",
+   "R2|POST /cart/checkout|checkoutservice->cartservice": "emitida",
+   "R2|POST /cart/checkout|checkoutservice->emailservice": "no_emitida",
+   "R2|POST /cart/checkout|checkoutservice->paymentservice": "no_emitida",
+   "R2|POST /cart/checkout|checkoutservice->productcatalogservice": "emitida",
+   "R2|POST /cart/checkout|checkoutservice->shippingservice": "emitida",
+   "R2|POST /cart/checkout|frontend->checkoutservice": "no_emitida",
+   "R2|POST /cart/checkout|frontend->currencyservice": "no_emitida",
+   "R2|POST /cart/checkout|frontend->productcatalogservice": "emitida",
+   "R2|POST /cart/checkout|frontend->recommendationservice": "no_emitida",
+   "R2|POST /cart/checkout|recommendationservice->productcatalogservice": "no_emitida",
+   "R2|POST /cart|frontend->cartservice": "no_emitida",
+   "R2|POST /cart|frontend->productcatalogservice": "no_emitida",
+   "R3|checkoutservice->cartservice|hipstershop.CartService/EmptyCart": "abstenida",
+   "R3|checkoutservice->cartservice|hipstershop.CartService/GetCart": "abstenida",
+   "R3|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+   "R3|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation": "abstenida",
+   "R3|checkoutservice->paymentservice|hipstershop.PaymentService/Charge": "abstenida",
+   "R3|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+   "R3|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "abstenida",
+   "R3|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder": "abstenida",
+   "R3|frontend->adservice|hipstershop.AdService/GetAds": "abstenida",
+   "R3|frontend->cartservice|hipstershop.CartService/AddItem": "abstenida",
+   "R3|frontend->cartservice|hipstershop.CartService/GetCart": "abstenida",
+   "R3|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder": "abstenida",
+   "R3|frontend->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+   "R3|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "abstenida",
+   "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+   "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+   "R3|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "abstenida",
+   "R3|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "abstenida",
+   "R3|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+   "R4|checkoutservice->cartservice|hipstershop.CartService/EmptyCart|peticion": "no_emitida",
+   "R4|checkoutservice->cartservice|hipstershop.CartService/GetCart|peticion": "no_emitida",
+   "R4|checkoutservice->cartservice|hipstershop.CartService/GetCart|respuesta": "no_emitida",
+   "R4|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert|peticion": "no_emitida",
+   "R4|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert|respuesta": "no_emitida",
+   "R4|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation|peticion": "no_emitida",
+   "R4|checkoutservice->paymentservice|hipstershop.PaymentService/Charge|peticion": "no_emitida",
+   "R4|checkoutservice->paymentservice|hipstershop.PaymentService/Charge|respuesta": "no_emitida",
+   "R4|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|peticion": "no_emitida",
+   "R4|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|respuesta": "no_emitida",
+   "R4|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote|peticion": "no_emitida",
+   "R4|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote|respuesta": "no_emitida",
+   "R4|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder|peticion": "no_emitida",
+   "R4|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder|respuesta": "no_emitida",
+   "R4|frontend->adservice|hipstershop.AdService/GetAds|peticion": "no_emitida",
+   "R4|frontend->adservice|hipstershop.AdService/GetAds|respuesta": "no_emitida",
+   "R4|frontend->cartservice|hipstershop.CartService/AddItem|peticion": "no_emitida",
+   "R4|frontend->cartservice|hipstershop.CartService/GetCart|peticion": "no_emitida",
+   "R4|frontend->cartservice|hipstershop.CartService/GetCart|respuesta": "no_emitida",
+   "R4|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder|peticion": "no_emitida",
+   "R4|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder|respuesta": "no_emitida",
+   "R4|frontend->currencyservice|hipstershop.CurrencyService/Convert|peticion": "no_emitida",
+   "R4|frontend->currencyservice|hipstershop.CurrencyService/Convert|respuesta": "no_emitida",
+   "R4|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies|respuesta": "no_emitida",
+   "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|peticion": "no_emitida",
+   "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|respuesta": "no_emitida",
+   "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts|respuesta": "no_emitida",
+   "R4|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations|peticion": "no_emitida",
+   "R4|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations|respuesta": "no_emitida",
+   "R4|frontend->shippingservice|hipstershop.ShippingService/GetQuote|peticion": "no_emitida",
+   "R4|frontend->shippingservice|hipstershop.ShippingService/GetQuote|respuesta": "no_emitida",
+   "R4|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts|respuesta": "no_emitida",
+   "R5|checkoutservice->cartservice|hipstershop.CartService/GetCart": "no_emitida",
+   "R5|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+   "R5|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+   "R5|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "no_emitida",
+   "R5|frontend->adservice|hipstershop.AdService/GetAds": "abstenida",
+   "R5|frontend->cartservice|hipstershop.CartService/GetCart": "no_emitida",
+   "R5|frontend->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+   "R5|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "abstenida",
+   "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+   "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+   "R5|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "abstenida",
+   "R5|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "no_emitida",
+   "R5|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida"
+  },
+  "motivos_abstencion": {
+   "R1|checkoutservice->currencyservice": "propagacion_rota (orf = 1 > 1/20)",
+   "R1|checkoutservice->productcatalogservice": "declaracion_sin_estado",
+   "R1|checkoutservice->shippingservice": "declaracion_sin_estado",
+   "R1|frontend->currencyservice": "saturacion_no_observada",
+   "R1|frontend->productcatalogservice": "declaracion_sin_estado",
+   "R2|-|checkoutservice->currencyservice": "propagacion_rota (orf = 1 > 1/20)",
+   "R3|checkoutservice->cartservice|hipstershop.CartService/EmptyCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->cartservice|hipstershop.CartService/GetCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->paymentservice|hipstershop.PaymentService/Charge": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->adservice|hipstershop.AdService/GetAds": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->cartservice|hipstershop.CartService/AddItem": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->cartservice|hipstershop.CartService/GetCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->currencyservice|hipstershop.CurrencyService/Convert": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R3|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "silencio_corto (D_s = 44999943/1000000 < 60)",
+   "R5|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "tolerancia_no_declarada",
+   "R5|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "tolerancia_no_declarada",
+   "R5|frontend->adservice|hipstershop.AdService/GetAds": "tolerancia_no_declarada",
+   "R5|frontend->currencyservice|hipstershop.CurrencyService/Convert": "tolerancia_no_declarada",
+   "R5|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "tolerancia_no_declarada",
+   "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "tolerancia_no_declarada",
+   "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "tolerancia_no_declarada",
+   "R5|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "tolerancia_no_declarada",
+   "R5|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "tolerancia_no_declarada"
+  },
+  "k_n": [
+   {
+    "u": "checkoutservice",
+    "v": "cartservice",
+    "k": []
+   },
+   {
+    "u": "checkoutservice",
+    "v": "currencyservice",
+    "k": []
+   },
+   {
+    "u": "checkoutservice",
+    "v": "emailservice",
+    "k": []
+   },
+   {
+    "u": "checkoutservice",
+    "v": "paymentservice",
+    "k": []
+   },
+   {
+    "u": "checkoutservice",
+    "v": "productcatalogservice",
+    "k": []
+   },
+   {
+    "u": "checkoutservice",
+    "v": "shippingservice",
+    "k": []
+   },
+   {
+    "u": "frontend",
+    "v": "adservice",
+    "k": []
+   },
+   {
+    "u": "frontend",
+    "v": "cartservice",
+    "k": []
+   },
+   {
+    "u": "frontend",
+    "v": "checkoutservice",
+    "k": []
+   },
+   {
+    "u": "frontend",
+    "v": "currencyservice",
+    "k": [
+     "2"
+    ]
+   },
+   {
+    "u": "frontend",
+    "v": "productcatalogservice",
+    "k": [
+     "2",
+     "4"
+    ]
+   },
+   {
+    "u": "frontend",
+    "v": "recommendationservice",
+    "k": []
+   },
+   {
+    "u": "frontend",
+    "v": "shippingservice",
+    "k": []
+   },
+   {
+    "u": "recommendationservice",
+    "v": "productcatalogservice",
+    "k": []
+   }
+  ],
+  "ingenua": {
+   "elige": [
+    {
+     "u": "frontend",
+     "v": "productcatalogservice"
+    }
+   ],
+   "eleccion_unica": true
+  }
+ }
+}

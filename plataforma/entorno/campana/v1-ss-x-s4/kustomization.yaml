@@ -1,0 +1,11 @@
+# v1-ss-x con el caso construido «estado del envío» de S4 (plataforma/refactor/s4): las filas de sondeo ocioso
+# con periodo T de V1 en Sock Shop usan el sondeo de periodo variable de seguimiento → envios (bandera periodo_ms).
+# El componente deja queue-master en cero réplicas (envios consume shipping-task): solo se despliega para esas celdas.
+# Construir y cargar antes: plataforma/refactor/construir.sh --cargar envio v1
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- ../v1-ss-x
+components:
+- ../../../refactor/s4

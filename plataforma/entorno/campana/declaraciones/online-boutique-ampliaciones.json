@@ -1,0 +1,200 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.0.0",
+ "sistema": "online-boutique",
+ "descripcion": "Declaraciones de Online Boutique para las campañas de ampliación B4 y B5 (y la secuencia guiada de B6): las del sistema (online-boutique.json) más la tolerancia a datos obsoletos del catálogo y de la lista de divisas (G5, R5), la proyección que usa recommendationservice de ListProducts (R4) y la ausencia de políticas operacionales (G4) que propone b-declaraciones.json. Archivo aparte para no cambiar los diagnósticos de B0–B3; se usa con --declaraciones en los censos de B4 a B6.",
+ "clasificacion_servicios": {
+  "clases": {
+   "traceservice": "telemetria",
+   "redis-cart": "almacen"
+  },
+  "servicio_entrada": "frontend",
+  "servicios_con_actividad_propia": [],
+  "almacenes_de": {
+   "cartservice": [
+    "redis-cart"
+   ]
+  }
+ },
+ "evidencia_clasificacion": [
+  "06 §6.5 y operaciones/relectura.py: traceservice es la llamada del exportador OpenTelemetry al colector",
+  "Online Boutique: cartservice guarda el carrito en redis-cart",
+  "plataforma/entorno/segundo_sistema/boutique-x/componentes/trazas: el colector (opentelemetrycollector) y Jaeger de la copia solo existen en los censos y no reciben llamadas de aplicación"
+ ],
+ "puntos_de_acceso": {
+  "plantillas_ruta": [
+   {
+    "regex": "/product/[^/]+",
+    "plantilla": "/product/{id}"
+   }
+  ],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": [
+   "hipstershop.AdService/GetAds",
+   "hipstershop.CartService/GetCart",
+   "hipstershop.CurrencyService/Convert",
+   "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "hipstershop.ProductCatalogService/GetProduct",
+   "hipstershop.ProductCatalogService/GetProducts",
+   "hipstershop.ProductCatalogService/ListProducts",
+   "hipstershop.RecommendationService/ListRecommendations",
+   "hipstershop.ShippingService/GetQuote"
+  ]
+ },
+ "evidencia_puntos_de_acceso": [
+  "06 §6.5: la regla por defecto parte la página de producto en nueve operaciones; se declara /product/{id}",
+  "operaciones/relectura.py (LECTURAS_BOUTIQUE): métodos que no modifican estado en los protos del sistema",
+  "plataforma/refactor/boutique/fuentes/productcatalogservice/tesis_lote.go: GetProducts (brazo lote de B2) recorre el catálogo en memoria por identificador, la misma búsqueda de GetProduct, sin escribir"
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "frontend",
+   "metodo": "POST",
+   "ruta_plantilla": "/cart/checkout"
+  },
+  "criterio_exito": 200
+ },
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "origen_muestreo": "operador",
+  "evidencia_muestreo": [
+   "06 §6.10: capturas al 100 % sin la política declarada en el formato"
+  ],
+  "resolucion_us": {}
+ },
+ "tamanos": [
+  {
+   "servicios": [
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/boutique/fuentes/comun/tesis_observacion.go: en los spans cliente y servidor de los servicios Go, rpc.request.size y rpc.response.size suman el campo Length de stats.InPayload y stats.OutPayload, el tamaño del mensaje sin comprimir y sin marco gRPC ni HTTP/2; Online Boutique no activa compresión gRPC",
+    "plataforma/refactor/boutique/fuentes/productcatalogservice/tesis_observacion_test.go: en una llamada real por un servidor en memoria los tamaños de los spans cliente y servidor son proto.Size de los mensajes"
+   ]
+  },
+  {
+   "servicios": [
+    "recommendationservice"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/boutique/fuentes/recommendationservice/tesis_observacion.py: rpc.request.size y rpc.response.size son ByteSize() del mensaje (serializado, sin comprimir) en request_hook y response_hook del cliente gRPC"
+   ]
+  }
+ ],
+ "declaraciones": {
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  },
+  "sin_estado": [
+   {
+    "servicio": "currencyservice",
+    "declarado": true,
+    "origen": "operador",
+    "evidencia": [
+     "plataforma/entorno/campana/b-declaraciones.json (sin_estado.currencyservice), protocoloB3.md §3",
+     "src/currencyservice/server.js (v0.10.7): getSupportedCurrencies y convert leen data/currency_conversion.json con require() (módulo en caché, fichero de la imagen, sin escritura) y devuelven una función pura de la petición; sin variables de módulo mutables entre llamadas ni acceso a almacén, red o disco salvo el exportador de trazas y el perfilador (desactivado por DISABLE_PROFILER)",
+     "El único efecto lateral por llamada es una línea de registro: no es estado del servicio",
+     "Oráculo: 190 740 conversiones idénticas entre el servicio real y la conversión en proceso (plataforma/refactor/boutique/oraculo/resultado.json)"
+    ]
+   }
+  ],
+  "operacional": {
+   "sin_politicas_operacionales": true,
+   "origen": "operador",
+   "evidencia": [
+    "plataforma/entorno/campana/b-declaraciones.json (operacional): ningún HPA, ScaledObject ni VPA en ob-x; réplicas fijas en 1 (base boutique-x)",
+    "Se contrasta con los volcados de manifiestos del censo y de las ventanas (una evidencia de cambio prevalece: conflicto, 02 §2.8)"
+   ]
+  },
+  "tolerancia_obsolescencia": [
+   {
+    "proveedor": "productcatalogservice",
+    "punto_de_acceso": "hipstershop.ProductCatalogService/GetProduct",
+    "tolerancia_s": 300.0,
+    "clave_completa": true,
+    "origen": "operador",
+    "evidencia": [
+     "src/productcatalogservice (v0.10.7): el catálogo se lee de products.json, un archivo de la imagen, al arrancar; parseCatalog solo lo relee si reloadCatalog está activo, y eso solo ocurre al recibir SIGUSR1, que nada envía en ob-x (server.go). No hay escrituras: ningún método del servicio modifica el catálogo",
+     "Durante una ventana, el catálogo es por tanto constante: una respuesta de hasta τ segundos de antigüedad es idéntica a la actual (protocoloB4.md §3)",
+     "τ = 300 s, el TTL de la caché del tratamiento (cache_ttl_s, los cinco minutos de Xiao et al. 2025, P3)",
+     "La respuesta de GetProduct depende solo del identificador pedido (product_catalog.go): la clave de lectura (rpc.request.hash, el hash de la petición) determina la respuesta"
+    ]
+   },
+   {
+    "proveedor": "productcatalogservice",
+    "punto_de_acceso": "hipstershop.ProductCatalogService/ListProducts",
+    "tolerancia_s": 300.0,
+    "clave_completa": true,
+    "origen": "operador",
+    "evidencia": [
+     "src/productcatalogservice (v0.10.7): el catálogo se lee de products.json, un archivo de la imagen, al arrancar; parseCatalog solo lo relee si reloadCatalog está activo, y eso solo ocurre al recibir SIGUSR1, que nada envía en ob-x (server.go). No hay escrituras: ningún método del servicio modifica el catálogo",
+     "Durante una ventana, el catálogo es por tanto constante: una respuesta de hasta τ segundos de antigüedad es idéntica a la actual (protocoloB4.md §3)",
+     "τ = 300 s, el TTL de la caché del tratamiento (cache_ttl_s, los cinco minutos de Xiao et al. 2025, P3)",
+     "ListProducts no tiene parámetros: la petición vacía es la clave completa"
+    ]
+   },
+   {
+    "proveedor": "currencyservice",
+    "punto_de_acceso": "hipstershop.CurrencyService/GetSupportedCurrencies",
+    "tolerancia_s": 300.0,
+    "clave_completa": true,
+    "origen": "operador",
+    "evidencia": [
+     "src/currencyservice/server.js (v0.10.7): getSupportedCurrencies devuelve las claves de data/currency_conversion.json, leído con require() (módulo en caché, archivo de la imagen, nunca escrito); la declaración sin_estado de currencyservice (online-boutique.json) y el oráculo de 190 740 conversiones (plataforma/refactor/boutique/oraculo/resultado.json, gsc_igual) lo respaldan",
+     "La lista es constante durante toda la vida del pod: una respuesta de cualquier antigüedad es idéntica a la actual; se declara τ = 300 s, el TTL del tratamiento",
+     "No se declara tolerancia para Convert: el tratamiento B4 no la cachea (P3 de Xiao et al. tampoco)"
+    ]
+   }
+  ],
+  "proyecciones": [
+   {
+    "consumidor": "recommendationservice",
+    "proveedor": "productcatalogservice",
+    "punto_de_acceso": "hipstershop.ProductCatalogService/ListProducts",
+    "direccion": "respuesta",
+    "bytes_usados": 108,
+    "metodo": "campo id de los nueve Product de ListProductsResponse: 9 × (1 B de etiqueta + 1 B de longitud + 10 B) = 108 B, el tamaño de la respuesta ProductIds de ListProductIds",
+    "origen": "medida",
+    "evidencia": [
+     "src/recommendationservice/recommendation_server.py (v0.10.7), ListRecommendations: de la respuesta de ListProducts solo se lee x.id de cada producto",
+     "plataforma/refactor/boutique/fuentes/productcatalogservice/tesis_ids_test.go: sobre el catálogo real, ListProducts 1 365 B y ListProductIds 108 B (proto.Size); plataforma/refactor/boutique/evidencia/solo_ids_local.json, las mismas cifras con los contenedores"
+    ]
+   }
+  ]
+ },
+ "pendientes": [
+  "alpha: la calibración de E0 aún no se ha hecho; la energía asignada se abstiene",
+  "huellas_respuesta: rpc.response.hash es el hash de la serialización determinista del primer mensaje (forma bytes, la de por omisión); no se declara forma canónica",
+  "servicios sin trazado propio en v0.10.7 (cartservice, adservice, shippingservice): sus spans servidor no existen; el destino de las llamadas a ellos sale de rpc.service o rpc.method",
+  "tolerancia_obsolescencia de Convert, GetCart, GetAds, ListRecommendations y GetQuote: no se declara (no son estáticas o B4 no las cachea); R5 se abstiene en ellas con tolerancia_no_declarada",
+  "proyecciones de las demás aristas: no se declaran; R4 se abstiene en ellas con proyeccion_no_declarada (todas quedan además por debajo de beta_min)"
+ ]
+}

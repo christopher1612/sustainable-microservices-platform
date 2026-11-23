@@ -1,0 +1,361 @@
+{
+ "fuente": "documentacion/solucion/factibilidadTeaStoreTrazas.json.gz",
+ "literal": {
+  "advertencias": [
+   "observación plana sin operacion_por_firma: no hay operaciones observables (01 §1.2.6); R1 y R2 se abstienen con referencia_al_padre",
+   "sin candidatos: 6881 spans leídos, 888 trazas admitidas, 0 llamadas (0 en meseta); descartes {'destino_no_resuelto': 6881}"
+  ],
+  "aristas": [],
+  "descartes": {
+   "destino_no_resuelto": 6881
+  },
+  "evaluable": true,
+  "ingenua": {
+   "eleccion_unica": false,
+   "elige": []
+  },
+  "k_n": [],
+  "operaciones": [],
+  "r1_r2": [],
+  "r3_r4_r5": {},
+  "spans_leidos": 6881,
+  "trazas": {
+   "admitidas": 888,
+   "ambiguas": 0,
+   "huerfanas": 0,
+   "incompletas": 0,
+   "leidas": 888,
+   "no_nominales": 0
+  }
+ },
+ "relectura": {
+  "advertencias": [],
+  "aristas": [
+   {
+    "llamadas": 222,
+    "u": "auth",
+    "v": "persistence"
+   },
+   {
+    "llamadas": 998,
+    "u": "webui",
+    "v": "auth"
+   },
+   {
+    "llamadas": 999,
+    "u": "webui",
+    "v": "image"
+   },
+   {
+    "llamadas": 3552,
+    "u": "webui",
+    "v": "persistence"
+   },
+   {
+    "llamadas": 222,
+    "u": "webui",
+    "v": "recommender"
+   }
+  ],
+  "descartes": {},
+  "evaluable": true,
+  "ingenua": {
+   "eleccion_unica": true,
+   "elige": [
+    {
+     "u": "webui",
+     "v": "persistence"
+    }
+   ]
+  },
+  "k_n": [
+   {
+    "k_superados": [],
+    "p": "222/5993",
+    "u": "auth",
+    "v": "persistence"
+   },
+   {
+    "k_superados": [],
+    "p": "998/5993",
+    "u": "webui",
+    "v": "auth"
+   },
+   {
+    "k_superados": [],
+    "p": "999/5993",
+    "u": "webui",
+    "v": "image"
+   },
+   {
+    "k_superados": [
+     "2"
+    ],
+    "p": "3552/5993",
+    "u": "webui",
+    "v": "persistence"
+   },
+   {
+    "k_superados": [],
+    "p": "222/5993",
+    "u": "webui",
+    "v": "recommender"
+   }
+  ],
+  "operaciones": [
+   {
+    "N_o": 332,
+    "id": "GET /auth"
+   },
+   {
+    "N_o": 333,
+    "id": "GET /auth+image+persistence"
+   },
+   {
+    "N_o": 222,
+    "id": "GET /auth+image+persistence+recommender"
+   }
+  ],
+  "r1_r2": [
+   {
+    "distribucion_M_t": null,
+    "estado": "no_emitida",
+    "id": "R1|auth->persistence",
+    "m_tilde": {
+     "GET /auth": 1
+    },
+    "requisitos_faltantes": [],
+    "terminos": {
+     "[GET /auth] f_tx(m=2) >= phi_rep": "0",
+     "ex = 1": "1/17",
+     "n_almacenes = 0": "0",
+     "sin_estado = 1": null
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": null,
+    "estado": "no_emitida",
+    "id": "R1|webui->auth",
+    "m_tilde": {
+     "GET /auth": 1,
+     "GET /auth+image+persistence": 1,
+     "GET /auth+image+persistence+recommender": 1
+    },
+    "requisitos_faltantes": [],
+    "terminos": {
+     "[GET /auth+image+persistence+recommender] f_tx(m=2) >= phi_rep": "0",
+     "[GET /auth+image+persistence] f_tx(m=2) >= phi_rep": "1/3",
+     "[GET /auth] f_tx(m=2) >= phi_rep": "0",
+     "ex = 1": "1",
+     "n_almacenes = 0": "0",
+     "sin_estado = 1": null
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": null,
+    "estado": "abstenida",
+    "id": "R1|webui->image",
+    "m_tilde": {
+     "GET /auth+image+persistence": 1,
+     "GET /auth+image+persistence+recommender": 3
+    },
+    "requisitos_faltantes": [
+     "saturacion_no_observada",
+     "evidencia_operacional"
+    ],
+    "terminos": {
+     "[GET /auth+image+persistence+recommender] f_tx(m=2) >= phi_rep": "1",
+     "[GET /auth+image+persistence] f_tx(m=2) >= phi_rep": "1/3",
+     "ex = 1": "1",
+     "n_almacenes = 0": "0",
+     "sin_estado = 1": null
+    },
+    "variante": "fusion"
+   },
+   {
+    "distribucion_M_t": null,
+    "estado": "abstenida",
+    "id": "R1|webui->persistence",
+    "m_tilde": {
+     "GET /auth+image+persistence": 3,
+     "GET /auth+image+persistence+recommender": 12
+    },
+    "requisitos_faltantes": [
+     "declaracion_sin_estado"
+    ],
+    "terminos": {
+     "[GET /auth+image+persistence+recommender] f_tx(m=2) >= phi_rep": "1",
+     "[GET /auth+image+persistence] f_tx(m=2) >= phi_rep": "2/3",
+     "ex = 1": "16/17",
+     "n_almacenes = 0": "0",
+     "sin_estado = 1": null
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": null,
+    "estado": "no_emitida",
+    "id": "R1|webui->recommender",
+    "m_tilde": {
+     "GET /auth+image+persistence+recommender": 1
+    },
+    "requisitos_faltantes": [],
+    "terminos": {
+     "[GET /auth+image+persistence+recommender] f_tx(m=2) >= phi_rep": "0",
+     "ex = 1": "1",
+     "n_almacenes = 0": "0",
+     "sin_estado = 1": null
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": {
+     "1": 222
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth+image+persistence+recommender|webui->auth",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "0"
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": {
+     "2": 111,
+     "3": 111
+    },
+    "estado": "emitida",
+    "id": "R2|GET /auth+image+persistence+recommender|webui->image",
+    "m_tilde": 3,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "1"
+    },
+    "variante": "lote"
+   },
+   {
+    "distribucion_M_t": {
+     "12": 222
+    },
+    "estado": "emitida",
+    "id": "R2|GET /auth+image+persistence+recommender|webui->persistence",
+    "m_tilde": 12,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "1"
+    },
+    "variante": "lote"
+   },
+   {
+    "distribucion_M_t": {
+     "1": 222
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth+image+persistence+recommender|webui->recommender",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "0"
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": {
+     "1": 222,
+     "2": 111
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth+image+persistence|webui->auth",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "1/3"
+    },
+    "variante": "lote"
+   },
+   {
+    "distribucion_M_t": {
+     "1": 222,
+     "2": 111
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth+image+persistence|webui->image",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "1/3"
+    },
+    "variante": "lote"
+   },
+   {
+    "distribucion_M_t": {
+     "1": 111,
+     "3": 111,
+     "4": 111
+    },
+    "estado": "emitida",
+    "id": "R2|GET /auth+image+persistence|webui->persistence",
+    "m_tilde": 3,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "2/3"
+    },
+    "variante": "lote"
+   },
+   {
+    "distribucion_M_t": {
+     "0": 110,
+     "1": 222
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth|auth->persistence",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "0"
+    },
+    "variante": null
+   },
+   {
+    "distribucion_M_t": {
+     "1": 332
+    },
+    "estado": "no_emitida",
+    "id": "R2|GET /auth|webui->auth",
+    "m_tilde": 1,
+    "requisitos_faltantes": [],
+    "terminos": {
+     "f_rep(m=2) >= phi_rep": "0"
+    },
+    "variante": null
+   }
+  ],
+  "r3_r4_r5": {
+   "R3|abstenida|sin_silencio": 5,
+   "R4|abstenida|tamanos_incompletos (222 de 222)+proyeccion_no_declarada": 4,
+   "R4|abstenida|tamanos_incompletos (3552 de 3552)+proyeccion_no_declarada": 2,
+   "R4|abstenida|tamanos_incompletos (998 de 998)+proyeccion_no_declarada": 2,
+   "R4|abstenida|tamanos_incompletos (999 de 999)+proyeccion_no_declarada": 2,
+   "R5|abstenida|instancia_del_consumidor+tolerancia_no_declarada+huella_de_respuesta (222 de 222)": 2,
+   "R5|abstenida|instancia_del_consumidor+tolerancia_no_declarada+huella_de_respuesta (3552 de 3552)": 1,
+   "R5|abstenida|instancia_del_consumidor+tolerancia_no_declarada+huella_de_respuesta (998 de 998)": 1,
+   "R5|abstenida|instancia_del_consumidor+tolerancia_no_declarada+huella_de_respuesta (999 de 999)": 1
+  },
+  "spans_leidos": 12874,
+  "trazas": {
+   "admitidas": 888,
+   "ambiguas": 0,
+   "huerfanas": 1,
+   "incompletas": 0,
+   "leidas": 888,
+   "no_nominales": 0
+  }
+ },
+ "sha256_fuente": "120d8eab8cb9a358c92c7f180579229a9431d8b3082cad27f6216a4664e85a81",
+ "spans": 6881,
+ "trazas": 888
+}

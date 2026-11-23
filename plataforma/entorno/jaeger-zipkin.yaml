@@ -1,0 +1,85 @@
+# Official Sock Shop collector, pinned and adapted for this local cluster.
+# Source: microservices-demo deploy/kubernetes/manifests-jaeger/jaeger.yaml
+# Apache License 2.0, Jaeger Authors, 2017.
+# The demo does not ship a separate Zipkin server. It ships Jaeger with a
+# Zipkin-compatible collector on port 9411, named zipkin.jaeger.
+# Query is ClusterIP, not LoadBalancer: this kind cluster has no cloud balancer.
+# A memory limit keeps the all-in-one process from reserving the node.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jaeger
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  namespace: jaeger
+  labels:
+    app: jaeger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jaeger
+  template:
+    metadata:
+      labels:
+        app: jaeger
+    spec:
+      containers:
+      - name: jaeger
+        image: jaegertracing/all-in-one:1.22.0
+        env:
+        - name: COLLECTOR_ZIPKIN_HOST_PORT
+          value: ":9411"
+        ports:
+        - containerPort: 16686
+        - containerPort: 9411
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 16686
+          initialDelaySeconds: 5
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger-query
+  namespace: jaeger
+spec:
+  selector:
+    app: jaeger
+  ports:
+  - name: query-http
+    port: 80
+    targetPort: 16686
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zipkin
+  namespace: jaeger
+spec:
+  selector:
+    app: jaeger
+  ports:
+  - name: zipkin
+    port: 9411
+    targetPort: 9411
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zipkin
+  namespace: sock-shop
+spec:
+  type: ExternalName
+  externalName: zipkin.jaeger.svc.cluster.local
+  ports:
+  - port: 9411

@@ -1,0 +1,98 @@
+{
+ "_recorte": {
+  "de": "material-local/tmp/entorno/precondiciones-humo.json (no versionado)",
+  "sha256": "018ae6735559d5242613736887696b4f8cf76e0e40fe23c2c03c2258346f83b2",
+  "quitado": "procesos_ajenos.valor.mayores (lista de procesos del anfitrión)"
+ },
+ "ok": true,
+ "perfil": "humo",
+ "t": 1794695943.1276553,
+ "comprobaciones": [
+  {
+   "nombre": "rapl:intel-rapl:0",
+   "ok": true,
+   "valor": 250792559507
+  },
+  {
+   "nombre": "rapl:intel-rapl:0:0",
+   "ok": true,
+   "valor": 207964567768
+  },
+  {
+   "nombre": "perf_event_paranoid",
+   "ok": true,
+   "valor": -1
+  },
+  {
+   "nombre": "swappiness",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "pswpin_por_s",
+   "ok": true,
+   "valor": 0.33
+  },
+  {
+   "nombre": "psi_memoria_some_avg60",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "mem_disponible_gib",
+   "ok": true,
+   "valor": 5.6
+  },
+  {
+   "nombre": "pswpout_por_s",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "gobernador",
+   "ok": true,
+   "valor": [
+    "powersave"
+   ]
+  },
+  {
+   "nombre": "frecuencia_media_mhz",
+   "ok": true,
+   "valor": 4090
+  },
+  {
+   "nombre": "epp",
+   "ok": true,
+   "valor": [
+    "balance_performance"
+   ]
+  },
+  {
+   "nombre": "no_turbo",
+   "ok": true,
+   "valor": 0
+  },
+  {
+   "nombre": "temperatura_paquete_c",
+   "ok": true,
+   "valor": 70.0
+  },
+  {
+   "nombre": "bateria",
+   "ok": true,
+   "valor": {
+    "baterias": {
+     "BAT0": "Full"
+    },
+    "red": null
+   }
+  },
+  {
+   "nombre": "procesos_ajenos",
+   "ok": true,
+   "valor": {
+    "total_nucleos": 0.599
+   }
+  }
+ ]
+}

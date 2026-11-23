@@ -1,0 +1,89 @@
+# R3 mechanism check: one application service (estado) and one consumer (tablero).
+# MODO is set on both deployments by plataforma/entorno/verificacion_r3.py.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tesis-r3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: estado
+  namespace: tesis-r3
+spec:
+  selector:
+    app: estado
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tablero
+  namespace: tesis-r3
+spec:
+  selector:
+    app: tablero
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: estado
+  namespace: tesis-r3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: estado
+  template:
+    metadata:
+      labels:
+        app: estado
+    spec:
+      containers:
+      - name: estado
+        image: tesis-sondeo:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: ROL, value: estado}
+        - {name: MODO, value: sondeo}
+        - {name: SUSCRIPTOR_URL, value: "http://tablero:8080"}
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet: {path: /salud, port: 8080}
+          periodSeconds: 2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tablero
+  namespace: tesis-r3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tablero
+  template:
+    metadata:
+      labels:
+        app: tablero
+    spec:
+      containers:
+      - name: tablero
+        image: tesis-sondeo:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: ROL, value: tablero}
+        - {name: MODO, value: sondeo}
+        - {name: PERIODO_S, value: "1"}
+        - {name: ESTADO_URL, value: "http://estado:8080"}
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet: {path: /salud, port: 8080}
+          periodSeconds: 2

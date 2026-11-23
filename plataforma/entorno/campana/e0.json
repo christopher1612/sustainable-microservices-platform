@@ -1,0 +1,109 @@
+{
+ "nombre": "e0",
+ "descripcion": "E0, partes B y C: reposo y dos brazos idénticos en ss-x (protocoloE0.md).",
+ "regla_generador": "emision",
+ "borrador": true,
+ "out": "material-local/campanas/e0/e0.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "A": {
+   "copia": "ss-x",
+   "banderas": []
+  },
+  "B": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  },
+  {
+   "nombre": "L75",
+   "tasa": 34.0
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 5
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "reposo-1",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "reposo-2",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "reposo-3",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "reposo-4",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "reposo-5",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "reposo-6",
+   "tipo": "reposo",
+   "segundos": 600
+  },
+  {
+   "id": "calentar",
+   "tipo": "calentar",
+   "tasa": 10,
+   "segundos": 900
+  },
+  {
+   "id": "aa",
+   "tipo": "bloques",
+   "bloques": 2,
+   "semilla": 20261115,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba"
+  }
+ ],
+ "freq_ref_khz": 2547567,
+ "capacidad": {
+  "C": 45,
+  "fuente": "E0 parte A: e0-capacidad.json (20, 30 y 40 pasan; 50 a 90 abortan) y e0-capacidad-fina.json (45 pasa, p95 0,981 s); misma C con la regla de emisión y con la anterior",
+  "freq_ref": "mediana de la frecuencia media de las ventanas que pasan en A (20, 30, 40 y 45)"
+ }
+}

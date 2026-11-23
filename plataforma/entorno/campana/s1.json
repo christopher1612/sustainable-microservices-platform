@@ -1,0 +1,127 @@
+{
+ "nombre": "s1",
+ "descripcion": "S1: censos estructurales con el front-end trazado en ss-x con orders de observación (protocoloS1.md). Sin energía.",
+ "regla_generador": "emision",
+ "borrador": true,
+ "out": "material-local/campanas/s1/s1.json",
+ "precondiciones": "humo",
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "ref": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "C10",
+   "tasa": 10
+  },
+  {
+   "nombre": "S0",
+   "sin_carga": true
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 0,
+  "medida_s": 60,
+  "drenaje_max_s": 60,
+  "muestreo_memoria_s": 5
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "obs",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x-obs"
+   ]
+  },
+  {
+   "id": "trazado-on",
+   "tipo": "trazado",
+   "copia": "ss-x",
+   "encender": true,
+   "todo": true
+  },
+  {
+   "id": "calentar",
+   "tipo": "calentar",
+   "tasa": 5,
+   "segundos": 900
+  },
+  {
+   "id": "censo-1",
+   "tipo": "censo",
+   "copia": "ss-x",
+   "viajes": 150,
+   "tasa": 1,
+   "silencio": "S0",
+   "brazo": "ref",
+   "limite": 5000,
+   "semilla": 20261117
+  },
+  {
+   "id": "censo-5",
+   "tipo": "censo",
+   "copia": "ss-x",
+   "viajes": 150,
+   "tasa": 5,
+   "silencio": "S0",
+   "brazo": "ref",
+   "limite": 5000,
+   "semilla": 20261117
+  },
+  {
+   "id": "censo-10",
+   "tipo": "censo",
+   "copia": "ss-x",
+   "viajes": 150,
+   "tasa": 10,
+   "silencio": "S0",
+   "brazo": "ref",
+   "limite": 5000,
+   "semilla": 20261117
+  },
+  {
+   "id": "trazado-off",
+   "tipo": "trazado",
+   "copia": "ss-x",
+   "encender": false,
+   "todo": true,
+   "overlay": "plataforma/entorno/campana/ss-x-obs"
+  },
+  {
+   "id": "ref",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x"
+   ]
+  }
+ ],
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "reglas_e0": {
+  "ref_nucleos": 0.0407
+ },
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "C": 45,
+  "L40": 18.0,
+  "L75": 34.0,
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reposo_previo_s": 30,
+  "reglas": "reposo y drenaje de E0 (reglas_e0)"
+ },
+ "regla_pasos_sin_respuesta": true
+}

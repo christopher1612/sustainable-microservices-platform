@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:observacion:energia:1.0.0",
+ "title": "Registro de energia.jsonl",
+ "$ref": "#/$defs/RegistroEnergia",
+ "$defs": {
+  "Lectura": {
+   "type": "object",
+   "description": "Cómo se obtuvo un registro de métricas o de energía (1.1.0). Ausente: lecturas por pod en los bordes.",
+   "properties": {
+    "nivel": {
+     "enum": [
+      "pod",
+      "servicio",
+      "anfitrion"
+     ]
+    },
+    "bordes": {
+     "enum": [
+      "lecturas",
+      "diferencia"
+     ]
+    },
+    "no_registrados": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "nivel",
+    "bordes",
+    "no_registrados"
+   ],
+   "additionalProperties": false
+  },
+  "RegistroEnergia": {
+   "type": "object",
+   "description": "Un registro de energia.jsonl por (ventana, dominio). core y package nunca se suman.",
+   "properties": {
+    "ventana": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "dominio": {
+     "enum": [
+      "package",
+      "core",
+      "uncore",
+      "dram",
+      "psys"
+     ]
+    },
+    "energia_uj_inicio": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "energia_uj_fin": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "max_energy_range_uj": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "desbordes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "lectura": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/Lectura"
+    }
+   },
+   "required": [
+    "ventana",
+    "dominio",
+    "energia_uj_inicio",
+    "energia_uj_fin",
+    "max_energy_range_uj",
+    "desbordes"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

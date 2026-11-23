@@ -1,0 +1,119 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.1.0",
+ "sistema": "especimen-v1",
+ "descripcion": "Espécimen de inyección de V1 (plataforma/refactor/v1/especimen.py), caso construido desplegado en la copia de cada sistema. Entrada v1-entrada; v1-entrada, v1-panel, v1-sonda y v1-ajeno-a abren trazas propias con sus temporizadores o su viaje. Declaraciones de V1: tolerancia de GET /datos/{id} (τ = 45 s, clave completa) y bytes usados de GET /perfil/{id} (300 B, la respuesta sin relleno).",
+ "clasificacion_servicios": {
+  "clases": {
+   "zipkin": "telemetria",
+   "jaeger": "telemetria"
+  },
+  "servicio_entrada": "v1-entrada",
+  "servicios_con_actividad_propia": [
+   "v1-entrada",
+   "v1-panel",
+   "v1-sonda",
+   "v1-ajeno-a"
+  ],
+  "almacenes_de": {}
+ },
+ "evidencia_clasificacion": [
+  "plataforma/refactor/v1/especimen.py: ningún servicio usa almacén ni intermediario; v1-entrada (escritura_s, sondeo_s), v1-panel (sondeo_s), v1-sonda (salud_s) y v1-ajeno-a (GET /ajeno/viaje) abren trazas con raíz sin tipo"
+ ],
+ "puntos_de_acceso": {
+  "plantillas_ruta": [],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": []
+ },
+ "evidencia_puntos_de_acceso": [
+  "Las rutas del espécimen usan identificadores numéricos: la regla por defecto de 01 §1.1 basta (/items/{id}, /datos/{id}, /perfil/{id}, /comp1/{id}…); solo HTTP"
+ ],
+ "unidad_funcional": {
+  "nombre": "viaje",
+  "operacion": {
+   "servicio_entrada": "v1-entrada",
+   "metodo": "GET",
+   "ruta_plantilla": "/v1/viaje"
+  },
+  "criterio_exito": 200
+ },
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "origen_muestreo": "analisis_estatico",
+  "evidencia_muestreo": [
+   "plataforma/refactor/v1/especimen.py: con la bandera trazas cada petición y cada llamada emiten su span; no hay muestreo"
+  ],
+  "resolucion_us": {}
+ },
+ "tamanos": [
+  {
+   "servicios": [
+    "v1-entrada",
+    "v1-medio",
+    "v1-prov",
+    "v1-excl",
+    "v1-panel",
+    "v1-sonda",
+    "v1-ajeno-a",
+    "v1-ajeno-b"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/v1/especimen.py: http.request.size y http.response.size son la longitud del cuerpo enviado y recibido, sin cabeceras ni compresión (los servicios no comprimen)"
+   ]
+  }
+ ],
+ "declaraciones": {
+  "tolerancia_obsolescencia": [
+   {
+    "proveedor": "v1-prov",
+    "punto_de_acceso": "GET /datos/{id}",
+    "tolerancia_s": 45.0,
+    "clave_completa": true,
+    "origen": "operador",
+    "evidencia": [
+     "documentacion/solucion/protocoloV1.md §4: τ = 45 s, elegida para que ningún múltiplo del intervalo entre lecturas de una misma clave (2 s con K = 10, 20 s con K = 100 a 5 lecturas/s) caiga a menos de 1 s de τ",
+     "plataforma/refactor/v1/especimen.py: la respuesta de GET /datos/{k} depende solo de k y de su versión, que solo cambia con PUT /datos/{k}"
+    ]
+   }
+  ],
+  "proyecciones": [
+   {
+    "consumidor": "v1-entrada",
+    "proveedor": "v1-prov",
+    "punto_de_acceso": "GET /perfil/{id}",
+    "direccion": "respuesta",
+    "bytes_usados": 300,
+    "metodo": "respuesta sin relleno (perfil base de 300 B; el campo relleno no lo lee v1-entrada)",
+    "origen": "medida",
+    "evidencia": [
+     "plataforma/refactor/v1/especimen.py: perfil() devuelve 300 B exactos sin relleno (prueba test_especimen.Puras.test_perfil); v1-entrada no lee el cuerpo"
+    ]
+   }
+  ],
+  "operacional": {
+   "sin_politicas_operacionales": true,
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/solucion/protocoloV1.md §4: declarada antes de capturar; los overlays de V1 (v1-ss-x, v1-ss-x-s4, v1-ob-x) no crean HPA, ScaledObject ni VPA y fijan una réplica por despliegue",
+    "Se contrasta en cada celda con los volcados de manifiestos del censo y de las ventanas (una evidencia de cambio prevalece: conflicto, 02 §2.8)"
+   ]
+  }
+ },
+ "pendientes": [
+  "sin_estado: no se declara (R1-biblioteca no es objeto de V1 en el espécimen)"
+ ]
+}

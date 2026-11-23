@@ -1,0 +1,1967 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:observacion:1.0.0",
+ "title": "plataforma/observacion 1.2.0",
+ "$comment": "Además, en código: fin_us > inicio_us y ventanas sin solape; identificadores únicos de ventana y de fuente; toda referencia a una ventana existe; con «heredado», estructura plana. Al leer las tablas: huella SHA-256 y número de registros; identidad (traza, span, tipo) única; cada span en la ventana que contiene su inicio; con estructura «arbol», al menos un span server. Una fuente truncada deja la observación no evaluable.",
+ "$ref": "#/$defs/Observacion",
+ "$defs": {
+  "ActivacionUnica": {
+   "type": "object",
+   "properties": {
+    "operacion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "servicios": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "operacion",
+    "servicios",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Alpha": {
+   "type": "object",
+   "properties": {
+    "w_por_nucleo": {
+     "type": "number"
+    },
+    "intervalo": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "r2": {
+     "type": "number"
+    },
+    "ventanas_calibracion": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "w_por_nucleo",
+    "intervalo",
+    "r2",
+    "ventanas_calibracion",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Anfitrion": {
+   "type": "object",
+   "properties": {
+    "no_turbo": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "perf_event_paranoid": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "nmi_watchdog": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "swappiness": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "gobernador": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "cpuset_generador": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "kernel": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "modelo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "epp": {
+     "description": "Preferencia de energía y rendimiento del gobernador (desde 1.2.0)",
+     "type": "string"
+    },
+    "perfil_energia": {
+     "description": "powerprofilesctl get (desde 1.2.0)",
+     "type": "string"
+    },
+    "perfil_plataforma": {
+     "description": "/sys/firmware/acpi/platform_profile (desde 1.2.0)",
+     "type": "string"
+    },
+    "smt": {
+     "description": "Hilos simultáneos activos: 1 o 0 (desde 1.2.0)",
+     "type": "integer"
+    },
+    "cpus_en_linea": {
+     "description": "Desde 1.2.0",
+     "type": "string"
+    },
+    "frecuencia_min_khz": {
+     "description": "Desde 1.2.0",
+     "type": "integer",
+     "minimum": 0
+    },
+    "frecuencia_max_khz": {
+     "description": "Desde 1.2.0",
+     "type": "integer",
+     "minimum": 0
+    },
+    "cpuset_nodos": {
+     "description": "Por nodo del clúster (desde 1.2.0)",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/CpusetNodo"
+     }
+    },
+    "afinidad_arnes": {
+     "description": "CPU en que corre el arnés (desde 1.2.0)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "no_turbo",
+    "perf_event_paranoid",
+    "nmi_watchdog",
+    "swappiness",
+    "gobernador",
+    "cpuset_generador",
+    "kernel",
+    "modelo"
+   ],
+   "additionalProperties": false
+  },
+  "ArchivoDeclaraciones": {
+   "type": "object",
+   "description": "Archivo de declaraciones del sistema con que se recolectó la observación (1.2.0).",
+   "properties": {
+    "archivo": {
+     "description": "Nombre del archivo (sin directorio: la huella no depende de la máquina)",
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    }
+   },
+   "required": [
+    "archivo",
+    "sha256",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "AristaHeredada": {
+   "type": "object",
+   "description": "Una fila de ``aristas`` de la observación v0, en su orden.",
+   "properties": {
+    "source": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "target": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "type": "string"
+    },
+    "desde_spans": {
+     "type": "boolean"
+    },
+    "resto": {
+     "type": "object",
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "source",
+    "target",
+    "desde_spans"
+   ],
+   "additionalProperties": false
+  },
+  "Asignacion": {
+   "type": "object",
+   "description": "Nodo en que corrió un pod en las ventanas en que se observó (1.1.0).",
+   "properties": {
+    "pod": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "nodo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "ventanas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "pod",
+    "servicio",
+    "nodo",
+    "ventanas"
+   ],
+   "additionalProperties": false
+  },
+  "CarbonoIncorporado": {
+   "type": "object",
+   "description": "Carbono incorporado del equipo, para el término ``M`` del SCI (05 §5.3, enmienda E15; desde 1.3.0).",
+   "properties": {
+    "te_kgco2e": {
+     "description": "Huella de fabricación del equipo, kgCO2e",
+     "type": "number"
+    },
+    "vida_util_anios": {
+     "type": "number"
+    },
+    "fraccion_reservada": {
+     "description": "Fracción del equipo reservada a la carga, en (0, 1]",
+     "type": "number"
+    },
+    "fuente": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "te_kgco2e",
+    "vida_util_anios",
+    "fraccion_reservada",
+    "fuente",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Carga": {
+   "type": "object",
+   "properties": {
+    "generador": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "modelo": {
+     "anyOf": [
+      {
+       "enum": [
+        "abierto",
+        "cerrado"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tasa": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "usuarios": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "cardinalidad_claves": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "semilla": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "arranque_s": {
+     "description": "Arranque del generador antes de la meseta, en s; no cuenta en la unidad funcional (desde 1.4.0)",
+     "type": "number"
+    },
+    "viajes_arranque": {
+     "description": "Viajes emitidos durante el arranque (desde 1.4.0)",
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "generador",
+    "modelo",
+    "tasa",
+    "usuarios",
+    "cardinalidad_claves",
+    "semilla"
+   ],
+   "additionalProperties": false
+  },
+  "ClasificacionServicios": {
+   "type": "object",
+   "properties": {
+    "clases": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "aplicacion",
+       "almacen",
+       "intermediario",
+       "telemetria"
+      ]
+     }
+    },
+    "servicio_entrada": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "servicios_con_actividad_propia": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "almacenes_de": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "\\S"
+      }
+     }
+    }
+   },
+   "required": [
+    "clases",
+    "servicio_entrada",
+    "servicios_con_actividad_propia",
+    "almacenes_de"
+   ],
+   "additionalProperties": false
+  },
+  "ConteoExterno": {
+   "type": "object",
+   "properties": {
+    "ventana": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "conteo": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "fuente": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "archivo": {
+     "description": "Registro del generador del que sale el conteo (desde 1.2.0)",
+     "type": "string"
+    },
+    "sha256": {
+     "description": "Huella de ese registro (desde 1.2.0)",
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "ventana",
+    "conteo",
+    "fuente"
+   ],
+   "additionalProperties": false
+  },
+  "CpusetNodo": {
+   "type": "object",
+   "description": "CPU de un nodo del clúster: el ``cpuset.cpus`` configurado y el efectivo (1.2.0).",
+   "properties": {
+    "cpus": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "efectivo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "cpus",
+    "efectivo"
+   ],
+   "additionalProperties": false
+  },
+  "Declaraciones": {
+   "type": "object",
+   "properties": {
+    "sin_estado": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SinEstado"
+     }
+    },
+    "tolerancia_obsolescencia": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/ToleranciaDeclarada"
+       },
+       {
+        "$ref": "#/$defs/NoTolera"
+       }
+      ]
+     }
+    },
+    "proyecciones": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/ProyeccionMuestra"
+       },
+       {
+        "$ref": "#/$defs/ProyeccionMedida"
+       }
+      ]
+     }
+    },
+    "operacional": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/PoliticaOperacional"
+       }
+      },
+      {
+       "$ref": "#/$defs/SinPoliticasOperacionales"
+      }
+     ]
+    },
+    "factor_emision": {
+     "$ref": "#/$defs/FactorEmision"
+    },
+    "alpha": {
+     "$ref": "#/$defs/Alpha"
+    },
+    "operacion_por_firma": {
+     "$ref": "#/$defs/OperacionPorFirma"
+    },
+    "activacion_unica": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ActivacionUnica"
+     }
+    },
+    "preferencia": {
+     "$ref": "#/$defs/Preferencia"
+    },
+    "carbono_incorporado": {
+     "description": "Término M del SCI (desde 1.3.0)",
+     "$ref": "#/$defs/CarbonoIncorporado"
+    }
+   },
+   "additionalProperties": false
+  },
+  "Despliegue": {
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "replicas_declaradas": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "replicas_por_ventana": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "limites": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "volumenes_persistentes": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "nombre",
+    "servicio",
+    "replicas_declaradas",
+    "replicas_por_ventana",
+    "limites",
+    "volumenes_persistentes"
+   ],
+   "additionalProperties": false
+  },
+  "FactorEmision": {
+   "type": "object",
+   "properties": {
+    "valor_g_kwh": {
+     "type": "number"
+    },
+    "tipo": {
+     "enum": [
+      "medio",
+      "margen_combinado",
+      "margen_operacion",
+      "ciclo_de_vida"
+     ]
+    },
+    "fuente": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "anio": {
+     "type": "integer"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "valor_g_kwh",
+    "tipo",
+    "fuente",
+    "anio",
+    "url",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "FirmaDeOperacion": {
+   "type": "object",
+   "properties": {
+    "secuencia": {
+     "description": "Puntos de acceso de las llamadas de la traza, en orden",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "operacion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "secuencia",
+    "operacion"
+   ],
+   "additionalProperties": false
+  },
+  "Fuente": {
+   "type": "object",
+   "description": "Un archivo crudo de una fuente, con su huella y lo que la lectura descartó por motivo.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "tipo": {
+     "enum": [
+      "jaeger",
+      "otlp",
+      "zipkin",
+      "prometheus",
+      "cgroup",
+      "rapl",
+      "perf",
+      "manifiestos"
+     ]
+    },
+    "archivo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "consulta": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "limite": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "truncada": {
+     "type": "boolean"
+    },
+    "descartes": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "consultas": {
+     "description": "Cada consulta de una fuente que funde varias, por separado; entonces consulta es null (desde 1.4.0)",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "tipo",
+    "archivo",
+    "sha256",
+    "consulta",
+    "limite",
+    "truncada",
+    "descartes"
+   ],
+   "additionalProperties": false
+  },
+  "Heredado": {
+   "type": "object",
+   "description": "Lo que el motor v0 necesita y la observación 1.0.0 no expresa (solo lo lee el adaptador).",
+   "properties": {
+    "motor": {
+     "const": "v0"
+    },
+    "registro": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RegistroHeredado"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "completo": {
+     "type": "boolean"
+    },
+    "declaraciones": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "aristas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AristaHeredada"
+     }
+    },
+    "ventana_aristas": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "servicios_acotados": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "\\S"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "silencio_derivado": {
+     "$ref": "#/$defs/SilencioDerivado"
+    },
+    "silencio_por_arista": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": {}
+     }
+    }
+   },
+   "required": [
+    "motor",
+    "registro",
+    "declaraciones",
+    "ventana_aristas",
+    "servicios_acotados"
+   ],
+   "additionalProperties": false
+  },
+  "Imagen": {
+   "type": "object",
+   "properties": {
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "imagen": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "digest": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "servicio",
+    "imagen",
+    "digest"
+   ],
+   "additionalProperties": false
+  },
+  "Manifiestos": {
+   "type": "object",
+   "properties": {
+    "archivo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "objetos_autoescalado": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ObjetoAutoescalado"
+     }
+    },
+    "despliegues": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Despliegue"
+     }
+    },
+    "nodos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Nodo"
+     }
+    },
+    "asignaciones": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Asignacion"
+     }
+    }
+   },
+   "required": [
+    "archivo",
+    "sha256",
+    "objetos_autoescalado",
+    "despliegues",
+    "nodos"
+   ],
+   "additionalProperties": false
+  },
+  "Muestreo": {
+   "type": "object",
+   "properties": {
+    "politica": {
+     "enum": [
+      "completo",
+      "cabecera_uniforme",
+      "otra"
+     ]
+    },
+    "tasa": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "politica",
+    "tasa"
+   ],
+   "additionalProperties": false
+  },
+  "NoTolera": {
+   "type": "object",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "no_tolera": {
+     "const": true
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "no_tolera",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Nodo": {
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "region": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "zona": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "nombre",
+    "region",
+    "zona"
+   ],
+   "additionalProperties": false
+  },
+  "ObjetoAutoescalado": {
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "enum": [
+      "HorizontalPodAutoscaler",
+      "ScaledObject",
+      "VerticalPodAutoscaler"
+     ]
+    },
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "objetivo": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "tipo",
+    "nombre",
+    "objetivo"
+   ],
+   "additionalProperties": false
+  },
+  "Observacion": {
+   "type": "object",
+   "description": "Observación de una corrida: cabecera, declaraciones y referencias a las tablas.",
+   "properties": {
+    "esquema": {
+     "const": "plataforma/observacion"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sistema": {
+     "$ref": "#/$defs/Sistema"
+    },
+    "protocolo": {
+     "$ref": "#/$defs/Protocolo"
+    },
+    "anfitrion": {
+     "$ref": "#/$defs/Anfitrion"
+    },
+    "ventanas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Ventana"
+     }
+    },
+    "unidad_funcional": {
+     "$ref": "#/$defs/UnidadFuncional"
+    },
+    "fuentes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Fuente"
+     }
+    },
+    "trazado": {
+     "description": "Obligatorio para los predicados por traza",
+     "$ref": "#/$defs/Trazado"
+    },
+    "clasificacion_servicios": {
+     "$ref": "#/$defs/ClasificacionServicios"
+    },
+    "puntos_de_acceso": {
+     "$ref": "#/$defs/PuntosDeAcceso"
+    },
+    "declaraciones": {
+     "$ref": "#/$defs/Declaraciones"
+    },
+    "carga": {
+     "$ref": "#/$defs/Carga"
+    },
+    "tablas": {
+     "$ref": "#/$defs/Tablas"
+    },
+    "manifiestos": {
+     "$ref": "#/$defs/Manifiestos"
+    },
+    "heredado": {
+     "$ref": "#/$defs/Heredado"
+    },
+    "archivo_declaraciones": {
+     "description": "Desde 1.2.0",
+     "$ref": "#/$defs/ArchivoDeclaraciones"
+    }
+   },
+   "required": [
+    "esquema",
+    "version",
+    "sistema",
+    "protocolo",
+    "anfitrion",
+    "ventanas",
+    "unidad_funcional",
+    "fuentes",
+    "clasificacion_servicios",
+    "puntos_de_acceso",
+    "carga",
+    "tablas"
+   ],
+   "additionalProperties": false
+  },
+  "OperacionPorFirma": {
+   "type": "object",
+   "description": "Asignación declarada de operación por la secuencia de puntos de acceso (01 §1.2.6).",
+   "properties": {
+    "firmas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/FirmaDeOperacion"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "firmas",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "OperacionUF": {
+   "type": "object",
+   "properties": {
+    "servicio_entrada": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "metodo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ruta_plantilla": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "servicio_entrada",
+    "metodo",
+    "ruta_plantilla"
+   ],
+   "additionalProperties": false
+  },
+  "PlantillaRuta": {
+   "type": "object",
+   "properties": {
+    "regex": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "plantilla": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "regex",
+    "plantilla"
+   ],
+   "additionalProperties": false
+  },
+  "PoliticaOperacional": {
+   "type": "object",
+   "properties": {
+    "alcance": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "etiqueta": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "alcance",
+    "etiqueta",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Preferencia": {
+   "type": "object",
+   "properties": {
+    "orden": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^R[1-9][0-9]*$"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "orden",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Protocolo": {
+   "type": "object",
+   "description": "Protocolo inscrito de la captura y la celda del diseño que esta observación ocupa.",
+   "properties": {
+    "id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "archivo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sha256": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "commit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "condicion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "nivel_carga": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "repeticion": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "bloque": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "archivo",
+    "sha256",
+    "commit",
+    "condicion",
+    "nivel_carga",
+    "repeticion",
+    "bloque"
+   ],
+   "additionalProperties": false
+  },
+  "ProyeccionMedida": {
+   "type": "object",
+   "properties": {
+    "consumidor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "direccion": {
+     "enum": [
+      "respuesta",
+      "peticion"
+     ]
+    },
+    "bytes_usados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "metodo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "consumidor",
+    "proveedor",
+    "punto_de_acceso",
+    "direccion",
+    "bytes_usados",
+    "metodo",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "ProyeccionMuestra": {
+   "type": "object",
+   "properties": {
+    "consumidor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "direccion": {
+     "enum": [
+      "respuesta",
+      "peticion"
+     ]
+    },
+    "campos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "muestra": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "consumidor",
+    "proveedor",
+    "punto_de_acceso",
+    "direccion",
+    "campos",
+    "muestra",
+    "sha256",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "PuntosDeAcceso": {
+   "type": "object",
+   "properties": {
+    "plantillas_ruta": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PlantillaRuta"
+     }
+    },
+    "rutas_salud": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "metodos_lectura": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "recursos_relacionados": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RecursoRelacionado"
+     }
+    }
+   },
+   "required": [
+    "plantillas_ruta",
+    "rutas_salud",
+    "metodos_lectura"
+   ],
+   "additionalProperties": false
+  },
+  "RecursoRelacionado": {
+   "type": "object",
+   "description": "Escrituras que la observación declara relacionadas con una lectura de R5 (01 §1.4.4).",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "escrituras": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "escrituras"
+   ],
+   "additionalProperties": false
+  },
+  "ReferenciaTabla": {
+   "type": "object",
+   "properties": {
+    "archivo": {
+     "description": "Ruta relativa al documento de la observación",
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "registros": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "archivo",
+    "sha256",
+    "registros"
+   ],
+   "additionalProperties": false
+  },
+  "RegistroHeredado": {
+   "type": "object",
+   "properties": {
+    "archivo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "celda": {
+     "type": "object",
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "archivo",
+    "sha256",
+    "celda"
+   ],
+   "additionalProperties": false
+  },
+  "SilencioDerivado": {
+   "type": "object",
+   "description": "Parámetros con que el motor heredado calcula silencio_por_arista desde los spans.",
+   "properties": {
+    "ventana_meseta": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "ventana_silencio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "duracion_meseta_s": {
+     "type": "number"
+    },
+    "duracion_silencio_s": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "ventana_meseta",
+    "ventana_silencio",
+    "duracion_meseta_s",
+    "duracion_silencio_s"
+   ],
+   "additionalProperties": false
+  },
+  "SinEstado": {
+   "type": "object",
+   "properties": {
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "declarado": {
+     "type": "boolean"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "servicio",
+    "declarado",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "SinPoliticasOperacionales": {
+   "type": "object",
+   "properties": {
+    "sin_politicas_operacionales": {
+     "const": true
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "sin_politicas_operacionales",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Sistema": {
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "namespace": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Imagen"
+     }
+    }
+   },
+   "required": [
+    "nombre",
+    "version",
+    "namespace",
+    "imagenes"
+   ],
+   "additionalProperties": false
+  },
+  "Tablas": {
+   "type": "object",
+   "properties": {
+    "spans": {
+     "$ref": "#/$defs/ReferenciaTabla"
+    },
+    "metricas": {
+     "$ref": "#/$defs/ReferenciaTabla"
+    },
+    "energia": {
+     "$ref": "#/$defs/ReferenciaTabla"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ToleranciaDeclarada": {
+   "type": "object",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "tolerancia_s": {
+     "type": "number"
+    },
+    "clave_completa": {
+     "type": "boolean"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "tolerancia_s",
+    "clave_completa",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Trazado": {
+   "type": "object",
+   "description": "Política de muestreo (null: no declarada), resolución por servicio y estructura de las trazas.",
+   "properties": {
+    "muestreo": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Muestreo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "resolucion_us": {
+     "type": "object",
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1
+       },
+       {
+        "const": "inferida"
+       }
+      ]
+     }
+    },
+    "estructura": {
+     "enum": [
+      "arbol",
+      "plana"
+     ]
+    }
+   },
+   "required": [
+    "muestreo",
+    "resolucion_us",
+    "estructura"
+   ],
+   "additionalProperties": false
+  },
+  "UnidadFuncional": {
+   "type": "object",
+   "description": "Operación de entrada que la observación declara como unidad de trabajo útil (01 §1.1).",
+   "properties": {
+    "nombre": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "operacion": {
+     "$ref": "#/$defs/OperacionUF"
+    },
+    "criterio_exito": {
+     "description": "Código de estado HTTP que cuenta como éxito",
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "conteo_externo": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConteoExterno"
+     }
+    }
+   },
+   "required": [
+    "nombre",
+    "operacion",
+    "criterio_exito",
+    "conteo_externo"
+   ],
+   "additionalProperties": false
+  },
+  "Ventana": {
+   "type": "object",
+   "description": "Intervalo semiabierto [inicio_us, fin_us) de la corrida con su tramo.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "tramo": {
+     "enum": [
+      "meseta",
+      "silencio",
+      "reposo",
+      "drenaje",
+      "arranque"
+     ]
+    },
+    "inicio_us": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "fin_us": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "trazado": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id",
+    "tramo",
+    "inicio_us",
+    "fin_us",
+    "trazado"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

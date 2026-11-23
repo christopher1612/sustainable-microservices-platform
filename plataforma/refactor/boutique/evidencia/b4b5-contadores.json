@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-11-15",
+ "ns": "ob-x",
+ "nota": "contadores acumulados tras los censos de 25 viajes de base, cache, cache_xiao, solo_ids y base (en ese orden; cache y cache_xiao, 25 viajes cada uno con la caché vaciada al fijar la bandera)",
+ "frontend_estado": {
+  "cache": {
+   "aciertos": 1779,
+   "desalojos": 0,
+   "entradas": 0,
+   "expirados": 0,
+   "fallos": 21,
+   "por_clase": {
+    "GetProduct": {
+     "aciertos": 1582,
+     "fallos": 18
+    },
+    "GetSupportedCurrencies": {
+     "aciertos": 149,
+     "fallos": 1
+    },
+    "ListProducts": {
+     "aciertos": 48,
+     "fallos": 2
+    }
+   }
+  },
+  "cache_catalogo": false,
+  "cache_divisas": false,
+  "cache_max": 64,
+  "cache_ttl_s": 300,
+  "divisas_en_proceso": false,
+  "divisas_fijas": false,
+  "lote": false
+ },
+ "recommendationservice_llamadas": {
+  "total": 625,
+  "por_servicio": {
+   "productcatalogservice": 625
+  },
+  "por_metodo": {
+   "hipstershop.ProductCatalogService/ListProducts": 500,
+   "hipstershop.ProductCatalogService/ListProductIds": 125
+  },
+  "por_rpc": {
+   "ListProducts": 500,
+   "ListProductIds": 125
+  }
+ }
+}

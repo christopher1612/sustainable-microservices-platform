@@ -1,0 +1,102 @@
+{
+ "nombre": "humo-capacidad",
+ "descripcion": "Prueba de humo: escalera corta de tasas en ss-x con el arnés, para estimar la capacidad en el estado actual del anfitrión (turbo activo). No es la parte A de E0.",
+ "out": "material-local/tmp/entorno/humo-capacidad.json",
+ "precondiciones": "humo",
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "ref": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "C30",
+   "tasa": 30
+  },
+  {
+   "nombre": "C40",
+   "tasa": 40
+  },
+  {
+   "nombre": "C50",
+   "tasa": 50
+  },
+  {
+   "nombre": "C60",
+   "tasa": 60
+  },
+  {
+   "nombre": "C70",
+   "tasa": 70
+  },
+  {
+   "nombre": "C80",
+   "tasa": 80
+  }
+ ],
+ "ventana": {
+  "reposo_s": 15,
+  "rampa_s": 15,
+  "medida_s": 45,
+  "drenaje_max_s": 90
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 1
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "cap-C30",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C30",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C40",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C40",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C50",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C50",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C60",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C60",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C70",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C70",
+   "etiqueta": "capacidad"
+  },
+  {
+   "id": "cap-C80",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C80",
+   "etiqueta": "capacidad"
+  }
+ ]
+}

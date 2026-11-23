@@ -1,0 +1,17 @@
+{
+ "name": "captura",
+ "freq_ref_khz": 2529964.4930555555,
+ "steps": [
+  {"id": "tracing-on-1", "type": "tracing", "enabled": true},
+  {"id": "census-A-1", "type": "census", "copy": "A"},
+  {"id": "census-B-1", "type": "census", "copy": "B"},
+  {"id": "tracing-off-1", "type": "tracing", "enabled": false},
+  {"id": "warm", "type": "warm", "users": 10, "seconds": 120},
+  {"id": "abba", "type": "blocks", "levels": [10, 20], "blocks": 10, "seed": 20261109, "pause": 0},
+  {"id": "calibration", "type": "calibration", "cores": [0, 1, 2, 4, 6], "seconds": 60},
+  {"id": "tracing-on-2", "type": "tracing", "enabled": true},
+  {"id": "census-A-2", "type": "census", "copy": "A"},
+  {"id": "census-B-2", "type": "census", "copy": "B"},
+  {"id": "tracing-off-2", "type": "tracing", "enabled": false}
+ ]
+}

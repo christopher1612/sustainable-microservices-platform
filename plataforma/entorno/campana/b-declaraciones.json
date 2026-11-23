@@ -1,0 +1,113 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.0.0",
+ "sistema": "online-boutique",
+ "complementa": "plataforma/entorno/campana/declaraciones/online-boutique.json",
+ "descripcion": "Declaraciones que piden la especificación (02-catalogo §2.1 y §2.2) para B2 y B3, propuestas en archivo aparte para no editar las del sistema; se fusionan con ellas al inscribir los protocolos B2 y B3. Las de B4 y B5 (intervencion_b4, intervencion_b5) acompañan al archivo completo en formato del motor declaraciones/online-boutique-ampliaciones.json, que añade la tolerancia G5, la proyección de R4 y la declaración operacional.",
+ "declaraciones": {
+  "sin_estado": {
+   "currencyservice": {
+    "valor": true,
+    "origen": "operador",
+    "evidencia": [
+     "src/currencyservice/server.js (v0.10.7, 198 líneas): getSupportedCurrencies y convert leen data/currency_conversion.json con require() (módulo en caché, fichero de la imagen, sin escritura) y devuelven una función pura de la petición; no hay variables de módulo mutables usadas entre llamadas ni acceso a almacén, red o disco salvo el exportador de trazas y el perfilador (desactivado por DISABLE_PROFILER).",
+     "El único efecto lateral por llamada es una línea de registro (logger.info): no es estado del servicio; se pierde al consolidar y se declara como compromiso.",
+     "Telemetría: en los censos de ob-x currencyservice no emite ningún span cliente (ninguna arista sale de él): Alm(v) = ∅ observado; la declaración no queda refutada.",
+     "Oráculo: 190 740 conversiones (34 x 34 códigos, 165 importes) idénticas entre el servicio real y la conversión en proceso (plataforma/refactor/boutique/oraculo/resultado.json): la salida depende solo de la petición y de la tabla."
+    ],
+    "lo_que_la_refutaria": [
+     "una tabla de tipos que cambiara en ejecución (descarga periódica del BCE, recarga por señal): no existe en v0.10.7",
+     "spans cliente de currencyservice hacia un almacén o hacia otro servicio en un censo",
+     "respuestas distintas para la misma petición (rpc.request.hash igual y rpc.response.hash distinto en el lado cliente)"
+    ],
+    "consumidores": [
+     "frontend",
+     "checkoutservice"
+    ],
+    "variante": "biblioteca completa: la incorporan todos los consumidores observados, de modo que el despliegue se retira"
+   }
+  },
+  "operacional": {
+   "valor": "sin políticas operacionales",
+   "origen": "operador",
+   "evidencia": [
+    "Ningún HPA, ScaledObject ni VPA en ob-x, ob-a ni ob-b; réplicas fijas en 1 (base boutique-x). Se comprueba con el volcado de manifiestos de cada ventana."
+   ]
+  },
+  "activacion_unica": {
+   "valor": false,
+   "origen": "operador",
+   "evidencia": [
+    "Las spans cliente de frontend enlazan con su span servidor (otelhttp) en la misma traza: las activaciones son observables; no hace falta la declaración."
+   ]
+  },
+  "intervencion_b2": {
+   "regla": "R2",
+   "variante": "lote",
+   "m_desp": {
+    "GET /product/{id}": 2,
+    "GET /cart": 1,
+    "POST /cart/checkout": 1,
+    "GET /": 1,
+    "POST /cart": 1
+   },
+   "aristas": [
+    "frontend→productcatalogservice",
+    "checkoutservice→productcatalogservice"
+   ],
+   "efectos_laterales": [
+    "el orden de las llamadas del carrito cambia (GetProducts tras GetQuote)",
+    "las respuestas a productcatalogservice crecen (GetProducts devuelve varios productos)"
+   ],
+   "nota": "m_desp = 2 en la página de producto: GetProduct del principal y un lote con las recomendaciones (02-catalogo §2.2)"
+  },
+  "intervencion_b3": {
+   "regla": "R1",
+   "variante": "biblioteca",
+   "proveedor": "currencyservice",
+   "consumidores": [
+    "frontend",
+    "checkoutservice"
+   ],
+   "aristas_retiradas": [
+    "frontend→currencyservice",
+    "checkoutservice→currencyservice"
+   ]
+  },
+  "intervencion_b4": {
+   "regla": "R5",
+   "variante": "cache en proceso en el consumidor (frontend), TTL 300 s, 64 entradas",
+   "candidatos_tratados": {
+    "catalogo": [
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts"
+    ],
+    "xiao": [
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts",
+     "R5|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies"
+    ]
+   },
+   "tolerancia_obsolescencia": "declaraciones/online-boutique-ampliaciones.json (tau = 300 s en GetProduct, ListProducts y GetSupportedCurrencies)",
+   "no_tratados": [
+    "R5 sobre recommendationservice->productcatalogservice ListProducts y checkoutservice->productcatalogservice GetProduct: emitidas, fuera del front-end (P3 de Xiao et al. solo cachea en el front-end)"
+   ],
+   "efectos_laterales": [
+    "memoria del frontend: a lo sumo 64 entradas (el catálogo de v0.10.7 tiene nueve productos y la lista de 33 códigos)",
+    "dos peticiones simultáneas que fallan la misma clave llaman las dos al proveedor (sin coalescencia, como P3)",
+    "una respuesta servida puede tener hasta 300 s; el catálogo y la tabla no cambian durante la ventana"
+   ]
+  },
+  "intervencion_b5": {
+   "regla": "R4",
+   "variante": "lectura de solo los identificadores (método nuevo ListProductIds en el proveedor)",
+   "arista": "recommendationservice->productcatalogservice",
+   "punto_de_acceso": "hipstershop.ProductCatalogService/ListProducts",
+   "estado_esperado_del_candidato": "no_emitida: beta = 1365 B < beta_min = 1448 B (margen -83 B); se mide como caso en que el motor no emite",
+   "proyeccion": "declaraciones/online-boutique-ampliaciones.json (bytes_usados = 108 B: el campo id de los nueve productos)",
+   "efectos_laterales": [
+    "el método del span cliente cambia de ListProducts a ListProductIds: la clave de lectura de R5 sobre esa arista cambia de punto de acceso"
+   ]
+  }
+ }
+}

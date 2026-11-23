@@ -1,0 +1,8 @@
+# ob-x con el componente trazas (plataforma/entorno/segundo_sistema/boutique-x/componentes/trazas).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-x
+resources:
+- ../ob-x
+components:
+- ../../segundo_sistema/boutique-x/componentes/trazas

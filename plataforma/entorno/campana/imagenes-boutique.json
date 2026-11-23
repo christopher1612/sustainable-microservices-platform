@@ -1,0 +1,143 @@
+{
+ "imagenes": {
+  "tesis-ob-checkoutservice:0.10.7-ref": {
+   "id": "sha256:a5f2df98677084a283be1930843f299a64f84587d878fe4ed6c00ce6a3bc867a",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:244e0b6723dc800f054a59d557a5d2e0fcd70165993c6059a525ab8aee6f056b",
+     "indice": "sha256:a5f2df98677084a283be1930843f299a64f84587d878fe4ed6c00ce6a3bc867a"
+    },
+    "tesis-worker": {
+     "config": "sha256:244e0b6723dc800f054a59d557a5d2e0fcd70165993c6059a525ab8aee6f056b",
+     "indice": "sha256:a5f2df98677084a283be1930843f299a64f84587d878fe4ed6c00ce6a3bc867a"
+    },
+    "tesis-worker2": {
+     "config": "sha256:244e0b6723dc800f054a59d557a5d2e0fcd70165993c6059a525ab8aee6f056b",
+     "indice": "sha256:a5f2df98677084a283be1930843f299a64f84587d878fe4ed6c00ce6a3bc867a"
+    }
+   }
+  },
+  "tesis-ob-checkoutservice:0.10.7-x": {
+   "id": "sha256:2da5ac9ead7f13a3acf325436ef8ec2b9666886223c32cbd3eb28fcc86d1af17",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:29d9c382dac793850f1f43b8a614a89614a7188e4541650356a80395dc211d41",
+     "indice": "sha256:2da5ac9ead7f13a3acf325436ef8ec2b9666886223c32cbd3eb28fcc86d1af17"
+    },
+    "tesis-worker": {
+     "config": "sha256:29d9c382dac793850f1f43b8a614a89614a7188e4541650356a80395dc211d41",
+     "indice": "sha256:2da5ac9ead7f13a3acf325436ef8ec2b9666886223c32cbd3eb28fcc86d1af17"
+    },
+    "tesis-worker2": {
+     "config": "sha256:29d9c382dac793850f1f43b8a614a89614a7188e4541650356a80395dc211d41",
+     "indice": "sha256:2da5ac9ead7f13a3acf325436ef8ec2b9666886223c32cbd3eb28fcc86d1af17"
+    }
+   }
+  },
+  "tesis-ob-frontend:0.10.7-ref": {
+   "id": "sha256:057830bf956804a6aed6aa0e031f93ba1c25474092513c92feed8387b1650fc6",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:09796ed0d1bd0fb59bae8e9e69fb4674ed6c8c0bcf256b777979d2f21a1dcf6c",
+     "indice": "sha256:057830bf956804a6aed6aa0e031f93ba1c25474092513c92feed8387b1650fc6"
+    },
+    "tesis-worker": {
+     "config": "sha256:09796ed0d1bd0fb59bae8e9e69fb4674ed6c8c0bcf256b777979d2f21a1dcf6c",
+     "indice": "sha256:057830bf956804a6aed6aa0e031f93ba1c25474092513c92feed8387b1650fc6"
+    },
+    "tesis-worker2": {
+     "config": "sha256:09796ed0d1bd0fb59bae8e9e69fb4674ed6c8c0bcf256b777979d2f21a1dcf6c",
+     "indice": "sha256:057830bf956804a6aed6aa0e031f93ba1c25474092513c92feed8387b1650fc6"
+    }
+   }
+  },
+  "tesis-ob-frontend:0.10.7-x": {
+   "id": "sha256:5b4c35c1c5594adf935502809100c1317b912ec303e81486603fe8265cc523c5",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:076dca6dbda37d1ee078ad0bb90ed9264df14677585d2749133147c4e9aef4fa",
+     "indice": "sha256:5b4c35c1c5594adf935502809100c1317b912ec303e81486603fe8265cc523c5"
+    },
+    "tesis-worker": {
+     "config": "sha256:076dca6dbda37d1ee078ad0bb90ed9264df14677585d2749133147c4e9aef4fa",
+     "indice": "sha256:5b4c35c1c5594adf935502809100c1317b912ec303e81486603fe8265cc523c5"
+    },
+    "tesis-worker2": {
+     "config": "sha256:076dca6dbda37d1ee078ad0bb90ed9264df14677585d2749133147c4e9aef4fa",
+     "indice": "sha256:5b4c35c1c5594adf935502809100c1317b912ec303e81486603fe8265cc523c5"
+    }
+   }
+  },
+  "tesis-ob-productcatalogservice:0.10.7-ref": {
+   "id": "sha256:19a8fa4863f474f61a90d82dafa14f453730f1394bbf4cd91427a35236248cea",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:78d5a63b671560e87d40bdc24c8159c1d710cc307bfff19d5740fe1732e9384e",
+     "indice": "sha256:19a8fa4863f474f61a90d82dafa14f453730f1394bbf4cd91427a35236248cea"
+    },
+    "tesis-worker": {
+     "config": "sha256:78d5a63b671560e87d40bdc24c8159c1d710cc307bfff19d5740fe1732e9384e",
+     "indice": "sha256:19a8fa4863f474f61a90d82dafa14f453730f1394bbf4cd91427a35236248cea"
+    },
+    "tesis-worker2": {
+     "config": "sha256:78d5a63b671560e87d40bdc24c8159c1d710cc307bfff19d5740fe1732e9384e",
+     "indice": "sha256:19a8fa4863f474f61a90d82dafa14f453730f1394bbf4cd91427a35236248cea"
+    }
+   }
+  },
+  "tesis-ob-productcatalogservice:0.10.7-x": {
+   "id": "sha256:60e7692f1afef6f65d67d4c89a7b6219029ad581e6a14b1647a27b7ce885171a",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:fc6d09f9a244b2d90d10f869e651c96dcc56b8a4640cd4c9f0defe81bce44bf9",
+     "indice": "sha256:60e7692f1afef6f65d67d4c89a7b6219029ad581e6a14b1647a27b7ce885171a"
+    },
+    "tesis-worker": {
+     "config": "sha256:fc6d09f9a244b2d90d10f869e651c96dcc56b8a4640cd4c9f0defe81bce44bf9",
+     "indice": "sha256:60e7692f1afef6f65d67d4c89a7b6219029ad581e6a14b1647a27b7ce885171a"
+    },
+    "tesis-worker2": {
+     "config": "sha256:fc6d09f9a244b2d90d10f869e651c96dcc56b8a4640cd4c9f0defe81bce44bf9",
+     "indice": "sha256:60e7692f1afef6f65d67d4c89a7b6219029ad581e6a14b1647a27b7ce885171a"
+    }
+   }
+  },
+  "tesis-ob-recommendationservice:0.10.7-ref": {
+   "id": "sha256:56bce2fc2a6724f10db7348d4b97ce6fc80d54b8cb4b84da08441a28dccaa763",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:6b4af95a9506bd657e6c9bccdaafb32f5b0fca6895c89b642cc89ce5a6fac7e3",
+     "indice": "sha256:56bce2fc2a6724f10db7348d4b97ce6fc80d54b8cb4b84da08441a28dccaa763"
+    },
+    "tesis-worker": {
+     "config": "sha256:6b4af95a9506bd657e6c9bccdaafb32f5b0fca6895c89b642cc89ce5a6fac7e3",
+     "indice": "sha256:56bce2fc2a6724f10db7348d4b97ce6fc80d54b8cb4b84da08441a28dccaa763"
+    },
+    "tesis-worker2": {
+     "config": "sha256:6b4af95a9506bd657e6c9bccdaafb32f5b0fca6895c89b642cc89ce5a6fac7e3",
+     "indice": "sha256:56bce2fc2a6724f10db7348d4b97ce6fc80d54b8cb4b84da08441a28dccaa763"
+    }
+   }
+  },
+  "tesis-ob-recommendationservice:0.10.7-x": {
+   "id": "sha256:fae4d64adcf56ba5c280678ba95830e3c4668af6f34e4617debe3916712a2f51",
+   "nodos": {
+    "tesis-control-plane": {
+     "config": "sha256:801608926142d2adb4d07b741a45cee5b5efd642b5bdb1dc4c9fe48361afdaf3",
+     "indice": "sha256:fae4d64adcf56ba5c280678ba95830e3c4668af6f34e4617debe3916712a2f51"
+    },
+    "tesis-worker": {
+     "config": "sha256:801608926142d2adb4d07b741a45cee5b5efd642b5bdb1dc4c9fe48361afdaf3",
+     "indice": "sha256:fae4d64adcf56ba5c280678ba95830e3c4668af6f34e4617debe3916712a2f51"
+    },
+    "tesis-worker2": {
+     "config": "sha256:801608926142d2adb4d07b741a45cee5b5efd642b5bdb1dc4c9fe48361afdaf3",
+     "indice": "sha256:fae4d64adcf56ba5c280678ba95830e3c4668af6f34e4617debe3916712a2f51"
+    }
+   }
+  }
+ },
+ "nota": "id = índice OCI de docker (almacén de containerd) = digest del índice importado en cada nodo; config = id de la imagen según crictl",
+ "registro": "plataforma/refactor/boutique/imagenes.jsonl",
+ "utc_carga": "2026-11-18T00:20:47Z"
+}

@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-collector-config
+data:
+  config.yaml: |
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+    processors:
+      batch: {}
+    exporters:
+      zipkin:
+        endpoint: http://jaeger:9411/api/v2/spans
+        format: json
+    service:
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [zipkin]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opentelemetrycollector
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: opentelemetrycollector}
+  template:
+    metadata:
+      labels: {app: opentelemetrycollector}
+    spec:
+      containers:
+      - name: otel
+        image: otel/opentelemetry-collector-contrib:0.160.0@sha256:799dc6cf12c96192af37b5bdba804da8c10b3bc563b43cb90c3f3c58d9572ad6
+        args: ["--config=/conf/config.yaml"]
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {memory: 256Mi}
+        volumeMounts:
+        - {name: conf, mountPath: /conf}
+      volumes:
+      - name: conf
+        configMap: {name: otel-collector-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opentelemetrycollector
+spec:
+  selector: {app: opentelemetrycollector}
+  ports:
+  - {name: grpc, port: 4317, targetPort: 4317}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: jaeger}
+  template:
+    metadata:
+      labels: {app: jaeger}
+    spec:
+      containers:
+      - name: jaeger
+        image: jaegertracing/all-in-one:1.22.0
+        args: ["--memory.max-traces=20000"]
+        env:
+        - {name: COLLECTOR_ZIPKIN_HOST_PORT, value: ":9411"}
+        ports:
+        - containerPort: 16686
+        - containerPort: 9411
+        resources:
+          requests: {cpu: 50m, memory: 128Mi}
+          limits: {memory: 3Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger
+spec:
+  selector: {app: jaeger}
+  ports:
+  - {name: zipkin, port: 9411, targetPort: 9411}
+  - {name: query, port: 16686, targetPort: 16686}

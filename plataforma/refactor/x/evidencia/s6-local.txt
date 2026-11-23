@@ -1,0 +1,17 @@
+# 2026-11-15, tesis-user-x:0.4.7 sha256:f332c80b885b
+estado {"lectura_descartada":true,"proyeccion":false,"relleno_kib":0}
+  separada cliente (hal, campos si proyeccion): 389 B
+  agregada sin campos: 380 B
+  agregada con campos: 380 B
+estado {"lectura_descartada":true,"proyeccion":false,"relleno_kib":16}
+  separada cliente (hal, campos si proyeccion): 16786 B
+  agregada sin campos: 16777 B
+  agregada con campos: 16777 B
+estado {"lectura_descartada":true,"proyeccion":true,"relleno_kib":16}
+  separada cliente (hal, campos si proyeccion): 136 B
+  agregada sin campos: 16777 B
+  agregada con campos: 380 B
+estado {"lectura_descartada":true,"proyeccion":true,"relleno_kib":0}
+  separada cliente (hal, campos si proyeccion): 136 B
+  agregada sin campos: 380 B
+  agregada con campos: 380 B

@@ -1,0 +1,9 @@
+# ob-x sin currencyservice (brazo tratado de B3) y con el trazado encendido, para su censo.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-x
+resources:
+- ../ob-x
+components:
+- ../../segundo_sistema/boutique-x/componentes/sin-divisas
+- ../../segundo_sistema/boutique-x/componentes/trazas

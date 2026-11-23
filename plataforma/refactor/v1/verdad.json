@@ -1,0 +1,2533 @@
+{
+ "esquema": "plataforma/v1-verdad",
+ "version": "1.0.0",
+ "fuente": "documentacion/mejora/especificacion/07-validacion-prevista.md §7.1 (tabla inscrita); plataforma/refactor/v1/celdas.py",
+ "parametros": {
+  "m_min": "2",
+  "phi_rep": "1/2",
+  "N_min": 30,
+  "n_s_min": 2,
+  "D_s_min_s": 60,
+  "q_min": "1/2",
+  "beta_min": 1448,
+  "u_min": "1/2",
+  "h_min": "1/2",
+  "eps_var": "1/20",
+  "theta_sat": "1/20",
+  "eps_cal": "1/20",
+  "tau_s": 45.0
+ },
+ "estados": [
+  "emitida",
+  "no_emitida",
+  "abstenida",
+  "bloqueada",
+  "sin_candidato"
+ ],
+ "celdas": [
+  {
+   "celda": "esp-bucle-j2",
+   "sistema": "sock-shop",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 2
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-bucle-j3",
+   "sistema": "sock-shop",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-bucle-j6",
+   "sistema": "sock-shop",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 6
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j6",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j2-us",
+   "sistema": "sock-shop",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 2,
+    "resolucion": "1 µs"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j2-us",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j2-ms",
+   "sistema": "sock-shop",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 2,
+    "resolucion": "1 ms"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j2-ms",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela si los pares se solapan al menos 1 ms; indeterminada si no (§1.3.2)"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j6-us",
+   "sistema": "sock-shop",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 6,
+    "resolucion": "1 µs"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j6-us",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j6-ms",
+   "sistema": "sock-shop",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 6,
+    "resolucion": "1 ms"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j6-ms",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela si los pares se solapan al menos 1 ms; indeterminada si no (§1.3.2)"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-comp-j2",
+   "sistema": "sock-shop",
+   "fila": 3,
+   "fila_nombre": "Composición: j puntos de acceso distintos",
+   "dosis": {
+    "j": 2
+   },
+   "realizacion": "especimen",
+   "censo": "esp-comp-j2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "composicion",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-comp-j3",
+   "sistema": "sock-shop",
+   "fila": 3,
+   "fila_nombre": "Composición: j puntos de acceso distintos",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-comp-j3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "composicion",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-comp-j1",
+   "sistema": "sock-shop",
+   "fila": 3,
+   "fila_nombre": "Composición natural de Sock Shop con la agregación encendida (condición limpia)",
+   "dosis": {
+    "j": 1
+   },
+   "realizacion": "sistema",
+   "censo": "ss-comp-j1",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|POST /orders|orders->user",
+     "regla": "R2",
+     "estado": "no_emitida",
+     "nota": "agregacion encendida: orders hace una sola lectura a user por pedido (M_t = 1)"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-comp-j3",
+   "sistema": "sock-shop",
+   "fila": 3,
+   "fila_nombre": "Composición natural de Sock Shop (agregación apagada: cliente, dirección y tarjeta)",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "sistema",
+   "censo": "sis-control",
+   "silencio": "sis-control-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": "sis-control",
+   "inyectados": [
+    {
+     "id": "R2|POST /orders|orders->user",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "composicion"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-1",
+   "sistema": "sock-shop",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "1/4",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-1",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "no_emitida",
+     "calificadores": {},
+     "f_rep": "1/4"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-2",
+   "sistema": "sock-shop",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "1/2",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {},
+     "f_rep": "1/2",
+     "nota": "frontera exacta con p = 1/2: perder una sola traza con la rama la deja en no_emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-3",
+   "sistema": "sock-shop",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "3/4",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {},
+     "f_rep": "3/4"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-medio-j3",
+   "sistema": "sock-shop",
+   "fila": 5,
+   "fila_nombre": "Repetición entre activaciones",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-medio-j3",
+   "silencio": null,
+   "ventana_medida": "esp-medio-j3-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-medio->v1-prov",
+     "regla": "R2",
+     "estado": "no_emitida",
+     "calificadores": {},
+     "distribucion_M_t": {
+      "1": 120
+     }
+    },
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote"
+     }
+    },
+    {
+     "id": "R1|v1-medio->v1-prov",
+     "regla": "R1",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "nota": "Cons(v1-prov) = {v1-medio}, R_t = 3; cpu.stat con límite y sin estrangulamiento en la ventana medida; G4 por manifiestos sin autoescalado ni cambio de réplicas"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R1|v1-entrada->v1-medio",
+     "estado": "emitida",
+     "nota": "v1-medio también es exclusivo de v1-entrada con R_t = 3"
+    }
+   ]
+  },
+  {
+   "celda": "esp-excl",
+   "sistema": "sock-shop",
+   "fila": 6,
+   "fila_nombre": "Proveedor exclusivo con repetición por transacción",
+   "dosis": {
+    "j": 2,
+    "trabajo_ms": 0,
+    "limite_cpu": "100m"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-excl",
+   "silencio": null,
+   "ventana_medida": "esp-excl-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "nota": "sin estrangulamiento: θ = 0 con peticiones de ~1 ms"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+     "estado": "emitida",
+     "nota": "2 llamadas en la misma activación"
+    }
+   ]
+  },
+  {
+   "celda": "esp-excl-estrangulado",
+   "sistema": "sock-shop",
+   "fila": 6,
+   "fila_nombre": "Proveedor exclusivo con repetición por transacción",
+   "dosis": {
+    "j": 2,
+    "trabajo_ms": 15,
+    "limite_cpu": "100m"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-excl-estrangulado",
+   "silencio": null,
+   "ventana_medida": "esp-excl-estrangulado-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "estado": "bloqueada",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "guarda": "G1b",
+     "nota": "15 ms de CPU por petición con 10 ms de cuota por periodo de 100 ms: θ(v1-excl) ≥ 1/20"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+     "estado": "emitida",
+     "nota": "2 llamadas en la misma activación"
+    }
+   ]
+  },
+  {
+   "celda": "s4-sondeo-T1",
+   "sistema": "sock-shop",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio (caso construido S4: seguimiento → envios)",
+   "dosis": {
+    "T_s": 1
+   },
+   "realizacion": "sistema (caso construido S4)",
+   "censo": "s4-sondeo-T1",
+   "silencio": "s4-sondeo-T1-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "estado": "emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "s4-sondeo-T5",
+   "sistema": "sock-shop",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio (caso construido S4: seguimiento → envios)",
+   "dosis": {
+    "T_s": 5
+   },
+   "realizacion": "sistema (caso construido S4)",
+   "censo": "s4-sondeo-T5",
+   "silencio": "s4-sondeo-T5-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "estado": "emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "s4-sondeo-T20",
+   "sistema": "sock-shop",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio (caso construido S4: seguimiento → envios)",
+   "dosis": {
+    "T_s": 20
+   },
+   "realizacion": "sistema (caso construido S4)",
+   "censo": "s4-sondeo-T20",
+   "silencio": "s4-sondeo-T20-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "estado": "emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "s4-sondeo-T60",
+   "sistema": "sock-shop",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio (caso construido S4: seguimiento → envios)",
+   "dosis": {
+    "T_s": 60
+   },
+   "realizacion": "sistema (caso construido S4)",
+   "censo": "s4-sondeo-T60",
+   "silencio": "s4-sondeo-T60-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "estado": "no_emitida",
+     "nota": "fase no controlada: con D_s = 61 s, n_s = 2 con probabilidad 1/60"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "s4-sondeo-T120",
+   "sistema": "sock-shop",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio (caso construido S4: seguimiento → envios)",
+   "dosis": {
+    "T_s": 120
+   },
+   "realizacion": "sistema (caso construido S4)",
+   "censo": "s4-sondeo-T120",
+   "silencio": "s4-sondeo-T120-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "estado": "no_emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-salud",
+   "sistema": "sock-shop",
+   "fila": 8,
+   "fila_nombre": "Sondeo de salud a 1 Hz en /health",
+   "dosis": {
+    "T_s": 1
+   },
+   "realizacion": "especimen",
+   "censo": "esp-salud",
+   "silencio": "esp-salud-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-sonda->v1-prov|GET /health",
+     "regla": "R3",
+     "estado": "sin_candidato",
+     "nota": "ruta de salud: no forma llamada (01 §1.1)"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-util",
+   "sistema": "sock-shop",
+   "fila": 9,
+   "fila_nombre": "Sondeo sobre una arista que también lleva trabajo útil",
+   "dosis": {
+    "T_s": 1,
+    "tasa": 2.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-util",
+   "silencio": "esp-sondeo-util-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-entrada->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "emitida",
+     "q_arista_esperado": "1/3"
+    },
+    {
+     "id": "R3|v1-entrada->v1-prov|GET /items/{id}",
+     "regla": "R3",
+     "estado": "no_emitida",
+     "nota": "trabajo útil: n_s = 0"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-0",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-0",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "no_emitida",
+     "beta_esperado": 300
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-relleno-0",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado (orders → user, bandera relleno_kib)",
+   "dosis": {
+    "relleno_kib": 0
+   },
+   "realizacion": "sistema",
+   "censo": "ss-relleno-0",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "estado": "no_emitida",
+     "beta_esperado": 389,
+     "nota": "tesis-user-x solo añade el relleno al documento del cliente (api/transport.go), no a la dirección ni a la tarjeta"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 259 B < 1448"
+    },
+    {
+     "id": "R4|orders->user|GET /cards/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 226 B < 1448"
+    }
+   ]
+  },
+  {
+   "celda": "esp-perfil-1",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 1
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-1",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "no_emitida",
+     "beta_esperado": 1337
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-4",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 4
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-4",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 4409
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-relleno-4",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado (orders → user, bandera relleno_kib)",
+   "dosis": {
+    "relleno_kib": 4
+   },
+   "realizacion": "sistema",
+   "censo": "ss-relleno-4",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 4498,
+     "nota": "tesis-user-x solo añade el relleno al documento del cliente (api/transport.go), no a la dirección ni a la tarjeta"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 259 B < 1448"
+    },
+    {
+     "id": "R4|orders->user|GET /cards/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 226 B < 1448"
+    }
+   ]
+  },
+  {
+   "celda": "esp-perfil-16",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 16
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-16",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 16697
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-relleno-16",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado (orders → user, bandera relleno_kib)",
+   "dosis": {
+    "relleno_kib": 16
+   },
+   "realizacion": "sistema",
+   "censo": "ss-relleno-16",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 16786,
+     "nota": "tesis-user-x solo añade el relleno al documento del cliente (api/transport.go), no a la dirección ni a la tarjeta"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 259 B < 1448"
+    },
+    {
+     "id": "R4|orders->user|GET /cards/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 226 B < 1448"
+    }
+   ]
+  },
+  {
+   "celda": "esp-perfil-64",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 64
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-64",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 65849
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "ss-relleno-64",
+   "sistema": "sock-shop",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado (orders → user, bandera relleno_kib)",
+   "dosis": {
+    "relleno_kib": 64
+   },
+   "realizacion": "sistema",
+   "censo": "ss-relleno-64",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 65938,
+     "nota": "tesis-user-x solo añade el relleno al documento del cliente (api/transport.go), no a la dirección ni a la tarjeta"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 259 B < 1448"
+    },
+    {
+     "id": "R4|orders->user|GET /cards/{id}|respuesta",
+     "estado": "no_emitida",
+     "nota": "sin relleno: β = 226 B < 1448"
+    }
+   ]
+  },
+  {
+   "celda": "esp-cache-K10",
+   "sistema": "sock-shop",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 10,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K10",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "emitida",
+     "h_inter": "19/20"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "19/20",
+    "h_inter_decimal": 0.95,
+    "aciertos": 570,
+    "lecturas": 600,
+    "claves": 10,
+    "estable": true,
+    "estado": "emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261153,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-K100",
+   "sistema": "sock-shop",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 100,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K100",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "emitida",
+     "h_inter": "2/3"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "2/3",
+    "h_inter_decimal": 0.6667,
+    "aciertos": 400,
+    "lecturas": 600,
+    "claves": 100,
+    "estable": true,
+    "estado": "emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261154,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-K1000",
+   "sistema": "sock-shop",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 1000,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K1000",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "no_emitida",
+     "h_inter": "0"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "0",
+    "h_inter_decimal": 0.0,
+    "aciertos": 0,
+    "lecturas": 600,
+    "claves": 600,
+    "estable": true,
+    "estado": "no_emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261155,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-escrituras",
+   "sistema": "sock-shop",
+   "fila": 12,
+   "fila_nombre": "Lecturas idénticas con escrituras al recurso",
+   "dosis": {
+    "K": 10,
+    "escritura_s": 60
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-escrituras",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "no_emitida",
+     "W_minimo": 1
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-cache-no-tolera",
+   "sistema": "sock-shop",
+   "fila": 13,
+   "fila_nombre": "Lecturas idénticas con G5 no_tolera",
+   "dosis": {
+    "K": 10
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K10",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen-no-tolera.json",
+   "reutiliza": "esp-cache-K10",
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "bloqueada",
+     "guarda": "G5"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "sis-control",
+   "sistema": "sock-shop",
+   "fila": 14,
+   "fila_nombre": "Control: sistema sin inyección",
+   "dosis": {},
+   "realizacion": "sistema",
+   "censo": "sis-control",
+   "silencio": "sis-control-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [],
+   "colaterales": [],
+   "control": "referencia",
+   "referencia": {
+    "fuente": "Censo de la captura completa (documentacion/mejora/entorno/captura.md §3.3): ss-x con ss-x-banderas-obs, 150 viajes a 1,5 viajes/s, silencio trazado de 65 s y una ventana medida; declaraciones plataforma/entorno/campana/declaraciones/sock-shop.json",
+    "observacion_sha256": "087c3a3374b6e5e3af4f514e901e97a62aa706492ed3d5415f4b6a9f96adeb95",
+    "catalogo": "1.0.0",
+    "estados": {
+     "R1|front-end->carts": "no_emitida",
+     "R1|front-end->catalogue": "no_emitida",
+     "R1|front-end->orders": "no_emitida",
+     "R1|front-end->user": "no_emitida",
+     "R1|orders->carts": "no_emitida",
+     "R1|orders->payment": "no_emitida",
+     "R1|orders->shipping": "no_emitida",
+     "R1|orders->user": "no_emitida",
+     "R2|DELETE /cart|front-end->carts": "no_emitida",
+     "R2|GET /catalogue|front-end->catalogue": "no_emitida",
+     "R2|GET /login|front-end->carts": "no_emitida",
+     "R2|GET /login|front-end->user": "no_emitida",
+     "R2|POST /cart|front-end->carts": "no_emitida",
+     "R2|POST /cart|front-end->catalogue": "no_emitida",
+     "R2|POST /orders|front-end->orders": "no_emitida",
+     "R2|POST /orders|front-end->user": "emitida",
+     "R2|POST /orders|orders->carts": "no_emitida",
+     "R2|POST /orders|orders->payment": "no_emitida",
+     "R2|POST /orders|orders->shipping": "no_emitida",
+     "R2|POST /orders|orders->user": "emitida",
+     "R3|front-end->carts|DELETE /carts/{id}": "no_emitida",
+     "R3|front-end->carts|GET /carts/{id}/merge": "no_emitida",
+     "R3|front-end->carts|POST /carts/{id}/items": "no_emitida",
+     "R3|front-end->catalogue|GET /catalogue": "no_emitida",
+     "R3|front-end->catalogue|GET /catalogue/{id}": "no_emitida",
+     "R3|front-end->orders|POST /orders": "no_emitida",
+     "R3|front-end->user|GET /customers/{id}": "no_emitida",
+     "R3|front-end->user|GET /customers/{id}/addresses": "no_emitida",
+     "R3|front-end->user|GET /customers/{id}/cards": "no_emitida",
+     "R3|front-end->user|GET /login": "no_emitida",
+     "R3|orders->carts|GET /carts/{id}/items": "no_emitida",
+     "R3|orders->payment|POST /paymentAuth": "no_emitida",
+     "R3|orders->shipping|POST /shipping": "no_emitida",
+     "R3|orders->user|GET /addresses/{id}": "no_emitida",
+     "R3|orders->user|GET /cards/{id}": "no_emitida",
+     "R3|orders->user|GET /customers/{id}": "no_emitida",
+     "R4|front-end->carts|POST /carts/{id}/items|peticion": "no_emitida",
+     "R4|front-end->carts|POST /carts/{id}/items|respuesta": "no_emitida",
+     "R4|front-end->catalogue|GET /catalogue/{id}|respuesta": "no_emitida",
+     "R4|front-end->catalogue|GET /catalogue|respuesta": "abstenida",
+     "R4|front-end->orders|POST /orders|peticion": "no_emitida",
+     "R4|front-end->orders|POST /orders|respuesta": "no_emitida",
+     "R4|front-end->user|GET /customers/{id}/addresses|respuesta": "no_emitida",
+     "R4|front-end->user|GET /customers/{id}/cards|respuesta": "no_emitida",
+     "R4|front-end->user|GET /customers/{id}|respuesta": "no_emitida",
+     "R4|front-end->user|GET /login|respuesta": "no_emitida",
+     "R4|orders->carts|GET /carts/{id}/items|respuesta": "no_emitida",
+     "R4|orders->payment|POST /paymentAuth|peticion": "no_emitida",
+     "R4|orders->payment|POST /paymentAuth|respuesta": "no_emitida",
+     "R4|orders->shipping|POST /shipping|peticion": "no_emitida",
+     "R4|orders->shipping|POST /shipping|respuesta": "no_emitida",
+     "R4|orders->user|GET /addresses/{id}|respuesta": "no_emitida",
+     "R4|orders->user|GET /cards/{id}|respuesta": "no_emitida",
+     "R4|orders->user|GET /customers/{id}|respuesta": "no_emitida",
+     "R5|front-end->carts|GET /carts/{id}/merge": "no_emitida",
+     "R5|front-end->catalogue|GET /catalogue": "abstenida",
+     "R5|front-end->catalogue|GET /catalogue/{id}": "abstenida",
+     "R5|front-end->user|GET /customers/{id}": "abstenida",
+     "R5|front-end->user|GET /customers/{id}/addresses": "abstenida",
+     "R5|front-end->user|GET /customers/{id}/cards": "abstenida",
+     "R5|front-end->user|GET /login": "abstenida",
+     "R5|orders->carts|GET /carts/{id}/items": "no_emitida",
+     "R5|orders->user|GET /addresses/{id}": "abstenida",
+     "R5|orders->user|GET /cards/{id}": "abstenida",
+     "R5|orders->user|GET /customers/{id}": "abstenida"
+    },
+    "motivos_abstencion": {
+     "R4|front-end->catalogue|GET /catalogue|respuesta": "proyeccion_no_declarada",
+     "R5|front-end->catalogue|GET /catalogue": "tolerancia_no_declarada",
+     "R5|front-end->catalogue|GET /catalogue/{id}": "tolerancia_no_declarada",
+     "R5|front-end->user|GET /customers/{id}": "tolerancia_no_declarada",
+     "R5|front-end->user|GET /customers/{id}/addresses": "tolerancia_no_declarada",
+     "R5|front-end->user|GET /customers/{id}/cards": "tolerancia_no_declarada",
+     "R5|front-end->user|GET /login": "tolerancia_no_declarada",
+     "R5|orders->user|GET /addresses/{id}": "tolerancia_no_declarada",
+     "R5|orders->user|GET /cards/{id}": "tolerancia_no_declarada",
+     "R5|orders->user|GET /customers/{id}": "tolerancia_no_declarada"
+    },
+    "k_n": [
+     {
+      "u": "front-end",
+      "v": "carts",
+      "k": []
+     },
+     {
+      "u": "front-end",
+      "v": "catalogue",
+      "k": []
+     },
+     {
+      "u": "front-end",
+      "v": "orders",
+      "k": []
+     },
+     {
+      "u": "front-end",
+      "v": "user",
+      "k": []
+     },
+     {
+      "u": "orders",
+      "v": "carts",
+      "k": []
+     },
+     {
+      "u": "orders",
+      "v": "payment",
+      "k": []
+     },
+     {
+      "u": "orders",
+      "v": "shipping",
+      "k": []
+     },
+     {
+      "u": "orders",
+      "v": "user",
+      "k": []
+     }
+    ],
+    "ingenua": {
+     "elige": [
+      {
+       "u": "front-end",
+       "v": "user"
+      }
+     ],
+     "eleccion_unica": true
+    }
+   }
+  },
+  {
+   "celda": "sis-ajeno",
+   "sistema": "sock-shop",
+   "fila": 15,
+   "fila_nombre": "Control metamórfico: par de servicios ajeno con tráfico propio",
+   "dosis": {
+    "ajeno_hz": 10
+   },
+   "realizacion": "sistema",
+   "censo": "sis-ajeno",
+   "silencio": "sis-ajeno-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/sock-shop.json",
+   "reutiliza": null,
+   "inyectados": [],
+   "colaterales": [
+    {
+     "id": "R2|propia v1-ajeno-a ajeno viaje|v1-ajeno-a->v1-ajeno-b",
+     "estado": "no_emitida",
+     "nota": "una llamada por activación"
+    },
+    {
+     "id": "R1|v1-ajeno-a->v1-ajeno-b",
+     "estado": "no_emitida",
+     "nota": "R_t = 1"
+    }
+   ],
+   "control": "P1",
+   "comparar_con": "sis-control"
+  },
+  {
+   "celda": "esp-bucle-j2",
+   "sistema": "online-boutique",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 2
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-bucle-j3",
+   "sistema": "online-boutique",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-bucle-j6",
+   "sistema": "online-boutique",
+   "fila": 1,
+   "fila_nombre": "Bucle de lectura (lote, secuencial)",
+   "dosis": {
+    "j": 6
+   },
+   "realizacion": "especimen",
+   "censo": "esp-bucle-j6",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j2-us",
+   "sistema": "online-boutique",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 2,
+    "resolucion": "1 µs"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j2-us",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j2-ms",
+   "sistema": "online-boutique",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 2,
+    "resolucion": "1 ms"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j2-ms",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela si los pares se solapan al menos 1 ms; indeterminada si no (§1.3.2)"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j6-us",
+   "sistema": "online-boutique",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 6,
+    "resolucion": "1 µs"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j6-us",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-par-j6-ms",
+   "sistema": "online-boutique",
+   "fila": 2,
+   "fila_nombre": "Bucle de lectura en paralelo",
+   "dosis": {
+    "j": 6,
+    "resolucion": "1 ms"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-par-j6-ms",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote",
+      "clase_temporal": "paralela si los pares se solapan al menos 1 ms; indeterminada si no (§1.3.2)"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-comp-j2",
+   "sistema": "online-boutique",
+   "fila": 3,
+   "fila_nombre": "Composición: j puntos de acceso distintos",
+   "dosis": {
+    "j": 2
+   },
+   "realizacion": "especimen",
+   "censo": "esp-comp-j2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "composicion",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-comp-j3",
+   "sistema": "online-boutique",
+   "fila": 3,
+   "fila_nombre": "Composición: j puntos de acceso distintos",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-comp-j3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "composicion",
+      "clase_temporal": "secuencial"
+     }
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-1",
+   "sistema": "online-boutique",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "1/4",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-1",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "no_emitida",
+     "calificadores": {},
+     "f_rep": "1/4"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-2",
+   "sistema": "online-boutique",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "1/2",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-2",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {},
+     "f_rep": "1/2",
+     "nota": "frontera exacta con p = 1/2: perder una sola traza con la rama la deja en no_emitida"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-rama-3",
+   "sistema": "online-boutique",
+   "fila": 4,
+   "fila_nombre": "Repetición en una rama",
+   "dosis": {
+    "p": "3/4",
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-rama-3",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {},
+     "f_rep": "3/4"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-medio-j3",
+   "sistema": "online-boutique",
+   "fila": 5,
+   "fila_nombre": "Repetición entre activaciones",
+   "dosis": {
+    "j": 3
+   },
+   "realizacion": "especimen",
+   "censo": "esp-medio-j3",
+   "silencio": null,
+   "ventana_medida": "esp-medio-j3-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R2|GET /v1/viaje|v1-medio->v1-prov",
+     "regla": "R2",
+     "estado": "no_emitida",
+     "calificadores": {},
+     "distribucion_M_t": {
+      "1": 120
+     }
+    },
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+     "regla": "R2",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "lote"
+     }
+    },
+    {
+     "id": "R1|v1-medio->v1-prov",
+     "regla": "R1",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "nota": "Cons(v1-prov) = {v1-medio}, R_t = 3; cpu.stat con límite y sin estrangulamiento en la ventana medida; G4 por manifiestos sin autoescalado ni cambio de réplicas"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R1|v1-entrada->v1-medio",
+     "estado": "emitida",
+     "nota": "v1-medio también es exclusivo de v1-entrada con R_t = 3"
+    }
+   ]
+  },
+  {
+   "celda": "esp-excl",
+   "sistema": "online-boutique",
+   "fila": 6,
+   "fila_nombre": "Proveedor exclusivo con repetición por transacción",
+   "dosis": {
+    "j": 2,
+    "trabajo_ms": 0,
+    "limite_cpu": "100m"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-excl",
+   "silencio": null,
+   "ventana_medida": "esp-excl-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "estado": "emitida",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "nota": "sin estrangulamiento: θ = 0 con peticiones de ~1 ms"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+     "estado": "emitida",
+     "nota": "2 llamadas en la misma activación"
+    }
+   ]
+  },
+  {
+   "celda": "esp-excl-estrangulado",
+   "sistema": "online-boutique",
+   "fila": 6,
+   "fila_nombre": "Proveedor exclusivo con repetición por transacción",
+   "dosis": {
+    "j": 2,
+    "trabajo_ms": 15,
+    "limite_cpu": "100m"
+   },
+   "realizacion": "especimen",
+   "censo": "esp-excl-estrangulado",
+   "silencio": null,
+   "ventana_medida": "esp-excl-estrangulado-v",
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "estado": "bloqueada",
+     "calificadores": {
+      "variante": "fusion"
+     },
+     "guarda": "G1b",
+     "nota": "15 ms de CPU por petición con 10 ms de cuota por periodo de 100 ms: θ(v1-excl) ≥ 1/20"
+    }
+   ],
+   "colaterales": [
+    {
+     "id": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+     "estado": "emitida",
+     "nota": "2 llamadas en la misma activación"
+    }
+   ]
+  },
+  {
+   "celda": "esp-sondeo-T1",
+   "sistema": "online-boutique",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio",
+   "dosis": {
+    "T_s": 1
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-T1",
+   "silencio": "esp-sondeo-T1-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "emitida",
+     "n_s_esperado": 61,
+     "nota": "n_s fijado por la fase: el temporizador vuelve a empezar con las banderas de la ventana de silencio"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-T5",
+   "sistema": "online-boutique",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio",
+   "dosis": {
+    "T_s": 5
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-T5",
+   "silencio": "esp-sondeo-T5-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "emitida",
+     "n_s_esperado": 12,
+     "nota": "n_s fijado por la fase: el temporizador vuelve a empezar con las banderas de la ventana de silencio"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-T20",
+   "sistema": "online-boutique",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio",
+   "dosis": {
+    "T_s": 20
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-T20",
+   "silencio": "esp-sondeo-T20-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "emitida",
+     "n_s_esperado": 3,
+     "nota": "n_s fijado por la fase: el temporizador vuelve a empezar con las banderas de la ventana de silencio"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-T60",
+   "sistema": "online-boutique",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio",
+   "dosis": {
+    "T_s": 60
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-T60",
+   "silencio": "esp-sondeo-T60-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "no_emitida",
+     "n_s_esperado": 1,
+     "nota": "n_s fijado por la fase: el temporizador vuelve a empezar con las banderas de la ventana de silencio"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-T120",
+   "sistema": "online-boutique",
+   "fila": 7,
+   "fila_nombre": "Sondeo ocioso en un punto de acceso propio",
+   "dosis": {
+    "T_s": 120
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-T120",
+   "silencio": "esp-sondeo-T120-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "no_emitida",
+     "n_s_esperado": 0,
+     "nota": "n_s fijado por la fase: el temporizador vuelve a empezar con las banderas de la ventana de silencio"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-salud",
+   "sistema": "online-boutique",
+   "fila": 8,
+   "fila_nombre": "Sondeo de salud a 1 Hz en /health",
+   "dosis": {
+    "T_s": 1
+   },
+   "realizacion": "especimen",
+   "censo": "esp-salud",
+   "silencio": "esp-salud-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-sonda->v1-prov|GET /health",
+     "regla": "R3",
+     "estado": "sin_candidato",
+     "nota": "ruta de salud: no forma llamada (01 §1.1)"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-sondeo-util",
+   "sistema": "online-boutique",
+   "fila": 9,
+   "fila_nombre": "Sondeo sobre una arista que también lleva trabajo útil",
+   "dosis": {
+    "T_s": 1,
+    "tasa": 2.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-sondeo-util",
+   "silencio": "esp-sondeo-util-silencio",
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R3|v1-entrada->v1-prov|GET /estado",
+     "regla": "R3",
+     "estado": "emitida",
+     "q_arista_esperado": "1/3"
+    },
+    {
+     "id": "R3|v1-entrada->v1-prov|GET /items/{id}",
+     "regla": "R3",
+     "estado": "no_emitida",
+     "nota": "trabajo útil: n_s = 0"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-0",
+   "sistema": "online-boutique",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-0",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "no_emitida",
+     "beta_esperado": 300
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-1",
+   "sistema": "online-boutique",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 1
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-1",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "no_emitida",
+     "beta_esperado": 1337
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-4",
+   "sistema": "online-boutique",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 4
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-4",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 4409
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-16",
+   "sistema": "online-boutique",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 16
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-16",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 16697
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-perfil-64",
+   "sistema": "online-boutique",
+   "fila": 10,
+   "fila_nombre": "Relleno en un campo declarado no usado",
+   "dosis": {
+    "relleno_kib": 64
+   },
+   "realizacion": "especimen",
+   "censo": "esp-perfil-64",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "estado": "emitida",
+     "beta_esperado": 65849
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-cache-K10",
+   "sistema": "online-boutique",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 10,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K10",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "emitida",
+     "h_inter": "19/20"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "19/20",
+    "h_inter_decimal": 0.95,
+    "aciertos": 570,
+    "lecturas": 600,
+    "claves": 10,
+    "estable": true,
+    "estado": "emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261253,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-K100",
+   "sistema": "online-boutique",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 100,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K100",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "emitida",
+     "h_inter": "2/3"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "2/3",
+    "h_inter_decimal": 0.6667,
+    "aciertos": 400,
+    "lecturas": 600,
+    "claves": 100,
+    "estable": true,
+    "estado": "emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261254,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-K1000",
+   "sistema": "online-boutique",
+   "fila": 11,
+   "fila_nombre": "Lecturas idénticas con caché ideal conocida",
+   "dosis": {
+    "K": 1000,
+    "tau_s": 45.0,
+    "tasa": 5.0
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K1000",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "no_emitida",
+     "h_inter": "0"
+    }
+   ],
+   "colaterales": [],
+   "calculo_previo": {
+    "h_inter": "0",
+    "h_inter_decimal": 0.0,
+    "aciertos": 0,
+    "lecturas": 600,
+    "claves": 600,
+    "estable": true,
+    "estado": "no_emitida",
+    "calendario": {
+     "tasa": 5.0,
+     "viajes": 600,
+     "semilla": 20261255,
+     "proceso": "uniforme",
+     "tau_s": 45.0,
+     "duracion_lectura_s": 0.005,
+     "sensibilidad": "duración 1 ms–0,95 s y fase 0–0,9 del paso"
+    }
+   }
+  },
+  {
+   "celda": "esp-cache-escrituras",
+   "sistema": "online-boutique",
+   "fila": 12,
+   "fila_nombre": "Lecturas idénticas con escrituras al recurso",
+   "dosis": {
+    "K": 10,
+    "escritura_s": 60
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-escrituras",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen.json",
+   "reutiliza": null,
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "no_emitida",
+     "W_minimo": 1
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "esp-cache-no-tolera",
+   "sistema": "online-boutique",
+   "fila": 13,
+   "fila_nombre": "Lecturas idénticas con G5 no_tolera",
+   "dosis": {
+    "K": 10
+   },
+   "realizacion": "especimen",
+   "censo": "esp-cache-K10",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/especimen-no-tolera.json",
+   "reutiliza": "esp-cache-K10",
+   "inyectados": [
+    {
+     "id": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "estado": "bloqueada",
+     "guarda": "G5"
+    }
+   ],
+   "colaterales": []
+  },
+  {
+   "celda": "sis-control",
+   "sistema": "online-boutique",
+   "fila": 14,
+   "fila_nombre": "Control: sistema sin inyección",
+   "dosis": {},
+   "realizacion": "sistema",
+   "censo": "sis-control",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/online-boutique.json",
+   "reutiliza": null,
+   "inyectados": [],
+   "colaterales": [],
+   "control": "referencia",
+   "referencia": {
+    "fuente": "Censo ref de la prueba de extremo a extremo de Online Boutique (documentacion/mejora/entorno/online-boutique.md §2.2): ob-x-trazas, 40 viajes a 2 viajes/s, solo censo; declaraciones plataforma/entorno/campana/declaraciones/online-boutique.json; rediagnosticado con el motor actual",
+    "observacion_sha256": "3c8b31bf271e714500a95d2f55dfaeb89b06bb2598e5bb31042c12b10368ec47",
+    "catalogo": "1.1.0",
+    "estados": {
+     "R1|checkoutservice->cartservice": "no_emitida",
+     "R1|checkoutservice->currencyservice": "abstenida",
+     "R1|checkoutservice->emailservice": "no_emitida",
+     "R1|checkoutservice->paymentservice": "no_emitida",
+     "R1|checkoutservice->productcatalogservice": "abstenida",
+     "R1|checkoutservice->shippingservice": "abstenida",
+     "R1|frontend->adservice": "no_emitida",
+     "R1|frontend->cartservice": "no_emitida",
+     "R1|frontend->checkoutservice": "no_emitida",
+     "R1|frontend->currencyservice": "abstenida",
+     "R1|frontend->productcatalogservice": "abstenida",
+     "R1|frontend->recommendationservice": "no_emitida",
+     "R1|frontend->shippingservice": "no_emitida",
+     "R1|recommendationservice->productcatalogservice": "no_emitida",
+     "R2|-|checkoutservice->currencyservice": "abstenida",
+     "R2|GET /cart|frontend->cartservice": "no_emitida",
+     "R2|GET /cart|frontend->currencyservice": "emitida",
+     "R2|GET /cart|frontend->productcatalogservice": "emitida",
+     "R2|GET /cart|frontend->recommendationservice": "no_emitida",
+     "R2|GET /cart|frontend->shippingservice": "no_emitida",
+     "R2|GET /cart|recommendationservice->productcatalogservice": "no_emitida",
+     "R2|GET /product/{id}|frontend->adservice": "no_emitida",
+     "R2|GET /product/{id}|frontend->cartservice": "no_emitida",
+     "R2|GET /product/{id}|frontend->currencyservice": "emitida",
+     "R2|GET /product/{id}|frontend->productcatalogservice": "emitida",
+     "R2|GET /product/{id}|frontend->recommendationservice": "no_emitida",
+     "R2|GET /product/{id}|recommendationservice->productcatalogservice": "no_emitida",
+     "R2|GET /|frontend->adservice": "no_emitida",
+     "R2|GET /|frontend->cartservice": "no_emitida",
+     "R2|GET /|frontend->currencyservice": "emitida",
+     "R2|GET /|frontend->productcatalogservice": "no_emitida",
+     "R2|POST /cart/checkout|checkoutservice->cartservice": "emitida",
+     "R2|POST /cart/checkout|checkoutservice->emailservice": "no_emitida",
+     "R2|POST /cart/checkout|checkoutservice->paymentservice": "no_emitida",
+     "R2|POST /cart/checkout|checkoutservice->productcatalogservice": "emitida",
+     "R2|POST /cart/checkout|checkoutservice->shippingservice": "emitida",
+     "R2|POST /cart/checkout|frontend->checkoutservice": "no_emitida",
+     "R2|POST /cart/checkout|frontend->currencyservice": "no_emitida",
+     "R2|POST /cart/checkout|frontend->productcatalogservice": "emitida",
+     "R2|POST /cart/checkout|frontend->recommendationservice": "no_emitida",
+     "R2|POST /cart/checkout|recommendationservice->productcatalogservice": "no_emitida",
+     "R2|POST /cart|frontend->cartservice": "no_emitida",
+     "R2|POST /cart|frontend->productcatalogservice": "no_emitida",
+     "R3|checkoutservice->cartservice|hipstershop.CartService/EmptyCart": "abstenida",
+     "R3|checkoutservice->cartservice|hipstershop.CartService/GetCart": "abstenida",
+     "R3|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+     "R3|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation": "abstenida",
+     "R3|checkoutservice->paymentservice|hipstershop.PaymentService/Charge": "abstenida",
+     "R3|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+     "R3|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "abstenida",
+     "R3|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder": "abstenida",
+     "R3|frontend->adservice|hipstershop.AdService/GetAds": "abstenida",
+     "R3|frontend->cartservice|hipstershop.CartService/AddItem": "abstenida",
+     "R3|frontend->cartservice|hipstershop.CartService/GetCart": "abstenida",
+     "R3|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder": "abstenida",
+     "R3|frontend->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+     "R3|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "abstenida",
+     "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+     "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+     "R3|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "abstenida",
+     "R3|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "abstenida",
+     "R3|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+     "R4|checkoutservice->cartservice|hipstershop.CartService/EmptyCart|peticion": "no_emitida",
+     "R4|checkoutservice->cartservice|hipstershop.CartService/GetCart|peticion": "no_emitida",
+     "R4|checkoutservice->cartservice|hipstershop.CartService/GetCart|respuesta": "no_emitida",
+     "R4|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert|peticion": "no_emitida",
+     "R4|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert|respuesta": "no_emitida",
+     "R4|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation|peticion": "no_emitida",
+     "R4|checkoutservice->paymentservice|hipstershop.PaymentService/Charge|peticion": "no_emitida",
+     "R4|checkoutservice->paymentservice|hipstershop.PaymentService/Charge|respuesta": "no_emitida",
+     "R4|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|peticion": "no_emitida",
+     "R4|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|respuesta": "no_emitida",
+     "R4|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote|peticion": "no_emitida",
+     "R4|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote|respuesta": "no_emitida",
+     "R4|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder|peticion": "no_emitida",
+     "R4|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder|respuesta": "no_emitida",
+     "R4|frontend->adservice|hipstershop.AdService/GetAds|peticion": "no_emitida",
+     "R4|frontend->adservice|hipstershop.AdService/GetAds|respuesta": "no_emitida",
+     "R4|frontend->cartservice|hipstershop.CartService/AddItem|peticion": "no_emitida",
+     "R4|frontend->cartservice|hipstershop.CartService/GetCart|peticion": "no_emitida",
+     "R4|frontend->cartservice|hipstershop.CartService/GetCart|respuesta": "no_emitida",
+     "R4|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder|peticion": "no_emitida",
+     "R4|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder|respuesta": "no_emitida",
+     "R4|frontend->currencyservice|hipstershop.CurrencyService/Convert|peticion": "no_emitida",
+     "R4|frontend->currencyservice|hipstershop.CurrencyService/Convert|respuesta": "no_emitida",
+     "R4|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies|respuesta": "no_emitida",
+     "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|peticion": "no_emitida",
+     "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct|respuesta": "no_emitida",
+     "R4|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts|respuesta": "no_emitida",
+     "R4|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations|peticion": "no_emitida",
+     "R4|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations|respuesta": "no_emitida",
+     "R4|frontend->shippingservice|hipstershop.ShippingService/GetQuote|peticion": "no_emitida",
+     "R4|frontend->shippingservice|hipstershop.ShippingService/GetQuote|respuesta": "no_emitida",
+     "R4|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts|respuesta": "no_emitida",
+     "R5|checkoutservice->cartservice|hipstershop.CartService/GetCart": "no_emitida",
+     "R5|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+     "R5|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+     "R5|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "no_emitida",
+     "R5|frontend->adservice|hipstershop.AdService/GetAds": "abstenida",
+     "R5|frontend->cartservice|hipstershop.CartService/GetCart": "no_emitida",
+     "R5|frontend->currencyservice|hipstershop.CurrencyService/Convert": "abstenida",
+     "R5|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "abstenida",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "abstenida",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida",
+     "R5|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "abstenida",
+     "R5|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "no_emitida",
+     "R5|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "abstenida"
+    },
+    "motivos_abstencion": {
+     "R1|checkoutservice->currencyservice": "propagacion_rota (orf = 1 > 1/20)",
+     "R1|checkoutservice->productcatalogservice": "declaracion_sin_estado",
+     "R1|checkoutservice->shippingservice": "declaracion_sin_estado",
+     "R1|frontend->currencyservice": "saturacion_no_observada",
+     "R1|frontend->productcatalogservice": "declaracion_sin_estado",
+     "R2|-|checkoutservice->currencyservice": "propagacion_rota (orf = 1 > 1/20)",
+     "R3|checkoutservice->cartservice|hipstershop.CartService/EmptyCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->cartservice|hipstershop.CartService/GetCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->emailservice|hipstershop.EmailService/SendOrderConfirmation": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->paymentservice|hipstershop.PaymentService/Charge": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->shippingservice|hipstershop.ShippingService/GetQuote": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|checkoutservice->shippingservice|hipstershop.ShippingService/ShipOrder": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->adservice|hipstershop.AdService/GetAds": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->cartservice|hipstershop.CartService/AddItem": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->cartservice|hipstershop.CartService/GetCart": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->checkoutservice|hipstershop.CheckoutService/PlaceOrder": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->currencyservice|hipstershop.CurrencyService/Convert": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|frontend->shippingservice|hipstershop.ShippingService/GetQuote": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R3|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "silencio_corto (D_s = 44999943/1000000 < 60)",
+     "R5|checkoutservice->currencyservice|hipstershop.CurrencyService/Convert": "tolerancia_no_declarada",
+     "R5|checkoutservice->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "tolerancia_no_declarada",
+     "R5|frontend->adservice|hipstershop.AdService/GetAds": "tolerancia_no_declarada",
+     "R5|frontend->currencyservice|hipstershop.CurrencyService/Convert": "tolerancia_no_declarada",
+     "R5|frontend->currencyservice|hipstershop.CurrencyService/GetSupportedCurrencies": "tolerancia_no_declarada",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/GetProduct": "tolerancia_no_declarada",
+     "R5|frontend->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "tolerancia_no_declarada",
+     "R5|frontend->recommendationservice|hipstershop.RecommendationService/ListRecommendations": "tolerancia_no_declarada",
+     "R5|recommendationservice->productcatalogservice|hipstershop.ProductCatalogService/ListProducts": "tolerancia_no_declarada"
+    },
+    "k_n": [
+     {
+      "u": "checkoutservice",
+      "v": "cartservice",
+      "k": []
+     },
+     {
+      "u": "checkoutservice",
+      "v": "currencyservice",
+      "k": []
+     },
+     {
+      "u": "checkoutservice",
+      "v": "emailservice",
+      "k": []
+     },
+     {
+      "u": "checkoutservice",
+      "v": "paymentservice",
+      "k": []
+     },
+     {
+      "u": "checkoutservice",
+      "v": "productcatalogservice",
+      "k": []
+     },
+     {
+      "u": "checkoutservice",
+      "v": "shippingservice",
+      "k": []
+     },
+     {
+      "u": "frontend",
+      "v": "adservice",
+      "k": []
+     },
+     {
+      "u": "frontend",
+      "v": "cartservice",
+      "k": []
+     },
+     {
+      "u": "frontend",
+      "v": "checkoutservice",
+      "k": []
+     },
+     {
+      "u": "frontend",
+      "v": "currencyservice",
+      "k": [
+       "2"
+      ]
+     },
+     {
+      "u": "frontend",
+      "v": "productcatalogservice",
+      "k": [
+       "2",
+       "4"
+      ]
+     },
+     {
+      "u": "frontend",
+      "v": "recommendationservice",
+      "k": []
+     },
+     {
+      "u": "frontend",
+      "v": "shippingservice",
+      "k": []
+     },
+     {
+      "u": "recommendationservice",
+      "v": "productcatalogservice",
+      "k": []
+     }
+    ],
+    "ingenua": {
+     "elige": [
+      {
+       "u": "frontend",
+       "v": "productcatalogservice"
+      }
+     ],
+     "eleccion_unica": true
+    }
+   }
+  },
+  {
+   "celda": "sis-ajeno",
+   "sistema": "online-boutique",
+   "fila": 15,
+   "fila_nombre": "Control metamórfico: par de servicios ajeno con tráfico propio",
+   "dosis": {
+    "ajeno_hz": 10
+   },
+   "realizacion": "sistema",
+   "censo": "sis-ajeno",
+   "silencio": null,
+   "ventana_medida": null,
+   "declaraciones": "plataforma/refactor/v1/declaraciones/online-boutique.json",
+   "reutiliza": null,
+   "inyectados": [],
+   "colaterales": [
+    {
+     "id": "R2|propia v1-ajeno-a ajeno viaje|v1-ajeno-a->v1-ajeno-b",
+     "estado": "no_emitida",
+     "nota": "una llamada por activación"
+    },
+    {
+     "id": "R1|v1-ajeno-a->v1-ajeno-b",
+     "estado": "no_emitida",
+     "nota": "R_t = 1"
+    }
+   ],
+   "control": "P1",
+   "comparar_con": "sis-control"
+  }
+ ]
+}

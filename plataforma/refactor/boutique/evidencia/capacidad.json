@@ -1,0 +1,168 @@
+{
+ "fecha": "2026-11-15",
+ "copia": "ob-x (overlay ob-x, trazado apagado, banderas apagadas)",
+ "generador": "plataforma/entorno/viaje_boutique.py, Poisson, 40 s de llegadas, ventana de 30 s tras 10 s, confinado a las CPU 5 y 11",
+ "contexto": "sock-shop y ss-x desplegados y en uso por otras personas; turbo desactivado; sin confinamiento de los nodos. Estimación corta para fijar niveles provisionales de B0, no una medición inscrita.",
+ "por_tasa": {
+  "5.0": {
+   "rate_achieved_per_s": 4.533333333333333,
+   "rate_ratio": 0.9066666666666666,
+   "sustained": false,
+   "errors_total": 0,
+   "journey_latency_p50_s": 0.07825199999999999,
+   "journey_latency_p95_s": 0.139119,
+   "start_delay_p99_s": 0.0011777500000000054,
+   "generator_cpu_s": 0.769,
+   "aborted": null,
+   "schedule_sha256": "f5447c0b19614e5bb2d78562e99bbae727d526bd3e62ae4e75baa0e935c59435",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "10.0": {
+   "rate_achieved_per_s": 9.9,
+   "rate_ratio": 0.99,
+   "sustained": true,
+   "errors_total": 0,
+   "journey_latency_p50_s": 0.076207,
+   "journey_latency_p95_s": 0.1799508,
+   "start_delay_p99_s": 0.0011041599999999999,
+   "generator_cpu_s": 1.967,
+   "aborted": null,
+   "schedule_sha256": "b6e1b86dc1d105597d2641bebc91fc4dffc282093a73b2bb4ecebd66c889ba94",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "20.0": {
+   "rate_achieved_per_s": 20.333333333333332,
+   "rate_ratio": 1.0166666666666666,
+   "sustained": true,
+   "errors_total": 0,
+   "journey_latency_p50_s": 0.0799685,
+   "journey_latency_p95_s": 0.1959687,
+   "start_delay_p99_s": 0.0021629399999999973,
+   "generator_cpu_s": 3.639,
+   "aborted": null,
+   "schedule_sha256": "78ed3578f293e6c6bc4063cbeeaa8ba982327ae279102fddb73b35020b2af086",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "30.0": {
+   "rate_achieved_per_s": 29.733333333333334,
+   "rate_ratio": 0.9911111111111112,
+   "sustained": true,
+   "errors_total": 0,
+   "journey_latency_p50_s": 0.077899,
+   "journey_latency_p95_s": 0.13285154999999998,
+   "start_delay_p99_s": 0.001706600000000005,
+   "generator_cpu_s": 4.471,
+   "aborted": null,
+   "schedule_sha256": "b1a08cb5638576f03b871d8494c0b9bf5402dfe259dc0fd28361e01f316f127f",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "40.0": {
+   "rate_achieved_per_s": 40.0,
+   "rate_ratio": 1.0,
+   "sustained": true,
+   "errors_total": 0,
+   "journey_latency_p50_s": 0.0925855,
+   "journey_latency_p95_s": 0.20544209999999993,
+   "start_delay_p99_s": 0.001871,
+   "generator_cpu_s": 6.164,
+   "aborted": null,
+   "schedule_sha256": "09a4c6479378222392aa2719127e7554c4fae315cc11e95107c6967b301db672",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "60.0": {
+   "rate_achieved_per_s": 23.533333333333335,
+   "rate_ratio": 0.39222222222222225,
+   "sustained": false,
+   "errors_total": 0,
+   "journey_latency_p50_s": 2.529173,
+   "journey_latency_p95_s": 2.881863,
+   "start_delay_p99_s": 0.9843575500000001,
+   "generator_cpu_s": 4.673,
+   "aborted": "viaje 1194 arrancó con 1.009 s de atraso (máximo 1.0 s)",
+   "schedule_sha256": "047da9406a71da141954fc23ada483bdec51f40c4f70377d227a7b6ddafa5ef6",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "80.0": {
+   "rate_achieved_per_s": 0.0,
+   "rate_ratio": 0.0,
+   "sustained": false,
+   "errors_total": 0,
+   "journey_latency_p50_s": null,
+   "journey_latency_p95_s": null,
+   "start_delay_p99_s": null,
+   "generator_cpu_s": 1.295,
+   "aborted": "viaje 312 arrancó con 1.003 s de atraso (máximo 1.0 s)",
+   "schedule_sha256": "1905d05f39a610d3faa6d64be4e6dbb85a39222768dc711e09cf1780be2e1ccf",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  },
+  "100.0": {
+   "rate_achieved_per_s": 0.0,
+   "rate_ratio": 0.0,
+   "sustained": false,
+   "errors_total": 0,
+   "journey_latency_p50_s": null,
+   "journey_latency_p95_s": null,
+   "start_delay_p99_s": null,
+   "generator_cpu_s": 1.634,
+   "aborted": "viaje 404 arrancó con 1.014 s de atraso (máximo 1.0 s)",
+   "schedule_sha256": "da49b4949a0d54400b2e3f721266c8dfd9531ea3f161a9bdef2058bd0e9655ba",
+   "window_s": [
+    10.0,
+    30.0
+   ],
+   "cpus": [
+    5,
+    11
+   ]
+  }
+ }
+}

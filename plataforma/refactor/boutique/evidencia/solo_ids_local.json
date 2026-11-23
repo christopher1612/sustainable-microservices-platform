@@ -1,0 +1,48 @@
+{
+ "ids_iguales": true,
+ "ListProducts_B": 1365,
+ "ListProductIds_B": 108,
+ "fases": [
+  {
+   "solo_ids": false,
+   "peticiones": 50,
+   "respuestas_validas": 50,
+   "estado": {
+    "solo_ids": false
+   },
+   "llamadas": {
+    "ListProducts": 50,
+    "ListProductIds": 0
+   }
+  },
+  {
+   "solo_ids": true,
+   "peticiones": 50,
+   "respuestas_validas": 50,
+   "estado": {
+    "solo_ids": true
+   },
+   "llamadas": {
+    "ListProducts": 0,
+    "ListProductIds": 50
+   }
+  },
+  {
+   "solo_ids": false,
+   "peticiones": 50,
+   "respuestas_validas": 50,
+   "estado": {
+    "solo_ids": false
+   },
+   "llamadas": {
+    "ListProducts": 50,
+    "ListProductIds": 0
+   }
+  }
+ ],
+ "fecha": "2026-11-15",
+ "imagenes": {
+  "productcatalogservice": "tesis-ob-productcatalogservice:0.10.7-x sha256:60e7692f1afe",
+  "recommendationservice": "tesis-ob-recommendationservice:0.10.7-x sha256:36842bd777e7"
+ }
+}

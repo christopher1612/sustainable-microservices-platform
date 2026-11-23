@@ -1,0 +1,2456 @@
+{
+ "esquema": "plataforma/informe",
+ "version": "1.0.0",
+ "entradas": {
+  "observacion_sha256": "d5fefd898a32c8b7d2e101aafebe8b4d325513ea6b18d9e647fcef5014786838",
+  "catalogo": {
+   "version": "1.1.0",
+   "sha256": "66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4"
+  },
+  "plataforma": {
+   "version": "0.3.0",
+   "commit": null
+  },
+  "parametros": {
+   "D_s_min": {
+    "valor": "60",
+    "inscrito": "60",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "N_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "N_min_5": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "S_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "beta_min": {
+    "valor": "1448",
+    "inscrito": "1448",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "delta_post": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cal": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cob": {
+    "valor": "1/50",
+    "inscrito": "1/50",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_var": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "h_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "k": {
+    "valor": [
+     "2",
+     "4",
+     "8"
+    ],
+    "inscrito": [
+     "2",
+     "4",
+     "8"
+    ],
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "m_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "n_s_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "phi_rep": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "q": {
+    "valor": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "inscrito": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "q_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "theta_sat": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "u_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   }
+  },
+  "enmiendas_aplicadas": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E15",
+   "E16",
+   "E17",
+   "E18",
+   "E19",
+   "E20",
+   "E21",
+   "E22",
+   "E23"
+  ]
+ },
+ "evaluable": {
+  "valor": true,
+  "motivos": []
+ },
+ "calidad": {
+  "trazas": {
+   "leidas": 150,
+   "admitidas": 150,
+   "ambiguas": 0,
+   "huerfanas": 0,
+   "incompletas": 0,
+   "no_nominales": 0
+  },
+  "spans_leidos": 900,
+  "raices_extra_hoja": 0,
+  "descartes": {},
+  "inc_W": "0",
+  "orf": [],
+  "resolucion_us": {
+   "orders": 1000
+  }
+ },
+ "operaciones": [
+  {
+   "id": "POST /orders",
+   "N_o": 150,
+   "inc_o": "0",
+   "w": "1",
+   "nu": null
+  }
+ ],
+ "aristas": [
+  {
+   "u": "orders",
+   "v": "carts",
+   "llamadas": 150,
+   "cob_v": null,
+   "ex": null,
+   "consumidores_v": [
+    "orders"
+   ],
+   "k_estrella": "2/3",
+   "k_superados": []
+  },
+  {
+   "u": "orders",
+   "v": "payment",
+   "llamadas": 150,
+   "cob_v": null,
+   "ex": null,
+   "consumidores_v": [
+    "orders"
+   ],
+   "k_estrella": "2/3",
+   "k_superados": []
+  },
+  {
+   "u": "orders",
+   "v": "shipping",
+   "llamadas": 150,
+   "cob_v": null,
+   "ex": null,
+   "consumidores_v": [
+    "orders"
+   ],
+   "k_estrella": "2/3",
+   "k_superados": []
+  },
+  {
+   "u": "orders",
+   "v": "user",
+   "llamadas": 450,
+   "cob_v": null,
+   "ex": null,
+   "consumidores_v": [
+    "orders"
+   ],
+   "k_estrella": "2",
+   "k_superados": [
+    "2"
+   ]
+  }
+ ],
+ "linea_base": {
+  "k_n": [
+   {
+    "u": "orders",
+    "v": "carts",
+    "magnitud": "llamadas",
+    "p": "1/6",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "payment",
+    "magnitud": "llamadas",
+    "p": "1/6",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "shipping",
+    "magnitud": "llamadas",
+    "p": "1/6",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "user",
+    "magnitud": "llamadas",
+    "p": "1/2",
+    "k_superados": [
+     "2"
+    ]
+   },
+   {
+    "u": "orders",
+    "v": "carts",
+    "magnitud": "bytes",
+    "p": "113/1051",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "payment",
+    "magnitud": "bytes",
+    "p": "355/1051",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "shipping",
+    "magnitud": "bytes",
+    "p": "158/1051",
+    "k_superados": []
+   },
+   {
+    "u": "orders",
+    "v": "user",
+    "magnitud": "bytes",
+    "p": "425/1051",
+    "k_superados": []
+   }
+  ],
+  "ingenua": {
+   "elige": [
+    {
+     "u": "orders",
+     "v": "user"
+    }
+   ],
+   "eleccion_unica": true
+  }
+ },
+ "guardas": [
+  {
+   "id": "G1a",
+   "estado": "satisfecha_por_construccion",
+   "origen": "catalogo",
+   "conflicto": false,
+   "evidencia": [
+    "catálogo 1.1.0 sha256 66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4"
+   ]
+  },
+  {
+   "id": "G1b",
+   "estado": "no_evaluada",
+   "origen": "evidenciada",
+   "conflicto": false,
+   "evidencia": [
+    "ningún candidato con el predicado satisfecho la requiere"
+   ]
+  },
+  {
+   "id": "G3",
+   "estado": "no_aplicable",
+   "origen": "catalogo",
+   "conflicto": false,
+   "evidencia": [
+    "G3 es una guarda de comparar (02 §2.8)"
+   ]
+  },
+  {
+   "id": "G4",
+   "estado": "no_evaluada",
+   "origen": "evidenciada",
+   "conflicto": false,
+   "evidencia": [
+    "ningún candidato con el predicado satisfecho la requiere"
+   ]
+  },
+  {
+   "id": "G5",
+   "estado": "no_evaluada",
+   "origen": "declarada",
+   "conflicto": false,
+   "evidencia": [
+    "ningún candidato con el predicado satisfecho la requiere"
+   ]
+  }
+ ],
+ "resultados": [
+  {
+   "id": "R1|orders->carts",
+   "regla": "R1",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "carts",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "[POST /orders] f_tx(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "ex = 1",
+     "valor": "1",
+     "umbral": "1",
+     "verdad": null,
+     "valor_redondeado": 1.0
+    },
+    {
+     "nombre": "sin_estado = 1",
+     "valor": null,
+     "umbral": "1",
+     "verdad": null
+    },
+    {
+     "nombre": "n_almacenes = 0",
+     "valor": null,
+     "umbral": "0",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "almacenes_v": null,
+    "cob_v": null,
+    "m_tilde_T": {
+     "POST /orders": 1
+    },
+    "operaciones": [
+     "POST /orders"
+    ],
+    "operaciones_con_repeticion": [],
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "[POST /orders] N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "[POST /orders] orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R2|POST /orders|orders->carts"
+    ],
+    "clase_temporal": null,
+    "consumidores_biblioteca": null,
+    "exclusividad": {
+     "consumidores": [
+      "orders"
+     ],
+     "cota_superior": true,
+     "ex": "1"
+    },
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas al proveedor v pasan a llamadas en proceso y el despliegue de v se retira.",
+    "compromisos": [
+     "Pérdida del despliegue y del escalado independientes, del aislamiento de fallos y de la heterogeneidad tecnológica.",
+     "Más memoria en u.",
+     "En la variante biblioteca, duplicación de código y datos en cada consumidor, con riesgo de deriva, y la exigencia de equivalencia numérica si el lenguaje cambia (en Online Boutique, aritmética de dobles de Node portada a Go, con un oráculo).",
+     "Riesgo de saturar el proceso resultante."
+    ],
+    "alcance_metrologico": "El efecto se mide en el espacio de nombres y no en el par, porque v desaparece: tiempo de CPU por unidad funcional, instrucciones por unidad funcional y energía del paquete por unidad funcional; el ahorro estático (CPU y memoria en reposo del pod retirado) se mide en ventanas de reposo. Las llamadas eliminadas no se convierten en julios.",
+    "evidencia": "Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución."
+   }
+  },
+  {
+   "id": "R1|orders->payment",
+   "regla": "R1",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "payment",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "[POST /orders] f_tx(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "ex = 1",
+     "valor": "1",
+     "umbral": "1",
+     "verdad": null,
+     "valor_redondeado": 1.0
+    },
+    {
+     "nombre": "sin_estado = 1",
+     "valor": null,
+     "umbral": "1",
+     "verdad": null
+    },
+    {
+     "nombre": "n_almacenes = 0",
+     "valor": null,
+     "umbral": "0",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "almacenes_v": null,
+    "cob_v": null,
+    "m_tilde_T": {
+     "POST /orders": 1
+    },
+    "operaciones": [
+     "POST /orders"
+    ],
+    "operaciones_con_repeticion": [],
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "[POST /orders] N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "[POST /orders] orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R2|POST /orders|orders->payment"
+    ],
+    "clase_temporal": null,
+    "consumidores_biblioteca": null,
+    "exclusividad": {
+     "consumidores": [
+      "orders"
+     ],
+     "cota_superior": true,
+     "ex": "1"
+    },
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas al proveedor v pasan a llamadas en proceso y el despliegue de v se retira.",
+    "compromisos": [
+     "Pérdida del despliegue y del escalado independientes, del aislamiento de fallos y de la heterogeneidad tecnológica.",
+     "Más memoria en u.",
+     "En la variante biblioteca, duplicación de código y datos en cada consumidor, con riesgo de deriva, y la exigencia de equivalencia numérica si el lenguaje cambia (en Online Boutique, aritmética de dobles de Node portada a Go, con un oráculo).",
+     "Riesgo de saturar el proceso resultante."
+    ],
+    "alcance_metrologico": "El efecto se mide en el espacio de nombres y no en el par, porque v desaparece: tiempo de CPU por unidad funcional, instrucciones por unidad funcional y energía del paquete por unidad funcional; el ahorro estático (CPU y memoria en reposo del pod retirado) se mide en ventanas de reposo. Las llamadas eliminadas no se convierten en julios.",
+    "evidencia": "Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución."
+   }
+  },
+  {
+   "id": "R1|orders->shipping",
+   "regla": "R1",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "shipping",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "[POST /orders] f_tx(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "ex = 1",
+     "valor": "1",
+     "umbral": "1",
+     "verdad": null,
+     "valor_redondeado": 1.0
+    },
+    {
+     "nombre": "sin_estado = 1",
+     "valor": null,
+     "umbral": "1",
+     "verdad": null
+    },
+    {
+     "nombre": "n_almacenes = 0",
+     "valor": null,
+     "umbral": "0",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "almacenes_v": null,
+    "cob_v": null,
+    "m_tilde_T": {
+     "POST /orders": 1
+    },
+    "operaciones": [
+     "POST /orders"
+    ],
+    "operaciones_con_repeticion": [],
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "[POST /orders] N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "[POST /orders] orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R2|POST /orders|orders->shipping"
+    ],
+    "clase_temporal": null,
+    "consumidores_biblioteca": null,
+    "exclusividad": {
+     "consumidores": [
+      "orders"
+     ],
+     "cota_superior": true,
+     "ex": "1"
+    },
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas al proveedor v pasan a llamadas en proceso y el despliegue de v se retira.",
+    "compromisos": [
+     "Pérdida del despliegue y del escalado independientes, del aislamiento de fallos y de la heterogeneidad tecnológica.",
+     "Más memoria en u.",
+     "En la variante biblioteca, duplicación de código y datos en cada consumidor, con riesgo de deriva, y la exigencia de equivalencia numérica si el lenguaje cambia (en Online Boutique, aritmética de dobles de Node portada a Go, con un oráculo).",
+     "Riesgo de saturar el proceso resultante."
+    ],
+    "alcance_metrologico": "El efecto se mide en el espacio de nombres y no en el par, porque v desaparece: tiempo de CPU por unidad funcional, instrucciones por unidad funcional y energía del paquete por unidad funcional; el ahorro estático (CPU y memoria en reposo del pod retirado) se mide en ventanas de reposo. Las llamadas eliminadas no se convierten en julios.",
+    "evidencia": "Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución."
+   }
+  },
+  {
+   "id": "R1|orders->user",
+   "regla": "R1",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "abstenida",
+   "terminos": [
+    {
+     "nombre": "[POST /orders] f_tx(m=2) >= phi_rep",
+     "valor": "1",
+     "umbral": "1/2",
+     "margen": "1/2",
+     "verdad": true,
+     "valor_redondeado": 1.0
+    },
+    {
+     "nombre": "ex = 1",
+     "valor": "1",
+     "umbral": "1",
+     "verdad": null,
+     "valor_redondeado": 1.0
+    },
+    {
+     "nombre": "sin_estado = 1",
+     "valor": null,
+     "umbral": "1",
+     "verdad": null
+    },
+    {
+     "nombre": "n_almacenes = 0",
+     "valor": null,
+     "umbral": "0",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "almacenes_v": null,
+    "cob_v": null,
+    "m_tilde_T": {
+     "POST /orders": 3
+    },
+    "operaciones": [
+     "POST /orders"
+    ],
+    "operaciones_con_repeticion": [
+     "POST /orders"
+    ],
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "[POST /orders] N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "[POST /orders] inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "[POST /orders] orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R2|POST /orders|orders->user"
+    ],
+    "clase_temporal": {
+     "activaciones": 150,
+     "concurrencia_maxima": 3,
+     "por_clase": {
+      "indeterminada": 11,
+      "mixta": 1,
+      "paralela": 138
+     },
+     "predominante": "paralela",
+     "resolucion_us": 1000
+    },
+    "consumidores_biblioteca": null,
+    "exclusividad": {
+     "consumidores": [
+      "orders"
+     ],
+     "cota_superior": true,
+     "ex": "1"
+    },
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [
+    "cobertura_de_llamadores",
+    "declaracion_sin_estado"
+   ],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas al proveedor v pasan a llamadas en proceso y el despliegue de v se retira.",
+    "compromisos": [
+     "Pérdida del despliegue y del escalado independientes, del aislamiento de fallos y de la heterogeneidad tecnológica.",
+     "Más memoria en u.",
+     "En la variante biblioteca, duplicación de código y datos en cada consumidor, con riesgo de deriva, y la exigencia de equivalencia numérica si el lenguaje cambia (en Online Boutique, aritmética de dobles de Node portada a Go, con un oráculo).",
+     "Riesgo de saturar el proceso resultante."
+    ],
+    "alcance_metrologico": "El efecto se mide en el espacio de nombres y no en el par, porque v desaparece: tiempo de CPU por unidad funcional, instrucciones por unidad funcional y energía del paquete por unidad funcional; el ahorro estático (CPU y memoria en reposo del pod retirado) se mide en ventanas de reposo. Las llamadas eliminadas no se convierten en julios.",
+    "evidencia": "Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución."
+   }
+  },
+  {
+   "id": "R2|POST /orders|orders->carts",
+   "regla": "R2",
+   "alcance": {
+    "operacion": "POST /orders",
+    "u": "orders",
+    "v": "carts",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "f_rep(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "N_o": 150,
+    "distribucion_M_t": {
+     "1": 150
+    },
+    "distribucion_R_t": {
+     "1": 150
+    },
+    "frontera_incierta": false,
+    "m_tilde": 1,
+    "margen_m": -1,
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ],
+    "wilson_f_rep": [
+     0.0,
+     0.025
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R1|orders->carts"
+    ],
+    "clase_temporal": null,
+    "huerfanas": 0,
+    "incluye_escritura": false,
+    "lecturas_identicas_intra": 0,
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Varias llamadas de una misma activación de u a v pasan a una. Los servicios y su despliegue no cambian.",
+    "compromisos": [
+     "Contrato compuesto o por lotes.",
+     "Pérdida de la semántica de fallo parcial de las lecturas individuales.",
+     "Respuesta más grande y mayor memoria pico en el proveedor.",
+     "La latencia de la llamada agregada sube y la espera por transacción baja si las llamadas eran secuenciales (en Sock Shop, la arista pasa de 1 a 3 ms de mediana con R2).",
+     "Puede cambiar el tamaño de otros mensajes (en Sock Shop, el cuerpo hacia payment sube de 304 a 370 B por pedido)."
+    ],
+    "alcance_metrologico": "Tiempo de CPU por unidad funcional del par y del espacio de nombres, con el veredicto de balance que distingue optimización neta de desplazamiento; instrucciones por unidad funcional; energía del paquete por unidad funcional; latencia de extremo a extremo como compromiso.",
+    "evidencia": "Sock Shop, realización nativa: −19,1 % y −18,8 % del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 %. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone."
+   }
+  },
+  {
+   "id": "R2|POST /orders|orders->payment",
+   "regla": "R2",
+   "alcance": {
+    "operacion": "POST /orders",
+    "u": "orders",
+    "v": "payment",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "f_rep(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "N_o": 150,
+    "distribucion_M_t": {
+     "1": 150
+    },
+    "distribucion_R_t": {
+     "1": 150
+    },
+    "frontera_incierta": false,
+    "m_tilde": 1,
+    "margen_m": -1,
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ],
+    "wilson_f_rep": [
+     0.0,
+     0.025
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R1|orders->payment"
+    ],
+    "clase_temporal": null,
+    "huerfanas": 0,
+    "incluye_escritura": false,
+    "lecturas_identicas_intra": 0,
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Varias llamadas de una misma activación de u a v pasan a una. Los servicios y su despliegue no cambian.",
+    "compromisos": [
+     "Contrato compuesto o por lotes.",
+     "Pérdida de la semántica de fallo parcial de las lecturas individuales.",
+     "Respuesta más grande y mayor memoria pico en el proveedor.",
+     "La latencia de la llamada agregada sube y la espera por transacción baja si las llamadas eran secuenciales (en Sock Shop, la arista pasa de 1 a 3 ms de mediana con R2).",
+     "Puede cambiar el tamaño de otros mensajes (en Sock Shop, el cuerpo hacia payment sube de 304 a 370 B por pedido)."
+    ],
+    "alcance_metrologico": "Tiempo de CPU por unidad funcional del par y del espacio de nombres, con el veredicto de balance que distingue optimización neta de desplazamiento; instrucciones por unidad funcional; energía del paquete por unidad funcional; latencia de extremo a extremo como compromiso.",
+    "evidencia": "Sock Shop, realización nativa: −19,1 % y −18,8 % del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 %. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone."
+   }
+  },
+  {
+   "id": "R2|POST /orders|orders->shipping",
+   "regla": "R2",
+   "alcance": {
+    "operacion": "POST /orders",
+    "u": "orders",
+    "v": "shipping",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "f_rep(m=2) >= phi_rep",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "N_o": 150,
+    "distribucion_M_t": {
+     "1": 150
+    },
+    "distribucion_R_t": {
+     "1": 150
+    },
+    "frontera_incierta": false,
+    "m_tilde": 1,
+    "margen_m": -1,
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ],
+    "wilson_f_rep": [
+     0.0,
+     0.025
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R1|orders->shipping"
+    ],
+    "clase_temporal": null,
+    "huerfanas": 0,
+    "incluye_escritura": false,
+    "lecturas_identicas_intra": 0,
+    "por_declaracion": true,
+    "variante": null
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Varias llamadas de una misma activación de u a v pasan a una. Los servicios y su despliegue no cambian.",
+    "compromisos": [
+     "Contrato compuesto o por lotes.",
+     "Pérdida de la semántica de fallo parcial de las lecturas individuales.",
+     "Respuesta más grande y mayor memoria pico en el proveedor.",
+     "La latencia de la llamada agregada sube y la espera por transacción baja si las llamadas eran secuenciales (en Sock Shop, la arista pasa de 1 a 3 ms de mediana con R2).",
+     "Puede cambiar el tamaño de otros mensajes (en Sock Shop, el cuerpo hacia payment sube de 304 a 370 B por pedido)."
+    ],
+    "alcance_metrologico": "Tiempo de CPU por unidad funcional del par y del espacio de nombres, con el veredicto de balance que distingue optimización neta de desplazamiento; instrucciones por unidad funcional; energía del paquete por unidad funcional; latencia de extremo a extremo como compromiso.",
+    "evidencia": "Sock Shop, realización nativa: −19,1 % y −18,8 % del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 %. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone."
+   }
+  },
+  {
+   "id": "R2|POST /orders|orders->user",
+   "regla": "R2",
+   "alcance": {
+    "operacion": "POST /orders",
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": null,
+    "direccion": null
+   },
+   "estado": "emitida",
+   "terminos": [
+    {
+     "nombre": "f_rep(m=2) >= phi_rep",
+     "valor": "1",
+     "umbral": "1/2",
+     "margen": "1/2",
+     "verdad": true,
+     "valor_redondeado": 1.0
+    }
+   ],
+   "estadisticos": {
+    "N_o": 150,
+    "distribucion_M_t": {
+     "3": 150
+    },
+    "distribucion_R_t": {
+     "3": 150
+    },
+    "frontera_incierta": false,
+    "m_tilde": 3,
+    "margen_m": 1,
+    "orf": "0",
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_trazas",
+      "margen": "120",
+      "nombre": "N_o >= N_min",
+      "umbral": "30",
+      "valor": "150"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_o <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "calidad_de_trazas",
+      "margen": "1/20",
+      "nombre": "inc_W <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     },
+     {
+      "cumple": true,
+      "id": "propagacion_rota",
+      "margen": "1/20",
+      "nombre": "orf <= eps_cal",
+      "umbral": "1/20",
+      "valor": "0"
+     }
+    ],
+    "wilson_f_rep": [
+     0.975,
+     1.0
+    ]
+   },
+   "calificadores": {
+    "alternativas": [
+     "R1|orders->user"
+    ],
+    "clase_temporal": {
+     "activaciones": 150,
+     "concurrencia_maxima": 3,
+     "por_clase": {
+      "indeterminada": 11,
+      "mixta": 1,
+      "paralela": 138
+     },
+     "predominante": "paralela",
+     "resolucion_us": 1000
+    },
+    "huerfanas": 0,
+    "incluye_escritura": false,
+    "lecturas_identicas_intra": 0,
+    "por_declaracion": true,
+    "variante": "composicion"
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": {
+    "magnitud": "M_t(orders->user)",
+    "comparador": "<=",
+    "valor": "1",
+    "en_toda_transaccion": true
+   },
+   "ficha": {
+    "transformacion": "Varias llamadas de una misma activación de u a v pasan a una. Los servicios y su despliegue no cambian.",
+    "compromisos": [
+     "Contrato compuesto o por lotes.",
+     "Pérdida de la semántica de fallo parcial de las lecturas individuales.",
+     "Respuesta más grande y mayor memoria pico en el proveedor.",
+     "La latencia de la llamada agregada sube y la espera por transacción baja si las llamadas eran secuenciales (en Sock Shop, la arista pasa de 1 a 3 ms de mediana con R2).",
+     "Puede cambiar el tamaño de otros mensajes (en Sock Shop, el cuerpo hacia payment sube de 304 a 370 B por pedido)."
+    ],
+    "alcance_metrologico": "Tiempo de CPU por unidad funcional del par y del espacio de nombres, con el veredicto de balance que distingue optimización neta de desplazamiento; instrucciones por unidad funcional; energía del paquete por unidad funcional; latencia de extremo a extremo como compromiso.",
+    "evidencia": "Sock Shop, realización nativa: −19,1 % y −18,8 % del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 %. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone."
+   }
+  },
+  {
+   "id": "R3|orders->carts|GET /carts/{id}/items",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "carts",
+    "punto_de_acceso": "GET /carts/{id}/items",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R3|orders->payment|POST /paymentAuth",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "payment",
+    "punto_de_acceso": "POST /paymentAuth",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R3|orders->shipping|POST /shipping",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "shipping",
+    "punto_de_acceso": "POST /shipping",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R3|orders->user|GET /addresses/{id}",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R3|orders->user|GET /cards/{id}",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R3|orders->user|GET /customers/{id}",
+   "regla": "R3",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": null
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "n_s >= n_s_min",
+     "valor": "0",
+     "umbral": "2",
+     "margen": "-2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    },
+    {
+     "nombre": "q_hat >= q_min",
+     "valor": "0",
+     "umbral": "1/2",
+     "margen": "-1/2",
+     "verdad": false,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "D_m_s": "139919/6250",
+    "D_s_s": "60000101/1000000",
+    "n_m": 150,
+    "n_s": 0,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "silencio_corto",
+      "margen": "101/1000000",
+      "nombre": "D_s >= D_s_min",
+      "umbral": "60",
+      "valor": "60000101/1000000"
+     }
+    ]
+   },
+   "calificadores": {
+    "regularidad": null,
+    "sin_cambio": {
+     "meseta": "1",
+     "silencio": null
+    },
+    "tasa_silencio": 0.0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "compromisos": [
+     "Contrato de eventos.",
+     "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+     "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+     "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+     "La obsolescencia pasa de unos T/2 a milisegundos."
+    ],
+    "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación."
+   }
+  },
+  {
+   "id": "R4|orders->carts|GET /carts/{id}/items|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "carts",
+    "punto_de_acceso": "GET /carts/{id}/items",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "113",
+     "umbral": "1448",
+     "margen": "-1335",
+     "verdad": false,
+     "valor_redondeado": 113.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 113,
+    "llamadas": 150,
+    "max": 113,
+    "min": 113,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 113
+    },
+    "direccion_contraria": 0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->payment|POST /paymentAuth|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "payment",
+    "punto_de_acceso": "POST /paymentAuth",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "51",
+     "umbral": "1448",
+     "margen": "-1397",
+     "verdad": false,
+     "valor_redondeado": 51.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 51,
+    "llamadas": 150,
+    "max": 51,
+    "min": 51,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 355
+    },
+    "direccion_contraria": 304
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->payment|POST /paymentAuth|peticion",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "payment",
+    "punto_de_acceso": "POST /paymentAuth",
+    "direccion": "peticion"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=peticion) >= beta_min",
+     "valor": "304",
+     "umbral": "1448",
+     "margen": "-1144",
+     "verdad": false,
+     "valor_redondeado": 304.0
+    },
+    {
+     "nombre": "u_frac(dir=peticion) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 304,
+    "llamadas": 150,
+    "max": 304,
+    "min": 304,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 355
+    },
+    "direccion_contraria": 51
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->shipping|POST /shipping|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "shipping",
+    "punto_de_acceso": "POST /shipping",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "79",
+     "umbral": "1448",
+     "margen": "-1369",
+     "verdad": false,
+     "valor_redondeado": 79.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 79,
+    "llamadas": 150,
+    "max": 79,
+    "min": 79,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 158
+    },
+    "direccion_contraria": 79
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->shipping|POST /shipping|peticion",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "shipping",
+    "punto_de_acceso": "POST /shipping",
+    "direccion": "peticion"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=peticion) >= beta_min",
+     "valor": "79",
+     "umbral": "1448",
+     "margen": "-1369",
+     "verdad": false,
+     "valor_redondeado": 79.0
+    },
+    {
+     "nombre": "u_frac(dir=peticion) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 79,
+    "llamadas": 150,
+    "max": 79,
+    "min": 79,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 158
+    },
+    "direccion_contraria": 79
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "158",
+     "umbral": "1448",
+     "margen": "-1290",
+     "verdad": false,
+     "valor_redondeado": 158.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 158,
+    "llamadas": 150,
+    "max": 158,
+    "min": 158,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 425
+    },
+    "direccion_contraria": 0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->user|GET /cards/{id}|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "132",
+     "umbral": "1448",
+     "margen": "-1316",
+     "verdad": false,
+     "valor_redondeado": 132.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 132,
+    "llamadas": 150,
+    "max": 132,
+    "min": 132,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 425
+    },
+    "direccion_contraria": 0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R4|orders->user|GET /customers/{id}|respuesta",
+   "regla": "R4",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": "respuesta"
+   },
+   "estado": "no_emitida",
+   "terminos": [
+    {
+     "nombre": "beta(dir=respuesta) >= beta_min",
+     "valor": "135",
+     "umbral": "1448",
+     "margen": "-1313",
+     "verdad": false,
+     "valor_redondeado": 135.0
+    },
+    {
+     "nombre": "u_frac(dir=respuesta) >= u_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    }
+   ],
+   "estadisticos": {
+    "beta": 135,
+    "llamadas": 150,
+    "max": 135,
+    "min": 135,
+    "requisitos": [],
+    "tamanos_faltantes": 0
+   },
+   "calificadores": {
+    "bytes_por_operacion": {
+     "POST /orders": 425
+    },
+    "direccion_contraria": 0
+   },
+   "requisitos_faltantes": [],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "compromisos": [
+     "Un parámetro o una vista nueva en el contrato.",
+     "Vistas por consumidor que complican al proveedor.",
+     "Costo de correlación si después faltan campos.",
+     "Riesgo de que el consumidor necesite más tarde un campo podado."
+    ],
+    "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+    "evidencia": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado."
+   }
+  },
+  {
+   "id": "R5|orders->carts|GET /carts/{id}/items",
+   "regla": "R5",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "carts",
+    "punto_de_acceso": "GET /carts/{id}/items",
+    "direccion": null
+   },
+   "estado": "abstenida",
+   "terminos": [
+    {
+     "nombre": "h_inter(tau=tolerancia_obsolescencia.tolerancia_s) >= h_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    },
+    {
+     "nombre": "delta <= eps_var",
+     "valor": null,
+     "umbral": "1/20",
+     "verdad": null
+    },
+    {
+     "nombre": "W = 0",
+     "valor": "0",
+     "umbral": "0",
+     "verdad": null,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "W": 0,
+    "cob_v": null,
+    "lecturas": 150,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_lecturas",
+      "margen": "120",
+      "nombre": "n_lecturas >= N_min_5",
+      "umbral": "30",
+      "valor": "150"
+     }
+    ],
+    "tau_s": null
+   },
+   "calificadores": {
+    "aciertos": null,
+    "aciertos_intra": null,
+    "cardinalidad_claves": {},
+    "claves_distintas": 10,
+    "estabilidad": "no_refutada",
+    "tipo_de_huella": "tamano"
+   },
+   "requisitos_faltantes": [
+    "instancia_del_consumidor",
+    "tolerancia_no_declarada",
+    "cobertura_de_llamadores"
+   ],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "El consumidor u guarda en memoria del proceso, con caducidad τ (la tolerancia declarada en G5), las respuestas de v en el punto de acceso de lectura ep, indexadas por la clave de lectura; invalida explícitamente cuando existe una vía de escritura observable.",
+    "compromisos": [
+     "Datos obsoletos hasta τ.",
+     "Incoherencia entre réplicas del consumidor.",
+     "Memoria de u.",
+     "Complejidad.",
+     "Efecto nulo con carga baja (en Xiao et al., P3 no cambia la energía en carga baja).",
+     "La tasa de acierto depende de la distribución de claves de la carga, que debe ser representativa (02 §2.10)."
+    ],
+    "alcance_metrologico": "Llamadas por unidad funcional en el alcance; CPU de v y del espacio de nombres por unidad funcional; memoria de u como compromiso; energía del paquete por unidad funcional.",
+    "evidencia": "Ninguna propia."
+   }
+  },
+  {
+   "id": "R5|orders->user|GET /addresses/{id}",
+   "regla": "R5",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": null
+   },
+   "estado": "abstenida",
+   "terminos": [
+    {
+     "nombre": "h_inter(tau=tolerancia_obsolescencia.tolerancia_s) >= h_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    },
+    {
+     "nombre": "delta <= eps_var",
+     "valor": null,
+     "umbral": "1/20",
+     "verdad": null
+    },
+    {
+     "nombre": "W = 0",
+     "valor": "0",
+     "umbral": "0",
+     "verdad": null,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "W": 0,
+    "cob_v": null,
+    "lecturas": 150,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_lecturas",
+      "margen": "120",
+      "nombre": "n_lecturas >= N_min_5",
+      "umbral": "30",
+      "valor": "150"
+     }
+    ],
+    "tau_s": null
+   },
+   "calificadores": {
+    "aciertos": null,
+    "aciertos_intra": null,
+    "cardinalidad_claves": {},
+    "claves_distintas": 10,
+    "estabilidad": "no_refutada",
+    "tipo_de_huella": "tamano"
+   },
+   "requisitos_faltantes": [
+    "instancia_del_consumidor",
+    "tolerancia_no_declarada",
+    "cobertura_de_llamadores"
+   ],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "El consumidor u guarda en memoria del proceso, con caducidad τ (la tolerancia declarada en G5), las respuestas de v en el punto de acceso de lectura ep, indexadas por la clave de lectura; invalida explícitamente cuando existe una vía de escritura observable.",
+    "compromisos": [
+     "Datos obsoletos hasta τ.",
+     "Incoherencia entre réplicas del consumidor.",
+     "Memoria de u.",
+     "Complejidad.",
+     "Efecto nulo con carga baja (en Xiao et al., P3 no cambia la energía en carga baja).",
+     "La tasa de acierto depende de la distribución de claves de la carga, que debe ser representativa (02 §2.10)."
+    ],
+    "alcance_metrologico": "Llamadas por unidad funcional en el alcance; CPU de v y del espacio de nombres por unidad funcional; memoria de u como compromiso; energía del paquete por unidad funcional.",
+    "evidencia": "Ninguna propia."
+   }
+  },
+  {
+   "id": "R5|orders->user|GET /cards/{id}",
+   "regla": "R5",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": null
+   },
+   "estado": "abstenida",
+   "terminos": [
+    {
+     "nombre": "h_inter(tau=tolerancia_obsolescencia.tolerancia_s) >= h_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    },
+    {
+     "nombre": "delta <= eps_var",
+     "valor": null,
+     "umbral": "1/20",
+     "verdad": null
+    },
+    {
+     "nombre": "W = 0",
+     "valor": "0",
+     "umbral": "0",
+     "verdad": null,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "W": 0,
+    "cob_v": null,
+    "lecturas": 150,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_lecturas",
+      "margen": "120",
+      "nombre": "n_lecturas >= N_min_5",
+      "umbral": "30",
+      "valor": "150"
+     }
+    ],
+    "tau_s": null
+   },
+   "calificadores": {
+    "aciertos": null,
+    "aciertos_intra": null,
+    "cardinalidad_claves": {},
+    "claves_distintas": 10,
+    "estabilidad": "no_refutada",
+    "tipo_de_huella": "tamano"
+   },
+   "requisitos_faltantes": [
+    "instancia_del_consumidor",
+    "tolerancia_no_declarada",
+    "cobertura_de_llamadores"
+   ],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "El consumidor u guarda en memoria del proceso, con caducidad τ (la tolerancia declarada en G5), las respuestas de v en el punto de acceso de lectura ep, indexadas por la clave de lectura; invalida explícitamente cuando existe una vía de escritura observable.",
+    "compromisos": [
+     "Datos obsoletos hasta τ.",
+     "Incoherencia entre réplicas del consumidor.",
+     "Memoria de u.",
+     "Complejidad.",
+     "Efecto nulo con carga baja (en Xiao et al., P3 no cambia la energía en carga baja).",
+     "La tasa de acierto depende de la distribución de claves de la carga, que debe ser representativa (02 §2.10)."
+    ],
+    "alcance_metrologico": "Llamadas por unidad funcional en el alcance; CPU de v y del espacio de nombres por unidad funcional; memoria de u como compromiso; energía del paquete por unidad funcional.",
+    "evidencia": "Ninguna propia."
+   }
+  },
+  {
+   "id": "R5|orders->user|GET /customers/{id}",
+   "regla": "R5",
+   "alcance": {
+    "operacion": null,
+    "u": "orders",
+    "v": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": null
+   },
+   "estado": "abstenida",
+   "terminos": [
+    {
+     "nombre": "h_inter(tau=tolerancia_obsolescencia.tolerancia_s) >= h_min",
+     "valor": null,
+     "umbral": "1/2",
+     "verdad": null
+    },
+    {
+     "nombre": "delta <= eps_var",
+     "valor": null,
+     "umbral": "1/20",
+     "verdad": null
+    },
+    {
+     "nombre": "W = 0",
+     "valor": "0",
+     "umbral": "0",
+     "verdad": null,
+     "valor_redondeado": 0.0
+    }
+   ],
+   "estadisticos": {
+    "W": 0,
+    "cob_v": null,
+    "lecturas": 150,
+    "requisitos": [
+     {
+      "cumple": true,
+      "id": "pocas_lecturas",
+      "margen": "120",
+      "nombre": "n_lecturas >= N_min_5",
+      "umbral": "30",
+      "valor": "150"
+     }
+    ],
+    "tau_s": null
+   },
+   "calificadores": {
+    "aciertos": null,
+    "aciertos_intra": null,
+    "cardinalidad_claves": {},
+    "claves_distintas": 10,
+    "estabilidad": "no_refutada",
+    "tipo_de_huella": "tamano"
+   },
+   "requisitos_faltantes": [
+    "instancia_del_consumidor",
+    "tolerancia_no_declarada",
+    "cobertura_de_llamadores"
+   ],
+   "guarda": null,
+   "postcondicion": null,
+   "ficha": {
+    "transformacion": "El consumidor u guarda en memoria del proceso, con caducidad τ (la tolerancia declarada en G5), las respuestas de v en el punto de acceso de lectura ep, indexadas por la clave de lectura; invalida explícitamente cuando existe una vía de escritura observable.",
+    "compromisos": [
+     "Datos obsoletos hasta τ.",
+     "Incoherencia entre réplicas del consumidor.",
+     "Memoria de u.",
+     "Complejidad.",
+     "Efecto nulo con carga baja (en Xiao et al., P3 no cambia la energía en carga baja).",
+     "La tasa de acierto depende de la distribución de claves de la carga, que debe ser representativa (02 §2.10)."
+    ],
+    "alcance_metrologico": "Llamadas por unidad funcional en el alcance; CPU de v y del espacio de nombres por unidad funcional; memoria de u como compromiso; energía del paquete por unidad funcional.",
+    "evidencia": "Ninguna propia."
+   }
+  }
+ ],
+ "prioridad": {
+  "estado": "abstenida",
+  "motivos": [
+   "sin_cpu_stat",
+   "menos_de_3_ventanas_de_diagnostico (0)"
+  ],
+  "ventanas_diagnostico": [],
+  "orden": [
+   {
+    "resultado_id": "R2|POST /orders|orders->user",
+    "rango": 1,
+    "grupo_empate": 1,
+    "W": null,
+    "componentes": {},
+    "energia_j_uf": null,
+    "carbono_ug_uf": null,
+    "instrucciones_uf": null,
+    "criterio_desempate": null
+   }
+  ]
+ },
+ "hotspots": [],
+ "advertencias": []
+}

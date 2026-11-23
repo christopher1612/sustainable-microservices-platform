@@ -1,0 +1,41 @@
+# Componente de kustomize: caché de lecturas del front-end a catalogue (R5, campaña S5) por
+# ConfigMap, sin cambiar la imagen. Arranca apagada; se conmuta en ejecución con
+# POST /admin/brazo {"cache": true|false, "tau_s": n} en el puerto 8090 del pod del front-end y
+# se lee con GET /admin/estado (cache.js explica la semántica).
+# Uso en un overlay:
+#   components:
+#   - ../../../refactor/s5      (ruta relativa al overlay)
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+- name: front-end-cache
+  files:
+  - cache.js
+  - prueba_cache.js
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: front-end
+    spec:
+      template:
+        spec:
+          containers:
+          - name: front-end
+            command: ["node", "-r", "/cache/cache.js", "server.js"]
+            env:
+            - name: CACHE_PUERTO
+              value: "8090"
+            - name: CACHE_TAU_S
+              value: "60"
+            volumeMounts:
+            - name: cache
+              mountPath: /cache
+              readOnly: true
+          volumes:
+          - name: cache
+            configMap:
+              name: front-end-cache

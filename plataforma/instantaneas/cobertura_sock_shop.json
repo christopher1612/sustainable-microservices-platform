@@ -1,0 +1,1241 @@
+{
+ "original/1": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 131100,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 131100,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 167.934,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 167.934,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 167.934,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 167.934,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "recomendacion",
+     "regla": "R4",
+     "estado": "provisional_en_energia",
+     "evidencia": "Reducción de bytes verificada con el censo de llamadas invariante. Efecto en recursos y energía no evaluado.",
+     "cambio": "Reducir el tamaño de lo que viaja en una arista. Cambiar de protocolo no es la recomendación.",
+     "tradeoff": "Un contrato más chico puede costar más cómputo de serialización. Ese costo no está medido.",
+     "limite": "Prohibido convertir bytes en joules.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": null,
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "original/5": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 131100,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 131100,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 35.961,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 35.961,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 35.961,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 35.961,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "recomendacion",
+     "regla": "R4",
+     "estado": "provisional_en_energia",
+     "evidencia": "Reducción de bytes verificada con el censo de llamadas invariante. Efecto en recursos y energía no evaluado.",
+     "cambio": "Reducir el tamaño de lo que viaja en una arista. Cambiar de protocolo no es la recomendación.",
+     "tradeoff": "Un contrato más chico puede costar más cómputo de serialización. Ese costo no está medido.",
+     "limite": "Prohibido convertir bytes en joules.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": null,
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "original/10": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 131100,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 131100,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 21.769,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 21.769,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 21.769,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 21.769,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "recomendacion",
+     "regla": "R4",
+     "estado": "provisional_en_energia",
+     "evidencia": "Reducción de bytes verificada con el censo de llamadas invariante. Efecto en recursos y energía no evaluado.",
+     "cambio": "Reducir el tamaño de lo que viaja en una arista. Cambiar de protocolo no es la recomendación.",
+     "tradeoff": "Un contrato más chico puede costar más cómputo de serialización. Ese costo no está medido.",
+     "limite": "Prohibido convertir bytes en joules.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": null,
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "r2/1": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 63150,
+    "bytes_peticion": 55500,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 150,
+    "bytes": 91050,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 91050,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 162.516,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 162.516,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 162.516,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 162.516,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [],
+   "silencio": []
+  }
+ },
+ "r2/5": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 63150,
+    "bytes_peticion": 55500,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 150,
+    "bytes": 91050,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 91050,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.334,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.334,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.334,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.334,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [],
+   "silencio": []
+  }
+ },
+ "r2/10": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 63150,
+    "bytes_peticion": 55500,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 150,
+    "bytes": 91050,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 91050,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 19.162,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 19.162,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 19.162,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 19.162,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [],
+   "silencio": []
+  }
+ },
+ "r4/1": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 63750,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 63750,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 160.374,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 160.374,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 160.374,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 160.374,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "r4/5": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 63750,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 63750,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.372,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.372,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.372,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 34.372,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "r4/10": {
+  "meseta": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "calls": 150,
+    "bytes": 16950,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 16950,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "calls": 150,
+    "bytes": 53250,
+    "bytes_peticion": 45600,
+    "bytes_respuesta": 7650,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "calls": 150,
+    "bytes": 23700,
+    "bytes_peticion": 11850,
+    "bytes_respuesta": 11850,
+    "spans_con_tamano": 150,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "calls": 450,
+    "bytes": 63750,
+    "bytes_peticion": 0,
+    "bytes_respuesta": 63750,
+    "spans_con_tamano": 450,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "silencio": [],
+  "grafo_completo": true,
+  "silencio_por_arista": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 22.387,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 22.387,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "llamadas_meseta": 150,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 22.387,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "llamadas_meseta": 450,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 22.387,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ }
+}

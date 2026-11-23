@@ -1,0 +1,1646 @@
+{
+  "version": 2,
+  "celdas": [
+    {
+      "condicion": "original",
+      "usuarios": 1,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794065530634720,
+          1794065698568591
+        ],
+        "drenaje": [
+          1794065698568591,
+          1794065708568709
+        ],
+        "silencio": [
+          1794065708568709,
+          1794065768568811
+        ]
+      },
+      "duracion_meseta_s": 167.934,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 131100,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 131100,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 167.934,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 167.934,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 167.934,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 167.934,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R4",
+            "estado": "provisional",
+            "cambio": "Reducir el tama\u00f1o de lo que viaja en una arista. Cambiar de protocolo no es la recomendaci\u00f3n.",
+            "tradeoff": "Un contrato m\u00e1s chico puede costar m\u00e1s c\u00f3mputo de serializaci\u00f3n. Ese costo no est\u00e1 medido.",
+            "limite": "Prohibido convertir bytes en joules.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": null,
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "original",
+      "usuarios": 5,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794065774036996,
+          1794065809997802
+        ],
+        "drenaje": [
+          1794065809997802,
+          1794065819997923
+        ],
+        "silencio": [
+          1794065819997923,
+          1794065879998024
+        ]
+      },
+      "duracion_meseta_s": 35.961,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 131100,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 131100,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 35.961,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 35.961,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 35.961,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 35.961,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R4",
+            "estado": "provisional",
+            "cambio": "Reducir el tama\u00f1o de lo que viaja en una arista. Cambiar de protocolo no es la recomendaci\u00f3n.",
+            "tradeoff": "Un contrato m\u00e1s chico puede costar m\u00e1s c\u00f3mputo de serializaci\u00f3n. Ese costo no est\u00e1 medido.",
+            "limite": "Prohibido convertir bytes en joules.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": null,
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "original",
+      "usuarios": 10,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794065885397498,
+          1794065907166235
+        ],
+        "drenaje": [
+          1794065907166235,
+          1794065917166359
+        ],
+        "silencio": [
+          1794065917166359,
+          1794065977166479
+        ]
+      },
+      "duracion_meseta_s": 21.769,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 131100,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 131100,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 21.769,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 21.769,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 21.769,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 21.769,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R4",
+            "estado": "provisional",
+            "cambio": "Reducir el tama\u00f1o de lo que viaja en una arista. Cambiar de protocolo no es la recomendaci\u00f3n.",
+            "tradeoff": "Un contrato m\u00e1s chico puede costar m\u00e1s c\u00f3mputo de serializaci\u00f3n. Ese costo no est\u00e1 medido.",
+            "limite": "Prohibido convertir bytes en joules.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": null,
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r2",
+      "usuarios": 1,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 150
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794066209567358,
+          1794066372083163
+        ],
+        "drenaje": [
+          1794066372083163,
+          1794066382083293
+        ],
+        "silencio": [
+          1794066382083293,
+          1794066442083393
+        ]
+      },
+      "duracion_meseta_s": 162.516,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 63150,
+          "bytes_peticion": 55500,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 150,
+          "bytes": 91050,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 91050,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 162.516,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 162.516,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 162.516,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 162.516,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r2",
+      "usuarios": 5,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 150
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794066447411109,
+          1794066481745368
+        ],
+        "drenaje": [
+          1794066481745368,
+          1794066491745497
+        ],
+        "silencio": [
+          1794066491745497,
+          1794066551745572
+        ]
+      },
+      "duracion_meseta_s": 34.334,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 63150,
+          "bytes_peticion": 55500,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 150,
+          "bytes": 91050,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 91050,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.334,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.334,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.334,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.334,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r2",
+      "usuarios": 10,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 150
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794066557129120,
+          1794066576291463
+        ],
+        "drenaje": [
+          1794066576291463,
+          1794066586291564
+        ],
+        "silencio": [
+          1794066586291564,
+          1794066646291630
+        ]
+      },
+      "duracion_meseta_s": 19.162,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 63150,
+          "bytes_peticion": 55500,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 150,
+          "bytes": 91050,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 91050,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 19.162,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 19.162,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 19.162,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 19.162,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r4",
+      "usuarios": 1,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794067227844121,
+          1794067388218073
+        ],
+        "drenaje": [
+          1794067388218073,
+          1794067398218193
+        ],
+        "silencio": [
+          1794067398218193,
+          1794067458218295
+        ]
+      },
+      "duracion_meseta_s": 160.374,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 63750,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 63750,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 160.374,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 160.374,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 160.374,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 160.374,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r4",
+      "usuarios": 5,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794067463756746,
+          1794067498129201
+        ],
+        "drenaje": [
+          1794067498129201,
+          1794067508129334
+        ],
+        "silencio": [
+          1794067508129334,
+          1794067568129464
+        ]
+      },
+      "duracion_meseta_s": 34.372,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 63750,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 63750,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.372,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.372,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.372,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 34.372,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "condicion": "r4",
+      "usuarios": 10,
+      "admitidos": 150,
+      "llamadas": {
+        "carts": 150,
+        "payment": 150,
+        "shipping": 150,
+        "user": 450
+      },
+      "censo": true,
+      "cobertura_tamano": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "spans": 150,
+          "con_ambas_etiquetas": 150,
+          "completa": true
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "spans": 450,
+          "con_ambas_etiquetas": 450,
+          "completa": true
+        }
+      ],
+      "jaeger_truncado": false,
+      "tramos_us": {
+        "meseta": [
+          1794067573658007,
+          1794067596045047
+        ],
+        "drenaje": [
+          1794067596045047,
+          1794067606045139
+        ],
+        "silencio": [
+          1794067606045139,
+          1794067666045240
+        ]
+      },
+      "duracion_meseta_s": 22.387,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "calls": 150,
+          "bytes": 16950,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 16950,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "calls": 150,
+          "bytes": 53250,
+          "bytes_peticion": 45600,
+          "bytes_respuesta": 7650,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "calls": 150,
+          "bytes": 23700,
+          "bytes_peticion": 11850,
+          "bytes_respuesta": 11850,
+          "spans_con_tamano": 150,
+          "origen": "jaeger"
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "calls": 450,
+          "bytes": 63750,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 63750,
+          "spans_con_tamano": 450,
+          "origen": "jaeger"
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "orders",
+          "target": "carts",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 22.387,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "payment",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 22.387,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "shipping",
+          "llamadas_meseta": 150,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 22.387,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "orders",
+          "target": "user",
+          "llamadas_meseta": 450,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 22.387,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    }
+  ]
+}

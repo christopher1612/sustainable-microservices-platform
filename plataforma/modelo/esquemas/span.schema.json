@@ -1,0 +1,404 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:observacion:span:1.0.0",
+ "title": "Registro de spans.jsonl.gz",
+ "$ref": "#/$defs/Span",
+ "$defs": {
+  "Destino": {
+   "type": "object",
+   "properties": {
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "por": {
+     "enum": [
+      "hijo_servidor",
+      "rpc",
+      "anfitrion",
+      "peer"
+     ]
+    }
+   },
+   "required": [
+    "servicio",
+    "por"
+   ],
+   "additionalProperties": false
+  },
+  "EstadoSpan": {
+   "type": "object",
+   "properties": {
+    "error": {
+     "type": "boolean"
+    },
+    "http": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rpc": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "error",
+    "http",
+    "rpc"
+   ],
+   "additionalProperties": false
+  },
+  "HttpSpan": {
+   "type": "object",
+   "properties": {
+    "metodo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ruta": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ruta_plantilla": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "metodo",
+    "url",
+    "ruta",
+    "ruta_plantilla"
+   ],
+   "additionalProperties": false
+  },
+  "HuellaRespuesta": {
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "enum": [
+      "hash",
+      "tamano"
+     ]
+    },
+    "valor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "forma": {
+     "description": "Con tipo hash: sobre los bytes del cuerpo o sobre su forma canónica; ausente, bytes (desde 1.2.0)",
+     "enum": [
+      "bytes",
+      "canonica"
+     ]
+    }
+   },
+   "required": [
+    "tipo",
+    "valor"
+   ],
+   "additionalProperties": false
+  },
+  "Referencia": {
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "enum": [
+      "CHILD_OF",
+      "FOLLOWS_FROM"
+     ]
+    },
+    "span": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "tipo",
+    "span"
+   ],
+   "additionalProperties": false
+  },
+  "RpcSpan": {
+   "type": "object",
+   "properties": {
+    "sistema": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "servicio": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "metodo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "sistema",
+    "servicio",
+    "metodo"
+   ],
+   "additionalProperties": false
+  },
+  "Span": {
+   "type": "object",
+   "description": "Un registro de spans.jsonl.gz, tras deduplicar por (traza, span, tipo).",
+   "properties": {
+    "traza": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "span": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "padre": {
+     "description": "null solo si no se registró; nunca se omite",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "referencias": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Referencia"
+     }
+    },
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "instancia": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tipo": {
+     "enum": [
+      "server",
+      "client",
+      "producer",
+      "consumer",
+      "internal"
+     ]
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "inicio_us": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "duracion_us": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ventana": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoSpan"
+    },
+    "http": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HttpSpan"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rpc": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RpcSpan"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "destino": {
+     "description": "En spans cliente; ausente o null si no se resolvió (motivo en descartes)",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Destino"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tamanos": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Tamanos"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "clave_lectura": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "huella_respuesta": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HuellaRespuesta"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "atributos": {
+     "type": "object",
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "traza",
+    "span",
+    "padre",
+    "servicio",
+    "instancia",
+    "tipo",
+    "nombre",
+    "inicio_us",
+    "duracion_us",
+    "ventana",
+    "estado"
+   ],
+   "additionalProperties": false
+  },
+  "Tamanos": {
+   "type": "object",
+   "properties": {
+    "peticion": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "respuesta": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "unidad": {
+     "enum": [
+      "carga_util",
+      "cable"
+     ]
+    },
+    "comprimido": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "peticion",
+    "respuesta",
+    "unidad",
+    "comprimido"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

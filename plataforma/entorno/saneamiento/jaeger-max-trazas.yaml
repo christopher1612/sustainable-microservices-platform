@@ -1,0 +1,20 @@
+# Parche estratégico para el Deployment jaeger compartido (espacio de nombres
+# jaeger, plataforma/entorno/jaeger-zipkin.yaml): pone un tope al número de
+# trazas que el almacenamiento en memoria de jaegertracing/all-in-one:1.22.0
+# conserva. Sin tope, la memoria crece con cada censo hasta el límite de 512 MiB
+# y el contenedor se reinicia por OOM (20 reinicios al preparar V1). Con el
+# tope, al llegar a él se descartan las trazas más antiguas.
+#
+# No está aplicado. Ver LEEME.md de esta carpeta (cuándo aplicarlo, cómo
+# comprobarlo y cómo revertirlo).
+#
+# Aplicar:   kubectl -n jaeger patch deploy jaeger --type strategic \
+#              --patch-file plataforma/entorno/saneamiento/jaeger-max-trazas.yaml
+# Revertir:  kubectl -n jaeger rollout undo deploy/jaeger
+spec:
+  template:
+    spec:
+      containers:
+      - name: jaeger
+        args:
+        - --memory.max-traces=10000

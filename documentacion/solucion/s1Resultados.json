@@ -1,0 +1,931 @@
+{
+ "censos": {
+  "censo-1": {
+   "aristas": [
+    {
+     "bytes_peticion": 9600,
+     "bytes_respuesta": 16650,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "front-end",
+     "spans_con_tamano": 450,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 464945,
+     "calls": 301,
+     "por_viaje": 2.007,
+     "source": "front-end",
+     "spans_con_tamano": 301,
+     "target": "catalogue"
+    },
+    {
+     "bytes_peticion": 34800,
+     "bytes_respuesta": 126750,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "front-end",
+     "spans_con_tamano": 150,
+     "target": "orders"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 198750,
+     "calls": 600,
+     "por_viaje": 4.0,
+     "source": "front-end",
+     "spans_con_tamano": 600,
+     "target": "user"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 16950,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 45600,
+     "bytes_respuesta": 7650,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "payment"
+    },
+    {
+     "bytes_peticion": 11850,
+     "bytes_respuesta": 11850,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "shipping"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 131100,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "orders",
+     "spans_con_tamano": 450,
+     "target": "user"
+    }
+   ],
+   "diagnostico": {
+    "calidad": {
+     "descartes": {
+      "fuera_de_ventana": 27
+     },
+     "orf": [
+      {
+       "u": "front-end",
+       "v": "catalogue",
+       "valor": "1/301"
+      }
+     ],
+     "resolucion_us": {
+      "carts": 1000,
+      "catalogue": 1,
+      "front-end": 1,
+      "orders": 1000,
+      "payment": 1,
+      "shipping": 1000,
+      "user": 1
+     },
+     "trazas": {
+      "admitidas": 1505,
+      "ambiguas": 0,
+      "huerfanas": 1,
+      "incompletas": 0,
+      "leidas": 1505,
+      "no_nominales": 0
+     }
+    },
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 9,
+      "no_emitida": 2
+     }
+    },
+    "ingenua": {
+     "eleccion_unica": true,
+     "elige": [
+      {
+       "u": "front-end",
+       "v": "user"
+      }
+     ]
+    },
+    "k_n_llamadas": {
+     "front-end->carts": "450/2401",
+     "front-end->catalogue": "43/343",
+     "front-end->orders": "150/2401",
+     "front-end->user": "600/2401",
+     "orders->carts": "150/2401",
+     "orders->payment": "150/2401",
+     "orders->shipping": "150/2401",
+     "orders->user": "450/2401"
+    },
+    "k_n_superados": [
+     {
+      "k_superados": [
+       "2"
+      ],
+      "magnitud": "bytes",
+      "p": "92989/215299",
+      "u": "front-end",
+      "v": "catalogue"
+     }
+    ],
+    "requisitos_de_abstencion": {
+     "proyeccion_no_declarada": 1,
+     "tolerancia_no_declarada": 9
+    }
+   },
+   "diagnostico_s5": {
+    "declaraciones": "plataforma/entorno/campana/declaraciones/sock-shop-s5.json",
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user",
+     "R5|front-end->catalogue|GET /catalogue",
+     "R5|front-end->catalogue|GET /catalogue/{id}"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 7,
+      "emitida": 2,
+      "no_emitida": 2
+     }
+    },
+    "r5": {
+     "R5|front-end->carts|GET /carts/{id}/merge": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue": {
+      "estado": "emitida",
+      "h_inter": "148/151",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue/{id}": {
+      "estado": "emitida",
+      "h_inter": "49/50",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/addresses": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/cards": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /login": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->carts|GET /carts/{id}/items": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|orders->user|GET /addresses/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /cards/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     }
+    }
+   },
+   "operaciones_de_entrada": {
+    "front-end: DELETE /cart": 150,
+    "front-end: GET /": 330,
+    "front-end: GET /basket.html": 150,
+    "front-end: GET /catalogue": 151,
+    "front-end: GET /category.html": 150,
+    "front-end: GET /detail.html": 150,
+    "front-end: GET /login": 150,
+    "front-end: POST /cart": 150,
+    "front-end: POST /orders": 150
+   },
+   "sha256_trazas": "39d5d2a3359dcad1fd89309287c4dbdc2b6c5463e8ffb3736c6d145cab39ac35",
+   "silencio": {
+    "id": "censo-1-silencio",
+    "razones_arnes": [
+     "frecuencia: 10.4% de la referencia"
+    ],
+    "segundos": 60.0,
+    "trazado": true,
+    "valida_arnes": false
+   },
+   "tasa": 1,
+   "trazas": 1531,
+   "validez": {
+    "admitidos": [
+     150,
+     150
+    ],
+    "enlaces_front_end": [
+     1501,
+     1501,
+     1.0
+    ],
+    "jaeger_estable": true,
+    "no_truncado": true,
+    "peticiones_user_por_pedido": {
+     "metrics_user": 7.0,
+     "spans_cliente": 7.0,
+     "spans_servidor": 7.0
+    },
+    "valido": true
+   }
+  },
+  "censo-10": {
+   "aristas": [
+    {
+     "bytes_peticion": 9600,
+     "bytes_respuesta": 16650,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "front-end",
+     "spans_con_tamano": 450,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 464945,
+     "calls": 301,
+     "por_viaje": 2.007,
+     "source": "front-end",
+     "spans_con_tamano": 301,
+     "target": "catalogue"
+    },
+    {
+     "bytes_peticion": 34800,
+     "bytes_respuesta": 126750,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "front-end",
+     "spans_con_tamano": 150,
+     "target": "orders"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 198750,
+     "calls": 600,
+     "por_viaje": 4.0,
+     "source": "front-end",
+     "spans_con_tamano": 600,
+     "target": "user"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 16950,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 45600,
+     "bytes_respuesta": 7650,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "payment"
+    },
+    {
+     "bytes_peticion": 11850,
+     "bytes_respuesta": 11850,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "shipping"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 131100,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "orders",
+     "spans_con_tamano": 450,
+     "target": "user"
+    }
+   ],
+   "diagnostico": {
+    "calidad": {
+     "descartes": {
+      "fuera_de_ventana": 27
+     },
+     "orf": [
+      {
+       "u": "front-end",
+       "v": "catalogue",
+       "valor": "1/301"
+      }
+     ],
+     "resolucion_us": {
+      "carts": 1000,
+      "catalogue": 1,
+      "front-end": 1,
+      "orders": 1000,
+      "payment": 1,
+      "shipping": 1000,
+      "user": 1
+     },
+     "trazas": {
+      "admitidas": 1415,
+      "ambiguas": 0,
+      "huerfanas": 1,
+      "incompletas": 0,
+      "leidas": 1415,
+      "no_nominales": 0
+     }
+    },
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 9,
+      "no_emitida": 2
+     }
+    },
+    "ingenua": {
+     "eleccion_unica": true,
+     "elige": [
+      {
+       "u": "front-end",
+       "v": "user"
+      }
+     ]
+    },
+    "k_n_llamadas": {
+     "front-end->carts": "450/2401",
+     "front-end->catalogue": "43/343",
+     "front-end->orders": "150/2401",
+     "front-end->user": "600/2401",
+     "orders->carts": "150/2401",
+     "orders->payment": "150/2401",
+     "orders->shipping": "150/2401",
+     "orders->user": "450/2401"
+    },
+    "k_n_superados": [
+     {
+      "k_superados": [
+       "2"
+      ],
+      "magnitud": "bytes",
+      "p": "92989/215299",
+      "u": "front-end",
+      "v": "catalogue"
+     }
+    ],
+    "requisitos_de_abstencion": {
+     "proyeccion_no_declarada": 1,
+     "tolerancia_no_declarada": 9
+    }
+   },
+   "diagnostico_s5": {
+    "declaraciones": "plataforma/entorno/campana/declaraciones/sock-shop-s5.json",
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user",
+     "R5|front-end->catalogue|GET /catalogue",
+     "R5|front-end->catalogue|GET /catalogue/{id}"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 7,
+      "emitida": 2,
+      "no_emitida": 2
+     }
+    },
+    "r5": {
+     "R5|front-end->carts|GET /carts/{id}/merge": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue": {
+      "estado": "emitida",
+      "h_inter": "150/151",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue/{id}": {
+      "estado": "emitida",
+      "h_inter": "149/150",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/addresses": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/cards": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /login": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->carts|GET /carts/{id}/items": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|orders->user|GET /addresses/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /cards/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     }
+    }
+   },
+   "operaciones_de_entrada": {
+    "front-end: DELETE /cart": 150,
+    "front-end: GET /": 240,
+    "front-end: GET /basket.html": 150,
+    "front-end: GET /catalogue": 151,
+    "front-end: GET /category.html": 150,
+    "front-end: GET /detail.html": 150,
+    "front-end: GET /login": 150,
+    "front-end: POST /cart": 150,
+    "front-end: POST /orders": 150
+   },
+   "sha256_trazas": "432c65cbb60e780490d06c4ce82f25bd076ea2449b832c971824910e983db8da",
+   "silencio": {
+    "id": "censo-10-silencio",
+    "razones_arnes": [
+     "frecuencia: 11.2% de la referencia"
+    ],
+    "segundos": 60.0,
+    "trazado": true,
+    "valida_arnes": false
+   },
+   "tasa": 10,
+   "trazas": 1441,
+   "validez": {
+    "admitidos": [
+     150,
+     150
+    ],
+    "enlaces_front_end": [
+     1501,
+     1501,
+     1.0
+    ],
+    "jaeger_estable": true,
+    "no_truncado": true,
+    "peticiones_user_por_pedido": {
+     "metrics_user": 7.0,
+     "spans_cliente": 7.0,
+     "spans_servidor": 7.0
+    },
+    "valido": true
+   }
+  },
+  "censo-5": {
+   "aristas": [
+    {
+     "bytes_peticion": 9600,
+     "bytes_respuesta": 16650,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "front-end",
+     "spans_con_tamano": 450,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 464945,
+     "calls": 301,
+     "por_viaje": 2.007,
+     "source": "front-end",
+     "spans_con_tamano": 301,
+     "target": "catalogue"
+    },
+    {
+     "bytes_peticion": 34800,
+     "bytes_respuesta": 126750,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "front-end",
+     "spans_con_tamano": 150,
+     "target": "orders"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 198750,
+     "calls": 600,
+     "por_viaje": 4.0,
+     "source": "front-end",
+     "spans_con_tamano": 600,
+     "target": "user"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 16950,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "carts"
+    },
+    {
+     "bytes_peticion": 45600,
+     "bytes_respuesta": 7650,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "payment"
+    },
+    {
+     "bytes_peticion": 11850,
+     "bytes_respuesta": 11850,
+     "calls": 150,
+     "por_viaje": 1.0,
+     "source": "orders",
+     "spans_con_tamano": 150,
+     "target": "shipping"
+    },
+    {
+     "bytes_peticion": 0,
+     "bytes_respuesta": 131100,
+     "calls": 450,
+     "por_viaje": 3.0,
+     "source": "orders",
+     "spans_con_tamano": 450,
+     "target": "user"
+    }
+   ],
+   "diagnostico": {
+    "calidad": {
+     "descartes": {
+      "fuera_de_ventana": 29
+     },
+     "orf": [
+      {
+       "u": "front-end",
+       "v": "catalogue",
+       "valor": "1/301"
+      }
+     ],
+     "resolucion_us": {
+      "carts": 1000,
+      "catalogue": 1,
+      "front-end": 1,
+      "orders": 1000,
+      "payment": 1,
+      "shipping": 1000,
+      "user": 1
+     },
+     "trazas": {
+      "admitidas": 1425,
+      "ambiguas": 0,
+      "huerfanas": 1,
+      "incompletas": 0,
+      "leidas": 1425,
+      "no_nominales": 0
+     }
+    },
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 9,
+      "no_emitida": 2
+     }
+    },
+    "ingenua": {
+     "eleccion_unica": true,
+     "elige": [
+      {
+       "u": "front-end",
+       "v": "user"
+      }
+     ]
+    },
+    "k_n_llamadas": {
+     "front-end->carts": "450/2401",
+     "front-end->catalogue": "43/343",
+     "front-end->orders": "150/2401",
+     "front-end->user": "600/2401",
+     "orders->carts": "150/2401",
+     "orders->payment": "150/2401",
+     "orders->shipping": "150/2401",
+     "orders->user": "450/2401"
+    },
+    "k_n_superados": [
+     {
+      "k_superados": [
+       "2"
+      ],
+      "magnitud": "bytes",
+      "p": "92989/215299",
+      "u": "front-end",
+      "v": "catalogue"
+     }
+    ],
+    "requisitos_de_abstencion": {
+     "proyeccion_no_declarada": 1,
+     "tolerancia_no_declarada": 9
+    }
+   },
+   "diagnostico_s5": {
+    "declaraciones": "plataforma/entorno/campana/declaraciones/sock-shop-s5.json",
+    "emitidas": [
+     "R2|POST /orders|front-end->user",
+     "R2|POST /orders|orders->user",
+     "R5|front-end->catalogue|GET /catalogue",
+     "R5|front-end->catalogue|GET /catalogue/{id}"
+    ],
+    "estados": {
+     "R1": {
+      "no_emitida": 8
+     },
+     "R2": {
+      "emitida": 2,
+      "no_emitida": 10
+     },
+     "R3": {
+      "no_emitida": 16
+     },
+     "R4": {
+      "abstenida": 1,
+      "no_emitida": 17
+     },
+     "R5": {
+      "abstenida": 7,
+      "emitida": 2,
+      "no_emitida": 2
+     }
+    },
+    "r5": {
+     "R5|front-end->carts|GET /carts/{id}/merge": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue": {
+      "estado": "emitida",
+      "h_inter": "150/151",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->catalogue|GET /catalogue/{id}": {
+      "estado": "emitida",
+      "h_inter": "149/150",
+      "requisitos_faltantes": []
+     },
+     "R5|front-end->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/addresses": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /customers/{id}/cards": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|front-end->user|GET /login": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->carts|GET /carts/{id}/items": {
+      "estado": "no_emitida",
+      "h_inter": null,
+      "requisitos_faltantes": []
+     },
+     "R5|orders->user|GET /addresses/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /cards/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     },
+     "R5|orders->user|GET /customers/{id}": {
+      "estado": "abstenida",
+      "h_inter": null,
+      "requisitos_faltantes": [
+       "tolerancia_no_declarada"
+      ]
+     }
+    }
+   },
+   "operaciones_de_entrada": {
+    "front-end: DELETE /cart": 150,
+    "front-end: GET /": 252,
+    "front-end: GET /basket.html": 150,
+    "front-end: GET /catalogue": 151,
+    "front-end: GET /category.html": 150,
+    "front-end: GET /detail.html": 150,
+    "front-end: GET /login": 150,
+    "front-end: POST /cart": 150,
+    "front-end: POST /orders": 150
+   },
+   "sha256_trazas": "f69617a847b759ee23c548c29ad37355514723e149d7ae8a669f288a372afc26",
+   "silencio": {
+    "id": "censo-5-silencio",
+    "razones_arnes": [
+     "frecuencia: 9.8% de la referencia"
+    ],
+    "segundos": 60.0,
+    "trazado": true,
+    "valida_arnes": false
+   },
+   "tasa": 5,
+   "trazas": 1453,
+   "validez": {
+    "admitidos": [
+     150,
+     150
+    ],
+    "enlaces_front_end": [
+     1501,
+     1501,
+     1.0
+    ],
+    "jaeger_estable": true,
+    "no_truncado": true,
+    "peticiones_user_por_pedido": {
+     "metrics_user": 7.0,
+     "spans_cliente": 7.0,
+     "spans_servidor": 7.0
+    },
+    "valido": true
+   }
+  }
+ },
+ "esquema": "s1/resultados",
+ "protocolo": "documentacion/solucion/protocoloS1.md",
+ "version": 1
+}

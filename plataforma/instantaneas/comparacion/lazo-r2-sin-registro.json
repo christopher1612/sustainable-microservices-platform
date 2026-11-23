@@ -1,0 +1,509 @@
+{
+ "esquema": "plataforma/comparacion",
+ "version": "1.1.0",
+ "entradas": {
+  "antes": {
+   "observacion_sha256": "51968624d61feb211de11ad5e6b5ff9f1e1a236ee860b948f40b0e50534bc0c0",
+   "informe_sha256": "25f313e0ef01fa4fca5d137f030ad0109ecdfe3990b0ed0066d1c6df7ce095d2",
+   "ventanas": [
+    "meseta",
+    "drenaje",
+    "silencio"
+   ],
+   "intervalos": [
+    {
+     "id": "meseta",
+     "inicio_us": 1794065885397498,
+     "fin_us": 1794065907166235
+    },
+    {
+     "id": "drenaje",
+     "inicio_us": 1794065907166235,
+     "fin_us": 1794065917166359
+    },
+    {
+     "id": "silencio",
+     "inicio_us": 1794065917166359,
+     "fin_us": 1794065977166479
+    }
+   ]
+  },
+  "despues": {
+   "observacion_sha256": "9bfe7116a2ff55ffd9cceca8406a2b998baede0eb024c9bd45d2eda1a4d823e8",
+   "informe_sha256": "a83b32e3a3dab53e32f700ef8782ae1419162be8eb167512c0059adeff1281ab",
+   "ventanas": [
+    "meseta",
+    "drenaje",
+    "silencio"
+   ],
+   "intervalos": [
+    {
+     "id": "meseta",
+     "inicio_us": 1794066557129120,
+     "fin_us": 1794066576291463
+    },
+    {
+     "id": "drenaje",
+     "inicio_us": 1794066576291463,
+     "fin_us": 1794066586291564
+    },
+    {
+     "id": "silencio",
+     "inicio_us": 1794066586291564,
+     "fin_us": 1794066646291630
+    }
+   ]
+  },
+  "catalogo": {
+   "version": "1.1.0",
+   "sha256": "66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4"
+  },
+  "plataforma": {
+   "version": "0.3.0",
+   "commit": null
+  },
+  "parametros": {
+   "D_s_min": {
+    "valor": "60",
+    "inscrito": "60",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "N_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "N_min_5": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "S_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "beta_min": {
+    "valor": "1448",
+    "inscrito": "1448",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "delta_post": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cal": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cob": {
+    "valor": "1/50",
+    "inscrito": "1/50",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_var": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "h_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "k": {
+    "valor": [
+     "2",
+     "4",
+     "8"
+    ],
+    "inscrito": [
+     "2",
+     "4",
+     "8"
+    ],
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "m_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "n_s_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "phi_rep": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "q": {
+    "valor": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "inscrito": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "q_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "theta_sat": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "u_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   }
+  },
+  "tratadas": [
+   "R2|POST /orders|orders->user"
+  ],
+  "intervencion": {
+   "declaraciones": {
+    "asignacion_fija": "documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes",
+    "sin_politicas_operacionales": "plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   },
+   "estimador": "descriptivo",
+   "margen_equivalencia": null,
+   "metrica_principal": "cpu_namespace",
+   "tolerancia": 0.01
+  }
+ },
+ "comparable": {
+  "valor": true,
+  "motivos": []
+ },
+ "postcondiciones": [
+  {
+   "resultado_id": "R2|POST /orders|orders->user",
+   "regla": "R2",
+   "descripcion": "M_t(u -> v) <= m_desp en toda transacción nominal de o; R_t de las aristas ajenas igual al previo; operaciones estables",
+   "cumplida": true,
+   "detalle": [
+    "max M_t(orders->user) en las transacciones nominales de POST /orders: 1 frente a 1",
+    "aristas ajenas a orders->user con R_t distinto del previo: 0 frente a 0",
+    "operaciones distintas entre antes y después: 0 frente a 0"
+   ],
+   "terminos": [
+    {
+     "nombre": "max M_t(orders->user) en las transacciones nominales de POST /orders",
+     "comparador": "<=",
+     "valor": "1",
+     "umbral": "1",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "M_t antes {3: 150}, después {1: 150} (150 transacciones)"
+    },
+    {
+     "nombre": "aristas ajenas a orders->user con R_t distinto del previo",
+     "comparador": "=",
+     "valor": "0",
+     "umbral": "0",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "R_t (mediana por transacción) igual en todas"
+    },
+    {
+     "nombre": "operaciones distintas entre antes y después",
+     "comparador": "=",
+     "valor": "0",
+     "umbral": "0",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "sin cambios"
+    }
+   ]
+  }
+ ],
+ "guardas": [
+  {
+   "id": "G3",
+   "estado": "inactiva",
+   "evidencia": [
+    "factor_emision: inactiva (evidenciada)",
+    "region: inactiva (declarada)"
+   ]
+  },
+  {
+   "id": "G4",
+   "estado": "inactiva",
+   "evidencia": [
+    "autoescalado: inactiva (declarada)",
+    "replicas: inactiva (declarada)",
+    "asignacion: inactiva (declarada)"
+   ]
+  }
+ ],
+ "advertencias": [
+  "ninguna observación registra su archivo de declaraciones (archivo_declaraciones, 1.2.0): no se comprueba que sean las mismas"
+ ],
+ "lazo": {
+  "informe_despues_sha256": "a83b32e3a3dab53e32f700ef8782ae1419162be8eb167512c0059adeff1281ab",
+  "deja_de_emitirse": [
+   "R2|POST /orders|orders->user"
+  ],
+  "sigue": [],
+  "aparece": [],
+  "transiciones": [
+   {
+    "id": "R1|orders->user",
+    "antes": "abstenida",
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R2|POST /orders|orders->user",
+    "antes": "emitida",
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R3|orders->user|GET /addresses/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /cards/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /customers/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /customers/{id}/checkout",
+    "antes": null,
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R4|orders->user|GET /cards/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R4|orders->user|GET /customers/{id}/checkout|respuesta",
+    "antes": null,
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R4|orders->user|GET /customers/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /addresses/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /cards/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /customers/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /customers/{id}/checkout",
+    "antes": null,
+    "despues": "abstenida"
+   }
+  ]
+ },
+ "controles": [
+  {
+   "id": "G3",
+   "aspecto": "factor_emision",
+   "estado": "inactiva",
+   "origen": "evidenciada",
+   "antes": {
+    "anio": 2024,
+    "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+    "tipo": "medio",
+    "valor_g_kwh": 161.6
+   },
+   "despues": {
+    "anio": 2024,
+    "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+    "tipo": "medio",
+    "valor_g_kwh": 161.6
+   },
+   "bloquea": [
+    "carbono"
+   ],
+   "evidencia": [
+    "factor de emisión declarado en las dos observaciones"
+   ]
+  },
+  {
+   "id": "G3",
+   "aspecto": "region",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "carbono"
+   ],
+   "evidencia": [
+    "sin etiquetas de región en ningún lado: la región es la que nombra el factor declarado (misma fuente en los dos lados)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "autoescalado",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "sin volcado de manifiestos antes",
+    "declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "replicas",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "sin volcado de manifiestos antes",
+    "declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "asignacion",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "sin volcado de manifiestos antes",
+    "declarado asignacion_fija: documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "turbo",
+   "estado": "no_evaluada",
+   "origen": null,
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "no_turbo: None antes, None después"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "gobernador",
+   "estado": "no_evaluada",
+   "origen": null,
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "gobernador: None antes, None después"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "cpuset",
+   "estado": "no_evaluada",
+   "origen": null,
+   "antes": null,
+   "despues": null,
+   "bloquea": [],
+   "evidencia": [
+    "cpuset del generador no registrado en algún lado: no bloquea, porque con carga abierta el trabajo del generador es igual en los dos brazos y se cancela en la diferencia pareada (04 §4.3)"
+   ]
+  }
+ ],
+ "efecto": {
+  "fuente": "ninguna",
+  "estimador": null,
+  "marcas": [],
+  "metrica_principal": "cpu_namespace",
+  "metricas": [],
+  "balance": [],
+  "carbono": null,
+  "motivos": [
+   "sin métricas por ventana con unidades funcionales antes"
+  ]
+ },
+ "veredictos": [
+  {
+   "resultado_id": "R2|POST /orders|orders->user",
+   "regla": "R2",
+   "transformacion": "verificada",
+   "efecto": "sin_datos",
+   "impedido_por": [],
+   "balance": [],
+   "explicacion": [
+    "postcondición cumplida: max M_t(orders->user) en las transacciones nominales de POST /orders: 1 frente a 1; aristas ajenas a orders->user con R_t distinto del previo: 0 frente a 0; operaciones distintas entre antes y después: 0 frente a 0",
+    "sin datos de efecto para la métrica principal: sin métricas por ventana con unidades funcionales antes"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+% Generado desde el catálogo de la plataforma (plataforma/catalogo/tablas.py). No editar a mano.
+\begin{tabular}{L{1.1cm}L{3.6cm}L{7.9cm}L{1.6cm}}
+  \toprule
+  Regla & Transformación & Predicado de activación & Guardas \\
+  \midrule
+    R1 &
+    Consolidar un proveedor en su consumidor. &
+    existe \(o\) con \(f_{\mathrm{tx}}(o, u \to v; m_{\min}) \ge \varphi_{\mathrm{rep}}\) y (\(\mathrm{ex}(u, v) = 1\) [R1-fusión] o \(\mathrm{sin\_estado}(v) = 1\) y \(|\mathrm{Alm}(v)| = 0\) [R1-biblioteca]). &
+    G1b, G4 \\
+    \addlinespace
+    R2 &
+    Agregar peticiones. &
+    \(f_{\mathrm{rep}}(o, u \to v; m_{\min}) \ge \varphi_{\mathrm{rep}}\). &
+    --- \\
+    \addlinespace
+    R3 &
+    Sustituir sondeo por notificación. &
+    \(n_s \ge n_{s,\min}\) y \(\hat{q} \ge q_{\min}\). &
+    G4 \\
+    \addlinespace
+    R4 &
+    No transferir datos que el receptor no usa. &
+    \(\beta(u \to v, ep, dir) \ge \beta_{\min}\) y \(u_{\mathrm{frac}}(u \to v, ep, dir) \ge u_{\min}\). &
+    --- \\
+    \addlinespace
+    R5 &
+    Cachear lecturas repetidas. &
+    \(h_{\mathrm{inter}}(u \to v, ep; \tau) \ge h_{\min}\) y \(\delta \le \varepsilon_{\mathrm{var}}\) y \(W = 0\). &
+    G5, G4 \\
+  \bottomrule
+\end{tabular}

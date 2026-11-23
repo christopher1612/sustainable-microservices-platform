@@ -1,0 +1,11 @@
+--- a/src/productcatalogservice/server.go
++++ b/src/productcatalogservice/server.go
+@@ -132,7 +132,7 @@
+ 			propagation.TraceContext{}, propagation.Baggage{}))
+ 	var srv *grpc.Server
+ 	srv = grpc.NewServer(
+-		grpc.StatsHandler(otelgrpc.NewServerHandler()))
++		grpc.StatsHandler(conTamanos(otelgrpc.NewServerHandler()))) // thesis B1: sizes
+ 
+ 	svc := &productCatalog{}
+ 	err = loadCatalog(&svc.catalog)

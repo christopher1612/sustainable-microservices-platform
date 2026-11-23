@@ -1,0 +1,30 @@
+# Validación V1 en Online Boutique: ob-x-trazas (colector y Jaeger propios de la copia) con el espécimen de
+# inyección (plataforma/refactor/v1), que envía sus spans por Zipkin al mismo Jaeger que el sistema (jaeger:9411).
+# v1-entrada en el NodePort 30114 y v1-ajeno-a en el 30116.
+# Construir y cargar antes: plataforma/refactor/construir.sh --cargar v1
+#
+#   kubectl apply -k plataforma/entorno/campana/v1-ob-x
+#   (el paso aplicar del arnés con ob-x, "podar": true y "replicas": 0 retira el espécimen, Jaeger y el colector)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-x
+resources:
+- ../ob-x-trazas
+components:
+- ../../../refactor/v1
+patches:
+- target: {kind: Service, name: v1-entrada}
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30114
+- target: {kind: Service, name: v1-ajeno-a}
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30116
+- target: {kind: Deployment, labelSelector: v1=especimen}
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/env/1
+      value: {name: ZIPKIN_URL, value: "http://jaeger:9411/api/v2/spans"}

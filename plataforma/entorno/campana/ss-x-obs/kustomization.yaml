@@ -1,0 +1,12 @@
+# ss-x con orders de observación (tesis-orders-obs:0.4.7: upstream 0.4.7 con las
+# etiquetas de tamaño http.request.size y http.response.size en sus spans cliente).
+# Solo para censos estructurales con el trazado encendido (S1); las ventanas de
+# medición usan ss-x. Volver con: kubectl apply -k plataforma/entorno/campana/ss-x
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../ss-x
+images:
+- name: tesis-orders-ref
+  newName: tesis-orders-obs
+  newTag: 0.4.7

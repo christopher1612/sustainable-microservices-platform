@@ -1,0 +1,41 @@
+--- a/src/recommendationservice/recommendation_server.py
++++ b/src/recommendationservice/recommendation_server.py
+@@ -28,6 +28,7 @@
+ 
+ import demo_pb2
+ import demo_pb2_grpc
++import tesis_recomendacion  # thesis B5
+ from grpc_health.v1 import health_pb2
+ from grpc_health.v1 import health_pb2_grpc
+ 
+@@ -70,8 +71,8 @@
+     def ListRecommendations(self, request, context):
+         max_responses = 5
+         # fetch list of products from product catalog stub
+-        cat_response = product_catalog_stub.ListProducts(demo_pb2.Empty())
+-        product_ids = [x.id for x in cat_response.products]
++        # thesis B5: with flag solo_ids only the ids are asked for (tesis_recomendacion.py)
++        product_ids = tesis_recomendacion.ids_catalogo(product_catalog_stub)
+         filtered_products = list(set(product_ids)-set(request.product_ids))
+         num_products = len(filtered_products)
+         num_return = min(max_responses, num_products)
+@@ -108,7 +109,9 @@
+ 
+     try:
+       grpc_client_instrumentor = GrpcInstrumentorClient()
+-      grpc_client_instrumentor.instrument()
++      # thesis B1: payload sizes on the client spans (tesis_observacion.py)
++      from tesis_observacion import tesis_peticion, tesis_respuesta
++      grpc_client_instrumentor.instrument(request_hook=tesis_peticion, response_hook=tesis_respuesta)
+       grpc_server_instrumentor = GrpcInstrumentorServer()
+       grpc_server_instrumentor.instrument()
+       if os.environ["ENABLE_TRACING"] == "1":
+@@ -134,6 +137,8 @@
+     logger.info("product catalog address: " + catalog_addr)
+     channel = grpc.insecure_channel(catalog_addr)
+     product_catalog_stub = demo_pb2_grpc.ProductCatalogServiceStub(channel)
++    tesis_recomendacion.configurar(channel)  # thesis B5: flag solo_ids and control point
++    tesis_recomendacion.servir_admin()
+ 
+     # create gRPC server
+     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))

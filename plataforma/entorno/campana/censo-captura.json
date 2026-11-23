@@ -1,0 +1,29 @@
+{
+ "nombre": "censo-captura",
+ "descripcion": "Demostración corta de la captura completa (documentacion/mejora/entorno/captura.md): censo con el trazado encendido sobre ss-x con las imágenes con bandera y de observación (ss-x-banderas-obs), seguido de una ventana de silencio trazada (R3), y una ventana medida corta sin trazado para mostrar las lecturas en los dos bordes. No es una campaña: perfil de humo, turbo activo, sin confinamiento. Vuelve a ss-x al terminar.",
+ "borrador": true,
+ "out": "material-local/tmp/captura-completa/censo-captura.json",
+ "precondiciones": {"base": "humo", "temp_max_c": 99.0, "proceso_ajeno_max_nucleos": 1.5, "ajenos_total_max_nucleos": 3.0},
+ "copias": {"ss-x": {"nodeport": 30103}},
+ "brazos": {"ref": {"copia": "ss-x", "banderas": []}},
+ "niveles": [
+  {"nombre": "L5", "tasa": 5.0},
+  {"nombre": "S0", "sin_carga": true}
+ ],
+ "ventana": {"reposo_s": 30, "rampa_s": 10, "medida_s": 65, "drenaje_max_s": 60, "muestreo_memoria_s": 5},
+ "contadores": [
+  {"nombre": "user_peticiones", "tipo": "prometheus", "servicio": "user", "puerto": 80, "ruta": "/metrics",
+   "metrica": "request_duration_seconds_count", "agrupar": ["method", "route"], "excluir": ["health", "metrics", "admin"]}
+ ],
+ "pasos": [
+  {"id": "pre", "tipo": "precondiciones"},
+  {"id": "obs", "tipo": "aplicar", "overlays": ["plataforma/entorno/campana/ss-x-banderas-obs"]},
+  {"id": "trazado-on", "tipo": "trazado", "copia": "ss-x", "encender": true, "todo": true},
+  {"id": "calentar-trazado", "tipo": "calentar", "tasa": 2, "segundos": 90, "brazos": ["ref"]},
+  {"id": "censo", "tipo": "censo", "copia": "ss-x", "viajes": 150, "tasa": 1.5, "limite": 5000, "silencio": "S0", "brazo": "ref"},
+  {"id": "trazado-off", "tipo": "trazado", "copia": "ss-x", "encender": false, "todo": true, "overlay": "plataforma/entorno/campana/ss-x-banderas-obs"},
+  {"id": "calentar-sin-trazado", "tipo": "calentar", "tasa": 3, "segundos": 120, "brazos": ["ref"]},
+  {"id": "v-L5", "tipo": "ventana", "brazo": "ref", "nivel": "L5"},
+  {"id": "restaurar", "tipo": "aplicar", "overlays": ["plataforma/entorno/campana/ss-x"]}
+ ]
+}

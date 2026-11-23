@@ -1,0 +1,561 @@
+{
+ "nombre": "b2",
+ "descripcion": "B2: R2 por lotes (GetProducts) por bandera en una sola copia (ob-x con tesis-ob-*:0.10.7-x). Tres brazos en secuencias de Williams: ref (banderas apagadas), lote (R2) y divisas (conversión en proceso con currencyservice desplegado: solo la parte dinámica de R1, contraste secundario de B3). Dos niveles (protocoloB2.md). Niveles de B0: L40 = 12.5 y L75 = 22.5 viajes/s.",
+ "regla_generador": "emision",
+ "borrador": false,
+ "duracion_estimada": {
+  "ventanas": 48,
+  "min_por_ventana": 4.43,
+  "captura_h": 3.5,
+  "total_h": 4.6,
+  "desglose": "despliegue con trazado y 120 s de calentamiento 0,1 h; tres censos de 40 viajes a 2 viajes/s y equivalencia funcional 0,2 h; despliegue sin trazado y 900 s de calentamiento 0,3 h; 8 bloques x 2 niveles x 3 brazos = 48 ventanas de 4,43 min = 3,5 h (decisión de 2026-11-17, previa a la captura: 2/3 de los 12 bloques del borrador); censo final con trazado 0,2 h; calibración y retirada 0,1 h."
+ },
+ "out": "material-local/campanas/b2/b2.json",
+ "sistema": "online-boutique",
+ "generador": "plataforma/entorno/viaje_boutique.py",
+ "claves": {
+  "productos": {
+   "distribucion": "rotacion"
+  },
+  "divisas": {
+   "distribucion": "fija",
+   "valor": "EUR"
+  },
+  "semilla": 0
+ },
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ],
+  "tolerancia_frecuencia": 0.15
+ },
+ "confinamiento": "auto",
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120,
+  "drenaje_nucleos": 0.1,
+  "muestreo_memoria_s": 5
+ },
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reglas": "sin reglas_e0: no hay referencia de reposo de una copia de Online Boutique; drenaje por CPU de la copia por debajo de drenaje_nucleos (protocoloB0.md, estado)"
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 10
+ },
+ "copias": {
+  "ob-x": {
+   "nodeport": 30110
+  }
+ },
+ "brazos": {
+  "ref": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    }
+   ],
+   "contadores_esperados": [
+    {
+     "clave": "f_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 33.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 22.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 7.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.recommendationservice",
+     "por": "pedido",
+     "valor": 5.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.adservice",
+     "por": "pedido",
+     "valor": 3.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.checkoutservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 3.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.paymentservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.emailservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    }
+   ]
+  },
+  "lote": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": true,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": true,
+      "divisas_en_proceso": false
+     }
+    }
+   ],
+   "contadores_esperados": [
+    {
+     "clave": "f_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 10.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 22.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 7.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.recommendationservice",
+     "por": "pedido",
+     "valor": 5.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.adservice",
+     "por": "pedido",
+     "valor": 3.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.checkoutservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 3.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.paymentservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.emailservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    }
+   ]
+  },
+  "divisas": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": true
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": true
+     }
+    }
+   ],
+   "contadores_esperados": [
+    {
+     "clave": "f_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 33.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 0.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 7.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.recommendationservice",
+     "por": "pedido",
+     "valor": 5.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.adservice",
+     "por": "pedido",
+     "valor": 3.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "f_llamadas.por_servicio.checkoutservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.cartservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.productcatalogservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.currencyservice",
+     "por": "pedido",
+     "valor": 0.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.shippingservice",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.paymentservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "co_llamadas.por_servicio.emailservice",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.25
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 12.5
+  },
+  {
+   "nombre": "L75",
+   "tasa": 22.5
+  }
+ ],
+ "contadores": [
+  {
+   "nombre": "f_llamadas",
+   "tipo": "json",
+   "servicio": "frontend",
+   "puerto": 8080,
+   "ruta": "/admin/llamadas",
+   "claves": [
+    "por_servicio"
+   ]
+  },
+  {
+   "nombre": "co_llamadas",
+   "tipo": "json",
+   "servicio": "checkoutservice",
+   "puerto": 8081,
+   "ruta": "/admin/llamadas",
+   "claves": [
+    "por_servicio"
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "entorno-b",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 120,
+   "orden": [
+    "sh",
+    "-c",
+    "test -z \"$(kubectl -n sock-shop get pods --no-headers 2>/dev/null)\" && test -z \"$(kubectl -n ss-x get pods --no-headers 2>/dev/null)\" && test -z \"$(kubectl -n ob-a get pods --no-headers 2>/dev/null)\" && test -z \"$(kubectl -n ob-b get pods --no-headers 2>/dev/null)\" && test \"$(kubectl -n monitoring get prometheus k8s -o jsonpath={.spec.replicas})\" = 0"
+   ],
+   "nota": "Sock Shop (sock-shop y ss-x) y las copias ob-a y ob-b sin pods y Prometheus a 0 réplicas, por el operador antes de empezar; el plan solo lo comprueba"
+  },
+  {
+   "id": "trazas",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x-trazas"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 120,
+   "tasa": 5,
+   "brazos": [
+    "ref"
+   ]
+  },
+  {
+   "id": "censo-ref",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "ref",
+   "variante": "base",
+   "viajes": 40,
+   "tasa": 2.0,
+   "limite": 5000,
+   "exigir": true
+  },
+  {
+   "id": "censo-lote",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "lote",
+   "variante": "lote",
+   "viajes": 40,
+   "tasa": 2.0,
+   "limite": 5000,
+   "exigir": true
+  },
+  {
+   "id": "censo-divisas",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "divisas",
+   "variante": "divisas",
+   "viajes": 40,
+   "tasa": 2.0,
+   "limite": 5000,
+   "exigir": true
+  },
+  {
+   "id": "equivalencia",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 3600,
+   "orden": [
+    "sh",
+    "-c",
+    "for v in base lote divisas; do python3 plataforma/refactor/boutique/comprobaciones.py censo --ns ob-x --variante $v --viajes 18 --salida material-local/campanas/b2/equivalencia-$v.json || exit 1; done && python3 plataforma/refactor/boutique/comprobaciones.py equivalencia material-local/campanas/b2/equivalencia-base.json material-local/campanas/b2/equivalencia-lote.json material-local/campanas/b2/equivalencia-divisas.json --salida material-local/campanas/b2/equivalencia.json"
+   ],
+   "nota": "equivalencia funcional de los tres brazos (páginas, importes y total del pedido viaje a viaje); la estructural la dan los censos del arnés"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 900,
+   "tasa": 10,
+   "brazos": [
+    "ref",
+    "lote",
+    "divisas"
+   ]
+  },
+  {
+   "id": "p",
+   "tipo": "bloques",
+   "bloques": 8,
+   "semilla": 20261207,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "williams"
+  },
+  {
+   "id": "trazas-fin",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x-trazas"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 120,
+   "tasa": 5,
+   "brazos": [
+    "lote"
+   ]
+  },
+  {
+   "id": "censo-fin",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "lote",
+   "variante": "lote",
+   "viajes": 40,
+   "tasa": 2.0,
+   "limite": 5000,
+   "exigir": false
+  },
+  {
+   "id": "cal",
+   "tipo": "calibracion",
+   "nucleos": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "segundos": 60
+  },
+  {
+   "id": "retirar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x"
+   ],
+   "podar": true,
+   "replicas": 0,
+   "brazos": [
+    "ref"
+   ]
+  }
+ ]
+}

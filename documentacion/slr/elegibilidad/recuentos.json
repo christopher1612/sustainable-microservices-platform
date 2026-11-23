@@ -1,0 +1,183 @@
+{
+  "total": 119,
+  "por_destino": {
+    "incluido": 48,
+    "excluido a texto completo": 29,
+    "duplicado (CE7)": 1,
+    "no recuperado": 33,
+    "excluido en título y resumen (adjudicación del segundo cribado)": 8
+  },
+  "previos_incluidos_46": {
+    "incluido": 35,
+    "excluido a texto completo": 8,
+    "duplicado (CE7)": 1,
+    "no recuperado": 0,
+    "excluido en título y resumen (adjudicación del segundo cribado)": 2
+  },
+  "lote3_64_sin_los_3_ya_incluidos": {
+    "incluido": 13,
+    "excluido a texto completo": 19,
+    "duplicado (CE7)": 0,
+    "no recuperado": 26,
+    "excluido en título y resumen (adjudicación del segundo cribado)": 6
+  },
+  "no_recuperados_previos_8": {
+    "incluido": 0,
+    "excluido a texto completo": 1,
+    "duplicado (CE7)": 0,
+    "no recuperado": 7,
+    "excluido en título y resumen (adjudicación del segundo cribado)": 0
+  },
+  "armonizados": 14,
+  "cambiados_al_confirmar": [
+    "DUEP8RSF"
+  ],
+  "estado_confirmacion": {
+    "adjudicada": 8,
+    "cambiada": 1,
+    "confirmada": 103,
+    "decisión de los autores del 2026-10-18 (protocolo §11)": 7
+  },
+  "incluidos_previos": [
+    "2PLYRDJJ",
+    "44ALZ2L7",
+    "4ILWDXXW",
+    "57AIHYEQ",
+    "6IH2RRGU",
+    "6N7IZBJ6",
+    "9E5UI9BK",
+    "9NQPJE64",
+    "AJBUF7FZ",
+    "BQVSGLUX",
+    "CMBRXCGG",
+    "DC4ZMY4T",
+    "DHXHSJRB",
+    "EK2P5EXC",
+    "ELY9YAAQ",
+    "G8UK2MG7",
+    "KDH5VCPR",
+    "KGNC2NVS",
+    "LDK3MY44",
+    "LPH2JHA6",
+    "LUA9TF6L",
+    "MP2NQLGA",
+    "NS7ULEKG",
+    "PADJYJWH",
+    "PXXW2JPD",
+    "Q6K44ERE",
+    "QTP7YREF",
+    "SGGNRE7P",
+    "SMADXT43",
+    "T7P48XJA",
+    "UEGZCAUF",
+    "VYPWIQ5W",
+    "WYX84M93",
+    "Y2HZD6TC",
+    "YIT7ZVC9"
+  ],
+  "incluidos_nuevos": [
+    "3E8M7XQT",
+    "44ZIKGIP",
+    "BDEJJIN8",
+    "ETCED4GD",
+    "F7QU7NSA",
+    "KEFHR37J",
+    "LMZZLYG5",
+    "NWDYEGS9",
+    "R3BKH983",
+    "SENWCA8L",
+    "SXLVYU7M",
+    "ZDJ9Z26V",
+    "ZI97FKET"
+  ],
+  "primer_cribado": {
+    "pasan": 118,
+    "excluidos": 155,
+    "desglose": {
+      "CE2": 3,
+      "CE3": 20,
+      "CE5": 1,
+      "CE6": 4,
+      "no registrado": 114,
+      "no-CI3": 3,
+      "no-CI4": 10
+    }
+  },
+  "prisma_escenario_i_propuestas": {
+    "identificados_scopus": 335,
+    "eliminados_antes_del_cribado_tipo_documental": 62,
+    "registros_cribados": 273,
+    "excluidos_titulo_resumen": 162,
+    "informes_buscados": 111,
+    "informes_no_recuperados": 33,
+    "informes_evaluados": 78,
+    "informes_excluidos_por_criterio": 29,
+    "desglose_exclusiones": {
+      "CE1": 2,
+      "CE4": 10,
+      "CE5": 1,
+      "no-CI3": 13,
+      "no-CI4": 3
+    },
+    "informes_duplicados_ce7": 1,
+    "estudios_incluidos": 48,
+    "informes_de_estudios_incluidos": 49,
+    "desglose_titulo_resumen": {
+      "CE2": 3,
+      "CE3": 21,
+      "CE4": 5,
+      "CE5": 1,
+      "CE6": 4,
+      "no registrado": 107,
+      "no-CI3": 7,
+      "no-CI4": 14
+    }
+  },
+  "prisma_escenario_ii_sin_exclusiones_de_previos": {
+    "identificados_scopus": 335,
+    "eliminados_antes_del_cribado_tipo_documental": 62,
+    "registros_cribados": 273,
+    "excluidos_titulo_resumen": 162,
+    "informes_buscados": 111,
+    "informes_no_recuperados": 33,
+    "informes_evaluados": 78,
+    "informes_excluidos_por_criterio": 21,
+    "desglose_exclusiones": {
+      "CE1": 1,
+      "CE4": 8,
+      "CE5": 1,
+      "no-CI3": 10,
+      "no-CI4": 1
+    },
+    "informes_duplicados_ce7": 0,
+    "estudios_incluidos": 57,
+    "informes_de_estudios_incluidos": 57,
+    "desglose_titulo_resumen": {
+      "CE2": 3,
+      "CE3": 21,
+      "CE4": 5,
+      "CE5": 1,
+      "CE6": 4,
+      "no registrado": 107,
+      "no-CI3": 7,
+      "no-CI4": 14
+    }
+  },
+  "segundo_cribado": {
+    "pasan_en_el_segundo_y_no_en_el_primero": 11,
+    "pasan_en_el_primero_y_no_en_el_segundo": 8,
+    "adjudicacion_pasan": [
+      "9H6NNB76"
+    ],
+    "adjudicacion_salen_de_los_118": [
+      "66LCBKFT",
+      "8MQCJC8V",
+      "9EPN65BA",
+      "HAEV9RZI",
+      "HF85XRK8",
+      "IZT7XDB9",
+      "JHZL6V2N",
+      "WI3GQKNF"
+    ]
+  }
+}

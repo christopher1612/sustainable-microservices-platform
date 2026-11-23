@@ -1,0 +1,332 @@
+# Espécimen de inyección de V1 (plataforma/refactor/v1/especimen.py; imagen tesis-v1:1.0, construir.sh v1).
+# Ocho servicios de la misma imagen con su papel en SERVICIO. Arrancan sin ninguna inyección, sin temporizadores
+# y sin spans; las banderas se fijan con POST /admin/brazo en el puerto 8080 (el cuerpo sustituye el estado).
+# v1-entrada y v1-ajeno-a se exponen por NodePort (el overlay fija el puerto) para el generador y el censo.
+# ZIPKIN_URL apunta al colector compartido (Sock Shop); el overlay de Online Boutique lo cambia por el Jaeger de la copia.
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-entrada
+  labels: {name: v1-entrada, app: v1-entrada, v1: especimen}
+spec:
+  type: NodePort
+  selector: {name: v1-entrada}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Entrada del espécimen: GET /v1/viaje?i=N
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-entrada
+  labels: {name: v1-entrada, app: v1-entrada, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-entrada}
+  template:
+    metadata:
+      labels: {name: v1-entrada, app: v1-entrada, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-entrada}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-medio
+  labels: {name: v1-medio, app: v1-medio, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-medio}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# u de la repetición entre activaciones
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-medio
+  labels: {name: v1-medio, app: v1-medio, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-medio}
+  template:
+    metadata:
+      labels: {name: v1-medio, app: v1-medio, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-medio}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-prov
+  labels: {name: v1-prov, app: v1-prov, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-prov}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Proveedor general (items, comp, datos, perfil, estado, health)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-prov
+  labels: {name: v1-prov, app: v1-prov, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-prov}
+  template:
+    metadata:
+      labels: {name: v1-prov, app: v1-prov, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-prov}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-excl
+  labels: {name: v1-excl, app: v1-excl, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-excl}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Proveedor exclusivo de v1-entrada (R1); límite bajo para el brazo estrangulado
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-excl
+  labels: {name: v1-excl, app: v1-excl, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-excl}
+  template:
+    metadata:
+      labels: {name: v1-excl, app: v1-excl, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-excl}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 100m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-panel
+  labels: {name: v1-panel, app: v1-panel, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-panel}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Consumidor que sondea GET /estado (R3)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-panel
+  labels: {name: v1-panel, app: v1-panel, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-panel}
+  template:
+    metadata:
+      labels: {name: v1-panel, app: v1-panel, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-panel}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-sonda
+  labels: {name: v1-sonda, app: v1-sonda, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-sonda}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Sondeo de salud GET /health (fila de exclusión de sondas)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-sonda
+  labels: {name: v1-sonda, app: v1-sonda, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-sonda}
+  template:
+    metadata:
+      labels: {name: v1-sonda, app: v1-sonda, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-sonda}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-ajeno-a
+  labels: {name: v1-ajeno-a, app: v1-ajeno-a, v1: especimen}
+spec:
+  type: NodePort
+  selector: {name: v1-ajeno-a}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Par ajeno: origen, con tráfico propio (control metamórfico)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-ajeno-a
+  labels: {name: v1-ajeno-a, app: v1-ajeno-a, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-ajeno-a}
+  template:
+    metadata:
+      labels: {name: v1-ajeno-a, app: v1-ajeno-a, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-ajeno-a}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: v1-ajeno-b
+  labels: {name: v1-ajeno-b, app: v1-ajeno-b, v1: especimen}
+spec:
+  type: ClusterIP
+  selector: {name: v1-ajeno-b}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}
+---
+# Par ajeno: destino
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: v1-ajeno-b
+  labels: {name: v1-ajeno-b, app: v1-ajeno-b, v1: especimen}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {name: v1-ajeno-b}
+  template:
+    metadata:
+      labels: {name: v1-ajeno-b, app: v1-ajeno-b, v1: especimen}
+    spec:
+      containers:
+      - name: especimen
+        image: tesis-v1:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: SERVICIO, value: v1-ajeno-b}
+        - {name: ZIPKIN_URL, value: "http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 128Mi}
+        readinessProbe:
+          httpGet: {path: /listo, port: 8080}
+          periodSeconds: 10

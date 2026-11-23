@@ -1,0 +1,347 @@
+{
+ "nombre": "b1",
+ "descripcion": "B1: instrumentación de tamaños gRPC y diagnóstico previo de Online Boutique con el generador determinista (protocoloB1.md). Sin energía: censo estructural con trazado encendido (llamadas por viaje y por arista, tamaños de petición y respuesta, huellas de respuesta, instancia) y seis celdas de diagnóstico, censos del arnés que se recolectan y diagnostican con la plataforma.",
+ "regla_generador": "emision",
+ "borrador": false,
+ "duracion_estimada": {
+  "ventanas": 6,
+  "captura_h": 1.0,
+  "total_h": 1.2,
+  "desglose": "despliegue con trazado y 600 s de calentamiento 0,2 h; censo de 40 viajes a 2 viajes/s 0,05 h; seis celdas de 300 viajes (2, 5 y 10 viajes/s, dos repeticiones): 60 s de arranque, meseta de 150, 60 y 30 s, ingesta, silencio trazado de 60 s (con su reposo de 30 s) y consulta, unas 5,5 min por celda de media y un reinicio de Jaeger entre celdas, 0,7 h; recolección y diagnóstico 0,1 h; retirada 0,05 h."
+ },
+ "out": "material-local/campanas/b1/b1.json",
+ "sistema": "online-boutique",
+ "generador": "plataforma/entorno/viaje_boutique.py",
+ "claves": {
+  "productos": {
+   "distribucion": "rotacion"
+  },
+  "divisas": {
+   "distribucion": "fija",
+   "valor": "EUR"
+  },
+  "semilla": 0
+ },
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ],
+  "tolerancia_frecuencia": 0.1
+ },
+ "confinamiento": "auto",
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 0,
+  "medida_s": 60,
+  "drenaje_max_s": 60,
+  "drenaje_nucleos": 0.1,
+  "muestreo_memoria_s": 5
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 10
+ },
+ "copias": {
+  "ob-x": {
+   "nodeport": 30110
+  }
+ },
+ "brazos": {
+  "A": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "D2",
+   "tasa": 2.0
+  },
+  {
+   "nombre": "D5",
+   "tasa": 5.0
+  },
+  {
+   "nombre": "D10",
+   "tasa": 10.0
+  },
+  {
+   "nombre": "S0",
+   "sin_carga": true
+  }
+ ],
+ "contadores": [
+  {
+   "nombre": "f_llamadas",
+   "tipo": "json",
+   "servicio": "frontend",
+   "puerto": 8080,
+   "ruta": "/admin/llamadas",
+   "claves": [
+    "por_servicio"
+   ]
+  },
+  {
+   "nombre": "co_llamadas",
+   "tipo": "json",
+   "servicio": "checkoutservice",
+   "puerto": 8081,
+   "ruta": "/admin/llamadas",
+   "claves": [
+    "por_servicio"
+   ]
+  }
+ ],
+ "celdas_diagnostico": {
+  "niveles": [
+   "D2",
+   "D5",
+   "D10"
+  ],
+  "repeticiones": 2,
+  "arranque_s": 60,
+  "viajes_por_celda": 300,
+  "meseta_s": {
+   "D2": 150,
+   "D5": 60,
+   "D10": 30
+  },
+  "silencio_s": 60,
+  "fuente": "Jaeger propio de ob-x (componente trazas), consultado por frontend, checkoutservice y recommendationservice; spans cliente con rpc.request.size y rpc.response.size",
+  "nota": "El mismo número de viajes por celda (300) en lugar de 300 s de meseta: a 10 viajes/s, 300 s darían unas 28 000 trazas de frontend, por encima del límite de la consulta (5 000) y de la memoria de Jaeger (20 000 trazas, 768 MiB). Medido en el censo de extremo a extremo: 9,5 trazas de frontend y 15 en total por viaje."
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x-trazas"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 600,
+   "tasa": 5,
+   "brazos": [
+    "A"
+   ]
+  },
+  {
+   "id": "censo",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "variante": "base",
+   "viajes": 40,
+   "tasa": 2.0,
+   "limite": 5000,
+   "exigir": true
+  },
+  {
+   "id": "diag-D2-1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 2.0,
+   "arranque_s": 60,
+   "semilla": 20261312,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "jaeger-D5-1",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 600,
+   "orden": [
+    "sh",
+    "-c",
+    "kubectl -n ob-x rollout restart deploy/jaeger && kubectl -n ob-x rollout status deploy/jaeger --timeout=300s"
+   ],
+   "nota": "Jaeger guarda en memoria: se vacía entre celdas para que ninguna consulta pierda trazas por la expulsión de las más antiguas"
+  },
+  {
+   "id": "diag-D5-1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 5.0,
+   "arranque_s": 60,
+   "semilla": 20261315,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "jaeger-D10-1",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 600,
+   "orden": [
+    "sh",
+    "-c",
+    "kubectl -n ob-x rollout restart deploy/jaeger && kubectl -n ob-x rollout status deploy/jaeger --timeout=300s"
+   ],
+   "nota": "Jaeger guarda en memoria: se vacía entre celdas para que ninguna consulta pierda trazas por la expulsión de las más antiguas"
+  },
+  {
+   "id": "diag-D10-1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 10.0,
+   "arranque_s": 60,
+   "semilla": 20261320,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "jaeger-D2-2",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 600,
+   "orden": [
+    "sh",
+    "-c",
+    "kubectl -n ob-x rollout restart deploy/jaeger && kubectl -n ob-x rollout status deploy/jaeger --timeout=300s"
+   ],
+   "nota": "Jaeger guarda en memoria: se vacía entre celdas para que ninguna consulta pierda trazas por la expulsión de las más antiguas"
+  },
+  {
+   "id": "diag-D2-2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 2.0,
+   "arranque_s": 60,
+   "semilla": 20261322,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "jaeger-D5-2",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 600,
+   "orden": [
+    "sh",
+    "-c",
+    "kubectl -n ob-x rollout restart deploy/jaeger && kubectl -n ob-x rollout status deploy/jaeger --timeout=300s"
+   ],
+   "nota": "Jaeger guarda en memoria: se vacía entre celdas para que ninguna consulta pierda trazas por la expulsión de las más antiguas"
+  },
+  {
+   "id": "diag-D5-2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 5.0,
+   "arranque_s": 60,
+   "semilla": 20261325,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "jaeger-D10-2",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 600,
+   "orden": [
+    "sh",
+    "-c",
+    "kubectl -n ob-x rollout restart deploy/jaeger && kubectl -n ob-x rollout status deploy/jaeger --timeout=300s"
+   ],
+   "nota": "Jaeger guarda en memoria: se vacía entre celdas para que ninguna consulta pierda trazas por la expulsión de las más antiguas"
+  },
+  {
+   "id": "diag-D10-2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "A",
+   "viajes": 300,
+   "tasa": 10.0,
+   "arranque_s": 60,
+   "semilla": 20261330,
+   "limite": 5000,
+   "silencio": "S0",
+   "exigir": false
+  },
+  {
+   "id": "diagnostico",
+   "tipo": "comprobacion",
+   "abortar_si_falla": false,
+   "timeout": 3600,
+   "orden": [
+    "python3",
+    "plataforma/entorno/censo_boutique.py",
+    "diagnosticar",
+    "--registro",
+    "material-local/campanas/b1/b1.json",
+    "--censo",
+    "diag-D2-1",
+    "--censo",
+    "diag-D5-1",
+    "--censo",
+    "diag-D10-1",
+    "--censo",
+    "diag-D2-2",
+    "--censo",
+    "diag-D5-2",
+    "--censo",
+    "diag-D10-2",
+    "--salida",
+    "material-local/campanas/b1/diagnostico",
+    "--protocolo",
+    "documentacion/solucion/protocoloB1.md"
+   ],
+   "nota": "recolecta cada celda (censo y su silencio) con plataforma recolectar arnes y la diagnostica con plataforma diagnosticar"
+  },
+  {
+   "id": "retirar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x"
+   ],
+   "podar": true,
+   "replicas": 0,
+   "brazos": [
+    "A"
+   ]
+  }
+ ]
+}

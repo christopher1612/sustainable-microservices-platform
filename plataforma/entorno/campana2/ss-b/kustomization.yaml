@@ -1,0 +1,77 @@
+# Copy B: R2 orders and user, exactly as medicion_r2.py aplicar("r2"):
+# images tesis-orders-r2 / tesis-user-r2, orders on port 8080 (command, Service
+# targetPort), user with PORT=8080 (Service targetPort and probes). Tracing off.
+# D11 fired in the pilot: user runs tesis-user-r2:0.4.7-pool with
+# POOL_IDLE_PER_HOST=64 (shared http.Transport, >= the 40 concurrent users).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-b
+resources:
+- namespace.yaml
+- ../base
+components:
+- ../componente
+images:
+- name: weaveworksdemos/orders
+  newName: tesis-orders-r2
+  newTag: 0.4.7
+- name: weaveworksdemos/user
+  newName: tesis-user-r2
+  newTag: 0.4.7-pool
+patches:
+- target:
+    kind: Service
+    name: front-end
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30102
+- target:
+    kind: Service
+    name: orders
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 8080
+- target:
+    kind: Service
+    name: user
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 8080
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders
+    spec:
+      template:
+        spec:
+          containers:
+          - name: orders
+            command:
+            - sh
+            - -c
+            - exec java $JAVA_OPTS -jar ./app.jar --port=8080
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: user
+    spec:
+      template:
+        spec:
+          containers:
+          - name: user
+            env:
+            - name: PORT
+              value: "8080"
+            - name: POOL_IDLE_PER_HOST
+              value: "64"
+            readinessProbe:
+              httpGet:
+                port: 8080
+            livenessProbe:
+              httpGet:
+                port: 8080

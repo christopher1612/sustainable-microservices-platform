@@ -1,0 +1,15 @@
+# ss-x con el caso construido «estado del envío» (plataforma/refactor/s4/) para la campaña S4 (R3)
+# en una sola copia: envios consume shipping-task en lugar de queue-master (en cero réplicas) y
+# seguimiento conoce el estado por sondeo o por aviso según su bandera. Todo lo demás es ss-x.
+# Construir y cargar antes: plataforma/refactor/construir.sh --cargar envio
+#
+#   kubectl apply -k plataforma/entorno/campana/ss-x-s4
+#   kubectl apply -k plataforma/entorno/campana/ss-x        # vuelve queue-master a una réplica
+#   kubectl -n ss-x delete deploy/envios deploy/seguimiento svc/envios svc/seguimiento   # retirar el caso
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- ../ss-x
+components:
+- ../../../refactor/s4

@@ -1,0 +1,310 @@
+{
+  "cuentas": "carga-01..10",
+  "puerta": {
+    "pedidos": 5,
+    "admitidos": 5,
+    "fallos": []
+  },
+  "puntos": [
+    {
+      "usuarios": 1,
+      "bloqueado": false,
+      "ventana": {
+        "pedidos": 30,
+        "admitidos": 30,
+        "fallos": []
+      },
+      "grafo": {
+        "completo": true,
+        "n": 4,
+        "faltan": [],
+        "truncado": false,
+        "aristas": [
+          {
+            "source": "orders",
+            "target": "carts",
+            "calls": 29,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "payment",
+            "calls": 29,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "shipping",
+            "calls": 29,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "user",
+            "calls": 87,
+            "bytes": null
+          }
+        ],
+        "front": [
+          {
+            "source": "front-end",
+            "target": "carts",
+            "calls": 31,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "orders",
+            "calls": 31,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "user",
+            "calls": 62,
+            "bytes": null
+          }
+        ],
+        "recomendaciones": [],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          },
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r3_sin_ventana_de_silencio",
+            "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ],
+        "k_elegido": null,
+        "tratamiento_aplicado": null,
+        "cuentas_distintas": 1
+      }
+    },
+    {
+      "usuarios": 5,
+      "bloqueado": false,
+      "ventana": {
+        "pedidos": 30,
+        "admitidos": 30,
+        "fallos": []
+      },
+      "grafo": {
+        "completo": true,
+        "n": 4,
+        "faltan": [],
+        "truncado": false,
+        "aristas": [
+          {
+            "source": "orders",
+            "target": "carts",
+            "calls": 28,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "payment",
+            "calls": 28,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "shipping",
+            "calls": 28,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "user",
+            "calls": 89,
+            "bytes": null
+          }
+        ],
+        "front": [
+          {
+            "source": "front-end",
+            "target": "carts",
+            "calls": 31,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "orders",
+            "calls": 31,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "user",
+            "calls": 62,
+            "bytes": null
+          }
+        ],
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma s\u00edncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no est\u00e1 medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas s\u00edncronas del mismo trabajo se env\u00edan juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energ\u00eda, si el experimento la estima, no es la del servicio.",
+            "source": "orders",
+            "target": "user",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          },
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r3_sin_ventana_de_silencio",
+            "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ],
+        "k_elegido": null,
+        "tratamiento_aplicado": null,
+        "cuentas_distintas": 5
+      }
+    },
+    {
+      "usuarios": 10,
+      "bloqueado": false,
+      "ventana": {
+        "pedidos": 30,
+        "admitidos": 30,
+        "fallos": []
+      },
+      "grafo": {
+        "completo": true,
+        "n": 4,
+        "faltan": [],
+        "truncado": false,
+        "aristas": [
+          {
+            "source": "orders",
+            "target": "carts",
+            "calls": 27,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "payment",
+            "calls": 27,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "shipping",
+            "calls": 27,
+            "bytes": null
+          },
+          {
+            "source": "orders",
+            "target": "user",
+            "calls": 81,
+            "bytes": null
+          }
+        ],
+        "front": [
+          {
+            "source": "front-end",
+            "target": "carts",
+            "calls": 33,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "orders",
+            "calls": 34,
+            "bytes": null
+          },
+          {
+            "source": "front-end",
+            "target": "user",
+            "calls": 68,
+            "bytes": null
+          }
+        ],
+        "recomendaciones": [],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          },
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r3_sin_ventana_de_silencio",
+            "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ],
+        "k_elegido": null,
+        "tratamiento_aplicado": null,
+        "cuentas_distintas": 10
+      }
+    }
+  ]
+}

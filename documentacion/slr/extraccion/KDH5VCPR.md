@@ -1,0 +1,33 @@
+# Fila de extracción · `KDH5VCPR`
+
+**Estado:** admitida. Contrastado el 14,9 % y el medidor USB. La unidad es watts, no joules. El monolito tiene una potencia media algo menor en este embebido (microservicios +3,0 % en promedio, menos en C++); el paper no reporta energía en julios. No es una regla. El porcentaje no es un resultado de la tesis.
+
+**Paper:** *A Comparative Study of Software Architectures in Constrained Device IoT Deployments* (du Plessis, Correia, 2021).  
+**PDF:** `/home/chris/Zotero/storage/X48WWNK9/KDH5VCPR.pdf` (7 páginas). Folio IEEE 35–41 = PDF p. 1–7. Las citas usan la página PDF.
+
+Fuente de la fila: `documentacion/slr/protocoloExtraccion.md`.
+
+| Campo | Registro |
+|---|---|
+| Clave y DOI | `KDH5VCPR` · 10.1109/IoTaIS53735.2021.9628703 (PDF p. 1, pie IEEE: "DOI: 10.1109/IoTaIS53735.2021.9628703"). |
+| Atributo verde | El paper nombra *energy consumption*, *energy efficiency* y *power consumption*, junto a memoria y runtime, como aspectos de *resource usage* / *resource management* en dispositivos restringidos. No define un atributo de calidad verde ni lo mapea a una taxonomía. Carbono, agua, *greenability*, SCI: no reportado. Sin correspondencia. Citas: "compare the energy, memory and runtime performance" (PDF p. 1); "Energy and memory efficiency are clearly critical aspects for constrained devices" (PDF p. 1); abstract: "compare the power consumption, runtime performance and memory consumption of two software architectures: microservices and monolithic" (PDF p. 1). |
+| Métrica, unidad, fuente | Señal verde reportada: potencia, no energía en julios. (1) "instantaneous maximum or peak power consumption in Watts", con "Type C USB Tester DC Digital Voltmeter and Ammeter" (PDF p. 3). (2) "overall power consumption in Watts": al terminar el programa capturan "total runtime and electric charge, in milliamp hours (mAh)" y "These readings were then converted to Watts" (PDF p. 3–4). Fórmula de esa conversión: no reportada. El paper llama a ambas *measurement* / *measured* / *readings* y dice "Both of these measurements were taken using hardware to ensure accuracy" (PDF p. 3). Las lecturas "include the power required to operate the device"; idle del Raspberry Pi 4 "typically just over 3 Watts" (PDF p. 4). Otras señales, no verdes: runtime en segundos (GNU time y librerías `time` de cada lenguaje) (PDF p. 4); máximo RSS en kB (GNU time) (PDF p. 4); RSS total (método: "RSS in kB" con Syrupy; Tabla V en MB) (PDF p. 4 y 6); CPU medio en % (GNU time) (PDF p. 4 y 6). Energía en J o kWh, intensidad de carbono, herramienta RAPL/Scaphandre: no reportado. |
+| Clase | Medición. Experimento comparativo de dos arquitecturas ya existentes (microservicios vs monolito) en un dispositivo embebido, en tres lenguajes. No propone plataforma, catálogo de reglas ni revisión. |
+| Condición de activación | Vaga. El abstract y la conclusión hablan de "small-scale applications" / "small scale applications on IoT devices" frente a "larger-scale applications" sin umbral, LOC ni carga (PDF p. 1 y 7). El alcance nombra dispositivos IETF RFC 7228 clases 1 y 2; el Raspberry Pi 4 "falls into class 2" (PDF p. 1). No hay smell, métrica estática ni regla de disparo. |
+| Táctica y trade-off | Cambio: implementar la misma aplicación IoT como cuatro microservicios MQTT o como monolito, en Go, Python y C++ (PDF p. 3). Eso no se copia como regla de refactorización. Costo que el paper reconoce: los microservicios tienen más potencia pico ("14,9%") y más RSS máximo ("37,1%"); potencia total "3,0% more" (algo menos en C++); el monolito tiene "14,9% higher CPU usage" (PDF p. 4, 6–7). Runtime: peor en microservicios para Go y C++, peor en monolito para Python (PDF p. 5 y 7). Descarta AMQP porque "result in larger power, processing and memory requirements" (PDF p. 3). "The size of the application should therefore be considered when choosing a software architecture" (PDF p. 7). Un porcentaje del paper no es un resultado de esta tesis. |
+| Evidencia | Seis aplicaciones (2 arquitecturas × 3 lenguajes) en Raspberry Pi 4 4 GB + 16 GB MicroSD; sensores DHT22 y PIR, LED; broker MQTT Eclipse Mosquitto en un PC; el cuarto microservicio (modelo de datos) también en PC (PDF p. 3). Metodología: reboot, 1 min de estabilización, 10 repeticiones (PDF p. 4). El paper también escribe: "Each of the datasets described in this section were collected six times, twice for each of the three languages. Additionally, each dataset was collected 10 times" (PDF p. 3). Tabla I, potencia pico media (W): Go 4,21 vs 3,65; Python 3,93 vs 3,20; C++ 3,93 vs 3,43 (microservicios vs monolito) (PDF p. 4). Tabla II, potencia total media (W): Go 3,67 vs 3,53; Python 3,74 vs 3,49; C++ 3,50 vs 3,55 (PDF p. 5; el título de la Tabla II dice "maximum instantaneous" y las columnas dicen "total power"). Conclusión: "for small-scale applications, the monolithic architecture performed better across most metrics" (PDF p. 1); "the monolithic architecture had better performance in most metrics" (PDF p. 7). Páginas PDF 1–7 verificadas. |
+| Limitación declarada | No hay sección de limitaciones ni de amenazas. El paper escribe estas reservas: las medidas de potencia incluyen la del dispositivo (PDF p. 4); el Pi 4 es clase 2 y se usa como dispositivo de prueba para clases 1 y 2 (PDF p. 1); "all background processes were shut off" (PDF p. 1); "additional research on larger-scale applications would provide valuable insights" (PDF p. 7); "It is quite likely, however, that the microservices architecture could outperform the monolithic architecture with larger-scale applications" (PDF p. 7). |
+| Sirve a | Límite de medición (W por USB tester hardware en el montaje, incluye idle del Pi, conversión mAh→W sin fórmula, sin energía en J y sin carbono; el broker y el cuarto servicio corren fuera del Pi). Taxonomía: nombra energía/eficiencia/potencia sin anclarlos. No alimenta regla de refactorización. El broker en PC es detalle de montaje, no capa operacional como aporte. |
+
+## Campos no reportados
+
+- Correspondencia del atributo con una taxonomía verde (*greenability* u otra).
+- Energía en julios, kWh o SCI; emisiones; agua.
+- Fórmula que convierte mAh y runtime en Watts.
+- Potencia o energía por microservicio, por contenedor o por petición.
+- Umbral numérico de "small-scale" / "larger-scale".
+- Sección de limitaciones o amenazas a la validez.
+- Trade-off medido con mantenibilidad, coste o carbono.
+- Instrumento software de energía (RAPL, Scaphandre u otro).
+
+**Corrección del 2026-11-14.** Línea de estado: «el monolito gasta menos» se apoyaba en la potencia media en vatios (Tabla II y texto, PDF pp. 4–5), no en energía; en C++ los microservicios tienen menor potencia media.

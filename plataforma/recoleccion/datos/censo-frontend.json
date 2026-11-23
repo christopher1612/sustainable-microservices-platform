@@ -1,0 +1,171 @@
+{
+ "ns": "ss-x",
+ "viajes": 150,
+ "pedidos_admitidos": 150,
+ "trazas": 1389,
+ "truncado": false,
+ "aristas": [
+  {
+   "source": "front-end",
+   "target": "carts",
+   "calls": 450,
+   "bytes": 26250,
+   "bytes_peticion": 9600,
+   "bytes_respuesta": 16650,
+   "spans_con_tamano": 450,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 3.0
+  },
+  {
+   "source": "front-end",
+   "target": "catalogue",
+   "calls": 301,
+   "bytes": 464945,
+   "bytes_peticion": 0,
+   "bytes_respuesta": 464945,
+   "spans_con_tamano": 301,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 2.007
+  },
+  {
+   "source": "front-end",
+   "target": "orders",
+   "calls": 150,
+   "bytes": 161550,
+   "bytes_peticion": 34800,
+   "bytes_respuesta": 126750,
+   "spans_con_tamano": 150,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 1.0
+  },
+  {
+   "source": "front-end",
+   "target": "user",
+   "calls": 600,
+   "bytes": 198750,
+   "bytes_peticion": 0,
+   "bytes_respuesta": 198750,
+   "spans_con_tamano": 600,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 4.0
+  },
+  {
+   "source": "orders",
+   "target": "carts",
+   "calls": 150,
+   "bytes": null,
+   "bytes_peticion": null,
+   "bytes_respuesta": null,
+   "spans_con_tamano": 0,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 1.0
+  },
+  {
+   "source": "orders",
+   "target": "payment",
+   "calls": 150,
+   "bytes": null,
+   "bytes_peticion": null,
+   "bytes_respuesta": null,
+   "spans_con_tamano": 0,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 1.0
+  },
+  {
+   "source": "orders",
+   "target": "shipping",
+   "calls": 150,
+   "bytes": null,
+   "bytes_peticion": null,
+   "bytes_respuesta": null,
+   "spans_con_tamano": 0,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 1.0
+  },
+  {
+   "source": "orders",
+   "target": "user",
+   "calls": 450,
+   "bytes": null,
+   "bytes_peticion": null,
+   "bytes_respuesta": null,
+   "spans_con_tamano": 0,
+   "protocolos": [
+    "http"
+   ],
+   "por_viaje": 3.0
+  }
+ ],
+ "enlaces_front_end": {
+  "catalogue": {
+   "clientes": 301,
+   "padre_es_entrada": 301,
+   "con_hijo_del_destino": 301
+  },
+  "user": {
+   "clientes": 600,
+   "padre_es_entrada": 600,
+   "con_hijo_del_destino": 600
+  },
+  "orders": {
+   "clientes": 150,
+   "padre_es_entrada": 150,
+   "con_hijo_del_destino": 150
+  },
+  "carts": {
+   "clientes": 450,
+   "padre_es_entrada": 450,
+   "con_hijo_del_destino": 450
+  }
+ },
+ "operaciones_de_entrada": {
+  "front-end: GET /catalogue": 151,
+  "front-end: POST /orders": 150,
+  "front-end: GET /detail.html": 150,
+  "front-end: POST /cart": 150,
+  "front-end: GET /basket.html": 150,
+  "front-end: GET /category.html": 150,
+  "front-end: GET /": 188,
+  "front-end: DELETE /cart": 150,
+  "front-end: GET /login": 150
+ },
+ "peticiones_por_pedido_clientes": {
+  "catalogue": 2.007,
+  "user": 7.0,
+  "orders": 1.0,
+  "payment": 1.0,
+  "carts": 4.0,
+  "shipping": 1.0
+ },
+ "peticiones_por_pedido_servidores": {
+  "front-end": 9.26,
+  "catalogue": 2.007,
+  "shipping": 1.0,
+  "orders": 1.0,
+  "carts": 4.0,
+  "payment": 1.0,
+  "user": 7.0
+ },
+ "user_metrics_delta": {
+  "GET addresses": 150,
+  "GET cards": 150,
+  "GET customers": 600,
+  "GET login": 150,
+  "GET metrics": 1
+ },
+ "user_metrics_por_pedido": 7.007
+}

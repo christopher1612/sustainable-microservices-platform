@@ -1,0 +1,33 @@
+Diagnóstico: 0 emitidas, 0 bloqueadas, 2 abstenidas, 18 no emitidas; prioridad abstenida.
+Observación 8096ff02118a; catálogo 1.1.0 (66b584078912); plataforma 0.3.0; enmiendas E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23; parámetros desviados: ninguno.
+Calidad: 150 trazas leídas, 150 admitidas, 0 ambiguas, 0 huérfanas, 0 incompletas, 0 no nominales; inc_W = 0; orf: ninguna.
+
+Recomendaciones emitidas (0), por preferencia y prioridad:
+  ninguna.
+
+Abstenidas por un requisito que falta (2):
+  instancia_del_consumidor, tolerancia_no_declarada, cobertura_de_llamadores (2):
+    - R5 (cachear) orders -> carts GET /carts/{id}/items
+    - R5 (cachear) orders -> user GET /customers/{id}/checkout
+
+Por qué no (18 no emitidas): término que falla y distancia al umbral.
+  - R1 (consolidar) orders -> carts: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R1 (consolidar) orders -> payment: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R1 (consolidar) orders -> shipping: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R1 (consolidar) orders -> user: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> carts: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> payment: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> shipping: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> user: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) orders -> carts GET /carts/{id}/items: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) orders -> payment POST /paymentAuth: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) orders -> shipping POST /shipping: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) orders -> user GET /customers/{id}/checkout: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R4 (proyectar) orders -> carts GET /carts/{id}/items respuesta: beta(dir=respuesta) >= beta_min: 113 frente a 1448, margen -1335
+  - R4 (proyectar) orders -> payment POST /paymentAuth respuesta: beta(dir=respuesta) >= beta_min: 51 frente a 1448, margen -1397
+  - R4 (proyectar) orders -> payment POST /paymentAuth peticion: beta(dir=peticion) >= beta_min: 370 frente a 1448, margen -1078
+  - R4 (proyectar) orders -> shipping POST /shipping respuesta: beta(dir=respuesta) >= beta_min: 79 frente a 1448, margen -1369
+  - R4 (proyectar) orders -> shipping POST /shipping peticion: beta(dir=peticion) >= beta_min: 79 frente a 1448, margen -1369
+  - R4 (proyectar) orders -> user GET /customers/{id}/checkout respuesta: beta(dir=respuesta) >= beta_min: 607 frente a 1448, margen -841
+
+Líneas base: k/n dispara en ninguna arista; regla ingenua: orders->carts, orders->payment, orders->shipping, orders->user (sin_eleccion_unica).

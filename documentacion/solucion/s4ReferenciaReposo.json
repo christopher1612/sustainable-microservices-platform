@@ -1,0 +1,87 @@
+{
+ "brazos": {
+  "aviso": {
+   "diferencia_rondas": 0.00016,
+   "mediana": 0.03988,
+   "ventanas": [
+    {
+     "nucleos": 0.03996,
+     "paso": "r1-aviso",
+     "razones": [],
+     "valida": true
+    },
+    {
+     "nucleos": 0.0398,
+     "paso": "r2-aviso",
+     "razones": [],
+     "valida": true
+    }
+   ]
+  },
+  "s1000": {
+   "diferencia_rondas": 0.00139,
+   "mediana": 0.03997,
+   "ventanas": [
+    {
+     "nucleos": 0.04066,
+     "paso": "r1-s1000",
+     "razones": [],
+     "valida": true
+    },
+    {
+     "nucleos": 0.03927,
+     "paso": "r2-s1000",
+     "razones": [],
+     "valida": true
+    }
+   ]
+  },
+  "s200": {
+   "diferencia_rondas": 0.00178,
+   "mediana": 0.04326,
+   "ventanas": [
+    {
+     "nucleos": 0.04415,
+     "paso": "r1-s200",
+     "razones": [],
+     "valida": true
+    },
+    {
+     "nucleos": 0.04237,
+     "paso": "r2-s200",
+     "razones": [],
+     "valida": true
+    }
+   ]
+  },
+  "s50": {
+   "diferencia_rondas": 0.0009,
+   "mediana": 0.05356,
+   "ventanas": [
+    {
+     "nucleos": 0.05401,
+     "paso": "r1-s50",
+     "razones": [],
+     "valida": true
+    },
+    {
+     "nucleos": 0.05311,
+     "paso": "r2-s50",
+     "razones": [],
+     "valida": true
+    }
+   ]
+  }
+ },
+ "esquema": "s4/referencia_reposo",
+ "estable": true,
+ "invalidas": [],
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "protocolo": "documentacion/solucion/protocoloS4.md §11",
+ "ref_nucleos": 0.0536,
+ "umbral_inestable": 0.02,
+ "umbral_reposo": 0.13,
+ "version": 1
+}

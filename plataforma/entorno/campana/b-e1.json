@@ -1,0 +1,335 @@
+{
+ "nombre": "b-e1",
+ "descripcion": "B-E1: equivalencia de las imágenes de Online Boutique con banderas en su valor por defecto (tesis-ob-*:0.10.7-x) frente a las de referencia (tesis-ob-*:0.10.7-ref, upstream sin cambios con la misma cadena), dos copias con tres intercambios (cuatro periodos AB, BA, AB, BA), con el criterio de E1 (protocoloBE1.md). Condición previa del diseño por bandera de B2. Niveles de B0: L40 = 12.5 y L75 = 22.5 viajes/s.",
+ "regla_generador": "emision",
+ "borrador": false,
+ "duracion_estimada": {
+  "ventanas": 48,
+  "min_por_ventana": 4.43,
+  "captura_h": 3.5,
+  "total_h": 4.8,
+  "desglose": "12 bloques ABBA (6 por nivel) x 4 ventanas = 48 ventanas de 4,43 min = 3,5 h (decisión de 2026-11-17, previa a la captura: 2/3 de los 18 bloques del borrador); cuatro despliegues con poda y 900 s de calentamiento 1,1 h; cinco equivalencias funcionales (18 viajes por copia) 0,1 h; calibración y retirada 0,1 h."
+ },
+ "out": "material-local/campanas/b-e1/b-e1.json",
+ "sistema": "online-boutique",
+ "generador": "plataforma/entorno/viaje_boutique.py",
+ "perfil": {
+  "pedidos": null,
+  "reglas": [
+   "estrangulamiento"
+  ]
+ },
+ "claves": {
+  "productos": {
+   "distribucion": "rotacion"
+  },
+  "divisas": {
+   "distribucion": "fija",
+   "valor": "EUR"
+  },
+  "semilla": 0
+ },
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ],
+  "tolerancia_frecuencia": 0.1
+ },
+ "confinamiento": "auto",
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120,
+  "drenaje_nucleos": 0.1,
+  "muestreo_memoria_s": 5
+ },
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reglas": "sin reglas_e0: no hay referencia de reposo de una copia de Online Boutique; drenaje por CPU de la copia por debajo de drenaje_nucleos (protocoloB0.md, estado)"
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 10
+ },
+ "copias": {
+  "ob-a": {
+   "nodeport": 30111
+  },
+  "ob-b": {
+   "nodeport": 30112
+  }
+ },
+ "brazos": {
+  "A": {
+   "imagenes": {
+    "frontend": "tesis-ob-frontend:0.10.7-ref",
+    "checkoutservice": "tesis-ob-checkoutservice:0.10.7-ref",
+    "productcatalogservice": "tesis-ob-productcatalogservice:0.10.7-ref",
+    "recommendationservice": "tesis-ob-recommendationservice:0.10.7-ref"
+   }
+  },
+  "B": {
+   "imagenes": {
+    "frontend": "tesis-ob-frontend:0.10.7-x",
+    "checkoutservice": "tesis-ob-checkoutservice:0.10.7-x",
+    "productcatalogservice": "tesis-ob-productcatalogservice:0.10.7-x",
+    "recommendationservice": "tesis-ob-recommendationservice:0.10.7-x"
+   },
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 12.5
+  },
+  {
+   "nombre": "L75",
+   "tasa": 22.5
+  }
+ ],
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "sock-shop-a-cero",
+   "tipo": "comprobacion",
+   "abortar_si_falla": true,
+   "timeout": 120,
+   "orden": [
+    "sh",
+    "-c",
+    "test -z \"$(kubectl -n sock-shop get pods --no-headers 2>/dev/null)\" && test -z \"$(kubectl -n ss-x get pods --no-headers 2>/dev/null)\" && test -z \"$(kubectl -n ob-x get pods --no-headers 2>/dev/null)\" && test \"$(kubectl -n monitoring get prometheus k8s -o jsonpath={.spec.replicas})\" = 0"
+   ],
+   "nota": "Sock Shop (sock-shop y ss-x) y ob-x escalados a cero y Prometheus a 0 réplicas, por el operador antes de empezar; el plan solo lo comprueba"
+  },
+  {
+   "id": "rotar-1",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/b-e1/ab/ob-a",
+    "plataforma/entorno/campana/b-e1/ab/ob-b"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-1",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/b-e1/equivalencia.py",
+    "--salida",
+    "material-local/campanas/b-e1/equivalencia-1.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 900
+  },
+  {
+   "id": "p1",
+   "tipo": "bloques",
+   "bloques": 6,
+   "bloques_totales": 6,
+   "primero": 1,
+   "ultimo": 1,
+   "semilla": 20261231,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "AB"
+  },
+  {
+   "id": "rotar-2",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/b-e1/ba/ob-a",
+    "plataforma/entorno/campana/b-e1/ba/ob-b"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-2",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/b-e1/equivalencia.py",
+    "--salida",
+    "material-local/campanas/b-e1/equivalencia-2.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 900
+  },
+  {
+   "id": "p2",
+   "tipo": "bloques",
+   "bloques": 6,
+   "bloques_totales": 6,
+   "primero": 2,
+   "ultimo": 3,
+   "semilla": 20261231,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "BA"
+  },
+  {
+   "id": "rotar-3",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/b-e1/ab/ob-a",
+    "plataforma/entorno/campana/b-e1/ab/ob-b"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-3",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/b-e1/equivalencia.py",
+    "--salida",
+    "material-local/campanas/b-e1/equivalencia-3.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 900
+  },
+  {
+   "id": "p3",
+   "tipo": "bloques",
+   "bloques": 6,
+   "bloques_totales": 6,
+   "primero": 4,
+   "ultimo": 5,
+   "semilla": 20261231,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "AB"
+  },
+  {
+   "id": "rotar-4",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/b-e1/ba/ob-a",
+    "plataforma/entorno/campana/b-e1/ba/ob-b"
+   ],
+   "podar": true,
+   "replicas": 1,
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-4",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/b-e1/equivalencia.py",
+    "--salida",
+    "material-local/campanas/b-e1/equivalencia-4.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 900
+  },
+  {
+   "id": "p4",
+   "tipo": "bloques",
+   "bloques": 6,
+   "bloques_totales": 6,
+   "primero": 6,
+   "ultimo": 6,
+   "semilla": 20261231,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "BA"
+  },
+  {
+   "id": "equiv-final",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/b-e1/equivalencia.py",
+    "--salida",
+    "material-local/campanas/b-e1/equivalencia-final.json"
+   ],
+   "abortar_si_falla": false,
+   "timeout": 900
+  },
+  {
+   "id": "cal",
+   "tipo": "calibracion",
+   "nucleos": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "segundos": 60
+  },
+  {
+   "id": "retirar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-a",
+    "plataforma/entorno/campana/ob-b"
+   ],
+   "podar": true,
+   "replicas": 0
+  }
+ ],
+ "enmiendas": [
+  {
+   "fecha": "2026-11-18T08:16Z",
+   "motivo": "Tras el aborto de 03:15 por «a mitad del plan solo el 67 % de los bloques está completo» (6 de 9). Los bloques incompletos lo son por dos ventanas solapadas con plocate-updatedb y tres ventanas L40 que la frecuencia media, que sigue a la ocupación de la CPU, deja entre un 10,4 % y un 11,4 % bajo la referencia de E0; inválidas repartidas entre brazos (A 3, B 2) y sin anomalía del anfitrión. La ronda de reintentos recupera bloques y B0 prevé un semiancho del IC 90 % de 0,08 % con 12 bloques frente a 0,5 % admitido. Se mantiene el 20 % de ventanas inválidas; el umbral de bloques completos a mitad del plan baja de 70 % a 50 %. Las reglas de validez no cambian (protocoloBE1.md §10).",
+   "aborto": {
+    "completos_min_frac_mitad": 0.5
+   }
+  }
+ ]
+}

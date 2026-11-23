@@ -1,0 +1,65 @@
+{
+ "nombre": "e0-cola",
+ "descripcion": "E0, parte E: prueba provocada de cola atascada (fuera del análisis). Una ventana a L40 en ss-x; cola_atascada.py escala queue-master a 0 durante los 60 s finales y lo devuelve a 1 al cierre.",
+ "regla_generador": "emision",
+ "borrador": true,
+ "out": "material-local/campanas/e0/e0-cola.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "A": {
+   "copia": "ss-x",
+   "banderas": []
+  },
+  "B": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 1
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "cola-L40",
+   "tipo": "ventana",
+   "brazo": "A",
+   "nivel": "L40",
+   "etiqueta": "cola_atascada"
+  }
+ ],
+ "freq_ref_khz": 2547567,
+ "capacidad": {
+  "C": 45,
+  "fuente": "E0 parte A: e0-capacidad.json (20, 30 y 40 pasan; 50 a 90 abortan) y e0-capacidad-fina.json (45 pasa, p95 0,981 s); misma C con la regla de emisión y con la anterior",
+  "freq_ref": "mediana de la frecuencia media de las ventanas que pasan en A (20, 30, 40 y 45)"
+ }
+}

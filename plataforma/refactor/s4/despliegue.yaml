@@ -1,0 +1,101 @@
+# Caso construido «estado del envío» (R3, campaña S4): envios (proveedor del estado, consume
+# shipping-task en el papel de queue-master) y seguimiento (consumidor que sondea o recibe avisos).
+# Los dos arrancan en modo sondeo con periodo 1000 ms y trazas apagadas; el modo, el periodo y las
+# trazas se cambian en ejecución con POST /admin/brazo en el puerto 8080 (envio.py).
+apiVersion: v1
+kind: Service
+metadata:
+  name: envios
+  labels:
+    name: envios
+spec:
+  selector:
+    name: envios
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seguimiento
+  labels:
+    name: seguimiento
+spec:
+  selector:
+    name: seguimiento
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envios
+  labels:
+    name: envios
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: envios
+  template:
+    metadata:
+      labels:
+        name: envios
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: tesis-worker
+      containers:
+      - name: envios
+        image: tesis-envio:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: ROL, value: estado}
+        - {name: SERVICIO, value: envios}
+        - {name: RABBIT, value: rabbitmq}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 256Mi}
+        readinessProbe:
+          httpGet: {path: /salud, port: 8080}
+          periodSeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seguimiento
+  labels:
+    name: seguimiento
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: seguimiento
+  template:
+    metadata:
+      labels:
+        name: seguimiento
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: tesis-worker2
+      containers:
+      - name: seguimiento
+        image: tesis-envio:1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: ROL, value: consumidor}
+        - {name: SERVICIO, value: seguimiento}
+        - {name: RABBIT, value: rabbitmq}
+        - {name: ESTADO_URL, value: "http://envios:8080"}
+        - {name: PERIODO_MS, value: "1000"}
+        ports:
+        - containerPort: 8080
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 256Mi}
+        readinessProbe:
+          httpGet: {path: /salud, port: 8080}
+          periodSeconds: 10

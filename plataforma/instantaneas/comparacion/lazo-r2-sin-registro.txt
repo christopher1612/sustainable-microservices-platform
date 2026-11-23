@@ -1,0 +1,34 @@
+Comparación: antes 51968624d61f, después 9bfe7116a2ff; catálogo 1.1.0 (66b584078912); plataforma 0.3.0.
+Comparables. Tratadas: R2|POST /orders|orders->user.
+
+Postcondición estructural (observación de después, mismas magnitudes del motor):
+  R2|POST /orders|orders->user (agregar): cumplida
+    - max M_t(orders->user) en las transacciones nominales de POST /orders <= 1: 1, margen 0 [M_t antes {3: 150}, después {1: 150} (150 transacciones)]
+    - aristas ajenas a orders->user con R_t distinto del previo = 0: 0, margen 0 [R_t (mediana por transacción) igual en todas]
+    - operaciones distintas entre antes y después = 0: 0, margen 0 [sin cambios]
+
+Lazo cerrado (rediagnóstico de la observación de después):
+  deja de emitirse: R2|POST /orders|orders->user
+  sigue emitida: ninguna
+  aparece emitida: ninguna
+  candidatos que cambian de estado: 14
+
+Guardas de comparar y control del anfitrión:
+  - G3 factor_emision: inactiva, evidenciada. factor de emisión declarado en las dos observaciones
+  - G3 region: inactiva, declarada. sin etiquetas de región en ningún lado: la región es la que nombra el factor declarado (misma fuente en los dos lados)
+  - G4 autoescalado: inactiva, declarada. sin volcado de manifiestos antes declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)
+  - G4 replicas: inactiva, declarada. sin volcado de manifiestos antes declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)
+  - G4 asignacion: inactiva, declarada. sin volcado de manifiestos antes declarado asignacion_fija: documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes
+  - anfitrion turbo: no_evaluada; bloquea efecto, carbono. no_turbo: None antes, None después
+  - anfitrion gobernador: no_evaluada; bloquea efecto, carbono. gobernador: None antes, None después
+  - anfitrion cpuset: no_evaluada. cpuset del generador no registrado en algún lado: no bloquea, porque con carga abierta el trabajo del generador es igual en los dos brazos y se cancela en la diferencia pareada (04 §4.3)
+
+Efecto por unidad funcional (fuente ninguna, estimador ninguno, métrica principal cpu_namespace):
+  - sin métricas por ventana con unidades funcionales antes
+
+Veredicto por recomendación:
+  R2|POST /orders|orders->user: transformación verificada; efecto sin_datos
+    - sin datos de efecto para la métrica principal: sin métricas por ventana con unidades funcionales antes
+
+Advertencias:
+  - ninguna observación registra su archivo de declaraciones (archivo_declaraciones, 1.2.0): no se comprueba que sean las mismas

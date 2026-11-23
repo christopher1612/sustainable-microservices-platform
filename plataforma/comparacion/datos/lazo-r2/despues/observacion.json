@@ -1,0 +1,231 @@
+{
+ "esquema": "plataforma/observacion",
+ "version": "1.0.0",
+ "sistema": {
+  "nombre": "sock-shop",
+  "version": null,
+  "namespace": null,
+  "imagenes": []
+ },
+ "protocolo": {
+  "id": null,
+  "archivo": null,
+  "sha256": null,
+  "commit": null,
+  "condicion": "r2",
+  "nivel_carga": 10,
+  "repeticion": null,
+  "bloque": null
+ },
+ "anfitrion": {
+  "no_turbo": null,
+  "perf_event_paranoid": null,
+  "nmi_watchdog": null,
+  "swappiness": null,
+  "gobernador": null,
+  "cpuset_generador": null,
+  "kernel": null,
+  "modelo": null
+ },
+ "ventanas": [
+  {
+   "id": "meseta",
+   "tramo": "meseta",
+   "inicio_us": 1794066557129120,
+   "fin_us": 1794066576291463,
+   "trazado": true
+  },
+  {
+   "id": "drenaje",
+   "tramo": "drenaje",
+   "inicio_us": 1794066576291463,
+   "fin_us": 1794066586291564,
+   "trazado": true
+  },
+  {
+   "id": "silencio",
+   "tramo": "silencio",
+   "inicio_us": 1794066586291564,
+   "fin_us": 1794066646291630,
+   "trazado": true
+  }
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "front-end",
+   "metodo": "POST",
+   "ruta_plantilla": "/orders"
+  },
+  "criterio_exito": 201,
+  "conteo_externo": []
+ },
+ "fuentes": [
+  {
+   "id": "spans",
+   "tipo": "jaeger",
+   "archivo": "documentacion/solucion/coberturaSpans.jsonl",
+   "sha256": "06e6d68378db1b73987957a05f521fbfaad8ad6f879586a71c36b2c006098156",
+   "consulta": null,
+   "limite": null,
+   "truncada": false,
+   "descartes": {}
+  }
+ ],
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "resolucion_us": {},
+  "estructura": "plana"
+ },
+ "clasificacion_servicios": {
+  "clases": {},
+  "servicio_entrada": null,
+  "servicios_con_actividad_propia": [],
+  "almacenes_de": {
+   "carts": [
+    "carts-db"
+   ],
+   "catalogue": [
+    "catalogue-db"
+   ],
+   "front-end": [
+    "session-db"
+   ],
+   "orders": [
+    "orders-db"
+   ],
+   "queue-master": [
+    "rabbitmq"
+   ],
+   "shipping": [
+    "rabbitmq"
+   ],
+   "user": [
+    "user-db"
+   ]
+  }
+ },
+ "puntos_de_acceso": {
+  "plantillas_ruta": [],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": []
+ },
+ "declaraciones": {
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  },
+  "operacion_por_firma": {
+   "firmas": [
+    {
+     "secuencia": [
+      "orders: POST /paymentAuth"
+     ],
+     "operacion": "POST /orders"
+    }
+   ],
+   "origen": "operador",
+   "evidencia": [
+    "06 §6.3: toda traza con una llamada orders -> payment es POST /orders; orders se invoca una vez por POST /orders (front-end 0.3.12)"
+   ]
+  },
+  "activacion_unica": [
+   {
+    "operacion": "POST /orders",
+    "servicios": [
+     "orders"
+    ],
+    "origen": "operador",
+    "evidencia": [
+     "06 §6.3: toda traza con una llamada orders -> payment es POST /orders; orders se invoca una vez por POST /orders (front-end 0.3.12)"
+    ]
+   }
+  ]
+ },
+ "carga": {
+  "generador": null,
+  "modelo": null,
+  "tasa": null,
+  "usuarios": null,
+  "cardinalidad_claves": {},
+  "semilla": null
+ },
+ "tablas": {
+  "spans": {
+   "archivo": "spans.jsonl.gz",
+   "sha256": "f9dd59e771466f576bb763884525a15d07a1ea683c3b32bfd9a8b82e61c8f13b",
+   "registros": 600
+  }
+ },
+ "heredado": {
+  "motor": "v0",
+  "registro": {
+   "archivo": "documentacion/solucion/coberturaR1R4.json",
+   "sha256": "6edb1ac7d18e82b1bb1edb07b78f48c58c1a7183c6c237c618de4b9571f103b4",
+   "celda": {
+    "condicion": "r2",
+    "usuarios": 10
+   }
+  },
+  "completo": true,
+  "declaraciones": {},
+  "aristas": [
+   {
+    "source": "orders",
+    "target": "carts",
+    "origen": "jaeger",
+    "desde_spans": true
+   },
+   {
+    "source": "orders",
+    "target": "payment",
+    "origen": "jaeger",
+    "desde_spans": true
+   },
+   {
+    "source": "orders",
+    "target": "shipping",
+    "origen": "jaeger",
+    "desde_spans": true
+   },
+   {
+    "source": "orders",
+    "target": "user",
+    "origen": "jaeger",
+    "desde_spans": true
+   }
+  ],
+  "ventana_aristas": "meseta",
+  "servicios_acotados": [
+   "carts",
+   "orders",
+   "payment",
+   "shipping",
+   "user"
+  ],
+  "silencio_derivado": {
+   "ventana_meseta": "meseta",
+   "ventana_silencio": "silencio",
+   "duracion_meseta_s": 19.162,
+   "duracion_silencio_s": 60.0
+  }
+ }
+}

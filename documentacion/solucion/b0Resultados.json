@@ -1,0 +1,287 @@
+{
+ "aa_entre_copias": {
+  "bloques": {
+   "cpu_namespace": {
+    "hl_relativo": 0.007577,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4,
+    "sd": 0.001639,
+    "semiancho_ic95": null
+   },
+   "instrucciones_namespace": {
+    "hl_relativo": 0.006445,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4,
+    "sd": 0.001537,
+    "semiancho_ic95": null
+   },
+   "par_b2": {
+    "hl_relativo": 0.004173,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4,
+    "sd": 0.002801,
+    "semiancho_ic95": null
+   },
+   "par_b3": {
+    "hl_relativo": 0.006477,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4,
+    "sd": 0.002741,
+    "semiancho_ic95": null
+   },
+   "rapl_package": {
+    "hl_relativo": 0.001277,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4,
+    "sd": 0.005722,
+    "semiancho_ic95": null
+   }
+  },
+  "incompletas": [],
+  "intentos": 16,
+  "invalidos": 0,
+  "pares": {
+   "cpu_namespace": {
+    "hl_relativo": 0.007815,
+    "ic95_relativo": [
+     0.00544,
+     0.009918
+    ],
+    "n": 8,
+    "sd": 0.002248,
+    "semiancho_ic95": 0.002222
+   },
+   "instrucciones_namespace": {
+    "hl_relativo": 0.007162,
+    "ic95_relativo": [
+     0.003569,
+     0.010028
+    ],
+    "n": 8,
+    "sd": 0.003571,
+    "semiancho_ic95": 0.003207
+   },
+   "par_b2": {
+    "hl_relativo": 0.004588,
+    "ic95_relativo": [
+     0.000912,
+     0.007425
+    ],
+    "n": 8,
+    "sd": 0.003902,
+    "semiancho_ic95": 0.003243
+   },
+   "par_b3": {
+    "hl_relativo": 0.006802,
+    "ic95_relativo": [
+     0.002665,
+     0.010119
+    ],
+    "n": 8,
+    "sd": 0.004003,
+    "semiancho_ic95": 0.003703
+   },
+   "rapl_package": {
+    "hl_relativo": 0.002745,
+    "ic95_relativo": [
+     -0.009226,
+     0.012271
+    ],
+    "n": 8,
+    "sd": 0.01178,
+    "semiancho_ic95": 0.010733
+   }
+  }
+ },
+ "aa_una_copia": {
+  "incompletas": [],
+  "intentos": 24,
+  "invalidos": 0,
+  "pares": {
+   "cpu_namespace": {
+    "hl_relativo": 0.000279,
+    "ic95_relativo": [
+     -0.000807,
+     0.001348
+    ],
+    "n": 12,
+    "sd": 0.00178,
+    "semiancho_ic95": 0.001077
+   },
+   "instrucciones_namespace": {
+    "hl_relativo": 0.000333,
+    "ic95_relativo": [
+     -0.000641,
+     0.0012
+    ],
+    "n": 12,
+    "sd": 0.00205,
+    "semiancho_ic95": 0.00092
+   },
+   "par_b2": {
+    "hl_relativo": -0.000557,
+    "ic95_relativo": [
+     -0.002452,
+     0.002448
+    ],
+    "n": 12,
+    "sd": 0.003769,
+    "semiancho_ic95": 0.00245
+   },
+   "par_b3": {
+    "hl_relativo": 1.1e-05,
+    "ic95_relativo": [
+     -0.001641,
+     0.002178
+    ],
+    "n": 12,
+    "sd": 0.003257,
+    "semiancho_ic95": 0.001909
+   },
+   "rapl_package": {
+    "hl_relativo": -0.000666,
+    "ic95_relativo": [
+     -0.007858,
+     0.005263
+    ],
+    "n": 12,
+    "sd": 0.01021,
+    "semiancho_ic95": 0.006569
+   }
+  }
+ },
+ "be1_semiancho_ic90_previsto": 0.00085,
+ "decision_be1": {
+  "motivos": [],
+  "niveles": {
+   "L40": 12.5,
+   "L75": 22.5
+  },
+  "seguir": true
+ },
+ "efecto_minimo_detectable": {
+  "B2": {
+   "relativo": 0.001248,
+   "unidades": 16
+  },
+  "B3": {
+   "relativo": 0.001625,
+   "unidades": 8
+  },
+  "metodo": "(z_0,975 + z_0,80) * s / sqrt(n); B2 con la s de los pares del A/A en una copia, B3 con la de los bloques del A/A entre copias"
+ },
+ "esquema": "b0/resultados",
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "protocolo": "documentacion/solucion/protocoloB0.md",
+ "rodilla": {
+  "capacidad": 30.0,
+  "latencia_p95_base_s": 0.07616679999999999,
+  "niveles": {
+   "L40": 12.5,
+   "L75": 22.5
+  },
+  "tasas": [
+   {
+    "generador": null,
+    "latencia_p95_s": 0.07616679999999999,
+    "pasa": true,
+    "razones": [],
+    "tasa": 10.0,
+    "valida": true
+   },
+   {
+    "generador": null,
+    "latencia_p95_s": 0.096233,
+    "pasa": true,
+    "razones": [],
+    "tasa": 20.0,
+    "valida": true
+   },
+   {
+    "generador": null,
+    "latencia_p95_s": 0.135045,
+    "pasa": true,
+    "razones": [],
+    "tasa": 30.0,
+    "valida": true
+   },
+   {
+    "generador": null,
+    "latencia_p95_s": 0.21861239999999982,
+    "pasa": false,
+    "razones": [],
+    "tasa": 40.0,
+    "valida": true
+   },
+   {
+    "generador": null,
+    "latencia_p95_s": 0.3267620499999999,
+    "pasa": false,
+    "razones": [],
+    "tasa": 45.0,
+    "valida": true
+   },
+   {
+    "generador": null,
+    "latencia_p95_s": 0.6006481,
+    "pasa": false,
+    "razones": [],
+    "tasa": 50.0,
+    "valida": true
+   },
+   {
+    "generador": "generador: no cumplió la regla de emisión (emitidas 9792 de 9792, completadas 9792, retraso p99 0.22638271000000013; razón lograda/pedida 0.9949494949494949)",
+    "latencia_p95_s": 2.0066328999999996,
+    "pasa": false,
+    "razones": [
+     "generador: no cumplió la regla de emisión (emitidas 9792 de 9792, completadas 9792, retraso p99 0.22638271000000013; razón lograda/pedida 0.9949494949494949)"
+    ],
+    "tasa": 55.0,
+    "valida": false
+   },
+   {
+    "generador": "generador: abortado (viaje 1063 arrancó con 1.000 s de atraso (máximo 1.0 s))",
+    "latencia_p95_s": null,
+    "pasa": false,
+    "razones": [
+     "frecuencia: 23.4% de la referencia",
+     "generador: abortado (viaje 1063 arrancó con 1.000 s de atraso (máximo 1.0 s))",
+     "manipulación: f_llamadas.por_servicio.productcatalogservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.currencyservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.cartservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.recommendationservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.adservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.shippingservice por pedido sin denominador",
+     "manipulación: f_llamadas.por_servicio.checkoutservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.cartservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.productcatalogservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.currencyservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.shippingservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.paymentservice por pedido sin denominador",
+     "manipulación: co_llamadas.por_servicio.emailservice por pedido sin denominador"
+    ],
+    "tasa": 60.0,
+    "valida": false
+   }
+  ],
+  "techo": 40.0
+ },
+ "version": 1
+}

@@ -1,0 +1,63 @@
+:root{--tinta:#0f172a;--tenue:#475569;--borde:#cbd5e1;--fondo:#ffffff;--panel:#f8fafc;--enlace:#065f46;--si:#047857;--aviso:#92400e;--no:#b45309;--marca:#ecfdf5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--tinta:#e2e8f0;--tenue:#a8b3c4;--borde:#334155;--fondo:#0f172a;--panel:#111c33;--enlace:#6ee7b7;--si:#34d399;--aviso:#fcd34d;--no:#fbbf24;--marca:#052e22;color-scheme:dark}}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:"Liberation Sans",Helvetica,Arial,sans-serif;line-height:1.45}
+header.pagina{padding:1rem 1.25rem .5rem;border-bottom:1px solid var(--borde)}
+header.pagina h1{margin:0;font-size:1.6rem}
+header.pagina p{margin:.25rem 0;color:var(--tenue)}
+nav.pestanas{position:sticky;top:0;z-index:2;background:var(--fondo);border-bottom:1px solid var(--borde);padding:.4rem 1rem;display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+nav.pestanas a{padding:.35rem .7rem;border-radius:.3rem;color:var(--tinta);text-decoration:none;border:1px solid transparent}
+nav.pestanas a:hover,nav.pestanas a:focus{border-color:var(--borde)}
+nav.pestanas a[aria-current="true"]{background:var(--marca);border-color:var(--si);font-weight:700}
+nav.pestanas label{margin-left:auto;color:var(--tenue)}
+select{font:inherit;color:var(--tinta);background:var(--fondo);border:1px solid var(--borde);border-radius:.3rem;padding:.2rem .4rem}
+main{padding:0 1.25rem 3rem;max-width:1180px}
+section.vista{padding-top:.5rem}
+section.vista>h2{font-size:1.35rem;border-bottom:2px solid var(--borde);padding-bottom:.2rem;margin-top:1.5rem}
+h3{font-size:1.15rem;margin:1.4rem 0 .4rem}
+h4{font-size:1.02rem;margin:1.1rem 0 .3rem}
+h5{font-size:.95rem;margin:.8rem 0 .2rem;color:var(--tenue)}
+.lead{font-size:1.05rem}
+.tenue{color:var(--tenue)}
+.ausente{color:var(--aviso);font-style:italic}
+a{color:var(--enlace)}
+a.c{text-decoration:none;border-bottom:1px dotted var(--enlace);color:inherit}
+a.c:hover,a.c:focus{color:var(--enlace)}
+code{font-family:"Liberation Mono",Menlo,Consolas,monospace;font-size:.88em}
+code.huella{word-break:break-all;font-size:.78em}
+dl.ficha{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem}
+dl.ficha dt{color:var(--tenue)}
+dl.ficha dd{margin:0}
+.tabla{overflow-x:auto;margin:.4rem 0 .8rem}
+table{border-collapse:collapse;font-size:.9rem;min-width:50%}
+caption{text-align:left;color:var(--tenue)}
+th,td{border-bottom:1px solid var(--borde);padding:.3rem .55rem;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--tinta);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td ul,dd ul{margin:0;padding-left:1.1rem}
+table.clave-valor th{color:var(--tenue);font-weight:400;white-space:nowrap}
+ul.punteros{columns:2;font-size:.8rem}
+.estado{display:inline-block;padding:0 .4rem;border-radius:.25rem;border:1px solid currentColor;font-size:.82rem;white-space:nowrap}
+.e-si{color:var(--si)}.e-aviso{color:var(--aviso)}.e-no{color:var(--no)}.e-neutro{color:var(--tenue)}
+figure.fig{margin:1rem 0 1.4rem;max-width:980px}
+figure.fig svg{width:100%;height:auto;display:block}
+figcaption{font-size:.92rem;margin-top:.35rem}
+figcaption .fuente{color:var(--tenue)}
+details{margin:.3rem 0}
+summary{cursor:pointer;color:var(--enlace)}
+article.tarjeta{border:1px solid var(--borde);border-left:4px solid var(--si);border-radius:.3rem;padding:.6rem .9rem;margin:.8rem 0;background:var(--panel)}
+article.tarjeta.alternativa{border-left-color:var(--borde)}
+article.tarjeta header h4{display:inline;margin-right:.6rem}
+dl.componentes{display:grid;grid-template-columns:12rem 1fr;gap:.35rem 1rem;margin:.6rem 0}
+dl.componentes dt{font-weight:700}
+dl.componentes dd{margin:0}
+section.alternativas{border-top:1px dashed var(--borde);margin-top:1rem}
+section.bloque{border-top:1px solid var(--borde);margin-top:1.2rem}
+.diag-titulo{color:var(--tenue)}
+@media (max-width:760px){html{font-size:15px}dl.componentes{grid-template-columns:1fr}nav.pestanas label{margin-left:0}}
+@media print{nav.pestanas{display:none}section.vista{display:block!important}.diag{display:block!important}details>*{display:block}figure.fig{break-inside:avoid}}
+.js section.vista:not(.activa){display:none}
+.js .diag:not(.activa){display:none}
+.js .diag .diag-titulo{display:none}
+tr.resaltada td{background:var(--marca)}

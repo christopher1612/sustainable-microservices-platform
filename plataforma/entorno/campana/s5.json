@@ -1,0 +1,361 @@
+{
+ "nombre": "s5",
+ "descripcion": "S5: R5, caché en memoria del front-end para sus lecturas a catalogue (plataforma/refactor/s5/, overlay ss-x-cache), apagada o encendida con tau_s = 60 por bandera en una sola copia; dos brazos en secuencias AB/BA y dos niveles (protocoloS5.md).",
+ "regla_generador": "emision",
+ "borrador": false,
+ "duracion_estimada": {
+  "ventanas": 48,
+  "min_por_ventana": 4.43,
+  "captura_h": 3.5,
+  "total_h": 4.3,
+  "desglose": "12 bloques x 2 niveles x 2 brazos = 48 ventanas de 4,43 min = 3,5 h; despliegue y calentamiento 0,3 h; dos comprobaciones 0,1 h; prueba de aciertos con registro 0,1 h; calibración 0,1 h; vuelta a ss-x 0,2 h. Cada reintento de bloque suma 0,3 h (tope 6 h)."
+ },
+ "out": "material-local/campanas/s5/s5.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "sin": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "front-end",
+     "puerto": 8090,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "cache": false,
+      "tau_s": 60,
+      "registro": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "catalogue_por_viaje": 2.0,
+    "cache.al_proveedor": 2.0,
+    "cache.aciertos": 0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "cache.escrituras_vistas",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "cache.errores",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "cache.lecturas",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.05
+    },
+    {
+     "clave": "cache.aciertos",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "cache.al_proveedor",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.05
+    },
+    {
+     "clave": "catalogue.total",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.05
+    }
+   ]
+  },
+  "cache": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "front-end",
+     "puerto": 8090,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "cache": true,
+      "tau_s": 60,
+      "registro": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "desde_viaje": 1,
+    "catalogue_por_viaje": 0.0,
+    "cache.al_proveedor": 0,
+    "cache.aciertos": 2.0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "cache.escrituras_vistas",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "cache.errores",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "cache.lecturas",
+     "por": "pedido",
+     "valor": 2.0,
+     "tolerancia": 0.05
+    },
+    {
+     "clave": "cache.aciertos",
+     "por": "pedido",
+     "minimo": 1.9
+    },
+    {
+     "clave": "cache.al_proveedor",
+     "por": "pedido",
+     "maximo": 0.05
+    },
+    {
+     "clave": "catalogue.total",
+     "por": "pedido",
+     "maximo": 0.05
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  },
+  {
+   "nombre": "L75",
+   "tasa": 34.0
+  }
+ ],
+ "contadores": [
+  {
+   "nombre": "cache",
+   "tipo": "json",
+   "servicio": "front-end",
+   "puerto": 8090,
+   "ruta": "/admin/estado",
+   "claves": [
+    "lecturas",
+    "aciertos",
+    "al_proveedor",
+    "guardadas",
+    "caducadas",
+    "escrituras_vistas",
+    "errores",
+    "sin_retrollamada"
+   ]
+  },
+  {
+   "nombre": "catalogue",
+   "tipo": "prometheus",
+   "servicio": "catalogue",
+   "puerto": 80,
+   "ruta": "/metrics",
+   "metrica": "request_duration_seconds_count",
+   "excluir": [
+    "health",
+    "metrics"
+   ]
+  },
+  {
+   "nombre": "catalogue_rutas",
+   "tipo": "prometheus",
+   "servicio": "catalogue",
+   "puerto": 80,
+   "ruta": "/metrics",
+   "metrica": "request_duration_seconds_count",
+   "agrupar": [
+    "method",
+    "route"
+   ],
+   "excluir": [
+    "health",
+    "metrics"
+   ]
+  },
+  {
+   "nombre": "catalogue_db",
+   "tipo": "orden",
+   "orden": [
+    "kubectl",
+    "-n",
+    "{ns}",
+    "exec",
+    "deploy/catalogue-db",
+    "--",
+    "sh",
+    "-c",
+    "mysql -uroot -p\"$MYSQL_ROOT_PASSWORD\" -N -B -e \"SHOW GLOBAL STATUS LIKE 'Com_select'\" 2>/dev/null | cut -f2"
+   ]
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 6
+ },
+ "distribucion_claves": {
+  "declarada": "Carga de las ventanas: el viaje inscrito (generador_abierto.pasos_viaje) con el producto de cada llegada sorteado por una Zipf (s = 1) sobre los productos de precio menor que 50 (8 de los 9 del catálogo; el pago rechaza importes altos), ordenados por id y con el rango sorteado con la semilla de \"claves\"; cuentas por turno. Lee de catalogue la lista completa (GET /catalogue) y el producto de la llegada (GET /catalogue/{id} dentro de POST /cart): hasta 9 claves de lectura. Cada ventana registra la especificación, los productos y cuentas distintos usados, sus frecuencias y la huella de la asignación (generator.keys). La tasa de acierto sigue siendo cercana a 1 por el tamaño del catálogo; se informa así.",
+  "cardinalidad": {
+   "productos_en_catalogo": 9,
+   "productos_elegibles": 8,
+   "productos_leidos_por_el_viaje": "1 por llegada, Zipf s = 1 sobre 8",
+   "claves_de_lectura_max": 9,
+   "cuentas": 40
+  },
+  "propuesta": "Pendiente: las lecturas que hace el navegador al pintar category.html (GET /catalogue?page=1&size=6&tags=, GET /catalogue/size?tags= y GET /tags) no las hace el generador, que no ejecuta el JavaScript de la página; con ellas serían unas 12 claves. La representatividad la limita el catálogo de nueve productos: se informa la sensibilidad de h a tau_s/4, tau_s y 4 tau_s y la h analítica con las claves usadas."
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x-cache"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "comprobar-inicio",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/refactor/s5/prueba.py",
+    "comprobar",
+    "--ns",
+    "ss-x",
+    "--plan",
+    "plataforma/entorno/campana/s5.json",
+    "--salida",
+    "material-local/campanas/s5/comprobacion-inicio.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 900
+  },
+  {
+   "id": "aciertos",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/refactor/s5/prueba.py",
+    "aciertos",
+    "--ns",
+    "ss-x",
+    "--tasa",
+    "20",
+    "--duracion",
+    "60",
+    "--tau",
+    "60",
+    "--salida",
+    "material-local/campanas/s5/aciertos.json",
+    "--guardar-lecturas",
+    "material-local/campanas/s5/lecturas.json"
+   ],
+   "abortar_si_falla": false,
+   "timeout": 600
+  },
+  {
+   "id": "p",
+   "tipo": "bloques",
+   "bloques": 12,
+   "semilla": 20261122,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "williams"
+  },
+  {
+   "id": "comprobar-fin",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/refactor/s5/prueba.py",
+    "comprobar",
+    "--ns",
+    "ss-x",
+    "--plan",
+    "plataforma/entorno/campana/s5.json",
+    "--salida",
+    "material-local/campanas/s5/comprobacion-fin.json"
+   ],
+   "abortar_si_falla": false,
+   "timeout": 900
+  },
+  {
+   "id": "cal",
+   "tipo": "calibracion",
+   "nucleos": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "segundos": 60
+  },
+  {
+   "id": "restaurar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x"
+   ]
+  }
+ ],
+ "claves": {
+  "productos": {
+   "distribucion": "zipf",
+   "s": 1.0,
+   "precio_max": 50
+  },
+  "cuentas": {
+   "distribucion": "turno"
+  },
+  "semilla": 20261122
+ },
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "reglas_e0": {
+  "ref_nucleos": 0.0407
+ },
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "C": 45,
+  "L40": 18.0,
+  "L75": 34.0,
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reposo_previo_s": 30,
+  "reglas": "reposo y drenaje de E0 (reglas_e0)"
+ },
+ "regla_pasos_sin_respuesta": true
+}

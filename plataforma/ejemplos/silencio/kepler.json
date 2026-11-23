@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "data": {
+    "result": [
+      {
+        "metric": {
+          "pod_namespace": "sock-shop",
+          "pod_name": "orders-abc",
+          "node_name": "worker",
+          "zone": "core"
+        },
+        "value": [1, "4"]
+      },
+      {
+        "metric": {
+          "pod_namespace": "sock-shop",
+          "pod_name": "orders-abc",
+          "node_name": "worker",
+          "zone": "package"
+        },
+        "value": [1, "9"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+ "nombre": "e1",
+ "descripcion": "E1: equivalencia de la imagen con banderas en su valor por defecto frente a la original, dos copias con cuatro rotaciones (protocoloE1.md).",
+ "regla_generador": "emision",
+ "borrador": true,
+ "out": "material-local/campanas/e1/e1.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-a": {
+   "nodeport": 30101
+  },
+  "ss-b": {
+   "nodeport": 30102
+  }
+ },
+ "brazos": {
+  "A": {
+   "imagenes": {
+    "orders": "tesis-orders-ref:0.4.7",
+    "user": "tesis-user-ref:0.4.7"
+   }
+  },
+  "B": {
+   "imagenes": {
+    "orders": "tesis-orders-x:0.4.7",
+    "user": "tesis-user-x:0.4.7"
+   },
+   "banderas": [
+    {
+     "servicio": "orders",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "agregacion": false,
+      "proyeccion": false
+     }
+    },
+    {
+     "servicio": "user",
+     "puerto": 80,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lectura_descartada": true,
+      "proyeccion": false,
+      "relleno_kib": 0
+     }
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  },
+  {
+   "nombre": "L75",
+   "tasa": 34.0
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 10
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "rotar-1",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/e1/ab/ss-a",
+    "plataforma/entorno/campana/e1/ab/ss-b"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-1",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": true
+  },
+  {
+   "id": "p1",
+   "tipo": "bloques",
+   "bloques": 9,
+   "bloques_totales": 9,
+   "primero": 1,
+   "ultimo": 2,
+   "semilla": 20261116,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "AB"
+  },
+  {
+   "id": "rotar-2",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/e1/ba/ss-a",
+    "plataforma/entorno/campana/e1/ba/ss-b"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-2",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": true
+  },
+  {
+   "id": "p2",
+   "tipo": "bloques",
+   "bloques": 9,
+   "bloques_totales": 9,
+   "primero": 3,
+   "ultimo": 4,
+   "semilla": 20261116,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "BA"
+  },
+  {
+   "id": "rotar-3",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/e1/ab/ss-a",
+    "plataforma/entorno/campana/e1/ab/ss-b"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-3",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": true
+  },
+  {
+   "id": "p3",
+   "tipo": "bloques",
+   "bloques": 9,
+   "bloques_totales": 9,
+   "primero": 5,
+   "ultimo": 6,
+   "semilla": 20261116,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "AB"
+  },
+  {
+   "id": "rotar-4",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/e1/ba/ss-a",
+    "plataforma/entorno/campana/e1/ba/ss-b"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-4",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": true
+  },
+  {
+   "id": "p4",
+   "tipo": "bloques",
+   "bloques": 9,
+   "bloques_totales": 9,
+   "primero": 7,
+   "ultimo": 8,
+   "semilla": 20261116,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "BA"
+  },
+  {
+   "id": "rotar-5",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/e1/ab/ss-a",
+    "plataforma/entorno/campana/e1/ab/ss-b"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "equiv-5",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": true
+  },
+  {
+   "id": "p5",
+   "tipo": "bloques",
+   "bloques": 9,
+   "bloques_totales": 9,
+   "primero": 9,
+   "ultimo": 9,
+   "semilla": 20261116,
+   "niveles": [
+    "L40",
+    "L75"
+   ],
+   "diseno": "abba",
+   "fase": "AB"
+  },
+  {
+   "id": "equiv-final",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/entorno/campana/e1/equivalencia.py"
+   ],
+   "abortar_si_falla": false
+  },
+  {
+   "id": "cal",
+   "tipo": "calibracion",
+   "nucleos": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "segundos": 60
+  }
+ ],
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "reglas_e0": {
+  "ref_nucleos": 0.0407
+ },
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "C": 45,
+  "L40": 18.0,
+  "L75": 34.0,
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reposo_previo_s": 30,
+  "reglas": "reposo y drenaje de E0 (reglas_e0)"
+ },
+ "regla_pasos_sin_respuesta": true,
+ "calentar_copia_entrante": {
+  "segundos": 120
+ }
+}

@@ -1,0 +1,1406 @@
+{
+ "esquema": "plataforma/comparacion",
+ "version": "1.1.0",
+ "entradas": {
+  "antes": {
+   "observacion_sha256": "51968624d61feb211de11ad5e6b5ff9f1e1a236ee860b948f40b0e50534bc0c0",
+   "informe_sha256": "25f313e0ef01fa4fca5d137f030ad0109ecdfe3990b0ed0066d1c6df7ce095d2",
+   "ventanas": [
+    "meseta",
+    "drenaje",
+    "silencio"
+   ],
+   "intervalos": [
+    {
+     "id": "meseta",
+     "inicio_us": 1794065885397498,
+     "fin_us": 1794065907166235
+    },
+    {
+     "id": "drenaje",
+     "inicio_us": 1794065907166235,
+     "fin_us": 1794065917166359
+    },
+    {
+     "id": "silencio",
+     "inicio_us": 1794065917166359,
+     "fin_us": 1794065977166479
+    }
+   ]
+  },
+  "despues": {
+   "observacion_sha256": "9bfe7116a2ff55ffd9cceca8406a2b998baede0eb024c9bd45d2eda1a4d823e8",
+   "informe_sha256": "a83b32e3a3dab53e32f700ef8782ae1419162be8eb167512c0059adeff1281ab",
+   "ventanas": [
+    "meseta",
+    "drenaje",
+    "silencio"
+   ],
+   "intervalos": [
+    {
+     "id": "meseta",
+     "inicio_us": 1794066557129120,
+     "fin_us": 1794066576291463
+    },
+    {
+     "id": "drenaje",
+     "inicio_us": 1794066576291463,
+     "fin_us": 1794066586291564
+    },
+    {
+     "id": "silencio",
+     "inicio_us": 1794066586291564,
+     "fin_us": 1794066646291630
+    }
+   ]
+  },
+  "catalogo": {
+   "version": "1.1.0",
+   "sha256": "66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4"
+  },
+  "plataforma": {
+   "version": "0.3.0",
+   "commit": null
+  },
+  "registro": {
+   "archivo": "campana2.json",
+   "sha256": "466c6644064f22e7de4c99b205e13501b9601bcb065db1d69a731ea40495b81b",
+   "brazo_antes": "A",
+   "brazo_despues": "B",
+   "ventanas_antes": [
+    "abba-L20-b1-1",
+    "abba-L20-b1-4",
+    "abba-L10-b1-2",
+    "abba-L10-b1-3",
+    "abba-L10-b3-1",
+    "abba-L10-b3-4",
+    "abba-L20-b3-1",
+    "abba-L20-b3-4",
+    "abba-L10-b4-1",
+    "abba-L10-b4-4",
+    "abba-L20-b4-1",
+    "abba-L20-b4-4",
+    "abba-L10-b5-1",
+    "abba-L10-b5-4",
+    "abba-L10-b6-2",
+    "abba-L10-b6-3",
+    "abba-L10-b7-2",
+    "abba-L10-b7-3",
+    "abba-L10-b8-1",
+    "abba-L10-b8-4",
+    "abba-L20-b8-2",
+    "abba-L20-b8-3",
+    "abba-L10-b10-1",
+    "abba-L10-b10-4",
+    "abba-L20-b10-2",
+    "abba-L20-b10-3"
+   ],
+   "ventanas_despues": [
+    "abba-L20-b1-2",
+    "abba-L20-b1-3",
+    "abba-L10-b1-1",
+    "abba-L10-b1-4",
+    "abba-L10-b3-2",
+    "abba-L10-b3-3",
+    "abba-L20-b3-2",
+    "abba-L20-b3-3",
+    "abba-L10-b4-2",
+    "abba-L10-b4-3",
+    "abba-L20-b4-2",
+    "abba-L20-b4-3",
+    "abba-L10-b5-2",
+    "abba-L10-b5-3",
+    "abba-L10-b6-1",
+    "abba-L10-b6-4",
+    "abba-L10-b7-1",
+    "abba-L10-b7-4",
+    "abba-L10-b8-2",
+    "abba-L10-b8-3",
+    "abba-L20-b8-1",
+    "abba-L20-b8-4",
+    "abba-L10-b10-2",
+    "abba-L10-b10-3",
+    "abba-L20-b10-1",
+    "abba-L20-b10-4"
+   ]
+  },
+  "parametros": {
+   "D_s_min": {
+    "valor": "60",
+    "inscrito": "60",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "N_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "N_min_5": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "S_min": {
+    "valor": "30",
+    "inscrito": "30",
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "beta_min": {
+    "valor": "1448",
+    "inscrito": "1448",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "delta_post": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cal": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_cob": {
+    "valor": "1/50",
+    "inscrito": "1/50",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "eps_var": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "h_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "k": {
+    "valor": [
+     "2",
+     "4",
+     "8"
+    ],
+    "inscrito": [
+     "2",
+     "4",
+     "8"
+    ],
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "m_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "n_s_min": {
+    "valor": "2",
+    "inscrito": "2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "phi_rep": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "q": {
+    "valor": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "inscrito": [
+     "1/4",
+     "1/2",
+     "1"
+    ],
+    "desviado": false,
+    "en_rejilla": null
+   },
+   "q_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "theta_sat": {
+    "valor": "1/20",
+    "inscrito": "1/20",
+    "desviado": false,
+    "en_rejilla": true
+   },
+   "u_min": {
+    "valor": "1/2",
+    "inscrito": "1/2",
+    "desviado": false,
+    "en_rejilla": true
+   }
+  },
+  "tratadas": [
+   "R2|POST /orders|orders->user"
+  ],
+  "intervencion": {
+   "declaraciones": {
+    "asignacion_fija": "documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes",
+    "sin_politicas_operacionales": "plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   },
+   "estimador": "diferencia",
+   "margen_equivalencia": null,
+   "metrica_principal": "cpu_par",
+   "tolerancia": 0.01
+  }
+ },
+ "comparable": {
+  "valor": true,
+  "motivos": []
+ },
+ "postcondiciones": [
+  {
+   "resultado_id": "R2|POST /orders|orders->user",
+   "regla": "R2",
+   "descripcion": "M_t(u -> v) <= m_desp en toda transacción nominal de o; R_t de las aristas ajenas igual al previo; operaciones estables",
+   "cumplida": true,
+   "detalle": [
+    "max M_t(orders->user) en las transacciones nominales de POST /orders: 1 frente a 1",
+    "aristas ajenas a orders->user con R_t distinto del previo: 0 frente a 0",
+    "operaciones distintas entre antes y después: 0 frente a 0"
+   ],
+   "terminos": [
+    {
+     "nombre": "max M_t(orders->user) en las transacciones nominales de POST /orders",
+     "comparador": "<=",
+     "valor": "1",
+     "umbral": "1",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "M_t antes {3: 150}, después {1: 150} (150 transacciones)"
+    },
+    {
+     "nombre": "aristas ajenas a orders->user con R_t distinto del previo",
+     "comparador": "=",
+     "valor": "0",
+     "umbral": "0",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "R_t (mediana por transacción) igual en todas"
+    },
+    {
+     "nombre": "operaciones distintas entre antes y después",
+     "comparador": "=",
+     "valor": "0",
+     "umbral": "0",
+     "margen": "0",
+     "cumple": true,
+     "detalle": "sin cambios"
+    }
+   ]
+  }
+ ],
+ "guardas": [
+  {
+   "id": "G3",
+   "estado": "inactiva",
+   "evidencia": [
+    "factor_emision: inactiva (evidenciada)",
+    "region: inactiva (declarada)"
+   ]
+  },
+  {
+   "id": "G4",
+   "estado": "inactiva",
+   "evidencia": [
+    "autoescalado: inactiva (declarada)",
+    "replicas: inactiva (declarada)",
+    "asignacion: inactiva (declarada)"
+   ]
+  }
+ ],
+ "advertencias": [
+  "ninguna observación registra su archivo de declaraciones (archivo_declaraciones, 1.2.0): no se comprueba que sean las mismas"
+ ],
+ "lazo": {
+  "informe_despues_sha256": "a83b32e3a3dab53e32f700ef8782ae1419162be8eb167512c0059adeff1281ab",
+  "deja_de_emitirse": [
+   "R2|POST /orders|orders->user"
+  ],
+  "sigue": [],
+  "aparece": [],
+  "transiciones": [
+   {
+    "id": "R1|orders->user",
+    "antes": "abstenida",
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R2|POST /orders|orders->user",
+    "antes": "emitida",
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R3|orders->user|GET /addresses/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /cards/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /customers/{id}",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R3|orders->user|GET /customers/{id}/checkout",
+    "antes": null,
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R4|orders->user|GET /addresses/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R4|orders->user|GET /cards/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R4|orders->user|GET /customers/{id}/checkout|respuesta",
+    "antes": null,
+    "despues": "no_emitida"
+   },
+   {
+    "id": "R4|orders->user|GET /customers/{id}|respuesta",
+    "antes": "no_emitida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /addresses/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /cards/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /customers/{id}",
+    "antes": "abstenida",
+    "despues": null
+   },
+   {
+    "id": "R5|orders->user|GET /customers/{id}/checkout",
+    "antes": null,
+    "despues": "abstenida"
+   }
+  ]
+ },
+ "controles": [
+  {
+   "id": "G3",
+   "aspecto": "factor_emision",
+   "estado": "inactiva",
+   "origen": "evidenciada",
+   "antes": {
+    "anio": 2024,
+    "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+    "tipo": "medio",
+    "valor_g_kwh": 161.6
+   },
+   "despues": {
+    "anio": 2024,
+    "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+    "tipo": "medio",
+    "valor_g_kwh": 161.6
+   },
+   "bloquea": [
+    "carbono"
+   ],
+   "evidencia": [
+    "factor de emisión declarado en las dos observaciones"
+   ]
+  },
+  {
+   "id": "G3",
+   "aspecto": "region",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "carbono"
+   ],
+   "evidencia": [
+    "sin etiquetas de región en ningún lado: la región es la que nombra el factor declarado (misma fuente en los dos lados)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "autoescalado",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "el registro no guarda volcados de manifiestos",
+    "declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "replicas",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "el registro no guarda el número de réplicas; el arnés solo comprueba que estén los pods esperados",
+    "pods ausentes: ninguno antes, ninguno después; reinicios: ninguno antes, ninguno después",
+    "declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)"
+   ]
+  },
+  {
+   "id": "G4",
+   "aspecto": "asignacion",
+   "estado": "inactiva",
+   "origen": "declarada",
+   "antes": null,
+   "despues": null,
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "el registro no guarda la asignación de pods a nodos",
+    "declarado asignacion_fija: documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "turbo",
+   "estado": "inactiva",
+   "origen": "evidenciada",
+   "antes": [
+    1
+   ],
+   "despues": [
+    1
+   ],
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "turbo en las ventanas usadas: [1] antes, [1] después"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "gobernador",
+   "estado": "inactiva",
+   "origen": "evidenciada",
+   "antes": [
+    "powersave"
+   ],
+   "despues": [
+    "powersave"
+   ],
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "gobernador en las ventanas usadas: ['powersave'] antes, ['powersave'] después"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "epp",
+   "estado": "inactiva",
+   "origen": "evidenciada",
+   "antes": [
+    "performance"
+   ],
+   "despues": [
+    "performance"
+   ],
+   "bloquea": [
+    "efecto",
+    "carbono"
+   ],
+   "evidencia": [
+    "epp en las ventanas usadas: ['performance'] antes, ['performance'] después"
+   ]
+  },
+  {
+   "id": "anfitrion",
+   "aspecto": "cpuset",
+   "estado": "no_evaluada",
+   "origen": null,
+   "antes": null,
+   "despues": null,
+   "bloquea": [],
+   "evidencia": [
+    "cpuset del generador no registrado en algún lado: no bloquea, porque con carga abierta el trabajo del generador es igual en los dos brazos y se cancela en la diferencia pareada (04 §4.3)"
+   ]
+  }
+ ],
+ "efecto": {
+  "fuente": "registro",
+  "estimador": "diferencia",
+  "marcas": [
+   "estimador_inscrito_de_la_campana"
+  ],
+  "metrica_principal": "cpu_par",
+  "metricas": [
+   {
+    "id": "cpu_namespace",
+    "descripcion": "CPU del espacio de nombres por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "s·núcleo/UF",
+    "n": 8,
+    "antes": 0.05236112453565549,
+    "despues": 0.055115549235385655,
+    "diferencia": 0.0027163037705699895,
+    "relativo": 0.05187634518277607,
+    "ic95_relativo": [
+     0.04729777090205612,
+     0.05512645531168282
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.0027163037705699895,
+     "hl_ci95": [
+      0.002476564472461463,
+      0.002886483191784271
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.05236112453565549,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.05187634518277607,
+     "relative_ci95": [
+      0.04729777090205612,
+      0.05512645531168282
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "cpu_namespace",
+    "descripcion": "CPU del espacio de nombres por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "s·núcleo/UF",
+    "n": 5,
+    "antes": 0.05184945423571209,
+    "despues": 0.0544149192325586,
+    "diferencia": 0.002421130759319722,
+    "relativo": 0.0466953952555229,
+    "ic95_relativo": null,
+    "p": 0.125,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.002421130759319722,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.05184945423571209,
+     "n": 5,
+     "p": 0.125,
+     "relative": 0.0466953952555229,
+     "relative_ci95": null,
+     "w_plus": 14
+    }
+   },
+   {
+    "id": "rapl_package",
+    "descripcion": "energía del paquete (RAPL, anfitrión) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "J/UF",
+    "n": 8,
+    "antes": 0.4194075702803032,
+    "despues": 0.4301081625462023,
+    "diferencia": 0.010024382679948915,
+    "relativo": 0.023901291703555344,
+    "ic95_relativo": [
+     0.011991547495199805,
+     0.03297972535227648
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.010024382679948915,
+     "hl_ci95": [
+      0.005029345798862606,
+      0.013831946478509993
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.4194075702803032,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.023901291703555344,
+     "relative_ci95": [
+      0.011991547495199805,
+      0.03297972535227648
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "rapl_package",
+    "descripcion": "energía del paquete (RAPL, anfitrión) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "J/UF",
+    "n": 5,
+    "antes": 0.3928505881527615,
+    "despues": 0.4049664742007595,
+    "diferencia": 0.010448068365261937,
+    "relativo": 0.026595526850017502,
+    "ic95_relativo": null,
+    "p": 0.625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.010448068365261937,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.3928505881527615,
+     "n": 5,
+     "p": 0.625,
+     "relative": 0.026595526850017502,
+     "relative_ci95": null,
+     "w_plus": 10
+    }
+   },
+   {
+    "id": "cpu_par",
+    "descripcion": "CPU del par orders + user por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "s·núcleo/UF",
+    "n": 8,
+    "antes": 0.010793378848975235,
+    "despues": 0.01252533430759185,
+    "diferencia": 0.001737255365131782,
+    "relativo": 0.16095565526236705,
+    "ic95_relativo": [
+     0.15414268407721843,
+     0.1649102267783601
+    ],
+    "p": 0.0078125,
+    "p_holm": 0.015625,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.001737255365131782,
+     "hl_ci95": [
+      0.001663720386043321,
+      0.0017799385536892611
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.010793378848975235,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.16095565526236705,
+     "relative_ci95": [
+      0.15414268407721843,
+      0.1649102267783601
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "cpu_par",
+    "descripcion": "CPU del par orders + user por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "s·núcleo/UF",
+    "n": 5,
+    "antes": 0.01106982193937521,
+    "despues": 0.012675339357458404,
+    "diferencia": 0.0015294172437257253,
+    "relativo": 0.13816096158562483,
+    "ic95_relativo": null,
+    "p": 0.125,
+    "p_holm": 0.125,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.0015294172437257253,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.01106982193937521,
+     "n": 5,
+     "p": 0.125,
+     "relative": 0.13816096158562483,
+     "relative_ci95": null,
+     "w_plus": 14
+    }
+   },
+   {
+    "id": "cpu_afectados",
+    "descripcion": "CPU de los servicios afectados orders+user+user-db por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "s·núcleo/UF",
+    "n": 8,
+    "antes": 0.012752392569707203,
+    "despues": 0.014878892159885134,
+    "diferencia": 0.002126189272739729,
+    "relativo": 0.1667286559065321,
+    "ic95_relativo": [
+     0.16061133449031256,
+     0.17029850783058967
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.002126189272739729,
+     "hl_ci95": [
+      0.00204817878856502,
+      0.0021717134258910356
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.012752392569707203,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.1667286559065321,
+     "relative_ci95": [
+      0.16061133449031256,
+      0.17029850783058967
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "cpu_afectados",
+    "descripcion": "CPU de los servicios afectados orders+user+user-db por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "s·núcleo/UF",
+    "n": 5,
+    "antes": 0.013099657580577264,
+    "despues": 0.015093541804601616,
+    "diferencia": 0.0019251204968376776,
+    "relativo": 0.14695960447790904,
+    "ic95_relativo": null,
+    "p": 0.125,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.0019251204968376776,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.013099657580577264,
+     "n": 5,
+     "p": 0.125,
+     "relative": 0.14695960447790904,
+     "relative_ci95": null,
+     "w_plus": 14
+    }
+   },
+   {
+    "id": "cpu_terceros",
+    "descripcion": "CPU del resto del espacio de nombres por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "s·núcleo/UF",
+    "n": 8,
+    "antes": 0.03967195426690663,
+    "despues": 0.040236890203552825,
+    "diferencia": 0.0005934312431555861,
+    "relativo": 0.014958457533074237,
+    "ic95_relativo": [
+     0.010099458131673388,
+     0.01927668539856132
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.0005934312431555861,
+     "hl_ci95": [
+      0.0004006652411202849,
+      0.0007647437815492715
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.03967195426690663,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.014958457533074237,
+     "relative_ci95": [
+      0.010099458131673388,
+      0.01927668539856132
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "cpu_terceros",
+    "descripcion": "CPU del resto del espacio de nombres por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "s·núcleo/UF",
+    "n": 5,
+    "antes": 0.03876386777762113,
+    "despues": 0.03928918495703839,
+    "diferencia": 0.0004960102624820481,
+    "relativo": 0.012795685542204876,
+    "ic95_relativo": null,
+    "p": 0.4375,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.0004960102624820481,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.03876386777762113,
+     "n": 5,
+     "p": 0.4375,
+     "relative": 0.012795685542204876,
+     "relative_ci95": null,
+     "w_plus": 11
+    }
+   },
+   {
+    "id": "rapl_dram",
+    "descripcion": "energía de la DRAM (RAPL) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "J/UF",
+    "n": 8,
+    "antes": 0.04189116097116083,
+    "despues": 0.04332295931876595,
+    "diferencia": 0.0012869653274278098,
+    "relativo": 0.030721643840661197,
+    "ic95_relativo": [
+     0.018242362417770847,
+     0.03931720229833829
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.0012869653274278098,
+     "hl_ci95": [
+      0.0007641937405370933,
+      0.0016470432504153837
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.04189116097116083,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.030721643840661197,
+     "relative_ci95": [
+      0.018242362417770847,
+      0.03931720229833829
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "rapl_dram",
+    "descripcion": "energía de la DRAM (RAPL) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "J/UF",
+    "n": 5,
+    "antes": 0.03873474416095608,
+    "despues": 0.040040076636693026,
+    "diferencia": 0.0012600461494168096,
+    "relativo": 0.03253012706579106,
+    "ic95_relativo": null,
+    "p": 0.625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.0012600461494168096,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.03873474416095608,
+     "n": 5,
+     "p": 0.625,
+     "relative": 0.03253012706579106,
+     "relative_ci95": null,
+     "w_plus": 10
+    }
+   },
+   {
+    "id": "rapl_paquete_dram",
+    "descripcion": "energía del paquete y la DRAM (RAPL) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "10",
+    "unidad": "J/UF",
+    "n": 8,
+    "antes": 0.4612212999669456,
+    "despues": 0.47348848372542657,
+    "diferencia": 0.011287708548687936,
+    "relativo": 0.02447351965205617,
+    "ic95_relativo": [
+     0.012561300919569161,
+     0.033560873554700804
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.011287708548687936,
+     "hl_ci95": [
+      0.005793539539399678,
+      0.01547898972892539
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.4612212999669456,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.02447351965205617,
+     "relative_ci95": [
+      0.012561300919569161,
+      0.033560873554700804
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "rapl_paquete_dram",
+    "descripcion": "energía del paquete y la DRAM (RAPL) por UF",
+    "clase": "medida",
+    "rol": "efecto",
+    "nivel": "20",
+    "unidad": "J/UF",
+    "n": 5,
+    "antes": 0.431594685578709,
+    "despues": 0.44500655083745255,
+    "diferencia": 0.01163219094884943,
+    "relativo": 0.026951654729604153,
+    "ic95_relativo": null,
+    "p": 0.625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.01163219094884943,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.431594685578709,
+     "n": 5,
+     "p": 0.625,
+     "relative": 0.026951654729604153,
+     "relative_ci95": null,
+     "w_plus": 10
+    }
+   },
+   {
+    "id": "order_latency_p50_s",
+    "descripcion": "latencia del pedido, p50",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "10",
+    "unidad": "s",
+    "n": 8,
+    "antes": 0.035500000000000004,
+    "despues": 0.038,
+    "diferencia": 0.0024999999999999988,
+    "relativo": 0.07042253521126757,
+    "ic95_relativo": [
+     0.049295774647887265,
+     0.0845070422535211
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "sube",
+    "detalle": {
+     "hl": 0.0024999999999999988,
+     "hl_ci95": [
+      0.001749999999999998,
+      0.002999999999999999
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.035500000000000004,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": 0.07042253521126757,
+     "relative_ci95": [
+      0.049295774647887265,
+      0.0845070422535211
+     ],
+     "w_plus": 36
+    }
+   },
+   {
+    "id": "order_latency_p50_s",
+    "descripcion": "latencia del pedido, p50",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "20",
+    "unidad": "s",
+    "n": 5,
+    "antes": 0.0695,
+    "despues": 0.073,
+    "diferencia": 0.002999999999999989,
+    "relativo": 0.043165467625899116,
+    "ic95_relativo": null,
+    "p": 0.625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": 0.002999999999999989,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.0695,
+     "n": 5,
+     "p": 0.625,
+     "relative": 0.043165467625899116,
+     "relative_ci95": null,
+     "w_plus": 10
+    }
+   },
+   {
+    "id": "order_latency_p95_s",
+    "descripcion": "latencia del pedido, p95",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "10",
+    "unidad": "s",
+    "n": 8,
+    "antes": 0.05975,
+    "despues": 0.058237499999999956,
+    "diferencia": -0.0015000000000000013,
+    "relativo": -0.025104602510460275,
+    "ic95_relativo": [
+     -0.037656903765690294,
+     -0.016736401673640183
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "baja",
+    "detalle": {
+     "hl": -0.0015000000000000013,
+     "hl_ci95": [
+      -0.002249999999999995,
+      -0.0010000000000000009
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 0.05975,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": -0.025104602510460275,
+     "relative_ci95": [
+      -0.037656903765690294,
+      -0.016736401673640183
+     ],
+     "w_plus": 0
+    }
+   },
+   {
+    "id": "order_latency_p95_s",
+    "descripcion": "latencia del pedido, p95",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "20",
+    "unidad": "s",
+    "n": 5,
+    "antes": 0.129,
+    "despues": 0.101,
+    "diferencia": -0.029049999999999715,
+    "relativo": -0.22519379844961018,
+    "ic95_relativo": null,
+    "p": 0.0625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": -0.029049999999999715,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 0.129,
+     "n": 5,
+     "p": 0.0625,
+     "relative": -0.22519379844961018,
+     "relative_ci95": null,
+     "w_plus": 0
+    }
+   },
+   {
+    "id": "throughput_per_s",
+    "descripcion": "productividad",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "10",
+    "unidad": "UF/s",
+    "n": 8,
+    "antes": 43.573583908345064,
+    "despues": 43.21246899222792,
+    "diferencia": -0.3479105426062912,
+    "relativo": -0.007984437161242102,
+    "ic95_relativo": [
+     -0.01125067573140794,
+     -0.003888427590013873
+    ],
+    "p": 0.0078125,
+    "p_holm": null,
+    "sentido": "baja",
+    "detalle": {
+     "hl": -0.3479105426062912,
+     "hl_ci95": [
+      -0.4902322630080853,
+      -0.16943272586499347
+     ],
+     "hl_confidence": 0.9609375,
+     "median_a": 43.573583908345064,
+     "n": 8,
+     "p": 0.0078125,
+     "relative": -0.007984437161242102,
+     "relative_ci95": [
+      -0.01125067573140794,
+      -0.003888427590013873
+     ],
+     "w_plus": 0
+    }
+   },
+   {
+    "id": "throughput_per_s",
+    "descripcion": "productividad",
+    "clase": "medida",
+    "rol": "compromiso",
+    "nivel": "20",
+    "unidad": "UF/s",
+    "n": 5,
+    "antes": 48.9222020691937,
+    "despues": 47.99164313808352,
+    "diferencia": -0.6610861808888693,
+    "relativo": -0.013513009491147887,
+    "ic95_relativo": null,
+    "p": 0.625,
+    "p_holm": null,
+    "sentido": "sin_cambio_detectado",
+    "detalle": {
+     "hl": -0.6610861808888693,
+     "hl_ci95": null,
+     "hl_confidence": null,
+     "median_a": 48.9222020691937,
+     "n": 5,
+     "p": 0.625,
+     "relative": -0.013513009491147887,
+     "relative_ci95": null,
+     "w_plus": 5
+    }
+   }
+  ],
+  "balance": [
+   {
+    "nivel": "10",
+    "tolerancia": 0.01,
+    "afectados": [
+     "orders",
+     "user",
+     "user-db"
+    ],
+    "servicios": {
+     "carts": 0.004309313953134125,
+     "carts-db": 0.013285879945899156,
+     "catalogue": 0.015487032642990853,
+     "catalogue-db": -0.00017764761796161936,
+     "front-end": 0.02017472196415254,
+     "orders": -0.19609862607465273,
+     "orders-db": 0.010115449266121313,
+     "payment": -0.0012983500246797907,
+     "queue-master": 0.006931280465651723,
+     "rabbitmq": 0.01553993686379432,
+     "session-db": 0.004933778510622292,
+     "shipping": 0.03485302872981416,
+     "user": 0.576933768747151,
+     "user-db": 0.19834505699930088
+    },
+    "afectados_relativo": 0.1667286559065321,
+    "terceros_relativo": 0.014958457533074237,
+    "namespace_relativo": 0.05187634518277607,
+    "clasificacion": "desplazamiento",
+    "detalle": "desplazamiento hacia el proveedor: bajan ['orders'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'rabbitmq', 'shipping', 'user', 'user-db'], espacio de nombres +5.2% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque)"
+   },
+   {
+    "nivel": "20",
+    "tolerancia": 0.01,
+    "afectados": [
+     "orders",
+     "user",
+     "user-db"
+    ],
+    "servicios": {
+     "carts": 0.0060508802246871125,
+     "carts-db": 0.011673611322500495,
+     "catalogue": 0.018437370717077385,
+     "catalogue-db": 0.006396222386497398,
+     "front-end": 0.01672231252110865,
+     "orders": -0.22345758957359707,
+     "orders-db": 0.013493289956556812,
+     "payment": -0.012951327023170664,
+     "queue-master": 0.007118366896437331,
+     "rabbitmq": 0.0010473356011302354,
+     "session-db": 0.00872881346832551,
+     "shipping": 0.011240484382198322,
+     "user": 0.5658292176558294,
+     "user-db": 0.2014224566076766
+    },
+    "afectados_relativo": 0.14695960447790904,
+    "terceros_relativo": 0.012795685542204876,
+    "namespace_relativo": 0.0466953952555229,
+    "clasificacion": "desplazamiento",
+    "detalle": "desplazamiento hacia el proveedor: bajan ['orders', 'payment'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'shipping', 'user', 'user-db'], espacio de nombres +4.7% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque)"
+   }
+  ],
+  "carbono": {
+   "atribuible_al_diseno": true,
+   "clase_carbono": "modelada",
+   "estado": "calculado",
+   "factor": {
+    "anio": 2024,
+    "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+    "tipo": "medio",
+    "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+    "valor_g_kwh": 161.6
+   },
+   "frontera": "SCI_proc (04 §4.4): energía del paquete y de la DRAM por RAPL, con el generador confinado y el resto del anfitrión que entra en el paquete; sin red, almacenamiento ni tarjeta gráfica. O es una cota inferior del carbono operacional del anfitrión; no es un puntaje SCI conforme.",
+   "incorporado_ug_uf": null,
+   "motivos": [
+    "carbono_incorporado_no_declarado (la observación no tiene una declaración de M; 04 §4.4)"
+   ],
+   "niveles": {
+    "10": {
+     "clase_energia": "medida (RAPL package+dram, anfitrión)",
+     "delta_energia_j_uf": 0.011287708548687936,
+     "delta_operacional_ug_uf": 0.5066926948522139,
+     "energia_j_uf_antes": 0.4612212999669456,
+     "energia_j_uf_despues": 0.47348848372542657,
+     "operacional_ug_uf_antes": 20.703711687405114,
+     "operacional_ug_uf_despues": 21.25437193611915,
+     "sensibilidad_delta_ug_uf": [
+      {
+       "delta_operacional_ug_uf": 0.5066926948522139,
+       "tipo": "medio",
+       "valor_g_kwh": 161.6
+      },
+      {
+       "delta_operacional_ug_uf": 1.051324632326407,
+       "tipo": "margen_combinado",
+       "valor_g_kwh": 335.3
+      },
+      {
+       "delta_operacional_ug_uf": 1.5432805965733896,
+       "tipo": "margen_combinado",
+       "valor_g_kwh": 492.2
+      },
+      {
+       "delta_operacional_ug_uf": 2.035550108280058,
+       "tipo": "margen_operacion",
+       "valor_g_kwh": 649.2
+      },
+      {
+       "delta_operacional_ug_uf": 0.6383826279202399,
+       "tipo": "ciclo_de_vida",
+       "valor_g_kwh": 203.6
+      }
+     ]
+    },
+    "20": {
+     "clase_energia": "medida (RAPL package+dram, anfitrión)",
+     "delta_energia_j_uf": 0.01163219094884943,
+     "delta_operacional_ug_uf": 0.5221561270372411,
+     "energia_j_uf_antes": 0.431594685578709,
+     "energia_j_uf_despues": 0.44500655083745255,
+     "operacional_ug_uf_antes": 19.373805885977603,
+     "operacional_ug_uf_despues": 19.975849615370095,
+     "sensibilidad_delta_ug_uf": [
+      {
+       "delta_operacional_ug_uf": 0.5221561270372411,
+       "tipo": "medio",
+       "valor_g_kwh": 161.6
+      },
+      {
+       "delta_operacional_ug_uf": 1.083409340319226,
+       "tipo": "margen_combinado",
+       "valor_g_kwh": 335.3
+      },
+      {
+       "delta_operacional_ug_uf": 1.5903789958399137,
+       "tipo": "margen_combinado",
+       "valor_g_kwh": 492.2
+      },
+      {
+       "delta_operacional_ug_uf": 2.0976717677758474,
+       "tipo": "margen_operacion",
+       "valor_g_kwh": 649.2
+      },
+      {
+       "delta_operacional_ug_uf": 0.6578650214404844,
+       "tipo": "ciclo_de_vida",
+       "valor_g_kwh": 203.6
+      }
+     ]
+    }
+   },
+   "nota": "con el factor constante, el cambio de carbono es ΔE · I / R: no añade evidencia sobre el diseño más allá de ΔE (04 §4.4)"
+  },
+  "motivos": []
+ },
+ "veredictos": [
+  {
+   "resultado_id": "R2|POST /orders|orders->user",
+   "regla": "R2",
+   "transformacion": "verificada",
+   "efecto": "contrario",
+   "impedido_por": [],
+   "balance": [
+    "10: desplazamiento (desplazamiento hacia el proveedor: bajan ['orders'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'rabbitmq', 'shipping', 'user', 'user-db'], espacio de nombres +5.2% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque))",
+    "20: desplazamiento (desplazamiento hacia el proveedor: bajan ['orders', 'payment'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'shipping', 'user', 'user-db'], espacio de nombres +4.7% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque))"
+   ],
+   "explicacion": [
+    "postcondición cumplida: max M_t(orders->user) en las transacciones nominales de POST /orders: 1 frente a 1; aristas ajenas a orders->user con R_t distinto del previo: 0 frente a 0; operaciones distintas entre antes y después: 0 frente a 0",
+    "cpu_par (10): +16.1% IC95 [+15.4%, +16.5%], p = 0.007812, p_holm = 0.01562 -> sube",
+    "cpu_par (20): +13.8%, p = 0.125, p_holm = 0.125 -> sin_cambio_detectado"
+   ]
+  }
+ ]
+}

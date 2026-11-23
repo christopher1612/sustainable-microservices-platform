@@ -1,0 +1,7373 @@
+{
+ "esquema": "plataforma/v1-resultados",
+ "version": "1.0.0",
+ "sistemas": [
+  {
+   "esquema": "plataforma/v1-analisis",
+   "version": "1.0.0",
+   "sistema": "sock-shop",
+   "registro": "material-local/campanas/v1/v1.json ; material-local/campanas/v1/v1-cont.json",
+   "registro_sha256": "3d5ab8e32e396a143af2da2d372a45cafe6b99c587398b939840c13a98ce4c7f ; 75284dc265ef52b7875d0b37ce809b8cf0a811377dba48c21f6490edee105b7a",
+   "celdas_repetidas": {},
+   "verdad_sha256": "91d78b2b6a36152c5f68e5a2ec027047b0886941ba39aceea125cb57a8083907",
+   "celdas_analizadas": [
+    "esp-bucle-j2",
+    "esp-bucle-j3",
+    "esp-bucle-j6",
+    "esp-cache-K10",
+    "esp-cache-K100",
+    "esp-cache-K1000",
+    "esp-cache-escrituras",
+    "esp-cache-no-tolera",
+    "esp-comp-j2",
+    "esp-comp-j3",
+    "esp-excl",
+    "esp-excl-estrangulado",
+    "esp-medio-j3",
+    "esp-par-j2-ms",
+    "esp-par-j2-us",
+    "esp-par-j6-ms",
+    "esp-par-j6-us",
+    "esp-perfil-0",
+    "esp-perfil-1",
+    "esp-perfil-16",
+    "esp-perfil-4",
+    "esp-perfil-64",
+    "esp-rama-1",
+    "esp-rama-2",
+    "esp-rama-3",
+    "esp-salud",
+    "esp-sondeo-util",
+    "s4-sondeo-T1",
+    "s4-sondeo-T120",
+    "s4-sondeo-T20",
+    "s4-sondeo-T5",
+    "s4-sondeo-T60",
+    "sis-ajeno",
+    "sis-control",
+    "ss-comp-j1",
+    "ss-comp-j3",
+    "ss-relleno-0",
+    "ss-relleno-16",
+    "ss-relleno-4",
+    "ss-relleno-64"
+   ],
+   "celdas_no_analizadas": {},
+   "celdas_no_validas": {},
+   "metricas": {
+    "acuerdo_de_estado": {
+     "n": 41,
+     "de": 41,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "motor": {
+     "cobertura": {
+      "n": 27,
+      "de": 27,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 13,
+       "de": 13,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 6,
+       "de": 6,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 14,
+      "de": 14,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 17
+    },
+    "k_n": {
+     "cobertura": {
+      "n": 0,
+      "de": 27,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2": {
+       "n": 0,
+       "de": 13,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3": {
+       "n": 0,
+       "de": 4,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4": {
+       "n": 0,
+       "de": 6,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "especificidad": {
+      "n": 14,
+      "de": 14,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 2
+    },
+    "ingenua": {
+     "cobertura": {
+      "n": 23,
+      "de": 27,
+      "valor": "23/27",
+      "decimal": 0.8519
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 13,
+       "valor": "12/13",
+       "decimal": 0.9231
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 3,
+       "de": 6,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 3,
+      "de": 14,
+      "valor": "3/14",
+      "decimal": 0.2143
+     },
+     "disparos_no_inyectados": 9
+    }
+   },
+   "comparacion": [
+    {
+     "celda": "esp-bucle-j2",
+     "sistema": "sock-shop",
+     "fila": 1,
+     "dosis": {
+      "j": 2
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-bucle-j3",
+     "sistema": "sock-shop",
+     "fila": 1,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-bucle-j6",
+     "sistema": "sock-shop",
+     "fila": 1,
+     "dosis": {
+      "j": 6
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j2-us",
+     "sistema": "sock-shop",
+     "fila": 2,
+     "dosis": {
+      "j": 2,
+      "resolucion": "1 µs"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela",
+       "observado": "paralela",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j2-ms",
+     "sistema": "sock-shop",
+     "fila": 2,
+     "dosis": {
+      "j": 2,
+      "resolucion": "1 ms"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela {'indeterminada': 8, 'paralela': 112} (recalculada de las duraciones)",
+       "observado": "paralela {'indeterminada': 8, 'paralela': 112}",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j6-us",
+     "sistema": "sock-shop",
+     "fila": 2,
+     "dosis": {
+      "j": 6,
+      "resolucion": "1 µs"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela",
+       "observado": "paralela",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j6-ms",
+     "sistema": "sock-shop",
+     "fila": 2,
+     "dosis": {
+      "j": 6,
+      "resolucion": "1 ms"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela {'paralela': 120} (recalculada de las duraciones)",
+       "observado": "paralela {'paralela': 120}",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-comp-j2",
+     "sistema": "sock-shop",
+     "fila": 3,
+     "dosis": {
+      "j": 2
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "composicion",
+       "observado": "composicion",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-comp-j3",
+     "sistema": "sock-shop",
+     "fila": 3,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "composicion",
+       "observado": "composicion",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "ss-comp-j1",
+     "sistema": "sock-shop",
+     "fila": 3,
+     "dosis": {
+      "j": 1
+     },
+     "candidato": "R2|POST /orders|orders->user",
+     "regla": "R2",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {}
+    },
+    {
+     "celda": "ss-comp-j3",
+     "sistema": "sock-shop",
+     "fila": 3,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|POST /orders|orders->user",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "variante": {
+       "esperado": "composicion",
+       "observado": "composicion",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-1",
+     "sistema": "sock-shop",
+     "fila": 4,
+     "dosis": {
+      "p": "1/4",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "1/4",
+       "observado": "1/4",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-2",
+     "sistema": "sock-shop",
+     "fila": 4,
+     "dosis": {
+      "p": "1/2",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "1/2",
+       "observado": "1/2",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-3",
+     "sistema": "sock-shop",
+     "fila": 4,
+     "dosis": {
+      "p": "3/4",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "3/4",
+       "observado": "3/4",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "sock-shop",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+     "regla": "R2",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "distribucion_M_t": {
+       "esperado": {
+        "1": 120
+       },
+       "observado": {
+        "1": 120
+       },
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "sock-shop",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "sock-shop",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R1|v1-medio->v1-prov",
+     "regla": "R1",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-excl",
+     "sistema": "sock-shop",
+     "fila": 6,
+     "dosis": {
+      "j": 2,
+      "trabajo_ms": 0,
+      "limite_cpu": "100m"
+     },
+     "candidato": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-excl-estrangulado",
+     "sistema": "sock-shop",
+     "fila": 6,
+     "dosis": {
+      "j": 2,
+      "trabajo_ms": 15,
+      "limite_cpu": "100m"
+     },
+     "candidato": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "esperado": "bloqueada",
+     "observado": "bloqueada",
+     "acuerdo": true,
+     "motivo": "G1b",
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      },
+      "guarda": {
+       "esperado": "G1b",
+       "observado": "G1b",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "s4-sondeo-T1",
+     "sistema": "sock-shop",
+     "fila": 7,
+     "dosis": {
+      "T_s": 1
+     },
+     "candidato": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "s4-sondeo-T5",
+     "sistema": "sock-shop",
+     "fila": 7,
+     "dosis": {
+      "T_s": 5
+     },
+     "candidato": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "s4-sondeo-T20",
+     "sistema": "sock-shop",
+     "fila": 7,
+     "dosis": {
+      "T_s": 20
+     },
+     "candidato": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "s4-sondeo-T60",
+     "sistema": "sock-shop",
+     "fila": 7,
+     "dosis": {
+      "T_s": 60
+     },
+     "candidato": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "s4-sondeo-T120",
+     "sistema": "sock-shop",
+     "fila": 7,
+     "dosis": {
+      "T_s": 120
+     },
+     "candidato": "R3|seguimiento->envios|GET /envios/estado",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-salud",
+     "sistema": "sock-shop",
+     "fila": 8,
+     "dosis": {
+      "T_s": 1
+     },
+     "candidato": "R3|v1-sonda->v1-prov|GET /health",
+     "regla": "R3",
+     "esperado": "sin_candidato",
+     "observado": "sin_candidato",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "sistema": "sock-shop",
+     "fila": 9,
+     "dosis": {
+      "T_s": 1,
+      "tasa": 2.0
+     },
+     "candidato": "R3|v1-entrada->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "sistema": "sock-shop",
+     "fila": 9,
+     "dosis": {
+      "T_s": 1,
+      "tasa": 2.0
+     },
+     "candidato": "R3|v1-entrada->v1-prov|GET /items/{id}",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-perfil-0",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 0
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 300,
+       "observado": 300,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "ss-relleno-0",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 0
+     },
+     "candidato": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "beta": {
+       "esperado": 389,
+       "observado": 389,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-1",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 1
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 1337,
+       "observado": 1337,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-4",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 4
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 4409,
+       "observado": 4409,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "ss-relleno-4",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 4
+     },
+     "candidato": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "beta": {
+       "esperado": 4498,
+       "observado": 4498,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-16",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 16
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 16697,
+       "observado": 16697,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "ss-relleno-16",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 16
+     },
+     "candidato": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "beta": {
+       "esperado": 16786,
+       "observado": 16786,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-64",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 64
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 65849,
+       "observado": 65849,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "ss-relleno-64",
+     "sistema": "sock-shop",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 64
+     },
+     "candidato": "R4|orders->user|GET /customers/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "beta": {
+       "esperado": 65938,
+       "observado": 65938,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K10",
+     "sistema": "sock-shop",
+     "fila": 11,
+     "dosis": {
+      "K": 10,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "19/20",
+       "observado": "19/20",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K100",
+     "sistema": "sock-shop",
+     "fila": 11,
+     "dosis": {
+      "K": 100,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "2/3",
+       "observado": "2/3",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K1000",
+     "sistema": "sock-shop",
+     "fila": 11,
+     "dosis": {
+      "K": 1000,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "0",
+       "observado": "0",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-escrituras",
+     "sistema": "sock-shop",
+     "fila": 12,
+     "dosis": {
+      "K": 10,
+      "escritura_s": 60
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "W": {
+       "esperado": ">= 1",
+       "observado": 2,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-no-tolera",
+     "sistema": "sock-shop",
+     "fila": 13,
+     "dosis": {
+      "K": 10
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "bloqueada",
+     "observado": "bloqueada",
+     "acuerdo": true,
+     "motivo": "G5",
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "guarda": {
+       "esperado": "G5",
+       "observado": "G5",
+       "coincide": true
+      }
+     }
+    }
+   ],
+   "disparos_no_inyectados": [
+    {
+     "celda": "esp-bucle-j2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-bucle-j3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-bucle-j6",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j2-us",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j2-ms",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j6-us",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j6-ms",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-comp-j2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-comp-j3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "ss-comp-j1",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [
+      {
+       "arista": "front-end->user",
+       "k": [
+        "2"
+       ]
+      }
+     ],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "ss-comp-j3",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "esp-rama-1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-rama-2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-rama-3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-medio-j3",
+     "motor": [
+      {
+       "candidato": "R1|v1-entrada->v1-medio",
+       "regla": "R1",
+       "calificadores": {
+        "variante": "fusion"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "v1-medio también es exclusivo de v1-entrada con R_t = 3"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-excl",
+     "motor": [
+      {
+       "candidato": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "2 llamadas en la misma activación"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-excl-estrangulado",
+     "motor": [
+      {
+       "candidato": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "2 llamadas en la misma activación"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "s4-sondeo-T1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "s4-sondeo-T5",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "s4-sondeo-T20",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "s4-sondeo-T60",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "s4-sondeo-T120",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-salud",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-0",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "ss-relleno-0",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "esp-perfil-1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-4",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "ss-relleno-4",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "esp-perfil-16",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "ss-relleno-16",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "esp-perfil-64",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "ss-relleno-64",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "esp-cache-K10",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-K100",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-K1000",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-escrituras",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-no-tolera",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "sis-control",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [],
+     "ingenua": [
+      "front-end->user"
+     ]
+    },
+    {
+     "celda": "sis-ajeno",
+     "motor": [
+      {
+       "candidato": "R2|POST /orders|front-end->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /orders|orders->user",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [
+      {
+       "arista": "v1-ajeno-a->v1-ajeno-b",
+       "k": [
+        "2"
+       ]
+      }
+     ],
+     "ingenua": [
+      "v1-ajeno-a->v1-ajeno-b"
+     ]
+    }
+   ],
+   "controles": {
+    "sis-control": {
+     "tipo": "referencia",
+     "fuente": "Censo de la captura completa (documentacion/mejora/entorno/captura.md §3.3): ss-x con ss-x-banderas-obs, 150 viajes a 1,5 viajes/s, silencio trazado de 65 s y una ventana medida; declaraciones plataforma/entorno/campana/declaraciones/sock-shop.json",
+     "comunes": 65,
+     "coinciden": 65,
+     "distintos": [],
+     "solo_esperados": [],
+     "solo_observados": []
+    },
+    "sis-ajeno": {
+     "tipo": "P1",
+     "comparacion_originales": {
+      "comunes": 65,
+      "coinciden": 65,
+      "distintos": [],
+      "solo_esperados": [],
+      "solo_observados": []
+     },
+     "ok": true,
+     "candidatos_nuevos": [
+      "R1|v1-ajeno-a->v1-ajeno-b",
+      "R2|propia v1-ajeno-a ajeno viaje|v1-ajeno-a->v1-ajeno-b",
+      "R3|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}",
+      "R4|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}|respuesta",
+      "R5|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}"
+     ],
+     "k_n_control": {},
+     "k_n_metamorfico": {
+      "v1-ajeno-a->v1-ajeno-b": [
+       "2"
+      ]
+     },
+     "ingenua_control": [
+      "front-end->user"
+     ],
+     "ingenua_metamorfico": [
+      "v1-ajeno-a->v1-ajeno-b"
+     ]
+    }
+   },
+   "perturbaciones": {
+    "sis-control": [
+     {
+      "perturbacion": "descarte-1",
+      "fraccion": "1/100",
+      "spans_retirados": 4,
+      "trazas_perturbadas": 4,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 12,
+      "coinciden": 12,
+      "detalle": [
+       {
+        "candidato": "R2|DELETE /cart|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /catalogue|front-end->catalogue",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->user",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->catalogue",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->orders",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->user",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->payment",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->shipping",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->user",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/150",
+        "observado": "emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-5",
+      "fraccion": "1/20",
+      "spans_retirados": 28,
+      "trazas_perturbadas": 28,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 12,
+      "coinciden": 12,
+      "detalle": [
+       {
+        "candidato": "R2|DELETE /cart|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /catalogue|front-end->catalogue",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->user",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->catalogue",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->orders",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->user",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->carts",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->payment",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->shipping",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->user",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 7/150 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "7/150",
+        "observado": "emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-10",
+      "fraccion": "1/10",
+      "spans_retirados": 60,
+      "trazas_perturbadas": 60,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 12,
+      "coinciden": 12,
+      "detalle": [
+       {
+        "candidato": "R2|DELETE /cart|front-end->carts",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /catalogue|front-end->catalogue",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->carts",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /login|front-end->user",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->carts",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|front-end->catalogue",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->orders",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|front-end->user",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->carts",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->payment",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->shipping",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /orders|orders->user",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "duplicados",
+      "registros_duplicados": 2583,
+      "nivel": "fuente (volcado de trazas), recolectada de nuevo",
+      "prediccion": "sin cambios (P6): la recolección reduce los registros idénticos a uno",
+      "comparacion": {
+       "comunes": 65,
+       "coinciden": 65,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "permutado",
+      "prediccion": "sin cambios (P5)",
+      "comparacion": {
+       "comunes": 65,
+       "coinciden": 65,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "muestreo-cola",
+      "trazas_conservadas": 732,
+      "prediccion": "R1 y R2 abstenidas con muestreo_no_admisible",
+      "candidatos": 20,
+      "no_coinciden": [],
+      "ok": true
+     },
+     {
+      "perturbacion": "propagacion-rota",
+      "arista": "orders->carts",
+      "prediccion": "R2|-|orders->carts abstenida con propagacion_rota; los demás candidatos sin cambio",
+      "candidato_sin_operacion": {
+       "estado": "abstenida",
+       "motivo": [
+        "propagacion_rota (orf = 1 > 1/20)"
+       ]
+      },
+      "comparacion_resto": {
+       "comunes": 60,
+       "coinciden": 60,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     }
+    ],
+    "esp-medio-j3": [
+     {
+      "perturbacion": "descarte-1",
+      "fraccion": "1/100",
+      "spans_retirados": 1,
+      "trazas_perturbadas": 1,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/120 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/120",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/120 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/120",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-5",
+      "fraccion": "1/20",
+      "spans_retirados": 6,
+      "trazas_perturbadas": 6,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-10",
+      "fraccion": "1/10",
+      "spans_retirados": 12,
+      "trazas_perturbadas": 12,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "duplicados",
+      "registros_duplicados": 240,
+      "nivel": "fuente (volcado de trazas), recolectada de nuevo",
+      "prediccion": "sin cambios (P6): la recolección reduce los registros idénticos a uno",
+      "comparacion": {
+       "comunes": 10,
+       "coinciden": 10,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "permutado",
+      "prediccion": "sin cambios (P5)",
+      "comparacion": {
+       "comunes": 10,
+       "coinciden": 10,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "muestreo-cola",
+      "trazas_conservadas": 60,
+      "prediccion": "R1 y R2 abstenidas con muestreo_no_admisible",
+      "candidatos": 4,
+      "no_coinciden": [],
+      "ok": true
+     },
+     {
+      "perturbacion": "propagacion-rota",
+      "arista": "v1-medio->v1-prov",
+      "prediccion": "R2|-|v1-medio->v1-prov abstenida con propagacion_rota; los demás candidatos sin cambio",
+      "candidato_sin_operacion": {
+       "estado": "abstenida",
+       "motivo": [
+        "propagacion_rota (orf = 1 > 1/20)"
+       ]
+      },
+      "comparacion_resto": {
+       "comunes": 5,
+       "coinciden": 5,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "esquema": "plataforma/v1-analisis",
+   "version": "1.0.0",
+   "sistema": "online-boutique",
+   "registro": "material-local/campanas/v1/v1-ob.json",
+   "registro_sha256": "0d4880dcc19891105d6372b2b58de31bfc664347da034e7fe5ea031f6e651af3",
+   "celdas_repetidas": {},
+   "verdad_sha256": "91d78b2b6a36152c5f68e5a2ec027047b0886941ba39aceea125cb57a8083907",
+   "celdas_analizadas": [
+    "esp-bucle-j2",
+    "esp-bucle-j3",
+    "esp-bucle-j6",
+    "esp-cache-K10",
+    "esp-cache-K100",
+    "esp-cache-K1000",
+    "esp-cache-escrituras",
+    "esp-cache-no-tolera",
+    "esp-comp-j2",
+    "esp-comp-j3",
+    "esp-excl",
+    "esp-excl-estrangulado",
+    "esp-medio-j3",
+    "esp-par-j2-ms",
+    "esp-par-j2-us",
+    "esp-par-j6-ms",
+    "esp-par-j6-us",
+    "esp-perfil-0",
+    "esp-perfil-1",
+    "esp-perfil-16",
+    "esp-perfil-4",
+    "esp-perfil-64",
+    "esp-rama-1",
+    "esp-rama-2",
+    "esp-rama-3",
+    "esp-salud",
+    "esp-sondeo-T1",
+    "esp-sondeo-T120",
+    "esp-sondeo-T20",
+    "esp-sondeo-T5",
+    "esp-sondeo-T60",
+    "esp-sondeo-util",
+    "sis-ajeno",
+    "sis-control"
+   ],
+   "celdas_no_analizadas": {},
+   "celdas_no_validas": {},
+   "metricas": {
+    "acuerdo_de_estado": {
+     "n": 35,
+     "de": 35,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "motor": {
+     "cobertura": {
+      "n": 23,
+      "de": 23,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 12,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 3,
+       "de": 3,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 12,
+      "de": 12,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 21
+    },
+    "k_n": {
+     "cobertura": {
+      "n": 0,
+      "de": 23,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2": {
+       "n": 0,
+       "de": 12,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3": {
+       "n": 0,
+       "de": 4,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4": {
+       "n": 0,
+       "de": 3,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "especificidad": {
+      "n": 12,
+      "de": 12,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 4
+    },
+    "ingenua": {
+     "cobertura": {
+      "n": 20,
+      "de": 23,
+      "valor": "20/23",
+      "decimal": 0.8696
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 12,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 1,
+       "de": 4,
+       "valor": "1/4",
+       "decimal": 0.25
+      },
+      "R4": {
+       "n": 3,
+       "de": 3,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 3,
+      "de": 12,
+      "valor": "1/4",
+      "decimal": 0.25
+     },
+     "disparos_no_inyectados": 8
+    }
+   },
+   "comparacion": [
+    {
+     "celda": "esp-bucle-j2",
+     "sistema": "online-boutique",
+     "fila": 1,
+     "dosis": {
+      "j": 2
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-bucle-j3",
+     "sistema": "online-boutique",
+     "fila": 1,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-bucle-j6",
+     "sistema": "online-boutique",
+     "fila": 1,
+     "dosis": {
+      "j": 6
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j2-us",
+     "sistema": "online-boutique",
+     "fila": 2,
+     "dosis": {
+      "j": 2,
+      "resolucion": "1 µs"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela",
+       "observado": "paralela",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j2-ms",
+     "sistema": "online-boutique",
+     "fila": 2,
+     "dosis": {
+      "j": 2,
+      "resolucion": "1 ms"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela {'indeterminada': 11, 'paralela': 109} (recalculada de las duraciones)",
+       "observado": "paralela {'indeterminada': 11, 'paralela': 109}",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j6-us",
+     "sistema": "online-boutique",
+     "fila": 2,
+     "dosis": {
+      "j": 6,
+      "resolucion": "1 µs"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela",
+       "observado": "paralela",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-par-j6-ms",
+     "sistema": "online-boutique",
+     "fila": 2,
+     "dosis": {
+      "j": 6,
+      "resolucion": "1 ms"
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "paralela {'paralela': 120} (recalculada de las duraciones)",
+       "observado": "paralela {'paralela': 120}",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-comp-j2",
+     "sistema": "online-boutique",
+     "fila": 3,
+     "dosis": {
+      "j": 2
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "composicion",
+       "observado": "composicion",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-comp-j3",
+     "sistema": "online-boutique",
+     "fila": 3,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "composicion",
+       "observado": "composicion",
+       "coincide": true
+      },
+      "clase_temporal": {
+       "esperado": "secuencial",
+       "observado": "secuencial",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-1",
+     "sistema": "online-boutique",
+     "fila": 4,
+     "dosis": {
+      "p": "1/4",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "1/4",
+       "observado": "1/4",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-2",
+     "sistema": "online-boutique",
+     "fila": 4,
+     "dosis": {
+      "p": "1/2",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "1/2",
+       "observado": "1/2",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-rama-3",
+     "sistema": "online-boutique",
+     "fila": 4,
+     "dosis": {
+      "p": "3/4",
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-prov",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "f_rep": {
+       "esperado": "3/4",
+       "observado": "3/4",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "online-boutique",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+     "regla": "R2",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "distribucion_M_t": {
+       "esperado": {
+        "1": 120
+       },
+       "observado": {
+        "1": 120
+       },
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "online-boutique",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+     "regla": "R2",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "lote",
+       "observado": "lote",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-medio-j3",
+     "sistema": "online-boutique",
+     "fila": 5,
+     "dosis": {
+      "j": 3
+     },
+     "candidato": "R1|v1-medio->v1-prov",
+     "regla": "R1",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-excl",
+     "sistema": "online-boutique",
+     "fila": 6,
+     "dosis": {
+      "j": 2,
+      "trabajo_ms": 0,
+      "limite_cpu": "100m"
+     },
+     "candidato": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-excl-estrangulado",
+     "sistema": "online-boutique",
+     "fila": 6,
+     "dosis": {
+      "j": 2,
+      "trabajo_ms": 15,
+      "limite_cpu": "100m"
+     },
+     "candidato": "R1|v1-entrada->v1-excl",
+     "regla": "R1",
+     "esperado": "bloqueada",
+     "observado": "bloqueada",
+     "acuerdo": true,
+     "motivo": "G1b",
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "variante": {
+       "esperado": "fusion",
+       "observado": "fusion",
+       "coincide": true
+      },
+      "guarda": {
+       "esperado": "G1b",
+       "observado": "G1b",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-sondeo-T1",
+     "sistema": "online-boutique",
+     "fila": 7,
+     "dosis": {
+      "T_s": 1
+     },
+     "candidato": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "n_s": {
+       "esperado": 61,
+       "observado": 61,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-sondeo-T5",
+     "sistema": "online-boutique",
+     "fila": 7,
+     "dosis": {
+      "T_s": 5
+     },
+     "candidato": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "n_s": {
+       "esperado": 12,
+       "observado": 12,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-sondeo-T20",
+     "sistema": "online-boutique",
+     "fila": 7,
+     "dosis": {
+      "T_s": 20
+     },
+     "candidato": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "n_s": {
+       "esperado": 3,
+       "observado": 3,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-sondeo-T60",
+     "sistema": "online-boutique",
+     "fila": 7,
+     "dosis": {
+      "T_s": 60
+     },
+     "candidato": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "n_s": {
+       "esperado": 1,
+       "observado": 1,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-sondeo-T120",
+     "sistema": "online-boutique",
+     "fila": 7,
+     "dosis": {
+      "T_s": 120
+     },
+     "candidato": "R3|v1-panel->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {
+      "n_s": {
+       "esperado": 0,
+       "observado": 0,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-salud",
+     "sistema": "online-boutique",
+     "fila": 8,
+     "dosis": {
+      "T_s": 1
+     },
+     "candidato": "R3|v1-sonda->v1-prov|GET /health",
+     "regla": "R3",
+     "esperado": "sin_candidato",
+     "observado": "sin_candidato",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": false,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "sistema": "online-boutique",
+     "fila": 9,
+     "dosis": {
+      "T_s": 1,
+      "tasa": 2.0
+     },
+     "candidato": "R3|v1-entrada->v1-prov|GET /estado",
+     "regla": "R3",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "sistema": "online-boutique",
+     "fila": 9,
+     "dosis": {
+      "T_s": 1,
+      "tasa": 2.0
+     },
+     "candidato": "R3|v1-entrada->v1-prov|GET /items/{id}",
+     "regla": "R3",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {}
+    },
+    {
+     "celda": "esp-perfil-0",
+     "sistema": "online-boutique",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 0
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 300,
+       "observado": 300,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-1",
+     "sistema": "online-boutique",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 1
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 1337,
+       "observado": 1337,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-4",
+     "sistema": "online-boutique",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 4
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 4409,
+       "observado": 4409,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-16",
+     "sistema": "online-boutique",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 16
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 16697,
+       "observado": 16697,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-perfil-64",
+     "sistema": "online-boutique",
+     "fila": 10,
+     "dosis": {
+      "relleno_kib": 64
+     },
+     "candidato": "R4|v1-entrada->v1-prov|GET /perfil/{id}|respuesta",
+     "regla": "R4",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "beta": {
+       "esperado": 65849,
+       "observado": 65849,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K10",
+     "sistema": "online-boutique",
+     "fila": 11,
+     "dosis": {
+      "K": 10,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "19/20",
+       "observado": "19/20",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K100",
+     "sistema": "online-boutique",
+     "fila": 11,
+     "dosis": {
+      "K": 100,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "emitida",
+     "observado": "emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": true,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "2/3",
+       "observado": "2/3",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-K1000",
+     "sistema": "online-boutique",
+     "fila": 11,
+     "dosis": {
+      "K": 1000,
+      "tau_s": 45.0,
+      "tasa": 5.0
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "h_inter": {
+       "esperado": "0",
+       "observado": "0",
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-escrituras",
+     "sistema": "online-boutique",
+     "fila": 12,
+     "dosis": {
+      "K": 10,
+      "escritura_s": 60
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "no_emitida",
+     "observado": "no_emitida",
+     "acuerdo": true,
+     "motivo": null,
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "W": {
+       "esperado": ">= 1",
+       "observado": 2,
+       "coincide": true
+      }
+     }
+    },
+    {
+     "celda": "esp-cache-no-tolera",
+     "sistema": "online-boutique",
+     "fila": 13,
+     "dosis": {
+      "K": 10
+     },
+     "candidato": "R5|v1-entrada->v1-prov|GET /datos/{id}",
+     "regla": "R5",
+     "esperado": "bloqueada",
+     "observado": "bloqueada",
+     "acuerdo": true,
+     "motivo": "G5",
+     "motor_emite": false,
+     "k_n": false,
+     "k_superados": [],
+     "ingenua": true,
+     "calificadores": {
+      "guarda": {
+       "esperado": "G5",
+       "observado": "G5",
+       "coincide": true
+      }
+     }
+    }
+   ],
+   "disparos_no_inyectados": [
+    {
+     "celda": "esp-bucle-j2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-bucle-j3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-bucle-j6",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j2-us",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j2-ms",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j6-us",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-par-j6-ms",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-comp-j2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-comp-j3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-rama-1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-rama-2",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-rama-3",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-medio-j3",
+     "motor": [
+      {
+       "candidato": "R1|v1-entrada->v1-medio",
+       "regla": "R1",
+       "calificadores": {
+        "variante": "fusion"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "v1-medio también es exclusivo de v1-entrada con R_t = 3"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-excl",
+     "motor": [
+      {
+       "candidato": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "2 llamadas en la misma activación"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-excl-estrangulado",
+     "motor": [
+      {
+       "candidato": "R2|GET /v1/viaje|v1-entrada->v1-excl",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": "emitida",
+       "nota_prevista": "2 llamadas en la misma activación"
+      }
+     ],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-sondeo-T1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-T5",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-T20",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-T60",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-T120",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-salud",
+     "motor": [],
+     "k_n": [],
+     "ingenua": [
+      "v1-entrada->v1-prov"
+     ]
+    },
+    {
+     "celda": "esp-sondeo-util",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-0",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-1",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-4",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-16",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-perfil-64",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-K10",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-K100",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-K1000",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-escrituras",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "esp-cache-no-tolera",
+     "motor": [],
+     "k_n": [],
+     "ingenua": []
+    },
+    {
+     "celda": "sis-control",
+     "motor": [
+      {
+       "candidato": "R2|GET /|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "mixta"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /cart|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "mixta"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /cart|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /product/{id}|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /product/{id}|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->cartservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": true,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->shippingservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": true,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [
+      {
+       "arista": "frontend->currencyservice",
+       "k": [
+        "2"
+       ]
+      },
+      {
+       "arista": "frontend->productcatalogservice",
+       "k": [
+        "2",
+        "4"
+       ]
+      }
+     ],
+     "ingenua": [
+      "frontend->productcatalogservice"
+     ]
+    },
+    {
+     "celda": "sis-ajeno",
+     "motor": [
+      {
+       "candidato": "R2|GET /|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "mixta"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /cart|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "mixta"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /cart|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /product/{id}|frontend->currencyservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|GET /product/{id}|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->cartservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": true,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|checkoutservice->shippingservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": true,
+        "variante": "composicion"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      },
+      {
+       "candidato": "R2|POST /cart/checkout|frontend->productcatalogservice",
+       "regla": "R2",
+       "calificadores": {
+        "incluye_escritura": false,
+        "variante": "lote"
+       },
+       "previsto": null,
+       "nota_prevista": null
+      }
+     ],
+     "k_n": [
+      {
+       "arista": "frontend->currencyservice",
+       "k": [
+        "2"
+       ]
+      },
+      {
+       "arista": "frontend->productcatalogservice",
+       "k": [
+        "2",
+        "4"
+       ]
+      }
+     ],
+     "ingenua": [
+      "frontend->productcatalogservice"
+     ]
+    }
+   ],
+   "controles": {
+    "sis-control": {
+     "tipo": "referencia",
+     "fuente": "Censo ref de la prueba de extremo a extremo de Online Boutique (documentacion/mejora/entorno/online-boutique.md §2.2): ob-x-trazas, 40 viajes a 2 viajes/s, solo censo; declaraciones plataforma/entorno/campana/declaraciones/online-boutique.json; rediagnosticado con el motor actual",
+     "comunes": 107,
+     "coinciden": 107,
+     "distintos": [],
+     "solo_esperados": [],
+     "solo_observados": []
+    },
+    "sis-ajeno": {
+     "tipo": "P1",
+     "comparacion_originales": {
+      "comunes": 107,
+      "coinciden": 107,
+      "distintos": [],
+      "solo_esperados": [],
+      "solo_observados": []
+     },
+     "ok": true,
+     "candidatos_nuevos": [
+      "R1|v1-ajeno-a->v1-ajeno-b",
+      "R2|propia v1-ajeno-a ajeno viaje|v1-ajeno-a->v1-ajeno-b",
+      "R3|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}",
+      "R4|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}|respuesta",
+      "R5|v1-ajeno-a->v1-ajeno-b|GET /ajeno/{id}"
+     ],
+     "k_n_control": {
+      "frontend->currencyservice": [
+       "2"
+      ],
+      "frontend->productcatalogservice": [
+       "2",
+       "4"
+      ]
+     },
+     "k_n_metamorfico": {
+      "frontend->currencyservice": [
+       "2"
+      ],
+      "frontend->productcatalogservice": [
+       "2",
+       "4"
+      ]
+     },
+     "ingenua_control": [
+      "frontend->productcatalogservice"
+     ],
+     "ingenua_metamorfico": [
+      "frontend->productcatalogservice"
+     ]
+    }
+   },
+   "perturbaciones": {
+    "sis-control": [
+     {
+      "perturbacion": "descarte-1",
+      "fraccion": "1/100",
+      "spans_retirados": 0,
+      "trazas_perturbadas": 0,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 28,
+      "coinciden": 28,
+      "detalle": [
+       {
+        "candidato": "R2|GET /cart|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->shippingservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->adservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->adservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->cartservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->emailservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->paymentservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->shippingservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->checkoutservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->currencyservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-5",
+      "fraccion": "1/20",
+      "spans_retirados": 10,
+      "trazas_perturbadas": 10,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 28,
+      "coinciden": 28,
+      "detalle": [
+       {
+        "candidato": "R2|GET /cart|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->shippingservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->adservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->adservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->cartservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->emailservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->paymentservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->shippingservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->checkoutservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->currencyservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->productcatalogservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->recommendationservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|recommendationservice->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-10",
+      "fraccion": "1/10",
+      "spans_retirados": 20,
+      "trazas_perturbadas": 20,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 28,
+      "coinciden": 28,
+      "detalle": [
+       {
+        "candidato": "R2|GET /cart|frontend->cartservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->currencyservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->recommendationservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|frontend->shippingservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /cart|recommendationservice->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->adservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->cartservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->currencyservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|frontend->recommendationservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /product/{id}|recommendationservice->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->adservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->currencyservice",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->cartservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->emailservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->paymentservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|checkoutservice->shippingservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->checkoutservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->currencyservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|frontend->recommendationservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart/checkout|recommendationservice->productcatalogservice",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->cartservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|POST /cart|frontend->productcatalogservice",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 0 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "0",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "duplicados",
+      "registros_duplicados": 1287,
+      "nivel": "fuente (volcado de trazas), recolectada de nuevo",
+      "prediccion": "sin cambios (P6): la recolección reduce los registros idénticos a uno",
+      "comparacion": {
+       "comunes": 107,
+       "coinciden": 107,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "permutado",
+      "prediccion": "sin cambios (P5)",
+      "comparacion": {
+       "comunes": 107,
+       "coinciden": 107,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "muestreo-cola",
+      "trazas_conservadas": 323,
+      "prediccion": "R1 y R2 abstenidas con muestreo_no_admisible",
+      "candidatos": 41,
+      "no_coinciden": [],
+      "ok": true
+     },
+     {
+      "perturbacion": "propagacion-rota",
+      "arista": "checkoutservice->emailservice",
+      "prediccion": "R2|-|checkoutservice->emailservice abstenida con propagacion_rota; los demás candidatos sin cambio",
+      "candidato_sin_operacion": {
+       "estado": "abstenida",
+       "motivo": [
+        "propagacion_rota (orf = 1 > 1/20)"
+       ]
+      },
+      "comparacion_resto": {
+       "comunes": 103,
+       "coinciden": 103,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     }
+    ],
+    "esp-medio-j3": [
+     {
+      "perturbacion": "descarte-1",
+      "fraccion": "1/100",
+      "spans_retirados": 1,
+      "trazas_perturbadas": 1,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/120 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/120",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/120 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/120",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-5",
+      "fraccion": "1/20",
+      "spans_retirados": 6,
+      "trazas_perturbadas": 6,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "emitida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "no_emitida",
+        "motivo": "inc_o = 1/20 ≤ 1/20 y |margen| > inc_o",
+        "inc_o": "1/20",
+        "observado": "no_emitida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "descarte-10",
+      "fraccion": "1/10",
+      "spans_retirados": 12,
+      "trazas_perturbadas": 12,
+      "prediccion": "R2 abstenida (calidad_de_trazas) en las operaciones con inc_o > 1/20; sin cambio donde |margen| > inc_o",
+      "comprobados": 2,
+      "coinciden": 2,
+      "detalle": [
+       {
+        "candidato": "R2|GET /v1/viaje|v1-entrada->v1-medio",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       },
+       {
+        "candidato": "R2|GET /v1/viaje|v1-medio->v1-prov",
+        "prediccion": "abstenida",
+        "motivo": "calidad_de_trazas (inc_o = 1/10 > 1/20)",
+        "inc_o": "1/10",
+        "observado": "abstenida",
+        "coincide": true
+       }
+      ],
+      "ok": true
+     },
+     {
+      "perturbacion": "duplicados",
+      "registros_duplicados": 240,
+      "nivel": "fuente (volcado de trazas), recolectada de nuevo",
+      "prediccion": "sin cambios (P6): la recolección reduce los registros idénticos a uno",
+      "comparacion": {
+       "comunes": 10,
+       "coinciden": 10,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "permutado",
+      "prediccion": "sin cambios (P5)",
+      "comparacion": {
+       "comunes": 10,
+       "coinciden": 10,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     },
+     {
+      "perturbacion": "muestreo-cola",
+      "trazas_conservadas": 60,
+      "prediccion": "R1 y R2 abstenidas con muestreo_no_admisible",
+      "candidatos": 4,
+      "no_coinciden": [],
+      "ok": true
+     },
+     {
+      "perturbacion": "propagacion-rota",
+      "arista": "v1-medio->v1-prov",
+      "prediccion": "R2|-|v1-medio->v1-prov abstenida con propagacion_rota; los demás candidatos sin cambio",
+      "candidato_sin_operacion": {
+       "estado": "abstenida",
+       "motivo": [
+        "propagacion_rota (orf = 1 > 1/20)"
+       ]
+      },
+      "comparacion_resto": {
+       "comunes": 5,
+       "coinciden": 5,
+       "distintos": [],
+       "solo_esperados": [],
+       "solo_observados": []
+      },
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "combinado": {
+  "por_sistema": {
+   "sock-shop": {
+    "acuerdo_de_estado": {
+     "n": 41,
+     "de": 41,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "motor": {
+     "cobertura": {
+      "n": 27,
+      "de": 27,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 13,
+       "de": 13,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 6,
+       "de": 6,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 14,
+      "de": 14,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 17
+    },
+    "k_n": {
+     "cobertura": {
+      "n": 0,
+      "de": 27,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2": {
+       "n": 0,
+       "de": 13,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3": {
+       "n": 0,
+       "de": 4,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4": {
+       "n": 0,
+       "de": 6,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "especificidad": {
+      "n": 14,
+      "de": 14,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 2
+    },
+    "ingenua": {
+     "cobertura": {
+      "n": 23,
+      "de": 27,
+      "valor": "23/27",
+      "decimal": 0.8519
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 13,
+       "valor": "12/13",
+       "decimal": 0.9231
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 3,
+       "de": 6,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 2,
+       "valor": "1/2",
+       "decimal": 0.5
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 3,
+      "de": 14,
+      "valor": "3/14",
+      "decimal": 0.2143
+     },
+     "disparos_no_inyectados": 9
+    }
+   },
+   "online-boutique": {
+    "acuerdo_de_estado": {
+     "n": 35,
+     "de": 35,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "motor": {
+     "cobertura": {
+      "n": 23,
+      "de": 23,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 12,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 4,
+       "de": 4,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4": {
+       "n": 3,
+       "de": 3,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 12,
+      "de": 12,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 21
+    },
+    "k_n": {
+     "cobertura": {
+      "n": 0,
+      "de": 23,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2": {
+       "n": 0,
+       "de": 12,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3": {
+       "n": 0,
+       "de": 4,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4": {
+       "n": 0,
+       "de": 3,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5": {
+       "n": 0,
+       "de": 2,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      }
+     },
+     "especificidad": {
+      "n": 12,
+      "de": 12,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "disparos_no_inyectados": 4
+    },
+    "ingenua": {
+     "cobertura": {
+      "n": 20,
+      "de": 23,
+      "valor": "20/23",
+      "decimal": 0.8696
+     },
+     "cobertura_por_regla": {
+      "R1": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2": {
+       "n": 12,
+       "de": 12,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3": {
+       "n": 1,
+       "de": 4,
+       "valor": "1/4",
+       "decimal": 0.25
+      },
+      "R4": {
+       "n": 3,
+       "de": 3,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5": {
+       "n": 2,
+       "de": 2,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "cobertura_por_regla_y_dosis": {
+      "R1 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 1 {\"j\": 6}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 2}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 3 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R2 fila 5 {\"j\": 3}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R3 fila 7 {\"T_s\": 1}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 20}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 7 {\"T_s\": 5}": {
+       "n": 0,
+       "de": 1,
+       "valor": "0",
+       "decimal": 0.0
+      },
+      "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 16}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 4}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R4 fila 10 {\"relleno_kib\": 64}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      },
+      "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+       "n": 1,
+       "de": 1,
+       "valor": "1",
+       "decimal": 1.0
+      }
+     },
+     "especificidad": {
+      "n": 3,
+      "de": 12,
+      "valor": "1/4",
+      "decimal": 0.25
+     },
+     "disparos_no_inyectados": 8
+    }
+   }
+  },
+  "conjunto": {
+   "acuerdo_de_estado": {
+    "n": 76,
+    "de": 76,
+    "valor": "1",
+    "decimal": 1.0
+   },
+   "motor": {
+    "cobertura": {
+     "n": 50,
+     "de": 50,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "cobertura_por_regla": {
+     "R1": {
+      "n": 4,
+      "de": 4,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2": {
+      "n": 25,
+      "de": 25,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3": {
+      "n": 8,
+      "de": 8,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R4": {
+      "n": 9,
+      "de": 9,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R5": {
+      "n": 4,
+      "de": 4,
+      "valor": "1",
+      "decimal": 1.0
+     }
+    },
+    "cobertura_por_regla_y_dosis": {
+     "R1 fila 5 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 2}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 6}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 3 {\"j\": 2}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 3 {\"j\": 3}": {
+      "n": 3,
+      "de": 3,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 5 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3 fila 7 {\"T_s\": 1}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3 fila 7 {\"T_s\": 20}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3 fila 7 {\"T_s\": 5}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 16}": {
+      "n": 3,
+      "de": 3,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 4}": {
+      "n": 3,
+      "de": 3,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 64}": {
+      "n": 3,
+      "de": 3,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     }
+    },
+    "especificidad": {
+     "n": 26,
+     "de": 26,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "disparos_no_inyectados": 38
+   },
+   "k_n": {
+    "cobertura": {
+     "n": 0,
+     "de": 50,
+     "valor": "0",
+     "decimal": 0.0
+    },
+    "cobertura_por_regla": {
+     "R1": {
+      "n": 0,
+      "de": 4,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2": {
+      "n": 0,
+      "de": 25,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R3": {
+      "n": 0,
+      "de": 8,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R4": {
+      "n": 0,
+      "de": 9,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R5": {
+      "n": 0,
+      "de": 4,
+      "valor": "0",
+      "decimal": 0.0
+     }
+    },
+    "cobertura_por_regla_y_dosis": {
+     "R1 fila 5 {\"j\": 3}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 1 {\"j\": 2}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 1 {\"j\": 3}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 1 {\"j\": 6}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 3 {\"j\": 2}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 3 {\"j\": 3}": {
+      "n": 0,
+      "de": 3,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R2 fila 5 {\"j\": 3}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R3 fila 7 {\"T_s\": 1}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R3 fila 7 {\"T_s\": 20}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R3 fila 7 {\"T_s\": 5}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 16}": {
+      "n": 0,
+      "de": 3,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 4}": {
+      "n": 0,
+      "de": 3,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 64}": {
+      "n": 0,
+      "de": 3,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     },
+     "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 0,
+      "de": 2,
+      "valor": "0",
+      "decimal": 0.0
+     }
+    },
+    "especificidad": {
+     "n": 26,
+     "de": 26,
+     "valor": "1",
+     "decimal": 1.0
+    },
+    "disparos_no_inyectados": 6
+   },
+   "ingenua": {
+    "cobertura": {
+     "n": 43,
+     "de": 50,
+     "valor": "43/50",
+     "decimal": 0.86
+    },
+    "cobertura_por_regla": {
+     "R1": {
+      "n": 4,
+      "de": 4,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2": {
+      "n": 24,
+      "de": 25,
+      "valor": "24/25",
+      "decimal": 0.96
+     },
+     "R3": {
+      "n": 5,
+      "de": 8,
+      "valor": "5/8",
+      "decimal": 0.625
+     },
+     "R4": {
+      "n": 6,
+      "de": 9,
+      "valor": "2/3",
+      "decimal": 0.6667
+     },
+     "R5": {
+      "n": 4,
+      "de": 4,
+      "valor": "1",
+      "decimal": 1.0
+     }
+    },
+    "cobertura_por_regla_y_dosis": {
+     "R1 fila 5 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R1 fila 6 {\"j\": 2, \"limite_cpu\": \"100m\", \"trabajo_ms\": 0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 2}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 1 {\"j\": 6}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 ms\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 2, \"resolucion\": \"1 µs\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 ms\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 2 {\"j\": 6, \"resolucion\": \"1 µs\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 3 {\"j\": 2}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 3 {\"j\": 3}": {
+      "n": 2,
+      "de": 3,
+      "valor": "2/3",
+      "decimal": 0.6667
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"1/2\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 4 {\"j\": 3, \"p\": \"3/4\"}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R2 fila 5 {\"j\": 3}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R3 fila 7 {\"T_s\": 1}": {
+      "n": 1,
+      "de": 2,
+      "valor": "1/2",
+      "decimal": 0.5
+     },
+     "R3 fila 7 {\"T_s\": 20}": {
+      "n": 1,
+      "de": 2,
+      "valor": "1/2",
+      "decimal": 0.5
+     },
+     "R3 fila 7 {\"T_s\": 5}": {
+      "n": 1,
+      "de": 2,
+      "valor": "1/2",
+      "decimal": 0.5
+     },
+     "R3 fila 9 {\"T_s\": 1, \"tasa\": 2.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R4 fila 10 {\"relleno_kib\": 16}": {
+      "n": 2,
+      "de": 3,
+      "valor": "2/3",
+      "decimal": 0.6667
+     },
+     "R4 fila 10 {\"relleno_kib\": 4}": {
+      "n": 2,
+      "de": 3,
+      "valor": "2/3",
+      "decimal": 0.6667
+     },
+     "R4 fila 10 {\"relleno_kib\": 64}": {
+      "n": 2,
+      "de": 3,
+      "valor": "2/3",
+      "decimal": 0.6667
+     },
+     "R5 fila 11 {\"K\": 10, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     },
+     "R5 fila 11 {\"K\": 100, \"tasa\": 5.0, \"tau_s\": 45.0}": {
+      "n": 2,
+      "de": 2,
+      "valor": "1",
+      "decimal": 1.0
+     }
+    },
+    "especificidad": {
+     "n": 6,
+     "de": 26,
+     "valor": "3/13",
+     "decimal": 0.2308
+    },
+    "disparos_no_inyectados": 17
+   }
+  },
+  "desacuerdos": [],
+  "calificadores_distintos": []
+ }
+}

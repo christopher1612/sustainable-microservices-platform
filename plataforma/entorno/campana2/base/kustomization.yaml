@@ -1,0 +1,5 @@
+# The running sock-shop namespace, exported by `campana2.py exportar`.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- sock-shop.yaml

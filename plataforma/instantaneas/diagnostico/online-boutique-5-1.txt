@@ -1,0 +1,146 @@
+Diagnóstico: 5 emitidas, 0 bloqueadas, 69 abstenidas, 39 no emitidas; prioridad abstenida.
+Observación 60564f884c4b; catálogo 1.1.0 (66b584078912); plataforma 0.3.0; enmiendas E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23; parámetros desviados: ninguno.
+Calidad: 670 trazas leídas, 442 admitidas, 0 ambiguas, 57 huérfanas, 0 incompletas, 0 no nominales; inc_W = 0; orf: checkoutservice->currencyservice 1.
+
+Recomendaciones emitidas (5), por preferencia y prioridad:
+  1. R2 (agregar) GET / frontend -> currencyservice [mixta, secuencial, por declaración]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 1 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+     alternativa: R1 (consolidar) frontend -> currencyservice: abstenida
+  2. R2 (agregar) GET /cart frontend -> productcatalogservice [lote, secuencial, por declaración]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 2 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+     alternativa: R1 (consolidar) frontend -> productcatalogservice: abstenida
+  3. R2 (agregar) GET /product/{id} frontend -> productcatalogservice [lote, secuencial, por declaración]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 3 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+     alternativa: R1 (consolidar) frontend -> productcatalogservice: abstenida
+  4. R2 (agregar) GET /cart frontend -> currencyservice [mixta, secuencial, por declaración]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 4 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+     alternativa: R1 (consolidar) frontend -> currencyservice: abstenida
+  5. R2 (agregar) GET /product/{id} frontend -> currencyservice [composicion, secuencial, por declaración]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 5 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+     alternativa: R1 (consolidar) frontend -> currencyservice: abstenida
+
+Abstenidas por un requisito que falta (69):
+  tamanos_incompletos, proyeccion_no_declarada (38):
+    - R4 (proyectar) checkoutservice -> cartservice hipstershop.CartService/EmptyCart respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> cartservice hipstershop.CartService/EmptyCart peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> cartservice hipstershop.CartService/GetCart respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> cartservice hipstershop.CartService/GetCart peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> currencyservice hipstershop.CurrencyService/Convert respuesta: tamanos_incompletos (57 de 57)
+    - R4 (proyectar) checkoutservice -> currencyservice hipstershop.CurrencyService/Convert peticion: tamanos_incompletos (57 de 57)
+    - R4 (proyectar) checkoutservice -> emailservice hipstershop.EmailService/SendOrderConfirmation respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> emailservice hipstershop.EmailService/SendOrderConfirmation peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> paymentservice hipstershop.PaymentService/Charge respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> paymentservice hipstershop.PaymentService/Charge peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> productcatalogservice hipstershop.ProductCatalogService/GetProduct respuesta: tamanos_incompletos (39 de 39)
+    - R4 (proyectar) checkoutservice -> productcatalogservice hipstershop.ProductCatalogService/GetProduct peticion: tamanos_incompletos (39 de 39)
+    - R4 (proyectar) checkoutservice -> shippingservice hipstershop.ShippingService/GetQuote respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> shippingservice hipstershop.ShippingService/GetQuote peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> shippingservice hipstershop.ShippingService/ShipOrder respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) checkoutservice -> shippingservice hipstershop.ShippingService/ShipOrder peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) frontend -> adservice hipstershop.AdService/GetAds respuesta: tamanos_incompletos (235 de 235)
+    - R4 (proyectar) frontend -> adservice hipstershop.AdService/GetAds peticion: tamanos_incompletos (235 de 235)
+    - R4 (proyectar) frontend -> cartservice hipstershop.CartService/AddItem respuesta: tamanos_incompletos (44 de 44)
+    - R4 (proyectar) frontend -> cartservice hipstershop.CartService/AddItem peticion: tamanos_incompletos (44 de 44)
+    - R4 (proyectar) frontend -> cartservice hipstershop.CartService/GetCart respuesta: tamanos_incompletos (323 de 323)
+    - R4 (proyectar) frontend -> cartservice hipstershop.CartService/GetCart peticion: tamanos_incompletos (323 de 323)
+    - R4 (proyectar) frontend -> checkoutservice hipstershop.CheckoutService/PlaceOrder respuesta: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) frontend -> checkoutservice hipstershop.CheckoutService/PlaceOrder peticion: tamanos_incompletos (18 de 18)
+    - R4 (proyectar) frontend -> currencyservice hipstershop.CurrencyService/Convert respuesta: tamanos_incompletos (852 de 852)
+    - R4 (proyectar) frontend -> currencyservice hipstershop.CurrencyService/Convert peticion: tamanos_incompletos (852 de 852)
+    - R4 (proyectar) frontend -> currencyservice hipstershop.CurrencyService/GetSupportedCurrencies respuesta: tamanos_incompletos (341 de 341)
+    - R4 (proyectar) frontend -> currencyservice hipstershop.CurrencyService/GetSupportedCurrencies peticion: tamanos_incompletos (341 de 341)
+    - R4 (proyectar) frontend -> productcatalogservice hipstershop.ProductCatalogService/GetProduct respuesta: tamanos_incompletos (1840 de 1840)
+    - R4 (proyectar) frontend -> productcatalogservice hipstershop.ProductCatalogService/GetProduct peticion: tamanos_incompletos (1840 de 1840)
+    - R4 (proyectar) frontend -> productcatalogservice hipstershop.ProductCatalogService/ListProducts respuesta: tamanos_incompletos (48 de 48)
+    - R4 (proyectar) frontend -> productcatalogservice hipstershop.ProductCatalogService/ListProducts peticion: tamanos_incompletos (48 de 48)
+    - R4 (proyectar) frontend -> recommendationservice hipstershop.RecommendationService/ListRecommendations respuesta: tamanos_incompletos (293 de 293)
+    - R4 (proyectar) frontend -> recommendationservice hipstershop.RecommendationService/ListRecommendations peticion: tamanos_incompletos (293 de 293)
+    - R4 (proyectar) frontend -> shippingservice hipstershop.ShippingService/GetQuote respuesta: tamanos_incompletos (88 de 88)
+    - R4 (proyectar) frontend -> shippingservice hipstershop.ShippingService/GetQuote peticion: tamanos_incompletos (88 de 88)
+    - R4 (proyectar) recommendationservice -> productcatalogservice hipstershop.ProductCatalogService/ListProducts respuesta: tamanos_incompletos (293 de 293)
+    - R4 (proyectar) recommendationservice -> productcatalogservice hipstershop.ProductCatalogService/ListProducts peticion: tamanos_incompletos (293 de 293)
+  pocas_trazas (10):
+    - R2 (agregar) POST /cart/checkout checkoutservice -> cartservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout checkoutservice -> emailservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout checkoutservice -> paymentservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout checkoutservice -> productcatalogservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout checkoutservice -> shippingservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout frontend -> checkoutservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout frontend -> currencyservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout frontend -> productcatalogservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout frontend -> recommendationservice: pocas_trazas (N_o = 18 < 30)
+    - R2 (agregar) POST /cart/checkout recommendationservice -> productcatalogservice: pocas_trazas (N_o = 18 < 30)
+  clave_de_lectura, instancia_del_consumidor, tolerancia_no_declarada, huella_de_respuesta, cobertura_de_llamadores (9):
+    - R5 (cachear) checkoutservice -> currencyservice hipstershop.CurrencyService/Convert: clave_de_lectura (57 de 57); huella_de_respuesta (57 de 57)
+    - R5 (cachear) checkoutservice -> productcatalogservice hipstershop.ProductCatalogService/GetProduct: clave_de_lectura (39 de 39); huella_de_respuesta (39 de 39)
+    - R5 (cachear) frontend -> adservice hipstershop.AdService/GetAds: clave_de_lectura (235 de 235); huella_de_respuesta (235 de 235)
+    - R5 (cachear) frontend -> currencyservice hipstershop.CurrencyService/Convert: clave_de_lectura (852 de 852); huella_de_respuesta (852 de 852)
+    - R5 (cachear) frontend -> currencyservice hipstershop.CurrencyService/GetSupportedCurrencies: clave_de_lectura (341 de 341); huella_de_respuesta (341 de 341)
+    - R5 (cachear) frontend -> productcatalogservice hipstershop.ProductCatalogService/GetProduct: clave_de_lectura (1840 de 1840); huella_de_respuesta (1840 de 1840)
+    - R5 (cachear) frontend -> productcatalogservice hipstershop.ProductCatalogService/ListProducts: clave_de_lectura (48 de 48); huella_de_respuesta (48 de 48)
+    - R5 (cachear) frontend -> recommendationservice hipstershop.RecommendationService/ListRecommendations: clave_de_lectura (293 de 293); huella_de_respuesta (293 de 293)
+    - R5 (cachear) recommendationservice -> productcatalogservice hipstershop.ProductCatalogService/ListProducts: clave_de_lectura (293 de 293); huella_de_respuesta (293 de 293)
+  pocas_trazas, cobertura_de_llamadores, declaracion_sin_estado (4):
+    - R1 (consolidar) checkoutservice -> emailservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) checkoutservice -> paymentservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) frontend -> checkoutservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) frontend -> recommendationservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+  pocas_trazas, declaracion_sin_estado, cobertura_de_llamadores (4):
+    - R1 (consolidar) checkoutservice -> cartservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) checkoutservice -> productcatalogservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) checkoutservice -> shippingservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+    - R1 (consolidar) recommendationservice -> productcatalogservice: pocas_trazas ([POST /cart/checkout] N_o = 18 < 30)
+  declaracion_sin_estado, cobertura_de_llamadores (2):
+    - R1 (consolidar) frontend -> currencyservice
+    - R1 (consolidar) frontend -> productcatalogservice
+  propagacion_rota (2):
+    - R1 (consolidar) checkoutservice -> currencyservice: propagacion_rota (orf = 1 > 1/20)
+    - R2 (agregar) checkoutservice -> currencyservice: propagacion_rota (orf = 1 > 1/20)
+
+Por qué no (39 no emitidas): término que falla y distancia al umbral.
+  - R1 (consolidar) frontend -> adservice: [GET /] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [GET /product/{id}] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R1 (consolidar) frontend -> cartservice: [GET /] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [GET /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [GET /product/{id}] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [POST /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; ex = 1: 367/403 frente a 1, margen -36/403
+  - R1 (consolidar) frontend -> shippingservice: [GET /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; ex = 1: 22/31 frente a 1, margen -9/31
+  - R2 (agregar) GET / frontend -> adservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET / frontend -> cartservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET / frontend -> productcatalogservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /cart frontend -> cartservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /cart frontend -> recommendationservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /cart frontend -> shippingservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /cart recommendationservice -> productcatalogservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /product/{id} frontend -> adservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /product/{id} frontend -> cartservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /product/{id} frontend -> recommendationservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /product/{id} recommendationservice -> productcatalogservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /cart frontend -> cartservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /cart frontend -> productcatalogservice: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> cartservice hipstershop.CartService/EmptyCart: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> cartservice hipstershop.CartService/GetCart: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> currencyservice hipstershop.CurrencyService/Convert: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> emailservice hipstershop.EmailService/SendOrderConfirmation: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> paymentservice hipstershop.PaymentService/Charge: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> productcatalogservice hipstershop.ProductCatalogService/GetProduct: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> shippingservice hipstershop.ShippingService/GetQuote: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) checkoutservice -> shippingservice hipstershop.ShippingService/ShipOrder: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> adservice hipstershop.AdService/GetAds: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> cartservice hipstershop.CartService/AddItem: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> cartservice hipstershop.CartService/GetCart: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> checkoutservice hipstershop.CheckoutService/PlaceOrder: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> currencyservice hipstershop.CurrencyService/Convert: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> currencyservice hipstershop.CurrencyService/GetSupportedCurrencies: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> productcatalogservice hipstershop.ProductCatalogService/GetProduct: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> productcatalogservice hipstershop.ProductCatalogService/ListProducts: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> recommendationservice hipstershop.RecommendationService/ListRecommendations: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) frontend -> shippingservice hipstershop.ShippingService/GetQuote: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R3 (notificar) recommendationservice -> productcatalogservice hipstershop.ProductCatalogService/ListProducts: n_s >= n_s_min: 0 frente a 2, margen -2; q_hat >= q_min: 0 frente a 1/2, margen -1/2
+  - R5 (cachear) checkoutservice -> cartservice hipstershop.CartService/GetCart: W = 0: 62 frente a 0, margen -62
+  - R5 (cachear) checkoutservice -> shippingservice hipstershop.ShippingService/GetQuote: W = 0: 18 frente a 0, margen -18
+  - R5 (cachear) frontend -> cartservice hipstershop.CartService/GetCart: W = 0: 62 frente a 0, margen -62
+  - R5 (cachear) frontend -> shippingservice hipstershop.ShippingService/GetQuote: W = 0: 18 frente a 0, margen -18
+
+Líneas base: k/n dispara en frontend->currencyservice k = 2; frontend->productcatalogservice k = 2, 4; regla ingenua: frontend->productcatalogservice.

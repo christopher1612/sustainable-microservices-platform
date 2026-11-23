@@ -1,0 +1,223 @@
+{
+ "controles_negativos": {
+  "cpu_carts": {
+   "equivalente": false,
+   "hl_relativo": -0.020421,
+   "ic90_relativo": [
+    -0.023009,
+    -0.018688
+   ],
+   "margen": 0.02,
+   "p_tost": [
+    0.806,
+    5.96e-08
+   ]
+  },
+  "cpu_orders": {
+   "equivalente": true,
+   "hl_relativo": -0.013075,
+   "ic90_relativo": [
+    -0.014955,
+    -0.011101
+   ],
+   "margen": 0.02,
+   "p_tost": [
+    0.00451,
+    5.96e-08
+   ]
+  },
+  "cpu_user": {
+   "equivalente": true,
+   "hl_relativo": -0.012117,
+   "ic90_relativo": [
+    -0.013698,
+    -0.010975
+   ],
+   "margen": 0.02,
+   "p_tost": [
+    5.96e-08,
+    5.96e-08
+   ]
+  }
+ },
+ "cpu_namespace_ms_por_pedido": {
+  "L40": {
+   "cache": 48.74,
+   "sin": 53.642
+  },
+  "L75": {
+   "cache": 48.548,
+   "sin": 53.711
+  }
+ },
+ "esquema": "s5/resultados",
+ "h1": {
+  "cpu_namespace": {
+   "contrastada": true,
+   "hl_relativo": -0.093479,
+   "ic95_relativo": [
+    -0.095104,
+    -0.091759
+   ],
+   "n": 24,
+   "p": 5.96e-08,
+   "rechaza": true
+  },
+  "cpu_par": {
+   "contrastada": true,
+   "hl_relativo": -0.155745,
+   "ic95_relativo": [
+    -0.157657,
+    -0.15339
+   ],
+   "n": 24,
+   "p": 5.96e-08,
+   "rechaza": true
+  },
+  "instrucciones_namespace": {
+   "hl_relativo": -0.0951,
+   "ic95_relativo": [
+    -0.096367,
+    -0.093485
+   ],
+   "n": 24
+  },
+  "rapl_package": {
+   "contrastada": true,
+   "hl_relativo": -0.053341,
+   "ic95_relativo": [
+    -0.058503,
+    -0.047458
+   ],
+   "n": 24,
+   "p": 5.96e-08,
+   "rechaza": true
+  }
+ },
+ "h2_latencia_no_inferioridad": {
+  "hl_relativo": -0.143705,
+  "ic90_relativo": [
+   -0.156438,
+   -0.108557
+  ],
+  "margen": 0.05,
+  "no_inferior": true,
+  "p": 5.96e-08
+ },
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "manipulacion_por_pedido": {
+  "cache_aciertos": {
+   "cache": 1.9953,
+   "sin": 0.0
+  },
+  "cache_al_proveedor": {
+   "cache": 0.0065,
+   "sin": 2.002
+  },
+  "cache_lecturas": {
+   "cache": 2.0015,
+   "sin": 2.002
+  },
+  "catalogue": {
+   "cache": 0.0065,
+   "sin": 2.0013
+  }
+ },
+ "memoria_front_end_mib": {
+  "cierre": {
+   "cache": 87.9785,
+   "sin": 93.4883
+  },
+  "maximo": {
+   "cache": 93.0098,
+   "sin": 97.582
+  }
+ },
+ "por_nivel": {
+  "L40": {
+   "hl_relativo": -0.090997,
+   "ic95_relativo": [
+    -0.092639,
+    -0.088851
+   ],
+   "n": 12
+  },
+  "L75": {
+   "hl_relativo": -0.09584,
+   "ic95_relativo": [
+    -0.098032,
+    -0.09487
+   ],
+   "n": 12
+  }
+ },
+ "protocolo": "documentacion/solucion/protocoloS5.md",
+ "sensibilidad": {
+  "modelo": {
+   "cache_vs_sin": -0.093417,
+   "ventanas": 48
+  },
+  "sin_primer_bloque": {
+   "hl_relativo": -0.093615,
+   "ic95_relativo": [
+    -0.095292,
+    -0.092019
+   ],
+   "n": 22
+  }
+ },
+ "servicios": {
+  "cpu_catalogue": {
+   "hl_relativo": -0.989152,
+   "ic95_relativo": [
+    -0.989623,
+    -0.988717
+   ],
+   "n": 24
+  },
+  "cpu_catalogue_db": {
+   "hl_relativo": -0.979207,
+   "ic95_relativo": [
+    -0.979729,
+    -0.978605
+   ],
+   "n": 24
+  },
+  "cpu_front_end": {
+   "hl_relativo": -0.103814,
+   "ic95_relativo": [
+    -0.106423,
+    -0.101414
+   ],
+   "n": 24
+  }
+ },
+ "tasa_lograda": {
+  "equivalente": true,
+  "hl_relativo": -0.004326,
+  "ic90_relativo": [
+   -0.010039,
+   0.004463
+  ],
+  "margen": 0.02,
+  "p_tost": [
+   0.00153,
+   1.16e-05
+  ]
+ },
+ "unidades": {
+  "completas": 24,
+  "incompletas": 0,
+  "por_nivel": {
+   "L40": 12,
+   "L75": 12
+  }
+ },
+ "ventanas": {
+  "total": 48,
+  "validas": 48
+ },
+ "version": 1
+}

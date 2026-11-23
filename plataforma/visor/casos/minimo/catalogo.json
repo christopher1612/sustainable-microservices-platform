@@ -1,0 +1,1711 @@
+{
+ "esquema": "plataforma/catalogo",
+ "version": "1.0.0",
+ "especificacion": {
+  "version": "1.0",
+  "documentos": [
+   "documentacion/mejora/especificacion/01-modelo-y-predicados.md",
+   "documentacion/mejora/especificacion/02-catalogo.md",
+   "documentacion/mejora/especificacion/03-priorizacion.md",
+   "documentacion/mejora/especificacion/04-marco-taxonomico.md",
+   "documentacion/mejora/especificacion/05-modelo-de-datos.md"
+  ]
+ },
+ "inscripcion": {
+  "commit": "a291dd7",
+  "documento": "documentacion/mejora/especificacion/02-catalogo.md",
+  "fecha": "2026-11-14"
+ },
+ "parametros": [
+  {
+   "id": "m_min",
+   "simbolo": "m_{\\min}",
+   "valor": "2",
+   "unidad": null,
+   "reglas": [
+    "R1",
+    "R2"
+   ],
+   "principio": "Mínimo de definición: más de una llamada puede reducirse a una.",
+   "sensibilidad": [
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "phi_rep",
+   "simbolo": "\\varphi_{\\mathrm{rep}}",
+   "valor": "1/2",
+   "unidad": null,
+   "reglas": [
+    "R1",
+    "R2"
+   ],
+   "principio": "Mayoría: el patrón es de la transacción típica, no de una rama.",
+   "sensibilidad": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10"
+   ]
+  },
+  {
+   "id": "N_min",
+   "simbolo": "N_{\\min}",
+   "valor": "30",
+   "unidad": "trazas",
+   "reglas": [
+    "R1",
+    "R2"
+   ],
+   "principio": "Con f_rep ∈ {0, 1}, el intervalo de Wilson al 95 % con N = 30 deja la frontera 1/2 a más de 0,38 (cota 0,886 o 0,114); con N = 10 la cota es 0,72.",
+   "sensibilidad": [
+    "10",
+    "30",
+    "100"
+   ]
+  },
+  {
+   "id": "eps_cal",
+   "simbolo": "\\varepsilon_{\\mathrm{cal}}",
+   "valor": "1/20",
+   "unidad": null,
+   "reglas": [
+    "R1",
+    "R2"
+   ],
+   "principio": "Robustez ante datos perdidos: si las trazas excluidas tuvieran el resultado contrario, f_rep se movería a lo sumo inc_o; con inc_o ≤ 0,05, una decisión con margen mayor que 0,05 no depende de la exclusión.",
+   "sensibilidad": [
+    "1/100",
+    "1/20",
+    "1/10"
+   ]
+  },
+  {
+   "id": "eps_cob",
+   "simbolo": "\\varepsilon_{\\mathrm{cob}}",
+   "valor": "1/50",
+   "unidad": null,
+   "reglas": [
+    "R1",
+    "R5"
+   ],
+   "principio": "Tolera desajustes de borde de ventana entre el span cliente y el servidor de una misma llamada; mayor desajuste indica llamadores sin trazar.",
+   "sensibilidad": [
+    "1/100",
+    "1/50",
+    "1/20"
+   ]
+  },
+  {
+   "id": "theta_sat",
+   "simbolo": "\\theta_{\\mathrm{sat}}",
+   "valor": "1/20",
+   "unidad": null,
+   "reglas": [
+    "R1 (G1b)"
+   ],
+   "principio": "Estrangulamiento en al menos el 5 % de los periodos de CFS: la cuota limita de forma sistemática, no por ráfagas aisladas. Convención declarada.",
+   "sensibilidad": [
+    "1/100",
+    "1/20",
+    "1/10"
+   ]
+  },
+  {
+   "id": "D_s_min",
+   "simbolo": "D_{s,\\min}",
+   "valor": "60",
+   "unidad": "s",
+   "reglas": [
+    "R3"
+   ],
+   "principio": "Duración de silencio de todos los protocolos previos.",
+   "sensibilidad": null
+  },
+  {
+   "id": "n_s_min",
+   "simbolo": "n_{s,\\min}",
+   "valor": "2",
+   "unidad": "llamadas",
+   "reglas": [
+    "R3"
+   ],
+   "principio": "Dos llamadas son el mínimo que muestra periodicidad; con D_s = 60 s implica un periodo de 30 s o menos y excluye latidos lentos (distinción de Kim et al.).",
+   "sensibilidad": [
+    "2",
+    "4"
+   ]
+  },
+  {
+   "id": "q_min",
+   "simbolo": "q_{\\min}",
+   "valor": "1/2",
+   "unidad": null,
+   "reglas": [
+    "R3"
+   ],
+   "principio": "Mayoría: al menos la mitad del tráfico del punto de acceso en meseta persiste sin carga.",
+   "sensibilidad": [
+    "1/4",
+    "1/2",
+    "1"
+   ]
+  },
+  {
+   "id": "N_min_5",
+   "simbolo": "N_{\\min,5}",
+   "valor": "30",
+   "unidad": "lecturas",
+   "reglas": [
+    "R5"
+   ],
+   "principio": "Igual que N_min.",
+   "sensibilidad": [
+    "10",
+    "30",
+    "100"
+   ]
+  },
+  {
+   "id": "h_min",
+   "simbolo": "h_{\\min}",
+   "valor": "1/2",
+   "unidad": null,
+   "reglas": [
+    "R5"
+   ],
+   "principio": "Mayoría: la caché elimina la mayor parte de las llamadas del alcance; con menos, el costo (memoria, obsolescencia) es por un beneficio minoritario.",
+   "sensibilidad": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10"
+   ],
+   "nota_sensibilidad": "y h con τ/4, τ y 4τ"
+  },
+  {
+   "id": "eps_var",
+   "simbolo": "\\varepsilon_{\\mathrm{var}}",
+   "valor": "1/20",
+   "unidad": null,
+   "reglas": [
+    "R5"
+   ],
+   "principio": "Misma tolerancia que ε_cal: a lo sumo 1 de cada 20 aciertos serviría una respuesta distinta.",
+   "sensibilidad": [
+    "0",
+    "1/20",
+    "1/5"
+   ]
+  },
+  {
+   "id": "beta_min",
+   "simbolo": "\\beta_{\\min}",
+   "valor": "1448",
+   "unidad": "B",
+   "reglas": [
+    "R4"
+   ],
+   "principio": "Un segmento TCP con MTU de 1500 B y marcas de tiempo (1500 − 20 − 20 − 12): un mensaje que cabe en un segmento sigue siendo un paquete tras podarlo, y por debajo de ese tamaño los costos fijos por mensaje dominan. Es el parámetro con el principio más débil del catálogo; se declara así.",
+   "sensibilidad": [
+    "512",
+    "1448",
+    "4096",
+    "16384"
+   ]
+  },
+  {
+   "id": "u_min",
+   "simbolo": "u_{\\min}",
+   "valor": "1/2",
+   "unidad": null,
+   "reglas": [
+    "R4"
+   ],
+   "principio": "Mayoría: la mayor parte de la carga útil no se usa.",
+   "sensibilidad": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ]
+  },
+  {
+   "id": "S_min",
+   "simbolo": "S_{\\min}",
+   "valor": "30",
+   "unidad": "cuerpos",
+   "reglas": [
+    "R4"
+   ],
+   "principio": "Igual que N_min.",
+   "sensibilidad": null
+  },
+  {
+   "id": "delta_post",
+   "simbolo": "\\delta_{\\mathrm{post}}",
+   "valor": "1/20",
+   "unidad": null,
+   "reglas": [
+    "Postcondiciones R4, R5"
+   ],
+   "principio": "Tolerancia de la verificación estructural.",
+   "sensibilidad": [
+    "1/100",
+    "1/20"
+   ]
+  },
+  {
+   "id": "k",
+   "simbolo": "k",
+   "valor": [
+    "2",
+    "4",
+    "8"
+   ],
+   "unidad": null,
+   "reglas": [
+    "k/n"
+   ],
+   "principio": "Inscrito en el protocolo original; se conserva para comparar.",
+   "sensibilidad": {
+    "desde": "1",
+    "hasta": "10",
+    "paso": "1/4"
+   },
+   "nota_sensibilidad": "como sensibilidadK.json"
+  },
+  {
+   "id": "q",
+   "simbolo": "q",
+   "valor": [
+    "1/4",
+    "1/2",
+    "1"
+   ],
+   "unidad": null,
+   "reglas": [
+    "R3 actual"
+   ],
+   "principio": "Inscrito en el protocolo original.",
+   "sensibilidad": null
+  }
+ ],
+ "parametros_presentacion": [
+  {
+   "id": "umbral_clase_temporal",
+   "descripcion": "Fracción de activaciones para declarar una clase temporal predominante (01 §1.3.2).",
+   "valor": "9/10",
+   "unidad": null
+  },
+  {
+   "id": "resolucion_temporal",
+   "descripcion": "Fracción de inicios múltiplos de 1000 µs para inferir una resolución de 1 ms (01 §1.3.1, enmienda E1).",
+   "valor": "99/100",
+   "unidad": null
+  },
+  {
+   "id": "confianza_wilson",
+   "descripcion": "Nivel del intervalo de Wilson para f_rep, con la marca frontera_incierta si contiene φ_rep.",
+   "valor": "95/100",
+   "unidad": null
+  }
+ ],
+ "requisitos_comunes": [
+  {
+   "id": "muestreo_no_declarado",
+   "descripcion": "La observación declara la política de muestreo (01 §1.2.2)."
+  },
+  {
+   "id": "muestreo_no_admisible",
+   "descripcion": "Solo son admisibles el muestreo completo y el de cabecera uniforme; con muestreo de cola o descarte de spans sueltos, todo predicado por operación se abstiene (01 §1.2.2)."
+  },
+  {
+   "id": "fuente_truncada",
+   "descripcion": "Si alguna lectura de una fuente de trazas alcanzó su límite, la observación no es evaluable (01 §1.2.1).",
+   "efecto": "no_evaluable"
+  }
+ ],
+ "guardas": [
+  {
+   "id": "G1a",
+   "nombre": "Saturación por construcción",
+   "ambito": "catalogo",
+   "aplica_a": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "origenes": [
+    "construccion"
+   ],
+   "condicion": null,
+   "requisito_si_falta": null,
+   "no_aplicable": null,
+   "descripcion": "Al cargar el catálogo se verifica que ningún predicado usa una magnitud de CPU, energía, memoria, contadores de rendimiento o carbono. El informe la da como satisfecha por construcción (catálogo vX). Sustituye a la bandera declarada --senal-principal."
+  },
+  {
+   "id": "G1b",
+   "nombre": "Saturación evidenciada",
+   "ambito": "informe",
+   "aplica_a": [
+    "R1"
+   ],
+   "origenes": [
+    "evidenciada"
+   ],
+   "condicion": {
+    "magnitud": "theta",
+    "comparador": ">=",
+    "umbral": {
+     "parametro": "theta_sat"
+    }
+   },
+   "requisito_si_falta": "saturacion_no_observada",
+   "no_aplicable": "Si el contenedor no tiene límite de CPU, θ no está definido y G1b se informa como no aplicable (sin límite).",
+   "descripcion": "sat(s) si y solo si θ(s) = Δnr_throttled / Δnr_periods ≥ θ_sat en alguna ventana de meseta (contadores de cpu.stat del cgroup del pod). Si sat(u) o sat(v), R1 queda bloqueada: fusionar dos servicios que ya agotan su cuota crea uno sobrecargado."
+  },
+  {
+   "id": "G3",
+   "nombre": "Factor de red",
+   "ambito": "comparar",
+   "aplica_a": [],
+   "origenes": [
+    "declarada",
+    "evidenciada"
+   ],
+   "condicion": null,
+   "requisito_si_falta": null,
+   "no_aplicable": null,
+   "descripcion": "Ninguna regla usa el factor de emisión I. En comparar, si I, su fuente, su año o la región (etiquetas topology.kubernetes.io/region y zone de los nodos) difieren entre antes y después, el cambio de carbono por unidad funcional queda bloqueado como atribución de diseño y se informa como variación operacional. Los cambios de energía y CPU se siguen informando."
+  },
+  {
+   "id": "G4",
+   "nombre": "Política operacional",
+   "ambito": "informe",
+   "aplica_a": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "origenes": [
+    "evidenciada",
+    "declarada"
+   ],
+   "condicion": {
+    "alguno": [
+     {
+      "magnitud": "objetos_autoescalado",
+      "comparador": ">=",
+      "umbral": {
+       "constante": "1"
+      }
+     },
+     {
+      "magnitud": "variacion_replicas",
+      "comparador": ">=",
+      "umbral": {
+       "constante": "1"
+      }
+     },
+     {
+      "magnitud": "operacional_declarado",
+      "comparador": "=",
+      "umbral": {
+       "constante": "1"
+      }
+     }
+    ]
+   },
+   "requisito_si_falta": "evidencia_operacional",
+   "no_aplicable": null,
+   "descripcion": "Se activa para un servicio del alcance si un objeto de autoescalado (HPA, ScaledObject de KEDA o VPA) apunta a su despliegue, si sus réplicas varían dentro de la ventana o si el operador declara operacional el patrón. Si la declaración dice «no» y la evidencia dice «sí», hay conflicto: se bloquea y se informa. No bloquea R2 ni R4. En comparar bloquea el veredicto de efecto y el de carbono si hay un objeto de autoescalado, si las réplicas difieren entre antes y después o varían en alguna ventana, o si la asignación de pods a nodos difiere; un aspecto sin evidencia también los bloquea salvo declaración (sin_politicas_operacionales, asignacion_fija), y la evidencia de cambio prevalece sobre la declaración (E13). El control del anfitrión es una guarda propia de comparar (02 §2.8)."
+  },
+  {
+   "id": "G5",
+   "nombre": "Tolerancia a datos obsoletos",
+   "ambito": "informe",
+   "aplica_a": [
+    "R5"
+   ],
+   "origenes": [
+    "declarada"
+   ],
+   "condicion": {
+    "alguno": [
+     {
+      "magnitud": "no_tolera",
+      "comparador": "=",
+      "umbral": {
+       "constante": "1"
+      }
+     },
+     {
+      "magnitud": "clave_completa",
+      "comparador": "=",
+      "umbral": {
+       "constante": "0"
+      }
+     }
+    ]
+   },
+   "requisito_si_falta": "tolerancia_no_declarada",
+   "no_aplicable": null,
+   "descripcion": "Declaración por (v, ep): con tolerancia τ y clave completa, pasa y τ es la caducidad de la simulación de h; con no_tolera o clave incompleta, R5 queda bloqueada; ausente, R5 se abstiene. La clave completa afirma que la respuesta depende solo de lo que la clave observada contiene."
+  }
+ ],
+ "reglas": [
+  {
+   "id": "R1",
+   "nombre": "Consolidar un proveedor en su consumidor",
+   "clase": "granularidad",
+   "transformacion": {
+    "descripcion": "Las llamadas al proveedor v pasan a llamadas en proceso y el despliegue de v se retira.",
+    "variantes": [
+     {
+      "id": "fusion",
+      "descripcion": "R1-fusión: el código de v pasa a ejecutarse en el proceso de u; las llamadas u → v pasan a llamadas en proceso y el despliegue de v se retira. Exige que u sea el único consumidor de v."
+     },
+     {
+      "id": "biblioteca",
+      "descripcion": "R1-biblioteca: v, sin estado, pasa a ser una biblioteca incorporada en cada consumidor x ∈ Cons(v); las llamadas x → v pasan a llamadas en proceso y el despliegue de v se retira. Si solo algunos consumidores la incorporan, la variante es parcial: v sigue desplegado y no hay ahorro estático."
+     }
+    ],
+    "no_es": "No es empaquetar procesos en un mismo contenedor ni emplazarlos en el mismo nodo (operacional, G4)."
+   },
+   "predicado": {
+    "todos": [
+     {
+      "existe_operacion": {
+       "magnitud": "f_tx",
+       "argumentos": {
+        "m": {
+         "parametro": "m_min"
+        }
+       },
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "phi_rep"
+       }
+      }
+     },
+     {
+      "alguno": [
+       {
+        "magnitud": "ex",
+        "comparador": "=",
+        "umbral": {
+         "constante": "1"
+        },
+        "variante": "fusion"
+       },
+       {
+        "todos": [
+         {
+          "magnitud": "sin_estado",
+          "comparador": "=",
+          "umbral": {
+           "constante": "1"
+          }
+         },
+         {
+          "magnitud": "n_almacenes",
+          "comparador": "=",
+          "umbral": {
+           "constante": "0"
+          }
+         }
+        ],
+        "variante": "biblioteca"
+       }
+      ]
+     }
+    ]
+   },
+   "compromisos": [
+    "Pérdida del despliegue y del escalado independientes, del aislamiento de fallos y de la heterogeneidad tecnológica.",
+    "Más memoria en u.",
+    "En la variante biblioteca, duplicación de código y datos en cada consumidor, con riesgo de deriva, y la exigencia de equivalencia numérica si el lenguaje cambia (en Online Boutique, aritmética de dobles de Node portada a Go, con un oráculo).",
+    "Riesgo de saturar el proceso resultante."
+   ],
+   "alcance_metrologico": "El efecto se mide en el espacio de nombres y no en el par, porque v desaparece: tiempo de CPU por unidad funcional, instrucciones por unidad funcional y energía del paquete por unidad funcional; el ahorro estático (CPU y memoria en reposo del pod retirado) se mide en ventanas de reposo. Las llamadas eliminadas no se convierten en julios.",
+   "alcance": {
+    "unidad": "arista",
+    "campos": [
+     "u",
+     "v"
+    ],
+    "descripcion": "El par u → v, con la lista de operaciones que lo justifican.",
+    "candidato": "(o, u → v) con al menos una llamada en T_o (01 §1.5)."
+   },
+   "requisitos": [
+    {
+     "id": "pocas_trazas",
+     "descripcion": "Al menos N_min transacciones completas y nominales en la operación (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "N_o",
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "N_min"
+       }
+      }
+     ]
+    },
+    {
+     "id": "calidad_de_trazas",
+     "descripcion": "Trazas incompletas o no nominales de la operación y trazas ambiguas de la ventana dentro de ε_cal (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "inc_o",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      },
+      {
+       "magnitud": "inc_W",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "propagacion_rota",
+     "descripcion": "Llamadas de la arista en trazas huérfanas dentro de ε_cal; el tratamiento es local a la arista (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "orf",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cobertura_de_llamadores",
+     "descripcion": "Spans servidor de v en las mismas ventanas: sin ellos cob(v) no se calcula y ex y Cons(v) no son verificables (01 §1.4.3)."
+    },
+    {
+     "id": "llamadores_no_trazados",
+     "descripcion": "cob(v) dentro de 1 ± ε_cob; fuera de ese intervalo hay llamadores sin trazar y ex es solo una cota superior (01 §1.4.3).",
+     "parametros": [
+      "eps_cob"
+     ]
+    },
+    {
+     "id": "declaracion_sin_estado",
+     "descripcion": "Para la variante biblioteca, la declaración sin_estado del proveedor (05 §5.3); se refuta con Alm(v) no vacío.",
+     "declaracion": "sin_estado"
+    },
+    {
+     "id": "saturacion_no_observada",
+     "descripcion": "Lectura de cpu.stat de u y de v, que G1b necesita (02 §2.8)."
+    },
+    {
+     "id": "evidencia_operacional",
+     "descripcion": "Volcado de manifiestos de la ventana o declaración explícita «sin políticas operacionales» (G4, 02 §2.8).",
+     "declaracion": "operacional"
+    }
+   ],
+   "guardas": [
+    "G1b",
+    "G4"
+   ],
+   "calificadores": [
+    {
+     "id": "variante",
+     "descripcion": "Fusión o biblioteca; si se cumplen las dos, se informa la fusión."
+    },
+    {
+     "id": "exclusividad",
+     "descripcion": "ex(u, v) y Cons(v)."
+    },
+    {
+     "id": "clase_temporal",
+     "descripcion": "Clase temporal de las llamadas (01 §1.3.2)."
+    },
+    {
+     "id": "consumidores_biblioteca",
+     "descripcion": "Para la biblioteca, el número de consumidores que recibirían la copia."
+    }
+   ],
+   "postcondicion": {
+    "descripcion": "En la observación posterior: c(u → v) = 0 en todas las ventanas; en la fusión y en la biblioteca completa, v no emite spans ni figura en el volcado de manifiestos; para toda arista ajena a v, R_t por transacción es igual al de la observación previa en cada operación (por mediana superior, E12); el conjunto de operaciones y la definición de U no cambian.",
+    "magnitudes": [
+     "c",
+     "R_t"
+    ],
+    "parametros": [],
+    "declarados": []
+   },
+   "relaciones": [
+    {
+     "con": "R2",
+     "tipo": "alternativa",
+     "criterio": "R2 exige repetición en una activación (M_t); R1, repetición en la transacción (R_t) más exclusividad o ausencia de estado. Si se emiten las dos, se presentan con la preferencia declarada (02 §2.7)."
+    },
+    {
+     "con": "R5",
+     "tipo": "alternativa",
+     "criterio": "En un proveedor sin estado de datos estáticos, las dos eliminan llamadas: R5 conserva al proveedor como autoridad y R1 lo retira."
+    }
+   ],
+   "anclas": [
+    {
+     "cita": "Zhao, De Matteis y Bogner 2025",
+     "afirmacion": "En Train Ticket la granularidad fina gasta más energía que la gruesa (p < 0,001), con efecto del 4 % en el sistema pequeño.",
+     "procedencia": "[I-02] §2.1",
+     "verificada": false
+    },
+    {
+     "cita": "Cortellessa, Di Pompeo y Tucci 2024",
+     "afirmacion": "Sugieren fusionar un componente con «the only node that communicates» con él.",
+     "procedencia": "[I-01] §4.1",
+     "verificada": false
+    },
+    {
+     "cita": "Taibi, Lenarduzzi y Pahl 2019, Inappropriate Service Intimacy",
+     "afirmacion": "«Consider merging the microservices».",
+     "procedencia": "[I-05] §4.1",
+     "verificada": false
+    },
+    {
+     "cita": "Xiao, Gao y Bogner 2025, T2",
+     "afirmacion": "Empaquetar en un contenedor, no fusionar: −3,3 % y −4,0 % de potencia en carga media y alta.",
+     "procedencia": "[I-02] §2.1",
+     "verificada": false
+    },
+    {
+     "cita": "GSF, Scale logical components independently",
+     "afirmacion": "Consideración: «microservices should not be made too small».",
+     "procedencia": "[V] repositorio del catálogo GSF, commit 36ccf75",
+     "verificada": true
+    },
+    {
+     "cita": "Azure; AWS SUS03-BP02",
+     "afirmacion": "«Assess monolith versus microservice tradeoffs carefully».",
+     "procedencia": "[I-04] §4",
+     "verificada": false
+    },
+    {
+     "cita": "Berry et al. 2024",
+     "afirmacion": "Contraevidencia de alcance: estudian la partición contraria y sin normalizar por trabajo.",
+     "procedencia": "[I-02] §2.2",
+     "verificada": false
+    }
+   ],
+   "gsf": {
+    "patron": "Scale logical components independently (consideración «microservices should not be made too small»)",
+    "correspondencia": "indirecta"
+   },
+   "evidencia": {
+    "nivel": "ninguna",
+    "resumen": "Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución.",
+    "registros": [],
+    "campanas_previstas": [
+     "B3: conversión de divisas en proceso en frontend y checkoutservice, variante biblioteca",
+     "B6: ampliación"
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "nombre": "Agregar peticiones",
+   "clase": "comunicacion",
+   "transformacion": {
+    "descripcion": "Varias llamadas de una misma activación de u a v pasan a una. Los servicios y su despliegue no cambian.",
+    "variantes": [
+     {
+      "id": "lote",
+      "descripcion": "R2-lote: llamadas al mismo punto de acceso con claves distintas pasan a una llamada a un punto de acceso por lotes (GetProducts(ids) en lugar de GetProduct(id) por elemento)."
+     },
+     {
+      "id": "composicion",
+      "descripcion": "R2-composición: llamadas a puntos de acceso distintos pasan a un punto de acceso compuesto (en Sock Shop, cliente, dirección y tarjeta en una sola lectura)."
+     }
+    ],
+    "condicion_de_realizacion": "El proveedor compone la respuesta agregada desde su almacén, sin repetir el trabajo que la agregación sustituye. Realizada con un adaptador delante del proveedor original, la carga se desplazó al proveedor (+16,1 % de CPU del par en Sock Shop)."
+   },
+   "predicado": {
+    "magnitud": "f_rep",
+    "argumentos": {
+     "m": {
+      "parametro": "m_min"
+     }
+    },
+    "comparador": ">=",
+    "umbral": {
+     "parametro": "phi_rep"
+    }
+   },
+   "compromisos": [
+    "Contrato compuesto o por lotes.",
+    "Pérdida de la semántica de fallo parcial de las lecturas individuales.",
+    "Respuesta más grande y mayor memoria pico en el proveedor.",
+    "La latencia de la llamada agregada sube y la espera por transacción baja si las llamadas eran secuenciales (en Sock Shop, la arista pasa de 1 a 3 ms de mediana con R2).",
+    "Puede cambiar el tamaño de otros mensajes (en Sock Shop, el cuerpo hacia payment sube de 304 a 370 B por pedido)."
+   ],
+   "alcance_metrologico": "Tiempo de CPU por unidad funcional del par y del espacio de nombres, con el veredicto de balance que distingue optimización neta de desplazamiento; instrucciones por unidad funcional; energía del paquete por unidad funcional; latencia de extremo a extremo como compromiso.",
+   "alcance": {
+    "unidad": "operacion_arista",
+    "campos": [
+     "operacion",
+     "u",
+     "v"
+    ],
+    "descripcion": "(o, u → v).",
+    "candidato": "(o, u → v) con al menos una llamada en T_o (01 §1.5)."
+   },
+   "requisitos": [
+    {
+     "id": "pocas_trazas",
+     "descripcion": "Al menos N_min transacciones completas y nominales en la operación (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "N_o",
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "N_min"
+       }
+      }
+     ]
+    },
+    {
+     "id": "calidad_de_trazas",
+     "descripcion": "Trazas incompletas o no nominales de la operación y trazas ambiguas de la ventana dentro de ε_cal (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "inc_o",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      },
+      {
+       "magnitud": "inc_W",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "propagacion_rota",
+     "descripcion": "Llamadas de la arista en trazas huérfanas dentro de ε_cal; el tratamiento es local a la arista (01 §1.2.5).",
+     "terminos": [
+      {
+       "magnitud": "orf",
+       "comparador": "<=",
+       "umbral": {
+        "parametro": "eps_cal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "referencia_al_padre",
+     "descripcion": "Activaciones observables (referencia al padre) o la declaración activacion_unica para u en o; con la declaración, el resultado se rotula por_declaracion (01 §1.2.6).",
+     "declaracion": "activacion_unica"
+    }
+   ],
+   "guardas": [],
+   "calificadores": [
+    {
+     "id": "variante",
+     "descripcion": "Lote, composición o mixta (01 §1.4.1)."
+    },
+    {
+     "id": "clase_temporal",
+     "descripcion": "Clase temporal predominante: secuencial, paralela o variable (01 §1.3.2)."
+    },
+    {
+     "id": "lecturas_identicas_intra",
+     "descripcion": "Lecturas idénticas dentro de la activación."
+    },
+    {
+     "id": "huerfanas",
+     "descripcion": "Trazas huérfanas que contienen la arista."
+    },
+    {
+     "id": "incluye_escritura",
+     "descripcion": "Alguna de las llamadas agregables usa un método que no es de lectura (el criterio de W en 01 §1.4.4); la emisión se presenta como composición con escritura (enmienda E3)."
+    }
+   ],
+   "postcondicion": {
+    "descripcion": "La intervención declara la multiplicidad esperada después, m_desp (por defecto 1). En la observación posterior: M_t(u → v) ≤ m_desp en toda transacción nominal de o; R_t por transacción de las aristas ajenas a u → v igual al previo (por mediana superior, E12), salvo los efectos laterales que la intervención declare.",
+    "magnitudes": [
+     "M_t",
+     "R_t"
+    ],
+    "parametros": [],
+    "declarados": [
+     "m_desp"
+    ]
+   },
+   "relaciones": [
+    {
+     "con": "R1",
+     "tipo": "alternativa",
+     "criterio": "Alternativas sobre u → v (02 §2.7)."
+    },
+    {
+     "con": "R5",
+     "tipo": "complementaria",
+     "criterio": "R2 actúa dentro de una transacción; R5, entre transacciones a lo largo del tiempo. Aplicar una cambia el predicado de la otra; se rediagnostica tras cada intervención."
+    },
+    {
+     "con": "R4",
+     "tipo": "interaccion",
+     "criterio": "La agregación puede aumentar β y hacer que R4 dispare; se informa como compromiso de R2."
+    }
+   ],
+   "anclas": [
+    {
+     "cita": "Smith y Williams 2003, Empty Semi Trucks",
+     "afirmacion": "Muchos mensajes pequeños. La referencia procede de Arcelli, Cortellessa y Trubiani 2013 y no está verificada directamente.",
+     "procedencia": "[I-05] §4.2",
+     "verificada": false
+    },
+    {
+     "cita": "Chen et al. 2014 (ICSE)",
+     "afirmacion": "Accesos ORM redundantes y repetidos.",
+     "procedencia": "[I-05] §4.2",
+     "verificada": false
+    },
+    {
+     "cita": "Detectores N+1 de Sentry",
+     "afirmacion": "Recuento mínimo dentro de una transacción y distinción secuencial/paralelo (literatura gris).",
+     "procedencia": "[I-05] §4.2",
+     "verificada": false
+    },
+    {
+     "cita": "Cruz y Abreu 2019, Batch Operations",
+     "afirmacion": "Agregación de operaciones en aplicaciones móviles.",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "GSF, Keep request counts low; Optimize agent orchestration to reduce unnecessary model calls",
+     "afirmacion": "Análogos de otro dominio: web y orquestación de modelos («Implement thought/action batching»).",
+     "procedencia": "[V] repositorio del catálogo GSF",
+     "verificada": true
+    },
+    {
+     "cita": "Google; Azure",
+     "afirmacion": "«consolidated API calls»; «reducing chatty interactions».",
+     "procedencia": "[I-04] §4",
+     "verificada": false
+    }
+   ],
+   "gsf": {
+    "patron": "Keep request counts low (web); Optimize agent orchestration to reduce unnecessary model calls",
+    "correspondencia": "analoga"
+   },
+   "evidencia": {
+    "nivel": "efecto_propio_medido",
+    "resumen": "Sock Shop, realización nativa: −19,1 % y −18,8 % del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 %. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone.",
+    "registros": [
+     "documentacion/solucion/fichasRegla.md"
+    ],
+    "campanas_previstas": [
+     "S2: descomposición del efecto en Sock Shop",
+     "B2: GetProducts en Online Boutique"
+    ]
+   }
+  },
+  {
+   "id": "R3",
+   "nombre": "Sustituir sondeo por notificación",
+   "clase": "comunicacion",
+   "transformacion": {
+    "descripcion": "Las llamadas periódicas de u a v en el punto de acceso ep (consulta de estado) pasan a avisos de v a u cuando el estado cambia (eventos por un intermediario existente o una llamada de vuelta); u retira el temporizador.",
+    "variantes": []
+   },
+   "predicado": {
+    "todos": [
+     {
+      "magnitud": "n_s",
+      "comparador": ">=",
+      "umbral": {
+       "parametro": "n_s_min"
+      }
+     },
+     {
+      "magnitud": "q_hat",
+      "comparador": ">=",
+      "umbral": {
+       "parametro": "q_min"
+      }
+     }
+    ]
+   },
+   "compromisos": [
+    "Contrato de eventos.",
+    "Riesgo de avisos perdidos si no hay garantías de entrega o reconciliación.",
+    "Bajo carga, con cambios frecuentes, el aviso puede costar más que el sondeo (punto de cruce λ* ≈ c_sondeo · f / c_aviso).",
+    "El consumidor de avisos tiene un costo en reposo (latidos del intermediario).",
+    "La obsolescencia pasa de unos T/2 a milisegundos."
+   ],
+   "alcance_metrologico": "CPU en reposo de u, de v y del espacio de nombres; bajo carga, CPU por unidad funcional como compromiso. La energía en reposo solo puede modelarse a partir del CPU: el efecto esperado (unos 4 mW a 1 Hz) está por debajo de lo que RAPL resuelve.",
+   "alcance": {
+    "unidad": "punto_de_acceso",
+    "campos": [
+     "u",
+     "v",
+     "punto_de_acceso"
+    ],
+    "descripcion": "(u, v, ep), con ep distinto de las rutas de salud y de telemetría.",
+    "candidato": "(u, v, ep) con al menos una llamada en la meseta o en el silencio (01 §1.5)."
+   },
+   "requisitos": [
+    {
+     "id": "sin_silencio",
+     "descripcion": "Ventana de silencio posterior a la meseta, con su duración medida."
+    },
+    {
+     "id": "silencio_corto",
+     "descripcion": "Duración del silencio de al menos D_s,min.",
+     "terminos": [
+      {
+       "magnitud": "D_s",
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "D_s_min"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evidencia_operacional",
+     "descripcion": "Volcado de manifiestos de la ventana o declaración explícita «sin políticas operacionales» (G4, 02 §2.8).",
+     "declaracion": "operacional"
+    }
+   ],
+   "guardas": [
+    "G4"
+   ],
+   "calificadores": [
+    {
+     "id": "tasa_silencio",
+     "descripcion": "λ_s en llamadas por segundo (periodo de sondeo)."
+    },
+    {
+     "id": "sin_cambio",
+     "descripcion": "φ_nc en el silencio y en la meseta."
+    },
+    {
+     "id": "regularidad",
+     "descripcion": "Regularidad de los intervalos entre llamadas en el silencio."
+    }
+   ],
+   "postcondicion": {
+    "descripcion": "n_s = 0 en el alcance; la arista de aviso v ⇒ u aparece o la intervención declara que no es visible (mensajería no trazada).",
+    "magnitudes": [
+     "n_s"
+    ],
+    "parametros": [],
+    "declarados": []
+   },
+   "relaciones": [
+    {
+     "con": "R5",
+     "tipo": "exclusion",
+     "criterio": "Si (u, v, ep) satisface R3, R5 en ese alcance queda no_emitida con motivo alcance_de_R3: cachear la respuesta de un sondeo no elimina el sondeo."
+    }
+   ],
+   "anclas": [
+    {
+     "cita": "Cruz y Abreu 2019, Push Over Poll",
+     "afirmacion": "Sustituir el sondeo por avisos.",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Kim et al. 2026",
+     "afirmacion": "Distinguen latidos de baja frecuencia de consultas de estado de alta frecuencia (p. 3).",
+     "procedencia": "[I-01] §4.3",
+     "verificada": false
+    },
+    {
+     "cita": "AWS SUS03-BP01; Google; W3C WSG 4.7",
+     "afirmacion": "«replace [polling] with events»; «replace polling with event-driven logic».",
+     "procedencia": "[I-04] §4",
+     "verificada": false
+    },
+    {
+     "cita": "Danushi et al. 2026",
+     "afirmacion": "«Excessive event rate → push over pull».",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Burgstahler",
+     "afirmacion": "Compromiso: el sondeo puede ganar con intervalos largos o cargas útiles grandes.",
+     "procedencia": "[I-05] §6.1",
+     "verificada": false
+    },
+    {
+     "cita": "GSF",
+     "afirmacion": "No existe patrón equivalente: una búsqueda de «poll» en el repositorio del catálogo no devuelve ningún patrón.",
+     "procedencia": "[V] repositorio del catálogo GSF",
+     "verificada": true
+    }
+   ],
+   "gsf": {
+    "patron": null,
+    "correspondencia": "ausente"
+   },
+   "evidencia": {
+    "nivel": "verificacion_estructural",
+    "resumen": "Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación.",
+    "registros": [
+     "documentacion/solucion/verificacionR3.md"
+    ],
+    "campanas_previstas": [
+     "S4: caso construido y declarado como tal"
+    ]
+   }
+  },
+  {
+   "id": "R4",
+   "nombre": "No transferir datos que el receptor no usa",
+   "clase": "datos",
+   "transformacion": {
+    "descripcion": "En el alcance (u → v, ep, respuesta), el proveedor devuelve solo los campos que el consumidor declara (proyección, máscara de campos o vista reducida); los demás consumidores reciben la respuesta completa.",
+    "variantes": [
+     {
+      "id": "respuesta",
+      "descripcion": "El proveedor devuelve solo los campos que el consumidor usa."
+     },
+     {
+      "id": "peticion",
+      "descripcion": "El consumidor envía solo los campos que el proveedor usa."
+     }
+    ],
+    "no_es": "La compresión no es una realización de R4: reduce los bytes en el cable y añade CPU, que es la magnitud que el catálogo mide; la propia GSF reconoce ese costo en Compress transmitted data."
+   },
+   "predicado": {
+    "todos": [
+     {
+      "magnitud": "beta",
+      "argumentos": {
+       "dir": {
+        "alcance": "direccion"
+       }
+      },
+      "comparador": ">=",
+      "umbral": {
+       "parametro": "beta_min"
+      }
+     },
+     {
+      "magnitud": "u_frac",
+      "argumentos": {
+       "dir": {
+        "alcance": "direccion"
+       }
+      },
+      "comparador": ">=",
+      "umbral": {
+       "parametro": "u_min"
+      }
+     }
+    ]
+   },
+   "compromisos": [
+    "Un parámetro o una vista nueva en el contrato.",
+    "Vistas por consumidor que complican al proveedor.",
+    "Costo de correlación si después faltan campos.",
+    "Riesgo de que el consumidor necesite más tarde un campo podado."
+   ],
+   "alcance_metrologico": "Bytes por llamada (verificación estructural); CPU de serialización y deserialización por unidad funcional en u y v. Los bytes no se convierten en julios: la única vía de la GSF es un coeficiente de borrador de 0,001 kWh/GB pensado para tráfico de área amplia, no aplicable a una arista dentro del anfitrión.",
+   "alcance": {
+    "unidad": "punto_de_acceso_direccion",
+    "campos": [
+     "u",
+     "v",
+     "punto_de_acceso",
+     "direccion"
+    ],
+    "descripcion": "(u → v, ep, dir).",
+    "candidato": "(u → v, ep, dir) con al menos una llamada (01 §1.5)."
+   },
+   "requisitos": [
+    {
+     "id": "tamanos_incompletos",
+     "descripcion": "Tamaño de carga útil sin comprimir en todas las llamadas del alcance; si falta en j de N, se nombra así (01 §1.4.6)."
+    },
+    {
+     "id": "proyeccion_no_declarada",
+     "descripcion": "Proyección declarada con una muestra de cuerpos, o bytes_usados medidos con método declarado (05 §5.3).",
+     "declaracion": "proyecciones"
+    },
+    {
+     "id": "muestra_de_cuerpos",
+     "descripcion": "Al menos S_min cuerpos en la muestra de la proyección.",
+     "terminos": [
+      {
+       "magnitud": "S",
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "S_min"
+       }
+      }
+     ]
+    }
+   ],
+   "guardas": [],
+   "calificadores": [
+    {
+     "id": "bytes_por_operacion",
+     "descripcion": "B(o, u → v) por operación."
+    },
+    {
+     "id": "direccion_contraria",
+     "descripcion": "β de la dirección contraria."
+    }
+   ],
+   "postcondicion": {
+    "descripcion": "β_desp ≤ β_antes · (1 − u_frac) + δ_post · β_antes; R_t por transacción igual en todas las aristas (censo invariante; por mediana superior, E12); los tamaños siguen siendo de carga útil sin comprimir.",
+    "magnitudes": [
+     "beta",
+     "u_frac",
+     "R_t"
+    ],
+    "parametros": [
+     "delta_post"
+    ],
+    "declarados": []
+   },
+   "relaciones": [
+    {
+     "con": "R5",
+     "tipo": "independiente",
+     "criterio": "R4 reduce bytes por llamada; R5 elimina llamadas."
+    },
+    {
+     "con": "R2",
+     "tipo": "interaccion",
+     "criterio": "R2 puede aumentar los bytes por llamada y hacer que R4 dispare."
+    }
+   ],
+   "anclas": [
+    {
+     "cita": "GSF, Reduce transmitted data",
+     "afirmacion": "«Minimize the size of data transmitted by only sending properties or values deemed necessary».",
+     "procedencia": "[V] repositorio del catálogo GSF",
+     "verificada": true
+    },
+    {
+     "cita": "AWS SUS04-BP07; Google; Azure",
+     "afirmacion": "«Reduce API responses to only relevant data».",
+     "procedencia": "[I-04] §0, §4",
+     "verificada": false
+    },
+    {
+     "cita": "Vos et al. 2022, táctica T11",
+     "afirmacion": "Transportar menos datos.",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Microservice API Patterns, Wish List y Wish Template",
+     "afirmacion": "El consumidor pide los campos que usa.",
+     "procedencia": "[I-01] §3.6",
+     "verificada": false
+    },
+    {
+     "cita": "Danushi et al. 2026",
+     "afirmacion": "«Inefficient transmission → reduce payload».",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Corpus de la revisión",
+     "afirmacion": "Ninguna evidencia energética.",
+     "procedencia": "[I-01] §4.4",
+     "verificada": false
+    }
+   ],
+   "gsf": {
+    "patron": "Reduce transmitted data",
+    "correspondencia": "directa"
+   },
+   "evidencia": {
+    "nivel": "verificacion_estructural",
+    "resumen": "Sock Shop: la proyección redujo los bytes de orders → user un 51,4 % con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 % del CPU del par, por debajo de lo detectable; con β_min esa arista no satisface el predicado.",
+    "registros": [
+     "documentacion/solucion/coberturaR1R4.md"
+    ],
+    "campanas_previstas": [
+     "S3: dosis–respuesta con relleno",
+     "B5"
+    ]
+   }
+  },
+  {
+   "id": "R5",
+   "nombre": "Cachear lecturas repetidas",
+   "clase": "comunicacion",
+   "transformacion": {
+    "descripcion": "El consumidor u guarda en memoria del proceso, con caducidad τ (la tolerancia declarada en G5), las respuestas de v en el punto de acceso de lectura ep, indexadas por la clave de lectura; invalida explícitamente cuando existe una vía de escritura observable.",
+    "variantes": [],
+    "no_es": "Una caché externa: crea una arista nueva y su costo entra en la frontera (consideración de la GSF en Cache static data). La caché es local al proceso."
+   },
+   "predicado": {
+    "todos": [
+     {
+      "magnitud": "h_inter",
+      "argumentos": {
+       "tau": {
+        "declaracion": "tolerancia_obsolescencia.tolerancia_s"
+       }
+      },
+      "comparador": ">=",
+      "umbral": {
+       "parametro": "h_min"
+      }
+     },
+     {
+      "magnitud": "delta",
+      "comparador": "<=",
+      "umbral": {
+       "parametro": "eps_var"
+      }
+     },
+     {
+      "magnitud": "W",
+      "comparador": "=",
+      "umbral": {
+       "constante": "0"
+      }
+     }
+    ]
+   },
+   "compromisos": [
+    "Datos obsoletos hasta τ.",
+    "Incoherencia entre réplicas del consumidor.",
+    "Memoria de u.",
+    "Complejidad.",
+    "Efecto nulo con carga baja (en Xiao et al., P3 no cambia la energía en carga baja).",
+    "La tasa de acierto depende de la distribución de claves de la carga, que debe ser representativa (02 §2.10)."
+   ],
+   "alcance_metrologico": "Llamadas por unidad funcional en el alcance; CPU de v y del espacio de nombres por unidad funcional; memoria de u como compromiso; energía del paquete por unidad funcional.",
+   "alcance": {
+    "unidad": "punto_de_acceso",
+    "campos": [
+     "u",
+     "v",
+     "punto_de_acceso"
+    ],
+    "descripcion": "(u → v, ep) con ep de lectura.",
+    "candidato": "(u → v, ep) con al menos una llamada (01 §1.5)."
+   },
+   "requisitos": [
+    {
+     "id": "pocas_lecturas",
+     "descripcion": "Al menos N_min,5 lecturas en el alcance (01 §1.4.4).",
+     "terminos": [
+      {
+       "magnitud": "n_lecturas",
+       "comparador": ">=",
+       "umbral": {
+        "parametro": "N_min_5"
+       }
+      }
+     ]
+    },
+    {
+     "id": "clave_de_lectura",
+     "descripcion": "Clave de lectura en todas las lecturas del alcance."
+    },
+    {
+     "id": "huella_de_respuesta",
+     "descripcion": "Huella de respuesta de tipo hash o tamaño."
+    },
+    {
+     "id": "instancia_del_consumidor",
+     "descripcion": "Instancia del consumidor si tiene más de una réplica."
+    },
+    {
+     "id": "cobertura_de_llamadores",
+     "descripcion": "cob(v) verificada, para que W = 0 signifique ausencia de escrituras (01 §1.4.4).",
+     "parametros": [
+      "eps_cob"
+     ]
+    },
+    {
+     "id": "tolerancia_no_declarada",
+     "descripcion": "Declaración G5 de tolerancia a datos obsoletos para (v, ep) (02 §2.8).",
+     "declaracion": "tolerancia_obsolescencia"
+    },
+    {
+     "id": "evidencia_operacional",
+     "descripcion": "Volcado de manifiestos de la ventana o declaración explícita «sin políticas operacionales» (G4, 02 §2.8).",
+     "declaracion": "operacional"
+    }
+   ],
+   "guardas": [
+    "G5",
+    "G4"
+   ],
+   "calificadores": [
+    {
+     "id": "aciertos",
+     "descripcion": "h total y h_inter."
+    },
+    {
+     "id": "aciertos_intra",
+     "descripcion": "Aciertos dentro de la misma transacción."
+    },
+    {
+     "id": "claves_distintas",
+     "descripcion": "Número de claves distintas."
+    },
+    {
+     "id": "tipo_de_huella",
+     "descripcion": "Con huella de tamaño, el informe dice «estabilidad no refutada», no «verificada»."
+    },
+    {
+     "id": "cardinalidad_claves",
+     "descripcion": "Cardinalidad de las claves de la carga declarada en la observación (02 §2.10)."
+    }
+   ],
+   "postcondicion": {
+    "descripcion": "Llamadas por unidad funcional en el alcance ≤ (1 − h_inter + δ_post) veces las previas; en la observación posterior, R5 no se satisface en el alcance.",
+    "magnitudes": [
+     "h_inter"
+    ],
+    "parametros": [
+     "delta_post"
+    ],
+    "declarados": []
+   },
+   "relaciones": [
+    {
+     "con": "R3",
+     "tipo": "exclusion",
+     "criterio": "R3 tiene precedencia en el mismo alcance."
+    },
+    {
+     "con": "R2",
+     "tipo": "complementaria",
+     "criterio": "R2 actúa dentro de una transacción; R5, entre transacciones."
+    },
+    {
+     "con": "R1",
+     "tipo": "alternativa",
+     "criterio": "Para proveedores sin estado de datos estáticos: R5 conserva al proveedor; R1-biblioteca lo retira."
+    }
+   ],
+   "anclas": [
+    {
+     "cita": "GSF, Cache static data",
+     "afirmacion": "Cachear datos estáticos.",
+     "procedencia": "[V] repositorio del catálogo GSF",
+     "verificada": true
+    },
+    {
+     "cita": "Google; Azure; AWS SUS03-BP05",
+     "afirmacion": "«Use backend caching»; response caching.",
+     "procedencia": "[I-04] §4",
+     "verificada": false
+    },
+    {
+     "cita": "Xiao, Gao y Bogner 2025, P3",
+     "afirmacion": "−3,3 % y −4,2 % de potencia del sistema en carga media y alta, y −14 % y −28 % por petición (derivado de sus datos).",
+     "procedencia": "[I-01] §2.1",
+     "verificada": false
+    },
+    {
+     "cita": "Cruz y Abreu 2019, Cache",
+     "afirmacion": "Cachear.",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Danushi et al. 2026",
+     "afirmacion": "«Repeated computation → caching».",
+     "procedencia": "[I-05] §3",
+     "verificada": false
+    },
+    {
+     "cita": "Malavolta et al. 2017",
+     "afirmacion": "Contraevidencia: sin efecto significativo.",
+     "procedencia": "[I-05] §6.3",
+     "verificada": false
+    }
+   ],
+   "gsf": {
+    "patron": "Cache static data",
+    "correspondencia": "directa"
+   },
+   "evidencia": {
+    "nivel": "ninguna",
+    "resumen": "Ninguna propia.",
+    "registros": [],
+    "campanas_previstas": [
+     "S5: catálogo en el front-end de Sock Shop",
+     "B4: réplica de P3 de Xiao et al. con diseño pareado"
+    ]
+   }
+  }
+ ],
+ "preferencia": {
+  "grupos": [
+   [
+    "R2",
+    "R5"
+   ],
+   [
+    "R1"
+   ]
+  ],
+  "descripcion": "Entre alternativas emitidas, primero las que conservan las fronteras entre servicios (R2, R5) y después las que las eliminan (R1). La preferencia ordena la presentación; nunca suprime una emisión."
+ },
+ "delimitacion": {
+  "clase_excluida": "cambio_de_estilo",
+  "excluidas": [
+   "BFF",
+   "Agrupación cliente → pasarela",
+   "Empaquetado de procesos",
+   "Tipo de intercambio de mensajería",
+   "Compresión",
+   "HTTP/2",
+   "Retirada de la malla",
+   "Muestreo de trazas",
+   "Paralelizar llamadas",
+   "Cambios de topología"
+  ],
+  "candidatas_sin_evidencia": [
+   "Memoización dentro de una transacción",
+   "Corte de llamadas a un proveedor en error (GSF, Use circuit breaker patterns)"
+  ],
+  "descripcion": "G2 («no prescribir el estilo global a partir de una métrica aislada») se cumple por construcción: ninguna regla cambia el estilo arquitectónico global. Es una delimitación del catálogo y se verifica al cargarlo: ninguna regla de clase cambio_de_estilo (02 §2.8)."
+ },
+ "lineas_base": [
+  {
+   "id": "k_n",
+   "nombre": "Concentración k/n",
+   "descripcion": "Dispara en la arista e para cada k del conjunto inscrito con p(e) ≥ k/n, es decir, k*(e) = p(e) · n ≥ k (equivale a que la arista tenga al menos k veces la media de llamadas por arista); con bytes, r(e) con el mismo criterio. Se informa siempre, para comparar y para que los registros publicados sigan siendo recalculables.",
+   "predicado": {
+    "magnitud": "k_estrella",
+    "comparador": ">=",
+    "umbral": {
+     "parametro": "k"
+    }
+   },
+   "parametros": [
+    "k"
+   ],
+   "nunca_se_abstiene": false,
+   "seccion": "01 §1.4.7"
+  },
+  {
+   "id": "ingenua",
+   "nombre": "Regla ingenua",
+   "descripcion": "Elige siempre la arista con más llamadas; con empate, el conjunto de aristas empatadas y la marca sin_eleccion_unica. Nunca se abstiene, ni siquiera en un grafo uniforme.",
+   "predicado": null,
+   "parametros": [],
+   "nunca_se_abstiene": true,
+   "seccion": "01 §1.4.7"
+  },
+  {
+   "id": "r3_por_arista",
+   "nombre": "Cociente silencio/meseta por arista",
+   "descripcion": "R3 del motor actual: dispara en la arista para cada q del conjunto inscrito con (llamadas en silencio / duración del silencio) / (llamadas en meseta / duración de la meseta) ≥ q, con al menos dos llamadas en el silencio y alguna en la meseta, fuera de los servicios de infraestructura.",
+   "predicado": {
+    "magnitud": "q_arista",
+    "comparador": ">=",
+    "umbral": {
+     "parametro": "q"
+    }
+   },
+   "parametros": [
+    "q"
+   ],
+   "nunca_se_abstiene": false,
+   "seccion": "02 §2.9"
+  }
+ ],
+ "motor_heredado": {
+  "descripcion": "Motor actual, conservado como línea base: R1 y R2 por la concentración k/n de llamadas, R4 por la de bytes y R3 por el cociente silencio/meseta por arista. Sus textos respaldan registros y cifras publicados y no se reescriben.",
+  "lineas_base": [
+   "k_n",
+   "r3_por_arista"
+  ],
+  "fichas": {
+   "R1": {
+    "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+    "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+    "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+    "condicion": null
+   },
+   "R2": {
+    "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+    "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+    "limite": "La energía, si el experimento la estima, no es la del servicio.",
+    "condicion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este."
+   },
+   "R3": {
+    "cambio": "Una arista que llama en periodo fijo, sin seguir al trabajo útil, pasa a recibir el aviso.",
+    "tradeoff": "El aviso exige un contrato de eventos nuevo y puede fallar en silencio si no se instrumentan garantías de entrega. Bajo carga, con cambios de estado frecuentes, puede aumentar el tráfico respecto de las consultas que reemplaza. Ese costo no está medido.",
+    "limite": "Esta regla no estima energía al disparar.",
+    "condicion": null
+   },
+   "R4": {
+    "cambio": "Reducir el tamaño de lo que viaja en una arista. Cambiar de protocolo no es la recomendación.",
+    "tradeoff": "Un contrato más chico puede costar más cómputo de serialización. Ese costo no está medido.",
+    "limite": "Prohibido convertir bytes en joules.",
+    "condicion": null
+   }
+  },
+  "estado_de_validacion": {
+   "R1": {
+    "estado": "provisional",
+    "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó."
+   },
+   "R2": {
+    "estado": "verificada",
+    "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared."
+   },
+   "R3": {
+    "estado": "provisional_en_energia",
+    "evidencia": "Mecanismo verificado sobre un componente mínimo que sondea. Efecto en recursos y energía no evaluado."
+   },
+   "R4": {
+    "estado": "provisional_en_energia",
+    "evidencia": "Reducción de bytes verificada con el censo de llamadas invariante. Efecto en recursos y energía no evaluado."
+   }
+  }
+ },
+ "enmiendas": [
+  {
+   "id": "E1",
+   "fecha": "2026-11-14",
+   "que_cambia": "La regla de resolución temporal por defecto mira solo los inicios de los spans (01 §1.3.1).",
+   "cuando_y_por_que": "Al ejecutar la relectura exploratoria: los 237 spans de 0 ms que el conversor Zipkin lleva a 1 µs hacían inferir 1 µs en Sock Shop, cuya resolución real es 1 ms.",
+   "efecto": "Ninguno: la resolución solo interviene en el calificador temporal."
+  },
+  {
+   "id": "E2",
+   "fecha": "2026-11-14",
+   "que_cambia": "Evaluación trivalente de los predicados (01 §1.5): un término falso decide no_emitida aunque falten datos de otros términos.",
+   "cuando_y_por_que": "Al implementar R1 en la relectura: el orden «requisitos → predicado» abstenía candidatos cuyo predicado ya era falso por una parte observable.",
+   "efecto": "Ninguno sobre emitida ni bloqueada; algunos abstenida pasan a no_emitida."
+  },
+  {
+   "id": "E3",
+   "fecha": "2026-11-14",
+   "que_cambia": "Calificador incluye_escritura en R2 (02 §2.2).",
+   "cuando_y_por_que": "Tras la relectura exploratoria, que mostró emisiones de R2-composición sobre pares lectura y escritura en checkoutservice (GetCart con EmptyCart, GetQuote con ShipOrder). Se descarta restringir R2 a lecturas: los lotes de escrituras son una agregación legítima y el predicado no debe decidir sobre semántica.",
+   "efecto": "Ninguno: el conjunto de emisiones no cambia; cambia su presentación y, en V1, esos disparos se adjudican con la rúbrica como cualquier otro."
+  },
+  {
+   "id": "E4",
+   "fecha": "2026-11-14",
+   "que_cambia": "Códigos de salida (05 §5.5): contrato 0/1/2 en toda la línea de comandos; la categoría del error va en el mensaje y en la salida estructurada.",
+   "cuando_y_por_que": "Al implementar el subcomando diagnosticar: la plataforma ya usaba 0/1/2 desde F0 y la tabla inscrita de 05 §5.5 reservaba 3, 4 y 5.",
+   "efecto": "Ninguno sobre los estados; cambia el código con que termina una entrada rechazada."
+  },
+  {
+   "id": "E5",
+   "fecha": "2026-11-14",
+   "que_cambia": "N_o ≥ N_min es un requisito, no un término del predicado de R1 y R2: con pocas trazas el resultado es abstenida (pocas_trazas).",
+   "cuando_y_por_que": "Al implementar el motor: 02 §2.1–§2.2 y el ejemplo de 05 §5.4.1 lo ponían en el predicado; 01 §1.2.5 y la tabla de 02 §2.8, como requisito.",
+   "efecto": "Ninguno sobre emitida ni bloqueada; un candidato con pocas trazas que como término habría sido no_emitida queda abstenida."
+  },
+  {
+   "id": "E6",
+   "fecha": "2026-11-14",
+   "que_cambia": "Comparadores admitidos ≥, ≤ y =, con el margen definido para los tres: valor − umbral, umbral − valor y −|valor − umbral| (01 §1.0).",
+   "cuando_y_por_que": "Al implementar el intérprete de predicados: 01 §1.0 decía «siempre ≥», pero R1 y R5 usan = y ≤.",
+   "efecto": "Ninguno: los umbrales y las decisiones no cambian; se fija el margen que el informe da."
+  },
+  {
+   "id": "E7",
+   "fecha": "2026-11-14",
+   "que_cambia": "R1, existe una operación (02 §2.1): una operación por debajo de N_min o de la calidad mínima da un término desconocido; sin ninguna operación testigo y con algún término desconocido, el resultado es abstenida, no no_emitida.",
+   "cuando_y_por_que": "Al implementar el motor por operación (f2f3-cierre, decisión 1): la relectura descartaba las operaciones con pocas trazas y afirmaba no_emitida.",
+   "efecto": "Ninguno sobre emitida ni bloqueada; en la factibilidad de Online Boutique cuatro aristas de R1 quedan abstenida en lugar de no_emitida."
+  },
+  {
+   "id": "E8",
+   "fecha": "2026-11-14",
+   "que_cambia": "G5 no_tolera (02 §2.8): el resultado de R5 es bloqueada con el predicado informado como no evaluado. 01 §1.5: bloqueada significa que una guarda impide emitir, y el predicado se informa como satisfecho o como no evaluado.",
+   "cuando_y_por_que": "Al implementar G5 (f2f3-cierre, decisión 2): sin τ no hay h_inter, y la tabla de V1 espera bloqueada.",
+   "efecto": "Un R5 con no_tolera que salía no_emitida (otro término falso) o abstenida (otro requisito ausente) sale bloqueada; ninguna emisión cambia."
+  },
+  {
+   "id": "E9",
+   "fecha": "2026-11-14",
+   "que_cambia": "P7 (01 §1.6) no cubre h ni h_inter, que dependen del tiempo por definición (la caducidad se fija en t1(c) + τ).",
+   "cuando_y_por_que": "Al probar P7 con perturbaciones de la latencia (f2f3-cierre, propuesta 3).",
+   "efecto": "Ninguno: se acota lo que la propiedad afirma."
+  },
+  {
+   "id": "E10",
+   "fecha": "2026-11-14",
+   "que_cambia": "Candidatos sin operación (01 §1.5): una arista que solo aparece en trazas huérfanas o ambiguas, o en una observación plana sin firma que coincida, produce un candidato R1 y otro R2 abstenida con su motivo.",
+   "cuando_y_por_que": "Al implementar el motor (f2f3-cierre, decisión 3): 01 §1.5 no los definía y su ausencia habría sido silenciosa (P9).",
+   "efecto": "Ninguno sobre emitida, no_emitida ni bloqueada; aparecen candidatos abstenida que antes no se listaban."
+  },
+  {
+   "id": "E11",
+   "fecha": "2026-11-14",
+   "que_cambia": "Documento de comparación plataforma/comparacion 1.1.0 definido en 05 §5.7 con la forma que implementa plataforma.modelo; una ventana se identifica por su observación y su intervalo.",
+   "cuando_y_por_que": "Al implementar comparar (f4-cierre, decisión 1): 05 solo nombraba el esquema.",
+   "efecto": "Ninguno sobre la detección; un documento 1.0.0 sigue siendo válido."
+  },
+  {
+   "id": "E12",
+   "fecha": "2026-11-14",
+   "que_cambia": "«R_t por transacción igual al previo» (02 §2.0, §2.1, §2.2, §2.4) se compara por la mediana superior de R_t sobre las transacciones nominales, por operación y arista; una arista que aparece o desaparece cuenta como cambio; las declaradas como efecto lateral quedan fuera.",
+   "cuando_y_por_que": "Al implementar las postcondiciones (f4-cierre, decisión 3): las transacciones de dos observaciones no se pueden emparejar.",
+   "efecto": "Ninguno sobre la detección; fija cómo se decide ese término de la postcondición."
+  },
+  {
+   "id": "E13",
+   "fecha": "2026-11-14",
+   "que_cambia": "En comparar, G4 (autoescalado, réplicas, asignación de pods a nodos) y el control del anfitrión (turbo, gobernador, perfil de energía, CPU del generador) bloquean el efecto y el carbono; un aspecto sin evidencia también, salvo declaración. El control del anfitrión es una guarda de comparar con nombre propio (02 §2.8). Declaraciones asignacion_fija y anfitrion_fijo en 05 §5.3.",
+   "cuando_y_por_que": "Al implementar las guardas de comparar (f4-cierre, decisión 13); fichas 3E8M7XQT y CENJINRU de la revisión: la migración de pods y la frecuencia de CPU cambian la energía sin tocar el diseño.",
+   "efecto": "Ninguno sobre la detección; en comparar, un aspecto sin evidencia ni declaración deja el efecto no_atribuible."
+  },
+  {
+   "id": "E14",
+   "fecha": "2026-11-14",
+   "que_cambia": "Regla de veredicto de efecto (04 §4.5): nivel 0,05; Holm entre niveles de carga solo para la métrica principal; corroborado exige que la principal baje en todos los niveles y un balance de optimización neta en todos; principal por defecto, CPU del espacio de nombres por unidad funcional; campañas 2 y 3 con el CPU del par; una sola pareja, descriptivo.",
+   "cuando_y_por_que": "Al implementar el veredicto de comparar (f4-cierre, decisiones 16 y 17).",
+   "efecto": "Ninguno sobre la detección; los veredictos de las campañas 2 y 3 coinciden con lo publicado."
+  },
+  {
+   "id": "E15",
+   "fecha": "2026-11-14",
+   "que_cambia": "Declaración opcional del carbono incorporado M (05 §5.3); si no se declara, M queda ausente con su motivo y el SCI se informa solo con el término operacional, dicho así (04 §4.4).",
+   "cuando_y_por_que": "Al implementar el carbono operacional (f4-cierre, decisión 18).",
+   "efecto": "Ninguno: ningún valor publicado incluía M."
+  },
+  {
+   "id": "E16",
+   "fecha": "2026-11-14",
+   "que_cambia": "Nombres de los márgenes combinados del informe del S.N.I. del Ecuador 2024 (04 §4.4): 0,4922 t CO2/MWh, proyectos eólicos y solares; 0,3353 t CO2-eq/MWh, otros proyectos (p. 9).",
+   "cuando_y_por_que": "Al implementar la sensibilidad al factor (f4-cierre, decisión 18): 04 citaba el de 0,4922 sin nombre.",
+   "efecto": "Ninguno: los factores de la sensibilidad no cambian."
+  },
+  {
+   "id": "E17",
+   "fecha": "2026-11-14",
+   "que_cambia": "Efecto de R3 en reposo en comparar (02 §2.3, 04 §4.5): CPU por segundo de u, v, el par, los afectados y el espacio de nombres en ventanas sin carga, con balance; principal, el CPU del espacio de nombres en reposo; energía en reposo α · CPU, modelada; bajo carga, CPU por unidad funcional como compromiso.",
+   "cuando_y_por_que": "Al cerrar comparar: el veredicto de R3 quedaba sin_datos porque su efecto esperado está en reposo (f4-cierre, propuesta 7).",
+   "efecto": "Ninguno sobre la detección; un R3 tratado deja de ser sin_datos cuando hay ventanas sin carga."
+  }
+ ]
+}

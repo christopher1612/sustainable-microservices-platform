@@ -1,0 +1,91 @@
+{
+ "name": "piloto-campana3",
+ "out": "documentacion/solucion/pilotoCampana3.json",
+ "freq_ref_khz": 2529964.49,
+ "steps": [
+  {
+   "id": "tracing-on",
+   "type": "tracing",
+   "enabled": true
+  },
+  {
+   "id": "warm-tracing",
+   "type": "warm",
+   "users": 10,
+   "seconds": 120
+  },
+  {
+   "id": "census-A",
+   "type": "census",
+   "copy": "A"
+  },
+  {
+   "id": "census-B",
+   "type": "census",
+   "copy": "B"
+  },
+  {
+   "id": "tracing-off",
+   "type": "tracing",
+   "enabled": false
+  },
+  {
+   "id": "warm",
+   "type": "warm",
+   "users": 10,
+   "seconds": 120
+  },
+  {
+   "id": "equivalence-A",
+   "type": "equivalence",
+   "arm": "A"
+  },
+  {
+   "id": "equivalence-B",
+   "type": "equivalence",
+   "arm": "B"
+  },
+  {
+   "id": "blocks-1",
+   "type": "blocks",
+   "levels": [
+    10
+   ],
+   "blocks": 2,
+   "first": 1,
+   "last": 1,
+   "seed": 20261111,
+   "pause": 0
+  },
+  {
+   "id": "swap",
+   "type": "swap"
+  },
+  {
+   "id": "equivalence-A-swapped",
+   "type": "equivalence",
+   "arm": "A"
+  },
+  {
+   "id": "equivalence-B-swapped",
+   "type": "equivalence",
+   "arm": "B"
+  },
+  {
+   "id": "blocks-2",
+   "type": "blocks",
+   "levels": [
+    10
+   ],
+   "blocks": 2,
+   "first": 2,
+   "last": 2,
+   "seed": 20261111,
+   "pause": 0
+  },
+  {
+   "id": "swap-back",
+   "type": "swap"
+  }
+ ]
+}

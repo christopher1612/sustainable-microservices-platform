@@ -1,0 +1,1364 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:catalogo:1.0.0",
+ "title": "plataforma/catalogo 1.0.0",
+ "$comment": "Además, al cargar: G1a (ningún predicado de regla usa magnitudes de CPU, energía, memoria, contadores, carbono, latencia ni red del pod), ninguna regla de clase cambio_de_estilo, cada parámetro, guarda, regla y argumento referido existe, y el valor inscrito está en su rejilla.",
+ "$ref": "#/$defs/DocumentoCatalogo",
+ "$defs": {
+  "AlcanceRegla": {
+   "type": "object",
+   "properties": {
+    "unidad": {
+     "enum": [
+      "arista",
+      "operacion_arista",
+      "punto_de_acceso",
+      "punto_de_acceso_direccion"
+     ]
+    },
+    "campos": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "operacion",
+       "u",
+       "v",
+       "punto_de_acceso",
+       "direccion"
+      ]
+     }
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "candidato": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "unidad",
+    "campos",
+    "descripcion",
+    "candidato"
+   ],
+   "additionalProperties": false
+  },
+  "Alguno": {
+   "type": "object",
+   "properties": {
+    "alguno": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Termino"
+       },
+       {
+        "$ref": "#/$defs/Todos"
+       },
+       {
+        "$ref": "#/$defs/Alguno"
+       },
+       {
+        "$ref": "#/$defs/ExisteOperacion"
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "alguno"
+   ],
+   "additionalProperties": false
+  },
+  "Ancla": {
+   "type": "object",
+   "properties": {
+    "cita": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "afirmacion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "procedencia": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "verificada": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "cita",
+    "afirmacion",
+    "procedencia",
+    "verificada"
+   ],
+   "additionalProperties": false
+  },
+  "Calificador": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  },
+  "Constante": {
+   "type": "object",
+   "properties": {
+    "constante": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    }
+   },
+   "required": [
+    "constante"
+   ],
+   "additionalProperties": false
+  },
+  "Delimitacion": {
+   "type": "object",
+   "description": "Sustituye a G2 (02 §2.8): ninguna regla de clase «cambio_de_estilo».",
+   "properties": {
+    "clase_excluida": {
+     "const": "cambio_de_estilo"
+    },
+    "excluidas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "candidatas_sin_evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "clase_excluida",
+    "excluidas",
+    "candidatas_sin_evidencia",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  },
+  "DocumentoCatalogo": {
+   "type": "object",
+   "properties": {
+    "esquema": {
+     "const": "plataforma/catalogo"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "especificacion": {
+     "$ref": "#/$defs/Especificacion"
+    },
+    "inscripcion": {
+     "$ref": "#/$defs/Inscripcion"
+    },
+    "parametros": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Parametro"
+     }
+    },
+    "parametros_presentacion": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ParametroPresentacion"
+     }
+    },
+    "requisitos_comunes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Requisito"
+     }
+    },
+    "guardas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Guarda"
+     }
+    },
+    "reglas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Regla"
+     }
+    },
+    "preferencia": {
+     "$ref": "#/$defs/Preferencia"
+    },
+    "delimitacion": {
+     "$ref": "#/$defs/Delimitacion"
+    },
+    "lineas_base": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaBase"
+     }
+    },
+    "motor_heredado": {
+     "$ref": "#/$defs/MotorHeredado"
+    },
+    "enmiendas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Enmienda"
+     }
+    }
+   },
+   "required": [
+    "esquema",
+    "version",
+    "especificacion",
+    "inscripcion",
+    "parametros",
+    "parametros_presentacion",
+    "requisitos_comunes",
+    "guardas",
+    "reglas",
+    "preferencia",
+    "delimitacion",
+    "lineas_base",
+    "motor_heredado",
+    "enmiendas"
+   ],
+   "additionalProperties": false
+  },
+  "Enmienda": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "fecha": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "que_cambia": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cuando_y_por_que": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "efecto": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "fecha",
+    "que_cambia",
+    "cuando_y_por_que",
+    "efecto"
+   ],
+   "additionalProperties": false
+  },
+  "Especificacion": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "documentos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "version",
+    "documentos"
+   ],
+   "additionalProperties": false
+  },
+  "Evidencia": {
+   "type": "object",
+   "properties": {
+    "nivel": {
+     "enum": [
+      "efecto_propio_medido",
+      "verificacion_estructural",
+      "ninguna"
+     ]
+    },
+    "resumen": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "registros": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "campanas_previstas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "nivel",
+    "resumen",
+    "registros",
+    "campanas_previstas"
+   ],
+   "additionalProperties": false
+  },
+  "ExisteOperacion": {
+   "type": "object",
+   "properties": {
+    "existe_operacion": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Termino"
+      },
+      {
+       "$ref": "#/$defs/Todos"
+      },
+      {
+       "$ref": "#/$defs/Alguno"
+      },
+      {
+       "$ref": "#/$defs/ExisteOperacion"
+      }
+     ]
+    }
+   },
+   "required": [
+    "existe_operacion"
+   ],
+   "additionalProperties": false
+  },
+  "FichaHeredada": {
+   "type": "object",
+   "properties": {
+    "cambio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "tradeoff": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "limite": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "condicion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "cambio",
+    "tradeoff",
+    "limite",
+    "condicion"
+   ],
+   "additionalProperties": false
+  },
+  "Guarda": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "enum": [
+      "G1a",
+      "G1b",
+      "G3",
+      "G4",
+      "anfitrion",
+      "G5"
+     ]
+    },
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "ambito": {
+     "enum": [
+      "catalogo",
+      "informe",
+      "comparar"
+     ]
+    },
+    "aplica_a": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^R[1-9][0-9]*$"
+     }
+    },
+    "origenes": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "construccion",
+       "evidenciada",
+       "declarada"
+      ]
+     }
+    },
+    "condicion": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Termino"
+      },
+      {
+       "$ref": "#/$defs/Todos"
+      },
+      {
+       "$ref": "#/$defs/Alguno"
+      },
+      {
+       "$ref": "#/$defs/ExisteOperacion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "requisito_si_falta": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "\\S"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "no_aplicable": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "nombre",
+    "ambito",
+    "aplica_a",
+    "origenes",
+    "condicion",
+    "requisito_si_falta",
+    "no_aplicable",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  },
+  "Inscripcion": {
+   "type": "object",
+   "properties": {
+    "commit": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "documento": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "fecha": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "commit",
+    "documento",
+    "fecha"
+   ],
+   "additionalProperties": false
+  },
+  "LineaBase": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "enum": [
+      "k_n",
+      "ingenua",
+      "r3_por_arista"
+     ]
+    },
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "predicado": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Termino"
+      },
+      {
+       "$ref": "#/$defs/Todos"
+      },
+      {
+       "$ref": "#/$defs/Alguno"
+      },
+      {
+       "$ref": "#/$defs/ExisteOperacion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "parametros": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "nunca_se_abstiene": {
+     "type": "boolean"
+    },
+    "seccion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "nombre",
+    "descripcion",
+    "predicado",
+    "parametros",
+    "nunca_se_abstiene",
+    "seccion"
+   ],
+   "additionalProperties": false
+  },
+  "MotorHeredado": {
+   "type": "object",
+   "description": "Textos y estado de validación con que el motor actual (línea base) redacta su salida.",
+   "properties": {
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "lineas_base": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "k_n",
+       "ingenua",
+       "r3_por_arista"
+      ]
+     }
+    },
+    "fichas": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/FichaHeredada"
+     }
+    },
+    "estado_de_validacion": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/ValidacionHeredada"
+     }
+    }
+   },
+   "required": [
+    "descripcion",
+    "lineas_base",
+    "fichas",
+    "estado_de_validacion"
+   ],
+   "additionalProperties": false
+  },
+  "Parametro": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "simbolo": {
+     "description": "Símbolo en LaTeX",
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "valor": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      }
+     ]
+    },
+    "unidad": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reglas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "principio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sensibilidad": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      },
+      {
+       "$ref": "#/$defs/Rejilla"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "nota_sensibilidad": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "simbolo",
+    "valor",
+    "unidad",
+    "reglas",
+    "principio",
+    "sensibilidad"
+   ],
+   "additionalProperties": false
+  },
+  "ParametroPresentacion": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "valor": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "unidad": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "descripcion",
+    "valor",
+    "unidad"
+   ],
+   "additionalProperties": false
+  },
+  "PatronGSF": {
+   "type": "object",
+   "properties": {
+    "patron": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "correspondencia": {
+     "enum": [
+      "directa",
+      "indirecta",
+      "analoga",
+      "ausente"
+     ]
+    }
+   },
+   "required": [
+    "patron",
+    "correspondencia"
+   ],
+   "additionalProperties": false
+  },
+  "PostcondicionRegla": {
+   "type": "object",
+   "properties": {
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "magnitudes": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "N_o",
+       "inc_o",
+       "inc_W",
+       "orf",
+       "M_t",
+       "R_t",
+       "f_rep",
+       "f_tx",
+       "m_tilde",
+       "m_tilde_T",
+       "w",
+       "nu",
+       "ex",
+       "cob",
+       "n_consumidores",
+       "n_almacenes",
+       "n_lecturas",
+       "h",
+       "h_inter",
+       "delta",
+       "W",
+       "n_m",
+       "n_s",
+       "lambda_m",
+       "lambda_s",
+       "q_hat",
+       "phi_nc",
+       "regularidad",
+       "D_m",
+       "D_s",
+       "beta",
+       "B",
+       "u_frac",
+       "S",
+       "c",
+       "p",
+       "r",
+       "k_estrella",
+       "n",
+       "q_arista",
+       "sin_estado",
+       "tolerancia_declarada",
+       "no_tolera",
+       "clave_completa",
+       "operacional_declarado",
+       "objetos_autoescalado",
+       "variacion_replicas",
+       "theta",
+       "cpu_uf",
+       "instrucciones_uf",
+       "cpi",
+       "rss",
+       "fallos_mayores_uf",
+       "presion_memoria_uf",
+       "red_pod_uf",
+       "energia_paquete",
+       "energia_asignada_uf",
+       "carbono_operacional_uf",
+       "carbono_incorporado_uf",
+       "latencia_p50",
+       "latencia_p95"
+      ]
+     }
+    },
+    "parametros": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "declarados": {
+     "description": "Valores que declara la intervención (m_desp)",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "descripcion",
+    "magnitudes",
+    "parametros",
+    "declarados"
+   ],
+   "additionalProperties": false
+  },
+  "Preferencia": {
+   "type": "object",
+   "properties": {
+    "grupos": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^R[1-9][0-9]*$"
+      }
+     }
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "grupos",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  },
+  "RefAlcance": {
+   "type": "object",
+   "description": "Un argumento que toma el valor de un campo del alcance del candidato (la dirección de R4).",
+   "properties": {
+    "alcance": {
+     "enum": [
+      "operacion",
+      "u",
+      "v",
+      "punto_de_acceso",
+      "direccion"
+     ]
+    }
+   },
+   "required": [
+    "alcance"
+   ],
+   "additionalProperties": false
+  },
+  "RefDeclaracion": {
+   "type": "object",
+   "description": "Un valor que aporta una declaración de la observación (τ de G5, 05 §5.3).",
+   "properties": {
+    "declaracion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "declaracion"
+   ],
+   "additionalProperties": false
+  },
+  "RefParametro": {
+   "type": "object",
+   "properties": {
+    "parametro": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "parametro"
+   ],
+   "additionalProperties": false
+  },
+  "Regla": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^R[1-9][0-9]*$"
+    },
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "clase": {
+     "enum": [
+      "granularidad",
+      "comunicacion",
+      "datos",
+      "cambio_de_estilo"
+     ]
+    },
+    "transformacion": {
+     "$ref": "#/$defs/Transformacion"
+    },
+    "predicado": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Termino"
+      },
+      {
+       "$ref": "#/$defs/Todos"
+      },
+      {
+       "$ref": "#/$defs/Alguno"
+      },
+      {
+       "$ref": "#/$defs/ExisteOperacion"
+      }
+     ]
+    },
+    "compromisos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "alcance_metrologico": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "alcance": {
+     "$ref": "#/$defs/AlcanceRegla"
+    },
+    "requisitos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Requisito"
+     }
+    },
+    "guardas": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "G1a",
+       "G1b",
+       "G3",
+       "G4",
+       "anfitrion",
+       "G5"
+      ]
+     }
+    },
+    "calificadores": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Calificador"
+     }
+    },
+    "postcondicion": {
+     "$ref": "#/$defs/PostcondicionRegla"
+    },
+    "relaciones": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Relacion"
+     }
+    },
+    "anclas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Ancla"
+     }
+    },
+    "gsf": {
+     "$ref": "#/$defs/PatronGSF"
+    },
+    "evidencia": {
+     "$ref": "#/$defs/Evidencia"
+    }
+   },
+   "required": [
+    "id",
+    "nombre",
+    "clase",
+    "transformacion",
+    "predicado",
+    "compromisos",
+    "alcance_metrologico",
+    "alcance",
+    "requisitos",
+    "guardas",
+    "calificadores",
+    "postcondicion",
+    "relaciones",
+    "anclas",
+    "gsf",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "Rejilla": {
+   "type": "object",
+   "properties": {
+    "desde": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "hasta": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "paso": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    }
+   },
+   "required": [
+    "desde",
+    "hasta",
+    "paso"
+   ],
+   "additionalProperties": false
+  },
+  "Relacion": {
+   "type": "object",
+   "properties": {
+    "con": {
+     "type": "string",
+     "pattern": "^R[1-9][0-9]*$"
+    },
+    "tipo": {
+     "enum": [
+      "alternativa",
+      "complementaria",
+      "interaccion",
+      "exclusion",
+      "precedencia",
+      "independiente"
+     ]
+    },
+    "criterio": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "con",
+    "tipo",
+    "criterio"
+   ],
+   "additionalProperties": false
+  },
+  "Requisito": {
+   "type": "object",
+   "description": "Dato o declaración sin el que la magnitud no se calcula: si falta, «abstenida» con este id.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "terminos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Termino"
+     }
+    },
+    "parametros": {
+     "description": "Parámetros que nombra sin un término",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "declaracion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "efecto": {
+     "enum": [
+      "abstencion",
+      "no_evaluable"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  },
+  "Termino": {
+   "type": "object",
+   "properties": {
+    "magnitud": {
+     "enum": [
+      "N_o",
+      "inc_o",
+      "inc_W",
+      "orf",
+      "M_t",
+      "R_t",
+      "f_rep",
+      "f_tx",
+      "m_tilde",
+      "m_tilde_T",
+      "w",
+      "nu",
+      "ex",
+      "cob",
+      "n_consumidores",
+      "n_almacenes",
+      "n_lecturas",
+      "h",
+      "h_inter",
+      "delta",
+      "W",
+      "n_m",
+      "n_s",
+      "lambda_m",
+      "lambda_s",
+      "q_hat",
+      "phi_nc",
+      "regularidad",
+      "D_m",
+      "D_s",
+      "beta",
+      "B",
+      "u_frac",
+      "S",
+      "c",
+      "p",
+      "r",
+      "k_estrella",
+      "n",
+      "q_arista",
+      "sin_estado",
+      "tolerancia_declarada",
+      "no_tolera",
+      "clave_completa",
+      "operacional_declarado",
+      "objetos_autoescalado",
+      "variacion_replicas",
+      "theta",
+      "cpu_uf",
+      "instrucciones_uf",
+      "cpi",
+      "rss",
+      "fallos_mayores_uf",
+      "presion_memoria_uf",
+      "red_pod_uf",
+      "energia_paquete",
+      "energia_asignada_uf",
+      "carbono_operacional_uf",
+      "carbono_incorporado_uf",
+      "latencia_p50",
+      "latencia_p95"
+     ]
+    },
+    "argumentos": {
+     "type": "object",
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/RefParametro"
+       },
+       {
+        "$ref": "#/$defs/Constante"
+       },
+       {
+        "$ref": "#/$defs/RefDeclaracion"
+       },
+       {
+        "$ref": "#/$defs/RefAlcance"
+       }
+      ]
+     }
+    },
+    "comparador": {
+     "enum": [
+      ">=",
+      "<=",
+      "="
+     ]
+    },
+    "umbral": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RefParametro"
+      },
+      {
+       "$ref": "#/$defs/Constante"
+      }
+     ]
+    },
+    "variante": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "magnitud",
+    "comparador",
+    "umbral"
+   ],
+   "additionalProperties": false
+  },
+  "Todos": {
+   "type": "object",
+   "properties": {
+    "todos": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Termino"
+       },
+       {
+        "$ref": "#/$defs/Todos"
+       },
+       {
+        "$ref": "#/$defs/Alguno"
+       },
+       {
+        "$ref": "#/$defs/ExisteOperacion"
+       }
+      ]
+     }
+    },
+    "variante": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "todos"
+   ],
+   "additionalProperties": false
+  },
+  "Transformacion": {
+   "type": "object",
+   "properties": {
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "variantes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Variante"
+     }
+    },
+    "no_es": {
+     "type": "string"
+    },
+    "condicion_de_realizacion": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "descripcion",
+    "variantes"
+   ],
+   "additionalProperties": false
+  },
+  "ValidacionHeredada": {
+   "type": "object",
+   "properties": {
+    "estado": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "evidencia": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "estado",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "Variante": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "descripcion"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "sondeo": {
+  "aristas": [
+   {
+    "source": "tablero",
+    "target": "estado",
+    "calls": 60,
+    "bytes": 3007,
+    "origen": "jaeger",
+    "bytes_peticion": 0,
+    "bytes_respuesta": 3007,
+    "spans_con_tamano": 60,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "pods": null,
+  "energia": null,
+  "silencio_por_arista": [
+   {
+    "source": "tablero",
+    "target": "estado",
+    "llamadas_meseta": 60,
+    "llamadas_silencio": 60,
+    "duracion_meseta_s": 60.0,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [
+    {
+     "tipo": "recomendacion",
+     "regla": "R3",
+     "estado": "provisional_en_energia",
+     "evidencia": "Mecanismo verificado sobre un componente mínimo que sondea. Efecto en recursos y energía no evaluado.",
+     "cambio": "Una arista que llama en periodo fijo, sin seguir al trabajo útil, pasa a recibir el aviso.",
+     "tradeoff": "El aviso exige un contrato de eventos nuevo y puede fallar en silencio si no se instrumentan garantías de entrega. Bajo carga, con cambios de estado frecuentes, puede aumentar el tráfico respecto de las consultas que reemplaza. Ese costo no está medido.",
+     "limite": "Esta regla no estima energía al disparar.",
+     "condicion_de_realizacion": null,
+     "source": "tablero",
+     "target": "estado",
+     "alternativa_de": null,
+     "k_informados": null,
+     "k_superados": null,
+     "k_elegido": null,
+     "q_informados": [
+      0.25,
+      0.5,
+      1.0
+     ],
+     "q_superados": [
+      0.25,
+      0.5,
+      1.0
+     ],
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": []
+  }
+ },
+ "aviso": {
+  "aristas": [
+   {
+    "source": "estado",
+    "target": "tablero",
+    "calls": 120,
+    "bytes": 2052,
+    "origen": "jaeger",
+    "bytes_peticion": 1812,
+    "bytes_respuesta": 240,
+    "spans_con_tamano": 120,
+    "protocolos": [
+     "http"
+    ]
+   },
+   {
+    "source": "tablero",
+    "target": "estado",
+    "calls": 120,
+    "bytes": 6012,
+    "origen": "jaeger",
+    "bytes_peticion": 0,
+    "bytes_respuesta": 6012,
+    "spans_con_tamano": 120,
+    "protocolos": [
+     "http"
+    ]
+   }
+  ],
+  "pods": null,
+  "energia": null,
+  "silencio_por_arista": [
+   {
+    "source": "estado",
+    "target": "tablero",
+    "llamadas_meseta": 120,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 60.0,
+    "duracion_silencio_s": 60.0
+   },
+   {
+    "source": "tablero",
+    "target": "estado",
+    "llamadas_meseta": 120,
+    "llamadas_silencio": 0,
+    "duracion_meseta_s": 60.0,
+    "duracion_silencio_s": 60.0
+   }
+  ],
+  "recomendacion": {
+   "recomendaciones": [],
+   "silencio": []
+  }
+ }
+}

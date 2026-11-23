@@ -1,0 +1,26 @@
+{
+ "comparaciones": [
+  {
+   "referencia": "base",
+   "variante": "cache",
+   "viajes": 25,
+   "errores": [],
+   "n_errores": 0
+  },
+  {
+   "referencia": "base",
+   "variante": "cache_xiao",
+   "viajes": 25,
+   "errores": [],
+   "n_errores": 0
+  },
+  {
+   "referencia": "base",
+   "variante": "solo_ids",
+   "viajes": 25,
+   "errores": [],
+   "n_errores": 0
+  }
+ ],
+ "ok": true
+}

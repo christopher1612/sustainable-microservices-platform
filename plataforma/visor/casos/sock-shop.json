@@ -1,0 +1,305 @@
+{
+  "esquema": "plataforma/visor-caso",
+  "version": "1.0.0",
+  "id": "sock-shop",
+  "nombre": "Sock Shop",
+  "descripcion": "Sistema de referencia: diagnóstico original y tras R2 y R4, lazo cerrado de R2 con las campañas 2 y 3, sensibilidad de los parámetros y una prueba de humo con prioridad, energía y carbono.",
+  "sistema": {
+    "aplicacion": "Weaveworks Sock Shop",
+    "espacio_de_nombres": "sock-shop",
+    "nota": "Catorce despliegues; la intervención de R2 agrupa las lecturas de orders hacia user."
+  },
+  "raiz": "../../..",
+  "principal": "diag-original-10",
+  "documentos": [
+    {
+      "id": "catalogo",
+      "tipo": "catalogo",
+      "ruta": "plataforma/catalogo/catalogo.json",
+      "sha256": "66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4",
+      "etiqueta": "Catálogo de reglas"
+    },
+    {
+      "id": "diag-original-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-original-1.json",
+      "sha256": "8e19cfab9876e968daf9402f0cafa4662cd35b3c132e27a0ce2f419cf8548a10",
+      "etiqueta": "Original, 1 usuarios",
+      "condicion": "Original",
+      "nivel": "1 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-original-5",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-original-5.json",
+      "sha256": "afbfd3be2682f0663f653cea6c8f2fa2b0978d7206f2936df8d31b775999a183",
+      "etiqueta": "Original, 5 usuarios",
+      "condicion": "Original",
+      "nivel": "5 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-original-10",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-original-10.json",
+      "sha256": "270b7fb698f453c5617887866bf2788e1c387457e86e2200e7239971681abd3f",
+      "etiqueta": "Original, 10 usuarios",
+      "condicion": "Original",
+      "nivel": "10 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r2-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r2-1.json",
+      "sha256": "752f1337f015ae9151968560fcc62e729969d6d7e7c74b21425ee1e575e91fe5",
+      "etiqueta": "Tras R2, 1 usuarios",
+      "condicion": "Tras R2",
+      "nivel": "1 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r2-5",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r2-5.json",
+      "sha256": "535c09fd386cc6f7dd2efaee8ba8c8cc9ecbd1891651adb5afe212d248fcc91e",
+      "etiqueta": "Tras R2, 5 usuarios",
+      "condicion": "Tras R2",
+      "nivel": "5 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r2-10",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r2-10.json",
+      "sha256": "f3ea7a77a4695e78c901a36e112fc339b018d82ec380b63d8000c1ce9c6f9d51",
+      "etiqueta": "Tras R2, 10 usuarios",
+      "condicion": "Tras R2",
+      "nivel": "10 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r4-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r4-1.json",
+      "sha256": "8d4cbe70c87989759ea493ad59dd53cdbbfa271185adca9a242fcfaca726f642",
+      "etiqueta": "Tras R4, 1 usuarios",
+      "condicion": "Tras R4",
+      "nivel": "1 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r4-5",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r4-5.json",
+      "sha256": "695f5ef07bdbc75636be374b6410d4396b6594242b84d5548cab1e1b13f55289",
+      "etiqueta": "Tras R4, 5 usuarios",
+      "condicion": "Tras R4",
+      "nivel": "5 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-r4-10",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/sock-shop-r4-10.json",
+      "sha256": "a4597c9d07722e7a7c62bef55e893709996884fcffb2a9dbad8bb54f7879852c",
+      "etiqueta": "Tras R4, 10 usuarios",
+      "condicion": "Tras R4",
+      "nivel": "10 usuarios",
+      "nota": "Observación de la relectura de la cobertura (orders trazado; sin métricas ni energía)."
+    },
+    {
+      "id": "censo-frontend",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/recoleccion/censo-frontend.informe.json",
+      "sha256": "bb9c1ecd66aae139ce369ed2d0eadcc7b40cefba58466e5bab483bfec530e16c",
+      "etiqueta": "Censo con el front-end trazado",
+      "condicion": "Original",
+      "nivel": "censo",
+      "nota": "Recolección del censo del front-end (volcado reconstruido, recoleccion-cierre §2)."
+    },
+    {
+      "id": "obs-humo",
+      "tipo": "observacion",
+      "ruta": "plataforma/visor/casos/sock-shop/prueba-de-humo/observacion.json",
+      "sha256": "9cfa4a97c2099185fab727be35e1ce51751e5193145cc4c1a301d73fcd1473ef",
+      "etiqueta": "Prueba de humo: bloque L40 con censo",
+      "condicion": "A,B",
+      "nivel": "L40",
+      "nota": "Registro de humo del arnés con el censo del front-end; generado con plataforma recolectar arnes (visor-cierre §3). No es una campaña."
+    },
+    {
+      "id": "diag-humo",
+      "tipo": "informe",
+      "ruta": "plataforma/visor/casos/sock-shop/prueba-de-humo/informe.json",
+      "sha256": "7372779d330e52ba7d4d88b02c57eb5bac0a193876a8c2d9ca57833adf04a32e",
+      "etiqueta": "Prueba de humo: bloque L40 con censo",
+      "observacion": "obs-humo",
+      "condicion": "A,B",
+      "nivel": "L40",
+      "nota": "Único informe del caso con prioridad, energía y carbono: la observación trae cpu.stat y RAPL de cuatro mesetas sin trazado. Prueba de humo, no campaña."
+    },
+    {
+      "id": "reg-c3",
+      "tipo": "registro_campana",
+      "ruta": "documentacion/solucion/campana3.json",
+      "sha256": "d3bed8160ea322ac770ce1b35fe9d3739d1e8a387e6620f376f9e3443a61f453",
+      "etiqueta": "Campaña 3: R2 nativo",
+      "brazos": {
+        "A": "Referencia",
+        "B": "R2 nativo"
+      },
+      "metricas_bloque": [
+        {
+          "clave": "cpu_pair",
+          "etiqueta": "CPU de orders + user por pedido",
+          "unidad": "ms·núcleo/pedido",
+          "escala": 1000,
+          "metrica": "cpu_par"
+        },
+        {
+          "clave": "cpu_namespace",
+          "etiqueta": "CPU del espacio de nombres por pedido",
+          "unidad": "ms·núcleo/pedido",
+          "escala": 1000,
+          "metrica": "cpu_namespace"
+        },
+        {
+          "clave": "rapl_package",
+          "etiqueta": "Energía del paquete (RAPL) por pedido",
+          "unidad": "J/pedido",
+          "escala": 1,
+          "metrica": "rapl_package"
+        }
+      ],
+      "metricas_ventana": [
+        {
+          "clave": "package_w",
+          "etiqueta": "Potencia del paquete (RAPL)",
+          "unidad": "W",
+          "rol": "potencia"
+        },
+        {
+          "clave": "throughput_per_s",
+          "etiqueta": "Productividad",
+          "unidad": "pedidos/s",
+          "rol": "productividad"
+        },
+        {
+          "clave": "rapl_package",
+          "etiqueta": "Energía del paquete por pedido",
+          "unidad": "J/pedido",
+          "rol": "energia_uf"
+        }
+      ]
+    },
+    {
+      "id": "reg-c2",
+      "tipo": "registro_campana",
+      "ruta": "documentacion/solucion/campana2.json",
+      "sha256": "466c6644064f22e7de4c99b205e13501b9601bcb065db1d69a731ea40495b81b",
+      "etiqueta": "Campaña 2: R2 con adaptador",
+      "brazos": {
+        "A": "Referencia",
+        "B": "R2 con adaptador"
+      },
+      "metricas_bloque": [
+        {
+          "clave": "cpu_pair",
+          "etiqueta": "CPU de orders + user por pedido",
+          "unidad": "ms·núcleo/pedido",
+          "escala": 1000,
+          "metrica": "cpu_par"
+        },
+        {
+          "clave": "cpu_namespace",
+          "etiqueta": "CPU del espacio de nombres por pedido",
+          "unidad": "ms·núcleo/pedido",
+          "escala": 1000,
+          "metrica": "cpu_namespace"
+        },
+        {
+          "clave": "rapl_package",
+          "etiqueta": "Energía del paquete (RAPL) por pedido",
+          "unidad": "J/pedido",
+          "escala": 1,
+          "metrica": "rapl_package"
+        }
+      ],
+      "metricas_ventana": [
+        {
+          "clave": "package_w",
+          "etiqueta": "Potencia del paquete (RAPL)",
+          "unidad": "W",
+          "rol": "potencia"
+        },
+        {
+          "clave": "throughput_per_s",
+          "etiqueta": "Productividad",
+          "unidad": "pedidos/s",
+          "rol": "productividad"
+        },
+        {
+          "clave": "rapl_package",
+          "etiqueta": "Energía del paquete por pedido",
+          "unidad": "J/pedido",
+          "rol": "energia_uf"
+        }
+      ]
+    },
+    {
+      "id": "cmp-c3",
+      "tipo": "comparacion",
+      "ruta": "plataforma/instantaneas/comparacion/lazo-r2-campana3.json",
+      "sha256": "20a28c1a511ad54763cb0c2b2ead44e41c4a4996292589ba7cd10c9e441ab9e0",
+      "etiqueta": "Lazo cerrado de R2 con la campaña 3 (R2 nativo)",
+      "registro": "reg-c3"
+    },
+    {
+      "id": "cmp-c2",
+      "tipo": "comparacion",
+      "ruta": "plataforma/instantaneas/comparacion/lazo-r2-campana2.json",
+      "sha256": "49baf09673bef3732b1d0acd19bd08644a10b45efeb303c70101953b0bef88a7",
+      "etiqueta": "Lazo cerrado de R2 con la campaña 2 (R2 con adaptador)",
+      "registro": "reg-c2"
+    },
+    {
+      "id": "cmp-pareja",
+      "tipo": "comparacion",
+      "ruta": "plataforma/instantaneas/comparacion/lazo-r2-sin-registro.json",
+      "sha256": "72ca29091627dc888135051e3f62895463259495b92c9b36ceb1051a9a21baa4",
+      "etiqueta": "Lazo cerrado de R2 con una sola pareja de observaciones",
+      "nota": "Sin registro de campaña: postcondición y lazo; el efecto queda sin datos."
+    },
+    {
+      "id": "sens-original-10",
+      "tipo": "sensibilidad",
+      "ruta": "plataforma/instantaneas/comparacion/sensibilidad-sock-shop-original-10.json",
+      "sha256": "ca4b1f9cc0fb90defc8f85939643ae9f94040b43d27497bc3917d8b432580e7e",
+      "etiqueta": "Sensibilidad sobre la observación original a 10 usuarios"
+    }
+  ],
+  "pares": [
+    {
+      "antes": "diag-original-1",
+      "despues": "diag-r2-1",
+      "etiqueta": "R2 a 1 usuarios"
+    },
+    {
+      "antes": "diag-original-5",
+      "despues": "diag-r2-5",
+      "etiqueta": "R2 a 5 usuarios"
+    },
+    {
+      "antes": "diag-original-10",
+      "despues": "diag-r2-10",
+      "etiqueta": "R2 a 10 usuarios"
+    },
+    {
+      "antes": "diag-original-10",
+      "despues": "diag-r4-10",
+      "etiqueta": "R4 a 10 usuarios"
+    }
+  ]
+}

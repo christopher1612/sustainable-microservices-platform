@@ -1,0 +1,454 @@
+{
+ "ejemplo_silencio": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "silencio"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: ejemplo:silencio\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nEsto es un fixture. No es una corrida del sistema de referencia.\n\nGrafo declarado completo: no\nLas fuentes de aristas no se suman.\n\nAristas\nregistro-front: front-end -> carts, llamadas 1, bytes no reportado, protocolo http\nregistro-front: front-end -> orders, llamadas 1, bytes no reportado, protocolo no reportado\njaeger: orders -> payment, llamadas 1, bytes no reportado, protocolo http\n\nPods: 1 fila. No son una arista y no disparan R4.\n\nEnergía: 2 filas. Clase estimación. Las zonas no se suman. No entra al disparo.\norders-abc core: contador 4.0\norders-abc package: contador 9.0\n\nRecomendación\nNo se emite regla.\nSilencio\nRequisito no cumplido: grafo_incompleto. El grafo no está declarado completo. No se calcula 1/n. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: fuentes_distintas. Jaeger y el registro del front-end no se suman. No hay un solo conjunto E. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "ejemplo_silencio_json": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "silencio",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"ejemplo:silencio\",\n  \"fixture\": true,\n  \"completo_declarado\": false,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"front-end\",\n      \"target\": \"carts\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"registro-front\",\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"front-end\",\n      \"target\": \"orders\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"registro-front\",\n      \"protocolos\": []\n    },\n    {\n      \"source\": \"orders\",\n      \"target\": \"payment\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": [\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"cpu_millicores\": 200,\n      \"network_bytes_per_s\": 10,\n      \"origen\": \"prometheus\"\n    }\n  ],\n  \"energia\": [\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"node\": \"worker\",\n      \"zone\": \"core\",\n      \"joules_total\": 4.0,\n      \"origen\": \"kepler\",\n      \"clase\": \"estimacion\"\n    },\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"node\": \"worker\",\n      \"zone\": \"package\",\n      \"joules_total\": 9.0,\n      \"origen\": \"kepler\",\n      \"clase\": \"estimacion\"\n    }\n  ],\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"grafo_incompleto\",\n        \"texto\": \"El grafo no está declarado completo. No se calcula 1/n.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      },\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"fuentes_distintas\",\n        \"texto\": \"Jaeger y el registro del front-end no se suman. No hay un solo conjunto E.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  }\n}\n",
+  "stderr": ""
+ },
+ "ejemplo_alternativa": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "alternativa"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: ejemplo:alternativa\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nEsto es un fixture. No es una corrida del sistema de referencia.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "ejemplo_alternativa_json": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "alternativa",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"ejemplo:alternativa\",\n  \"fixture\": true,\n  \"completo_declarado\": true,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"calls\": 6,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": null,\n  \"energia\": null,\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R1\",\n        \"estado\": \"provisional\",\n        \"evidencia\": \"Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\",\n        \"cambio\": \"Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\",\n        \"tradeoff\": \"Consolidar pierde el despliegue independiente. Ese costo no está medido.\",\n        \"limite\": \"CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\",\n        \"condicion_de_realizacion\": null,\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      },\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R2\",\n        \"estado\": \"verificada\",\n        \"evidencia\": \"Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\",\n        \"cambio\": \"Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\",\n        \"tradeoff\": \"Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\",\n        \"limite\": \"La energía, si el experimento la estima, no es la del servicio.\",\n        \"condicion_de_realizacion\": \"El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\",\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      }\n    ],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r4_sin_bytes_de_arista\",\n        \"texto\": \"Alguna arista no trae bytes completos. R4 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      },\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r3_sin_ventana_de_silencio\",\n        \"texto\": \"No hay tasa de silencio por arista. R3 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  }\n}\n",
+  "stderr": ""
+ },
+ "archivos_alternativa": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "archivos_alternativa_json": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"archivos\",\n  \"fixture\": false,\n  \"completo_declarado\": true,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"calls\": 6,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": null,\n  \"energia\": null,\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R1\",\n        \"estado\": \"provisional\",\n        \"evidencia\": \"Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\",\n        \"cambio\": \"Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\",\n        \"tradeoff\": \"Consolidar pierde el despliegue independiente. Ese costo no está medido.\",\n        \"limite\": \"CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\",\n        \"condicion_de_realizacion\": null,\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      },\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R2\",\n        \"estado\": \"verificada\",\n        \"evidencia\": \"Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\",\n        \"cambio\": \"Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\",\n        \"tradeoff\": \"Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\",\n        \"limite\": \"La energía, si el experimento la estima, no es la del servicio.\",\n        \"condicion_de_realizacion\": \"El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\",\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      }\n    ],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r4_sin_bytes_de_arista\",\n        \"texto\": \"Alguna arista no trae bytes completos. R4 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      },\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r3_sin_ventana_de_silencio\",\n        \"texto\": \"No hay tasa de silencio por arista. R3 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  }\n}\n",
+  "stderr": ""
+ },
+ "archivos_alternativa_incompleto": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: no\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nNo se emite regla.\nSilencio\nRequisito no cumplido: grafo_incompleto. El grafo no está declarado completo. No se calcula 1/n. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "archivos_silencio": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/silencio/front.log",
+   "--cpu",
+   "plataforma/ejemplos/silencio/cpu.json",
+   "--red",
+   "plataforma/ejemplos/silencio/red.json",
+   "--kepler",
+   "plataforma/ejemplos/silencio/kepler.json"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: no\nLas fuentes de aristas no se suman.\n\nAristas\nregistro-front: front-end -> carts, llamadas 1, bytes no reportado, protocolo http\nregistro-front: front-end -> orders, llamadas 1, bytes no reportado, protocolo no reportado\njaeger: orders -> payment, llamadas 1, bytes no reportado, protocolo http\n\nPods: 1 fila. No son una arista y no disparan R4.\n\nEnergía: 2 filas. Clase estimación. Las zonas no se suman. No entra al disparo.\norders-abc core: contador 4.0\norders-abc package: contador 9.0\n\nRecomendación\nNo se emite regla.\nSilencio\nRequisito no cumplido: grafo_incompleto. El grafo no está declarado completo. No se calcula 1/n. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: fuentes_distintas. Jaeger y el registro del front-end no se suman. No hay un solo conjunto E. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "archivos_silencio_json": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/silencio/front.log",
+   "--cpu",
+   "plataforma/ejemplos/silencio/cpu.json",
+   "--red",
+   "plataforma/ejemplos/silencio/red.json",
+   "--kepler",
+   "plataforma/ejemplos/silencio/kepler.json",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"archivos\",\n  \"fixture\": false,\n  \"completo_declarado\": false,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"front-end\",\n      \"target\": \"carts\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"registro-front\",\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"front-end\",\n      \"target\": \"orders\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"registro-front\",\n      \"protocolos\": []\n    },\n    {\n      \"source\": \"orders\",\n      \"target\": \"payment\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": [\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"cpu_millicores\": 200,\n      \"network_bytes_per_s\": 10,\n      \"origen\": \"prometheus\"\n    }\n  ],\n  \"energia\": [\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"node\": \"worker\",\n      \"zone\": \"core\",\n      \"joules_total\": 4.0,\n      \"origen\": \"kepler\",\n      \"clase\": \"estimacion\"\n    },\n    {\n      \"namespace\": \"sock-shop\",\n      \"pod\": \"orders-abc\",\n      \"node\": \"worker\",\n      \"zone\": \"package\",\n      \"joules_total\": 9.0,\n      \"origen\": \"kepler\",\n      \"clase\": \"estimacion\"\n    }\n  ],\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"grafo_incompleto\",\n        \"texto\": \"El grafo no está declarado completo. No se calcula 1/n.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      },\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"fuentes_distintas\",\n        \"texto\": \"Jaeger y el registro del front-end no se suman. No hay un solo conjunto E.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  }\n}\n",
+  "stderr": ""
+ },
+ "archivos_silencio_completo": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/silencio/front.log",
+   "--cpu",
+   "plataforma/ejemplos/silencio/cpu.json",
+   "--red",
+   "plataforma/ejemplos/silencio/red.json",
+   "--kepler",
+   "plataforma/ejemplos/silencio/kepler.json",
+   "--completo"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\nregistro-front: front-end -> carts, llamadas 1, bytes no reportado, protocolo http\nregistro-front: front-end -> orders, llamadas 1, bytes no reportado, protocolo no reportado\njaeger: orders -> payment, llamadas 1, bytes no reportado, protocolo http\n\nPods: 1 fila. No son una arista y no disparan R4.\n\nEnergía: 2 filas. Clase estimación. Las zonas no se suman. No entra al disparo.\norders-abc core: contador 4.0\norders-abc package: contador 9.0\n\nRecomendación\nNo se emite regla.\nSilencio\nRequisito no cumplido: fuentes_distintas. Jaeger y el registro del front-end no se suman. No hay un solo conjunto E. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "ventana_de_silencio": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--jaeger-silencio",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"archivos\",\n  \"fixture\": false,\n  \"completo_declarado\": true,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"calls\": 6,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": null,\n  \"energia\": null,\n  \"silencio_por_arista\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"llamadas_meseta\": 6,\n      \"llamadas_silencio\": 6,\n      \"duracion_meseta_s\": 60,\n      \"duracion_silencio_s\": 60\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"llamadas_meseta\": 1,\n      \"llamadas_silencio\": 1,\n      \"duracion_meseta_s\": 60,\n      \"duracion_silencio_s\": 60\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"llamadas_meseta\": 1,\n      \"llamadas_silencio\": 1,\n      \"duracion_meseta_s\": 60,\n      \"duracion_silencio_s\": 60\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"llamadas_meseta\": 1,\n      \"llamadas_silencio\": 1,\n      \"duracion_meseta_s\": 60,\n      \"duracion_silencio_s\": 60\n    }\n  ],\n  \"recomendacion\": {\n    \"recomendaciones\": [\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R1\",\n        \"estado\": \"provisional\",\n        \"evidencia\": \"Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\",\n        \"cambio\": \"Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\",\n        \"tradeoff\": \"Consolidar pierde el despliegue independiente. Ese costo no está medido.\",\n        \"limite\": \"CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\",\n        \"condicion_de_realizacion\": null,\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      },\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R2\",\n        \"estado\": \"verificada\",\n        \"evidencia\": \"Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\",\n        \"cambio\": \"Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\",\n        \"tradeoff\": \"Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\",\n        \"limite\": \"La energía, si el experimento la estima, no es la del servicio.\",\n        \"condicion_de_realizacion\": \"El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\",\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      },\n      {\n        \"tipo\": \"recomendacion\",\n        \"regla\": \"R3\",\n        \"estado\": \"provisional_en_energia\",\n        \"evidencia\": \"Mecanismo verificado sobre un componente mínimo que sondea. Efecto en recursos y energía no evaluado.\",\n        \"cambio\": \"Una arista que llama en periodo fijo, sin seguir al trabajo útil, pasa a recibir el aviso.\",\n        \"tradeoff\": \"El aviso exige un contrato de eventos nuevo y puede fallar en silencio si no se instrumentan garantías de entrega. Bajo carga, con cambios de estado frecuentes, puede aumentar el tráfico respecto de las consultas que reemplaza. Ese costo no está medido.\",\n        \"limite\": \"Esta regla no estima energía al disparar.\",\n        \"condicion_de_realizacion\": null,\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": null,\n        \"k_informados\": null,\n        \"k_superados\": null,\n        \"k_elegido\": null,\n        \"q_informados\": [\n          0.25,\n          0.5,\n          1.0\n        ],\n        \"q_superados\": [\n          0.25,\n          0.5,\n          1.0\n        ],\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      }\n    ],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r4_sin_bytes_de_arista\",\n        \"texto\": \"Alguna arista no trae bytes completos. R4 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  }\n}\n",
+  "stderr": ""
+ },
+ "g1_cpu": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--senal-principal",
+   "cpu_millicores"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nNo se emite regla.\nSilencio\nGuarda G1: cpu_o_energia_no_parten_ni_unen. CPU o energía no parten ni unen servicios. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "g1_joules_json": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--senal-principal",
+   "joules",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"archivos\",\n  \"fixture\": false,\n  \"completo_declarado\": true,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"calls\": 6,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": null,\n  \"energia\": null,\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": \"G1\",\n        \"motivo\": \"cpu_o_energia_no_parten_ni_unen\",\n        \"texto\": \"CPU o energía no parten ni unen servicios.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  },\n  \"declaraciones\": {\n    \"senal_principal\": \"joules\",\n    \"joules\": true\n  }\n}\n",
+  "stderr": ""
+ },
+ "g3": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--factor-red-cambio"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nNo se emite regla.\nSilencio\nGuarda G3: cambio_de_factor_de_red. Cambió el factor de red. No hay cambio de diseño. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "g3_con_diseno": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--factor-red-cambio",
+   "--cambio-de-diseno"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "g4": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--operacional",
+   "keda"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nNo se emite regla.\nSilencio\nGuarda G4: operacional. El patrón se etiqueta como operacional y no se recomienda. Etiqueta: keda. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "balance_antes_despues": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--antes",
+   "plataforma/ejemplos/balance/antes.json",
+   "--despues",
+   "plataforma/ejemplos/balance/despues.json",
+   "--arista",
+   "orders",
+   "user"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nBalance antes/después de la intervención en orders -> user (cpu_ms). Comprobación en lazo cerrado. No entra al disparo.\nAntes: por pedido completado consumidor 5.81, proveedor 4.98, par 10.79; peso del par 41.8 %\nDespués: por pedido completado consumidor 4.65, proveedor 7.85, par 12.5; peso del par 45.5 %\nCambio por unidad: consumidor -20.0 %, proveedor +57.6 %, par +15.8 % (tolerancia 1.0 %)\nVeredicto: desplazamiento hacia el proveedor\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "balance_antes_despues_json": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--antes",
+   "plataforma/ejemplos/balance/antes.json",
+   "--despues",
+   "plataforma/ejemplos/balance/despues.json",
+   "--arista",
+   "orders",
+   "user",
+   "--json"
+  ],
+  "codigo": 0,
+  "stdout": "{\n  \"entrada\": \"archivos\",\n  \"fixture\": false,\n  \"completo_declarado\": true,\n  \"fuentes_de_aristas_sumadas\": false,\n  \"energia_dispara\": false,\n  \"advertencia\": \"Solo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\",\n  \"aristas\": [\n    {\n      \"source\": \"a\",\n      \"target\": \"b\",\n      \"calls\": 6,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"c\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"d\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    },\n    {\n      \"source\": \"a\",\n      \"target\": \"e\",\n      \"calls\": 1,\n      \"bytes\": null,\n      \"origen\": \"jaeger\",\n      \"bytes_peticion\": null,\n      \"bytes_respuesta\": null,\n      \"spans_con_tamano\": 0,\n      \"protocolos\": [\n        \"http\"\n      ]\n    }\n  ],\n  \"pods\": null,\n  \"energia\": null,\n  \"silencio_por_arista\": null,\n  \"recomendacion\": {\n    \"recomendaciones\": [\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R1\",\n        \"estado\": \"provisional\",\n        \"evidencia\": \"Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\",\n        \"cambio\": \"Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\",\n        \"tradeoff\": \"Consolidar pierde el despliegue independiente. Ese costo no está medido.\",\n        \"limite\": \"CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\",\n        \"condicion_de_realizacion\": null,\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      },\n      {\n        \"tipo\": \"alternativa\",\n        \"regla\": \"R2\",\n        \"estado\": \"verificada\",\n        \"evidencia\": \"Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\",\n        \"cambio\": \"Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\",\n        \"tradeoff\": \"Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\",\n        \"limite\": \"La energía, si el experimento la estima, no es la del servicio.\",\n        \"condicion_de_realizacion\": \"El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\",\n        \"source\": \"a\",\n        \"target\": \"b\",\n        \"alternativa_de\": \"R1-R2\",\n        \"k_informados\": [\n          2,\n          4,\n          8\n        ],\n        \"k_superados\": [\n          2\n        ],\n        \"k_elegido\": null,\n        \"q_informados\": null,\n        \"q_superados\": null,\n        \"q_elegido\": null,\n        \"efecto\": \"no_medido\",\n        \"hueco\": \"efecto_no_medido\"\n      }\n    ],\n    \"silencio\": [\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r4_sin_bytes_de_arista\",\n        \"texto\": \"Alguna arista no trae bytes completos. R4 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      },\n      {\n        \"tipo\": \"silencio\",\n        \"guarda\": null,\n        \"motivo\": \"r3_sin_ventana_de_silencio\",\n        \"texto\": \"No hay tasa de silencio por arista. R3 no dispara.\",\n        \"etiqueta\": null,\n        \"k_elegido\": null,\n        \"hueco\": \"no_se_emite_regla\"\n      }\n    ]\n  },\n  \"balance\": {\n    \"modo\": \"antes_despues\",\n    \"source\": \"orders\",\n    \"target\": \"user\",\n    \"magnitud\": \"cpu_ms\",\n    \"unidad_funcional\": \"pedido completado\",\n    \"antes\": {\n      \"source\": \"orders\",\n      \"target\": \"user\",\n      \"namespace\": \"sock-shop\",\n      \"magnitud\": \"cpu_ms\",\n      \"unidad_funcional\": \"pedido completado\",\n      \"unidades\": 1000,\n      \"total\": 25790.0,\n      \"consumidor\": 5810.0,\n      \"proveedor\": 4980.0,\n      \"par\": 10790.0,\n      \"peso\": {\n        \"consumidor\": 0.22528111671190384,\n        \"proveedor\": 0.19309810003877473,\n        \"par\": 0.4183792167506786\n      },\n      \"por_unidad\": {\n        \"consumidor\": 5.81,\n        \"proveedor\": 4.98,\n        \"par\": 10.79,\n        \"namespace\": 25.79\n      }\n    },\n    \"despues\": {\n      \"source\": \"orders\",\n      \"target\": \"user\",\n      \"namespace\": \"sock-shop\",\n      \"magnitud\": \"cpu_ms\",\n      \"unidad_funcional\": \"pedido completado\",\n      \"unidades\": 1000,\n      \"total\": 27500.0,\n      \"consumidor\": 4650.0,\n      \"proveedor\": 7850.0,\n      \"par\": 12500.0,\n      \"peso\": {\n        \"consumidor\": 0.1690909090909091,\n        \"proveedor\": 0.28545454545454546,\n        \"par\": 0.45454545454545453\n      },\n      \"por_unidad\": {\n        \"consumidor\": 4.65,\n        \"proveedor\": 7.85,\n        \"par\": 12.5,\n        \"namespace\": 27.5\n      }\n    },\n    \"cambio_relativo\": {\n      \"consumidor\": -0.199655765920826,\n      \"proveedor\": 0.576305220883534,\n      \"par\": 0.1584800741427248\n    },\n    \"tolerancia\": 0.01,\n    \"veredicto\": \"desplazamiento hacia el proveedor\"\n  }\n}\n",
+  "stderr": ""
+ },
+ "balance_campana3": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--antes",
+   "plataforma/ejemplos/balance/campana3/antes.json",
+   "--despues",
+   "plataforma/ejemplos/balance/campana3/despues.json",
+   "--arista",
+   "orders",
+   "user",
+   "--tolerancia",
+   "0.05"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nBalance antes/después de la intervención en orders -> user (cpu_s). Comprobación en lazo cerrado. No entra al disparo.\nAntes: por pedido completado consumidor 0.005854, proveedor 0.004972, par 0.01083; peso del par 20.7 %\nDespués: por pedido completado consumidor 0.004508, proveedor 0.004261, par 0.008769; peso del par 17.7 %\nCambio por unidad: consumidor -23.0 %, proveedor -14.3 %, par -19.0 % (tolerancia 5.0 %)\nVeredicto: optimización neta\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "balance_ventana": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--metricas-pods",
+   "plataforma/ejemplos/balance/antes.json",
+   "--arista",
+   "orders",
+   "user"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nBalance de recursos (cpu_ms, namespace sock-shop, 1000 pedido completado). No entra al disparo.\nPar orders -> user: peso en el namespace 41.8 % (consumidor 22.5 %, proveedor 19.3 %); por pedido completado consumidor 5.81, proveedor 4.98, par 10.79, namespace 25.79\nPar a -> b: sin datos de pods.\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "error_archivo_ausente": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "no-existe.json",
+   "--front",
+   "no-existe.log"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "No se puede leer no-existe.json\n"
+ },
+ "completo_solo_jaeger": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/jaeger.json",
+   "--completo"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\nRegistro del front-end: no suministrado. Sus aristas no entran en E y no se leen como cero.\n\nAristas\njaeger: orders -> payment, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nNo se emite regla.\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\nRequisito no cumplido: r3_sin_ventana_de_silencio. No hay tasa de silencio por arista. R3 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "error_completo_sin_jaeger": {
+  "args": [
+   "informe",
+   "--front",
+   "plataforma/ejemplos/silencio/front.log",
+   "--completo"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "No se declara --completo sin la fuente de trazas: falta --jaeger.\n"
+ },
+ "duraciones_r3": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--jaeger-silencio",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--duracion-meseta",
+   "300",
+   "--duracion-silencio",
+   "120"
+  ],
+  "codigo": 0,
+  "stdout": "Plataforma de apoyo al diseño\nEntrada: archivos\nSolo R2 tiene un efecto en recursos y energía verificado y atribuido, en un sistema de referencia y sujeto a su condición de realización. R1, R3 y R4 son provisionales en lo energético. Un disparo no es un hallazgo.\n\nGrafo declarado completo: sí\nLas fuentes de aristas no se suman.\n\nAristas\njaeger: a -> b, llamadas 6, bytes no reportado, protocolo http\njaeger: a -> c, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> d, llamadas 1, bytes no reportado, protocolo http\njaeger: a -> e, llamadas 1, bytes no reportado, protocolo http\n\nCPU y red del pod: no suministradas. No se leen como cero.\n\nEnergía: no suministrada. No se lee como cero y no entra al disparo.\n\nRecomendación\nR1 (R1-R2)\nCambio: Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.\nArista: a -> b\nTrade-off: Consolidar pierde el despliegue independiente. Ese costo no está medido.\nLímite: CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional. Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.\n\nR2 (R1-R2)\nCambio: Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.\nArista: a -> b\nTrade-off: Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.\nCondición de realización: El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.\nLímite: La energía, si el experimento la estima, no es la del servicio.\nk informados: 2, 4, 8\nk superados: 2\nk elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: verificada. Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.\n\nR3 (sin alternativa)\nCambio: Una arista que llama en periodo fijo, sin seguir al trabajo útil, pasa a recibir el aviso.\nArista: a -> b\nTrade-off: El aviso exige un contrato de eventos nuevo y puede fallar en silencio si no se instrumentan garantías de entrega. Bajo carga, con cambios de estado frecuentes, puede aumentar el tráfico respecto de las consultas que reemplaza. Ese costo no está medido.\nLímite: Esta regla no estima energía al disparar.\nq informados: 0.25, 0.5, 1.0\nq superados: 0.25, 0.5, 1.0\nq elegido: ninguno\nefecto: no medido en esta observación\nEstado de la regla: provisional_en_energia. Mecanismo verificado sobre un componente mínimo que sondea. Efecto en recursos y energía no evaluado.\n\nSilencio\nRequisito no cumplido: r4_sin_bytes_de_arista. Alguna arista no trae bytes completos. R4 no dispara. Hueco: no_se_emite_regla. k elegido: ninguno\n\nUn disparo no aplica el cambio. Esta entrada no atribuye una reducción al diseño.\n",
+  "stderr": ""
+ },
+ "error_sin_fuentes": {
+  "args": [
+   "informe"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "Falta la fuente de trazas: --jaeger (o --ejemplo).\n"
+ },
+ "error_ejemplo_con_archivos": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "silencio",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/jaeger.json"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "Un ejemplo no se mezcla con archivos ni con --completo.\n"
+ },
+ "error_ejemplo_con_guarda": {
+  "args": [
+   "informe",
+   "--ejemplo",
+   "alternativa",
+   "--operacional",
+   "keda"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "Un ejemplo no se mezcla con declaraciones de guardas ni con registros de pods.\n"
+ },
+ "error_balance_sin_arista": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--antes",
+   "plataforma/ejemplos/balance/antes.json",
+   "--despues",
+   "plataforma/ejemplos/balance/despues.json"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "--antes y --despues necesitan --arista U V.\n"
+ },
+ "error_balance_par_ausente": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/alternativa/jaeger.json",
+   "--front",
+   "plataforma/ejemplos/alternativa/front.log",
+   "--completo",
+   "--metricas-pods",
+   "plataforma/ejemplos/balance/antes.json",
+   "--arista",
+   "orders",
+   "payment"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "Balance de recursos: falta el servicio payment en el registro\n"
+ },
+ "error_json_invalido": {
+  "args": [
+   "informe",
+   "--jaeger",
+   "plataforma/ejemplos/silencio/front.log",
+   "--front",
+   "plataforma/ejemplos/silencio/front.log"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "JSON inválido en plataforma/ejemplos/silencio/front.log: Expecting value\n"
+ },
+ "visor_archivo_ausente": {
+  "args": [
+   "visor",
+   "no-existe.json",
+   "--salida",
+   "no-existe.html"
+  ],
+  "codigo": 2,
+  "stdout": "",
+  "stderr": "No se puede leer el manifiesto no-existe.json: no existe\n"
+ }
+}

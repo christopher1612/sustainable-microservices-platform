@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "data": {
+    "result": [
+      {
+        "metric": {"namespace": "sock-shop", "pod": "orders-abc"},
+        "value": [1, "10"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "esquema": "plataforma/visor-caso",
+  "version": "1.0.0",
+  "id": "online-boutique",
+  "nombre": "Online Boutique",
+  "descripcion": "Segundo sistema: diagnóstico en seis celdas (tres niveles de carga, dos repeticiones). Sin intervención, campañas ni sensibilidad registradas.",
+  "sistema": {
+    "aplicacion": "Google Online Boutique",
+    "espacio_de_nombres": null,
+    "nota": "Servicios gRPC con un front-end HTTP."
+  },
+  "raiz": "../../..",
+  "principal": "diag-10-1",
+  "documentos": [
+    {
+      "id": "catalogo",
+      "tipo": "catalogo",
+      "ruta": "plataforma/catalogo/catalogo.json",
+      "sha256": "66b5840789128db41ca20e112d47982faeee52f18de1d0e54fd6ca2f2aea49d4",
+      "etiqueta": "Catálogo de reglas"
+    },
+    {
+      "id": "diag-1-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-1-1.json",
+      "sha256": "2481739e8a383235a8cbf44fbded25e79d2c4c87305e6149a5c634b6d776b035",
+      "etiqueta": "1 usuarios, repetición 1",
+      "condicion": "repetición 1",
+      "nivel": "1 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-1-2",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-1-2.json",
+      "sha256": "0824f8b68d6b6ed30baf1fa044141da19197ca5226e95188424c7d7e46225f33",
+      "etiqueta": "1 usuarios, repetición 2",
+      "condicion": "repetición 2",
+      "nivel": "1 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-5-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-5-1.json",
+      "sha256": "99c7d768d9c5942e023edb368e47cf9c2a5ad39b5fe688352788fa82a50067d1",
+      "etiqueta": "5 usuarios, repetición 1",
+      "condicion": "repetición 1",
+      "nivel": "5 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-5-2",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-5-2.json",
+      "sha256": "8b86516aee148efd2c7c3c02c124aee5585f956894e545ecfa500ad5bc1f462b",
+      "etiqueta": "5 usuarios, repetición 2",
+      "condicion": "repetición 2",
+      "nivel": "5 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-10-1",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-10-1.json",
+      "sha256": "7a9816aa665df955e9d43e1ca34d68621b122eb89d39b18a0ccc267e5006791a",
+      "etiqueta": "10 usuarios, repetición 1",
+      "condicion": "repetición 1",
+      "nivel": "10 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    },
+    {
+      "id": "diag-10-2",
+      "tipo": "informe",
+      "ruta": "plataforma/instantaneas/diagnostico/online-boutique-10-2.json",
+      "sha256": "99c9f1c1c4cf2c39026358f441c5f1d9965812f9097a514f566b455d6edb2be2",
+      "etiqueta": "10 usuarios, repetición 2",
+      "condicion": "repetición 2",
+      "nivel": "10 usuarios",
+      "nota": "Observación de la relectura del segundo sistema (trazas de Jaeger; sin métricas ni energía)."
+    }
+  ],
+  "pares": []
+}

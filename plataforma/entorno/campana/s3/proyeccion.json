@@ -1,0 +1,64 @@
+{
+ "ns": "ss-x",
+ "imagenes": {
+  "orders": "tesis-orders-x:0.4.7",
+  "user": "tesis-user-x:0.4.7"
+ },
+ "proyecciones": [
+  {
+   "consumidor": "orders",
+   "proveedor": "user",
+   "punto_de_acceso": "GET /customers/{id}",
+   "direccion": "respuesta",
+   "campos": [
+    "firstName",
+    "lastName",
+    "username"
+   ],
+   "identidad": "_links.self.href (el lector HAL de orders toma de él el id)",
+   "muestra": "proyeccion-muestra.jsonl",
+   "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+   "cuerpos": 30,
+   "beta_mediana_bytes": 389,
+   "u_frac": 0.6504
+  },
+  {
+   "consumidor": "orders",
+   "proveedor": "user",
+   "punto_de_acceso": "GET /addresses/{id}",
+   "direccion": "respuesta",
+   "campos": [
+    "number",
+    "street",
+    "city",
+    "postcode",
+    "country"
+   ],
+   "identidad": "_links.self.href (el lector HAL de orders toma de él el id)",
+   "muestra": "proyeccion-muestra.jsonl",
+   "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+   "cuerpos": 30,
+   "beta_mediana_bytes": 259,
+   "u_frac": 0.3861
+  },
+  {
+   "consumidor": "orders",
+   "proveedor": "user",
+   "punto_de_acceso": "GET /cards/{id}",
+   "direccion": "respuesta",
+   "campos": [
+    "longNum",
+    "expires",
+    "ccv"
+   ],
+   "identidad": "_links.self.href (el lector HAL de orders toma de él el id)",
+   "muestra": "proyeccion-muestra.jsonl",
+   "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+   "cuerpos": 30,
+   "beta_mediana_bytes": 226,
+   "u_frac": 0.4115
+  }
+ ],
+ "metodo": "cuerpos de user con las banderas por defecto (relleno 0); b_proy medido con la proyección nativa de tesis-user-x",
+ "utc": "2026-11-15T01:43:20Z"
+}

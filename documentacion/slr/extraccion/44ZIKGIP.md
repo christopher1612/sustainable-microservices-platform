@@ -1,0 +1,31 @@
+# Fila de extracción · `44ZIKGIP`
+
+**Estado:** ficha ligera (enmienda E4.1), extraída a texto completo el 2026-11-14; elegibilidad: incluido (táctica operacional, regla E4.3(b) leída con la aclaración E4.3-bis: migración de microservicios y de peticiones entre servidores edge de un mismo nivel, con la energía del sistema como objetivo explícito). El lote 3-A lo había excluido por CE4; la armonización entre lotes lo reclasifica (`documentacion/slr/elegibilidad/armonizacion.csv`). Inclusión confirmada por los autores el 2026-11-18 (E2.3; `documentacion/slr/elegibilidad/confirmaciones.csv`). Preguntas: P2.
+
+**Paper:** Mengxue Dong, Dongkun Huo, Hong Zhang, Yan Zhang, Yixue Hao, Long Hu y Min Chen, 2024. *Reinforcement Learning Based Edge Microservice Migration Strategy under Resource Constraints.* 2024 International Scientific and Technical Conference Modern Computer Network Technologies (MoNeTeC). Huazhong University of Science and Technology; South China University of Technology; National University of Defense Technology (PDF p. 1).  
+**PDF:** adjunto de Zotero `6NNXBAA8` (`44ZIKGIP.pdf`), hijo de `44ZIKGIP` en la biblioteca de grupo; corresponde al título del registro. 9 páginas, versión del editor descargada de IEEE Xplore. Capa de texto con ecuaciones y figuras deformadas; interiores de las figuras 3–9 no leídos como cifra salvo lo que imprime el cuerpo. No se usó la web. No se infiere lo que el paper no escribe.
+
+| Campo | Registro |
+|---|---|
+| Clave y DOI | `44ZIKGIP` · 10.1109/MoNeTec60984.2024.10768109 (PDF p. 1). |
+| Qué propone o mide | MSM-T: un agente de aprendizaje por refuerzo (TD3 con GRU y atención en la red actora) decide en cada paso qué microservicio ocioso migrar, a qué servidor edge, si se migra la petición pendiente del usuario y cuánta frecuencia de cómputo asigna cada servidor (espacio de acciones, ec. 22, PDF p. 5), con un objetivo ponderado de latencia y energía (ec. 15, PDF p. 4). |
+| Subtipo operacional | Scheduling en una red edge de un mismo nivel: migración de microservicios entre servidores edge de estaciones base. El texto separa la migración entre servidores edge de la colocación desde la nube central, que queda fuera del modelo («The movement of microservices from the central cloud server to the edge cloud server is considered to be microservice placement rather than migration», PDF p. 3). Incluye además la frecuencia de cómputo por servidor como variable de decisión (PDF p. 4–5). |
+| Fuente de la energía | **Modelo**, no medición. Energía de cómputo de la petición C_com = μ_com·(f_now)²·s·η (ec. 12, PDF p. 4) más energía de migración proporcional al volumen de datos migrado, C_mig = μ_mig·(β·s + Σ g·m) (ec. 13, PDF p. 4). Valores de μ_com y μ_mig: no reportados. Sin instrumento. |
+| Comunicación y energía de red | La transmisión entra en la latencia (subida inalámbrica por Shannon, migración de petición y de microservicio por tasa de enlace, ec. 4–9, PDF p. 3–4). La energía de red solo aparece como coste por dato migrado (ec. 13); la energía de la comunicación entre microservicios de una misma petición no se modela. |
+| Unidad funcional | No hay por petición: energía total del sistema por episodio de simulación (ec. 14, PDF p. 4). |
+| Resultado principal | Frente a DDPG, TD3 y SAC: con pocos recursos, latencia −21,31 % y energía −18,51 % (PDF p. 8); al crecer el tamaño de la petición, −18,63 % y −14,13 % de media (PDF p. 8); al variar la velocidad del usuario, −15,17 % y −28,63 % (PDF p. 9). La conclusión da −18,37 % de latencia y −20,42 % de energía total sin decir frente a qué algoritmo ni en qué escenario (PDF p. 9). Repeticiones: 5000 episodios promediados de diez en diez (PDF p. 6); dispersión y pruebas estadísticas: no reportadas. |
+| Varía la carga | Sí: recursos de cómputo del servidor de 2 a 10 (el texto escribe «GB», PDF p. 7), tamaño de la petición y velocidad del usuario (PDF p. 7–9). |
+| Sistema y banco | Simulación: un usuario móvil, cinco servidores edge en microestaciones base, 100 Mbps inalámbricos y 2 Gbps de red troncal, 10 GHz por servidor, 100 GB de almacenamiento, microservicios de 5 a 10 GB y peticiones de 3,5 MB (PDF p. 6). Ningún banco de microservicios con nombre. |
+| Artefactos | Código ni datos publicados: no reportado. |
+| Preguntas que informa | P2 (táctica operacional; sin condición de activación explícita: la política aprendida decide cuándo migrar). |
+| Relación con las reglas y guardas | Ninguna regla R1–R5. Condición para G4: la energía del sistema cambia con la migración y la frecuencia asignada, sin cambio en el diseño de los servicios (ec. 12–14, PDF p. 4); es otra decisión operacional que G4 deja fuera del catálogo. La energía de migración depende del tamaño del microservicio (ec. 13), un parámetro de despliegue que el modelo trata como dado. |
+| Límites | Energía de un modelo analítico con coeficientes no reportados; solo simulación; un usuario y cinco servidores; los «microservicios» se caracterizan solo por su almacenamiento (PDF p. 3) y la petición se reparte en subtareas sin grafo de dependencias. La unidad de los recursos de cómputo es incoherente (GHz en la configuración, «GB» en el experimento, PDF p. 6–7). El paper no tiene sección de limitaciones; la conclusión no declara ninguna (PDF p. 9). |
+
+## Evidencia (citas breves, páginas del PDF)
+
+1. Objeto. «we construct a microservice migration system architecture to solve this problem with the goal of minimizing latency and energy consumption» (PDF p. 1).
+2. Un solo nivel. «In this section, microservice migration refers to the movement of microservices between different edge cloud servers.» (PDF p. 3).
+3. Energía como métrica de la decisión. «Therefore, latency and energy consumption are selected as the two metrics to measure the service migration strategy.» (PDF p. 3).
+4. Recompensa. «the reward function is defined here as the negative value of the completion latency of the mobile device request and the total energy consumption» (PDF p. 5).
+5. Montaje. «In the micro base station with five edge cloud servers, the transmission rate of the wireless network is 100 Mbps» (PDF p. 6).
+6. Resultado. «Compared with other algorithms, the latency is reduced by 21.31%, and the energy consumption is reduced by 18.51%.» (PDF p. 8).

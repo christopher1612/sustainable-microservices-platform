@@ -1,0 +1,58 @@
+--- a/src/checkoutservice/main.go
++++ b/src/checkoutservice/main.go
+@@ -136,8 +136,9 @@
+ 		propagation.NewCompositeTextMapPropagator(
+ 			propagation.TraceContext{}, propagation.Baggage{}))
+ 	srv = grpc.NewServer(
+-		grpc.StatsHandler(otelgrpc.NewServerHandler()),
++		grpc.StatsHandler(conTamanos(otelgrpc.NewServerHandler())), // thesis B1: sizes
+ 	)
++	go tesisServirAdmin() // thesis: flags
+ 
+ 	pb.RegisterCheckoutServiceServer(srv, svc)
+ 	healthcheck := health.NewServer()
+@@ -213,7 +214,7 @@
+ 	defer cancel()
+ 	*conn, err = grpc.NewClient(addr,
+ 		grpc.WithTransportCredentials(insecure.NewCredentials()),
+-		grpc.WithStatsHandler(otelgrpc.NewClientHandler()))
++		grpc.WithStatsHandler(conTamanos(otelgrpc.NewClientHandler()))) // thesis B1: sizes
+ 	if err != nil {
+ 		panic(errors.Wrapf(err, "grpc: failed to connect %s", addr))
+ 	}
+@@ -339,9 +340,24 @@
+ func (cs *checkoutService) prepOrderItems(ctx context.Context, items []*pb.CartItem, userCurrency string) ([]*pb.OrderItem, error) {
+ 	out := make([]*pb.OrderItem, len(items))
+ 	cl := pb.NewProductCatalogServiceClient(cs.productCatalogSvcConn)
++	var batch []*pb.Product
++	if conLote() { // thesis B2: one GetProducts
++		var err error
++		if batch, err = cs.productsBatch(ctx, items); err != nil {
++			return nil, err
++		}
++	}
+ 
+ 	for i, item := range items {
+-		product, err := cl.GetProduct(ctx, &pb.GetProductRequest{Id: item.GetProductId()})
++		var product *pb.Product
++		var err error
++		if conLote() && batch != nil {
++			product = batch[i]
++		} else if conCatalogoEnProceso() { // thesis B6: in process
++			product, err = productoEnProceso(item.GetProductId())
++		} else {
++			product, err = cl.GetProduct(ctx, &pb.GetProductRequest{Id: item.GetProductId()})
++		}
+ 		if err != nil {
+ 			return nil, fmt.Errorf("failed to get product #%q", item.GetProductId())
+ 		}
+@@ -357,6 +373,9 @@
+ }
+ 
+ func (cs *checkoutService) convertCurrency(ctx context.Context, from *pb.Money, toCurrency string) (*pb.Money, error) {
++	if conDivisasEnProceso() { // thesis B3: in process
++		return convertirEnProceso(from, toCurrency), nil
++	}
+ 	result, err := pb.NewCurrencyServiceClient(cs.currencySvcConn).Convert(context.TODO(), &pb.CurrencyConversionRequest{
+ 		From:   from,
+ 		ToCode: toCurrency})

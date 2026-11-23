@@ -1,0 +1,8 @@
+# ob-a como brazo tratado de B3: sin currencyservice y con las divisas en proceso fijas.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-a
+resources:
+- ../ob-a
+components:
+- ../../segundo_sistema/boutique-x/componentes/sin-divisas

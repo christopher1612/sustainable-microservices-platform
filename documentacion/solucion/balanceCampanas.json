@@ -1,0 +1,520 @@
+{
+ "descripcion": "motor.balance.comparar sobre orders -> user con los segundos de CPU (cpu.stat) y los pedidos completados sumados en las ventanas válidas de los bloques completos de cada brazo; A = antes (referencia), B = después (R2). Tolerancia por defecto.",
+ "campana2": {
+  "registro": "campana2.json",
+  "brazos": {
+   "A": "referencia",
+   "B": "R2 con proxy en el pod user"
+  },
+  "10": {
+   "bloques": 8,
+   "bloques_completos": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ],
+   "ventanas": {
+    "A": 16,
+    "B": 16
+   },
+   "source": "orders",
+   "target": "user",
+   "magnitud": "cpu_s",
+   "unidad_funcional": "pedido completado",
+   "antes": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo A: ss-a",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 125374,
+    "total": 6582.011319,
+    "consumidor": 726.849541,
+    "proveedor": 625.1647770000001,
+    "par": 1352.014318,
+    "peso": {
+     "consumidor": 0.1104297008578268,
+     "proveedor": 0.09498081159407377,
+     "par": 0.20541051245190056
+    },
+    "por_unidad": {
+     "consumidor": 0.005797450356533253,
+     "proveedor": 0.004986398910459905,
+     "par": 0.010783849266993157,
+     "namespace": 0.05249901350359724
+    }
+   },
+   "despues": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo B: ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 124403,
+    "total": 6867.469732,
+    "consumidor": 578.633628,
+    "proveedor": 977.9273670000001,
+    "par": 1556.5609950000003,
+    "peso": {
+     "consumidor": 0.08425717922042966,
+     "proveedor": 0.1423999529904299,
+     "par": 0.22665713221085956
+    },
+    "por_unidad": {
+     "consumidor": 0.004651283554255123,
+     "proveedor": 0.007860962894785497,
+     "par": 0.01251224644904062,
+     "namespace": 0.05520340933900308
+    }
+   },
+   "cambio_relativo": {
+    "consumidor": -0.19770187440872067,
+    "proveedor": 0.5764809506707649,
+    "par": 0.16027645966247728
+   },
+   "tolerancia": 0.01,
+   "veredicto": "desplazamiento hacia el proveedor",
+   "registros": {
+    "antes": {
+     "namespace": "brazo A: ss-a",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 125374,
+     "total": 6582.011319,
+     "servicios": {
+      "carts": 828.024191,
+      "carts-db": 655.8460909999999,
+      "catalogue": 159.246292,
+      "catalogue-db": 134.033149,
+      "front-end": 2645.644906,
+      "orders": 726.849541,
+      "orders-db": 62.924842999999996,
+      "payment": 39.834709,
+      "queue-master": 139.821998,
+      "rabbitmq": 130.86384500000003,
+      "session-db": 69.84995999999998,
+      "shipping": 117.37318199999997,
+      "user": 625.1647770000001,
+      "user-db": 246.533835
+     }
+    },
+    "despues": {
+     "namespace": "brazo B: ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 124403,
+     "total": 6867.469732,
+     "servicios": {
+      "carts": 824.6131240000001,
+      "carts-db": 659.2154619999999,
+      "catalogue": 160.385109,
+      "catalogue-db": 133.081982,
+      "front-end": 2677.166036,
+      "orders": 578.633628,
+      "orders-db": 62.732097,
+      "payment": 39.471794,
+      "queue-master": 139.42263599999998,
+      "rabbitmq": 131.84053699999998,
+      "session-db": 69.58654800000001,
+      "shipping": 120.558717,
+      "user": 977.9273670000001,
+      "user-db": 292.834695
+     }
+    }
+   },
+   "efecto_inscrito_par": {
+    "relative": 0.16095565526236705,
+    "estimador": "Hodges-Lehmann de las diferencias por bloque sobre la mediana de A (cpu_pair)",
+    "fuente": "campana2Resultados.json"
+   }
+  },
+  "20": {
+   "bloques": 5,
+   "bloques_completos": [
+    1,
+    3,
+    4,
+    8,
+    10
+   ],
+   "ventanas": {
+    "A": 10,
+    "B": 10
+   },
+   "source": "orders",
+   "target": "user",
+   "magnitud": "cpu_s",
+   "unidad_funcional": "pedido completado",
+   "antes": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo A: ss-a",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 85643,
+    "total": 4522.2801469999995,
+    "consumidor": 561.270485,
+    "proveedor": 434.6549,
+    "par": 995.925385,
+    "peso": {
+     "consumidor": 0.12411227671782715,
+     "proveedor": 0.09611410303458143,
+     "par": 0.22022637975240858
+    },
+    "por_unidad": {
+     "consumidor": 0.006553606074051586,
+     "proveedor": 0.005075194703595157,
+     "par": 0.011628800777646744,
+     "namespace": 0.05280385025045829
+    }
+   },
+   "despues": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo B: ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 86464,
+    "total": 4746.259009,
+    "consumidor": 424.1556300000001,
+    "proveedor": 687.2267410000001,
+    "par": 1111.3823710000001,
+    "peso": {
+     "consumidor": 0.08936630495632525,
+     "proveedor": 0.14479334981442435,
+     "par": 0.2341596547707496
+    },
+    "por_unidad": {
+     "consumidor": 0.004905574921354553,
+     "proveedor": 0.00794812570549593,
+     "par": 0.012853700626850482,
+     "namespace": 0.0548928919434678
+    }
+   },
+   "cambio_relativo": {
+    "consumidor": -0.2514693642058018,
+    "proveedor": 0.5660730611705698,
+    "par": 0.10533329039037986
+   },
+   "tolerancia": 0.01,
+   "veredicto": "desplazamiento hacia el proveedor",
+   "registros": {
+    "antes": {
+     "namespace": "brazo A: ss-a",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 85643,
+     "total": 4522.2801469999995,
+     "servicios": {
+      "carts": 585.576247,
+      "carts-db": 461.53860199999997,
+      "catalogue": 114.89517900000001,
+      "catalogue-db": 96.15685199999999,
+      "front-end": 1689.171253,
+      "orders": 561.270485,
+      "orders-db": 40.738761000000004,
+      "payment": 27.655431999999998,
+      "queue-master": 106.923572,
+      "rabbitmq": 85.12829599999999,
+      "session-db": 45.106291,
+      "shipping": 100.843615,
+      "user": 434.6549,
+      "user-db": 172.62066199999998
+     }
+    },
+    "despues": {
+     "namespace": "brazo B: ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 86464,
+     "total": 4746.259009,
+     "servicios": {
+      "carts": 597.017321,
+      "carts-db": 471.131814,
+      "catalogue": 118.581059,
+      "catalogue-db": 97.929913,
+      "front-end": 1732.563282,
+      "orders": 424.1556300000001,
+      "orders-db": 41.404547,
+      "payment": 27.431449,
+      "queue-master": 106.56846200000001,
+      "rabbitmq": 86.090698,
+      "session-db": 45.777916000000005,
+      "shipping": 101.276037,
+      "user": 687.2267410000001,
+      "user-db": 209.10414
+     }
+    }
+   },
+   "efecto_inscrito_par": {
+    "relative": 0.13816096158562483,
+    "estimador": "Hodges-Lehmann de las diferencias por bloque sobre la mediana de A (cpu_pair)",
+    "fuente": "campana2Resultados.json"
+   }
+  }
+ },
+ "campana3": {
+  "registro": "campana3.json",
+  "brazos": {
+   "A": "referencia",
+   "B": "R2 nativo en el binario user"
+  },
+  "10": {
+   "bloques": 7,
+   "bloques_completos": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "ventanas": {
+    "A": 14,
+    "B": 14
+   },
+   "source": "orders",
+   "target": "user",
+   "magnitud": "cpu_s",
+   "unidad_funcional": "pedido completado",
+   "antes": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo A: ss-a, ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 109799,
+    "total": 5735.9729,
+    "consumidor": 642.7559640000002,
+    "proveedor": 545.91715,
+    "par": 1188.6731140000002,
+    "peso": {
+     "consumidor": 0.11205700849807017,
+     "proveedor": 0.09517429031089042,
+     "par": 0.2072312988089606
+    },
+    "por_unidad": {
+     "consumidor": 0.005853932768057998,
+     "proveedor": 0.004971968323937376,
+     "par": 0.010825901091995375,
+     "namespace": 0.0522406661262853
+    }
+   },
+   "despues": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo B: ss-a, ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 110669,
+    "total": 5488.100654,
+    "consumidor": 498.871949,
+    "proveedor": 471.5414119999999,
+    "par": 970.4133609999999,
+    "peso": {
+     "consumidor": 0.09090065588290502,
+     "proveedor": 0.08592069310104894,
+     "par": 0.17682134898395396
+    },
+    "por_unidad": {
+     "consumidor": 0.004507784013590074,
+     "proveedor": 0.0042608265367898865,
+     "par": 0.008768610550379962,
+     "namespace": 0.049590225392838104
+    }
+   },
+   "cambio_relativo": {
+    "consumidor": -0.22995630592363292,
+    "proveedor": -0.14303023286043903,
+    "par": -0.1900341157870512
+   },
+   "tolerancia": 0.01,
+   "veredicto": "optimización neta",
+   "registros": {
+    "antes": {
+     "namespace": "brazo A: ss-a, ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 109799,
+     "total": 5735.9729,
+     "servicios": {
+      "carts": 715.6077489999999,
+      "carts-db": 554.9663210000001,
+      "catalogue": 138.869578,
+      "catalogue-db": 117.01866700000001,
+      "front-end": 2313.662371,
+      "orders": 642.7559640000002,
+      "orders-db": 54.627395,
+      "payment": 34.581501,
+      "queue-master": 122.45102,
+      "rabbitmq": 115.53782399999999,
+      "session-db": 60.098959,
+      "shipping": 105.198104,
+      "user": 545.91715,
+      "user-db": 214.680297
+     }
+    },
+    "despues": {
+     "namespace": "brazo B: ss-a, ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 110669,
+     "total": 5488.100654,
+     "servicios": {
+      "carts": 709.395839,
+      "carts-db": 555.1352710000002,
+      "catalogue": 139.203062,
+      "catalogue-db": 116.72072100000001,
+      "front-end": 2319.205994,
+      "orders": 498.871949,
+      "orders-db": 54.817583000000006,
+      "payment": 34.786547999999996,
+      "queue-master": 120.93068300000002,
+      "rabbitmq": 115.351358,
+      "session-db": 60.612744,
+      "shipping": 105.068715,
+      "user": 471.5414119999999,
+      "user-db": 186.458775
+     }
+    }
+   },
+   "efecto_inscrito_par": {
+    "relative": -0.19068141867059274,
+    "estimador": "Hodges-Lehmann de las diferencias por bloque sobre la mediana de A (cpu_pair)",
+    "fuente": "campana3Resultados.json"
+   }
+  },
+  "20": {
+   "bloques": 7,
+   "bloques_completos": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "ventanas": {
+    "A": 14,
+    "B": 14
+   },
+   "source": "orders",
+   "target": "user",
+   "magnitud": "cpu_s",
+   "unidad_funcional": "pedido completado",
+   "antes": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo A: ss-a, ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 123345,
+    "total": 6376.484993000001,
+    "consumidor": 742.0770369999998,
+    "proveedor": 625.959254,
+    "par": 1368.036291,
+    "peso": {
+     "consumidor": 0.11637713219973694,
+     "proveedor": 0.09816681991523035,
+     "par": 0.21454395211496732
+    },
+    "por_unidad": {
+     "consumidor": 0.006016271733754914,
+     "proveedor": 0.005074865247881957,
+     "par": 0.01109113698163687,
+     "namespace": 0.05169633947869797
+    }
+   },
+   "despues": {
+    "source": "orders",
+    "target": "user",
+    "namespace": "brazo B: ss-a, ss-b",
+    "magnitud": "cpu_s",
+    "unidad_funcional": "pedido completado",
+    "unidades": 124245,
+    "total": 6092.697284000001,
+    "consumidor": 579.851929,
+    "proveedor": 541.0647409999999,
+    "par": 1120.91667,
+    "peso": {
+     "consumidor": 0.09517162957082179,
+     "proveedor": 0.0888054527870418,
+     "par": 0.1839770823578636
+    },
+    "por_unidad": {
+     "consumidor": 0.004667004136987404,
+     "proveedor": 0.004354821047124632,
+     "par": 0.009021825184112037,
+     "namespace": 0.049037766380940886
+    }
+   },
+   "cambio_relativo": {
+    "consumidor": -0.22426972325689754,
+    "proveedor": -0.1418843980257095,
+    "par": -0.1865734595966947
+   },
+   "tolerancia": 0.01,
+   "veredicto": "optimización neta",
+   "registros": {
+    "antes": {
+     "namespace": "brazo A: ss-a, ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 123345,
+     "total": 6376.484993000001,
+     "servicios": {
+      "carts": 829.6200159999999,
+      "carts-db": 643.697825,
+      "catalogue": 166.40701,
+      "catalogue-db": 139.476356,
+      "front-end": 2437.292293,
+      "orders": 742.0770369999998,
+      "orders-db": 58.990894000000004,
+      "payment": 39.265539000000004,
+      "queue-master": 137.424373,
+      "rabbitmq": 122.74146699999999,
+      "session-db": 64.527945,
+      "shipping": 121.152035,
+      "user": 625.959254,
+      "user-db": 247.85294899999997
+     }
+    },
+    "despues": {
+     "namespace": "brazo B: ss-a, ss-b",
+     "magnitud": "cpu_s",
+     "unidad_funcional": "pedido completado",
+     "unidades": 124245,
+     "total": 6092.697284000001,
+     "servicios": {
+      "carts": 822.45858,
+      "carts-db": 644.7014559999999,
+      "catalogue": 166.350282,
+      "catalogue-db": 139.647504,
+      "front-end": 2440.9947250000005,
+      "orders": 579.851929,
+      "orders-db": 58.886605,
+      "payment": 39.25930700000001,
+      "queue-master": 136.30810900000003,
+      "rabbitmq": 121.67100099999999,
+      "session-db": 64.36388000000001,
+      "shipping": 121.371359,
+      "user": 541.0647409999999,
+      "user-db": 215.76780599999998
+     }
+    }
+   },
+   "efecto_inscrito_par": {
+    "relative": -0.187771435187556,
+    "estimador": "Hodges-Lehmann de las diferencias por bloque sobre la mediana de A (cpu_pair)",
+    "fuente": "campana3Resultados.json"
+   }
+  }
+ }
+}

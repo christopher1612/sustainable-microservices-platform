@@ -1,0 +1,26 @@
+# Validación V1 en Sock Shop: ss-x-banderas-obs (tesis-orders-x-obs y tesis-user-x, banderas en su valor por
+# defecto, que reproduce las imágenes de referencia) con el espécimen de inyección (plataforma/refactor/v1).
+# v1-entrada en el NodePort 30113 y v1-ajeno-a en el 30115. El espécimen apagado no llama a ningún servicio.
+# Construir y cargar antes: plataforma/refactor/construir.sh --cargar v1 (y orders-x-obs, user-x).
+#
+#   kubectl apply -k plataforma/entorno/campana/v1-ss-x
+#   kubectl apply -k plataforma/entorno/campana/ss-x     # y retirar el espécimen: kubectl -n ss-x delete deploy,svc -l v1=especimen
+#   (el paso aplicar del arnés con "podar": true lo retira solo)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- ../ss-x-banderas-obs
+components:
+- ../../../refactor/v1
+patches:
+- target: {kind: Service, name: v1-entrada}
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30113
+- target: {kind: Service, name: v1-ajeno-a}
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30115

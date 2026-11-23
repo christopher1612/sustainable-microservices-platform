@@ -1,0 +1,158 @@
+{
+ "bloques": {
+  "b1": {
+   "A": {
+    "cpu_front_end_ms": 22.0173,
+    "cpu_namespace_ms": 55.5135,
+    "latencia_viaje_p50_ms": 133.4495
+   },
+   "B": {
+    "cpu_front_end_ms": 26.8061,
+    "cpu_namespace_ms": 61.6539,
+    "latencia_viaje_p50_ms": 141.1185
+   },
+   "completo": true,
+   "diferencia": {
+    "cpu_front_end_ms": 4.7888,
+    "cpu_namespace_ms": 6.1404,
+    "latencia_viaje_p50_ms": 7.669
+   },
+   "orden": "ABBA",
+   "razon_menos_1": {
+    "cpu_front_end_ms": 0.2175,
+    "cpu_namespace_ms": 0.11061,
+    "latencia_viaje_p50_ms": 0.05747
+   }
+  },
+  "b2": {
+   "A": {
+    "cpu_front_end_ms": 22.0039,
+    "cpu_namespace_ms": 55.2905,
+    "latencia_viaje_p50_ms": 134.1495
+   },
+   "B": {
+    "cpu_front_end_ms": 27.0762,
+    "cpu_namespace_ms": 60.6931,
+    "latencia_viaje_p50_ms": 140.6343
+   },
+   "completo": true,
+   "diferencia": {
+    "cpu_front_end_ms": 5.0724,
+    "cpu_namespace_ms": 5.4025,
+    "latencia_viaje_p50_ms": 6.4848
+   },
+   "orden": "BAAB",
+   "razon_menos_1": {
+    "cpu_front_end_ms": 0.23052,
+    "cpu_namespace_ms": 0.09771,
+    "latencia_viaje_p50_ms": 0.04834
+   }
+  }
+ },
+ "brazos": {
+  "A": "sin_trazas",
+  "B": "con_trazas"
+ },
+ "esquema": "s1/sobrecosto",
+ "media": {
+  "bloques": 2,
+  "diferencia": {
+   "cpu_front_end_ms": 4.9306,
+   "cpu_namespace_ms": 5.7714,
+   "latencia_viaje_p50_ms": 7.0769
+  },
+  "razon_menos_1": {
+   "cpu_front_end_ms": 0.22401,
+   "cpu_namespace_ms": 0.10416,
+   "latencia_viaje_p50_ms": 0.05291
+  }
+ },
+ "protocolo": "documentacion/solucion/protocoloS1.md §8",
+ "prueba_previa_cpu_front_end_ms": [
+  1.0,
+  2.2
+ ],
+ "ventanas": {
+  "b1-1": {
+   "brazo": "sin_trazas",
+   "cpu_front_end_ms": 22.1222,
+   "cpu_namespace_ms": 55.6242,
+   "latencia_viaje_p50_ms": 133.4745,
+   "pedidos": 560,
+   "razones": [],
+   "trazado": false,
+   "valida": true
+  },
+  "b1-2": {
+   "brazo": "con_trazas",
+   "cpu_front_end_ms": 26.9654,
+   "cpu_namespace_ms": 62.6565,
+   "latencia_viaje_p50_ms": 141.35,
+   "pedidos": 608,
+   "razones": [],
+   "trazado": true,
+   "valida": true
+  },
+  "b1-3": {
+   "brazo": "con_trazas",
+   "cpu_front_end_ms": 26.6469,
+   "cpu_namespace_ms": 60.6512,
+   "latencia_viaje_p50_ms": 140.887,
+   "pedidos": 614,
+   "razones": [],
+   "trazado": true,
+   "valida": true
+  },
+  "b1-4": {
+   "brazo": "sin_trazas",
+   "cpu_front_end_ms": 21.9124,
+   "cpu_namespace_ms": 55.4027,
+   "latencia_viaje_p50_ms": 133.4245,
+   "pedidos": 564,
+   "razones": [],
+   "trazado": false,
+   "valida": true
+  },
+  "b2-1": {
+   "brazo": "con_trazas",
+   "cpu_front_end_ms": 27.0622,
+   "cpu_namespace_ms": 60.6912,
+   "latencia_viaje_p50_ms": 141.708,
+   "pedidos": 613,
+   "razones": [],
+   "trazado": true,
+   "valida": true
+  },
+  "b2-2": {
+   "brazo": "sin_trazas",
+   "cpu_front_end_ms": 22.1177,
+   "cpu_namespace_ms": 55.2601,
+   "latencia_viaje_p50_ms": 134.7435,
+   "pedidos": 630,
+   "razones": [],
+   "trazado": false,
+   "valida": true
+  },
+  "b2-3": {
+   "brazo": "sin_trazas",
+   "cpu_front_end_ms": 21.89,
+   "cpu_namespace_ms": 55.3209,
+   "latencia_viaje_p50_ms": 133.5555,
+   "pedidos": 572,
+   "razones": [],
+   "trazado": false,
+   "valida": true
+  },
+  "b2-4": {
+   "brazo": "con_trazas",
+   "cpu_front_end_ms": 27.0902,
+   "cpu_namespace_ms": 60.6949,
+   "latencia_viaje_p50_ms": 139.5605,
+   "pedidos": 590,
+   "razones": [],
+   "trazado": true,
+   "valida": true
+  }
+ },
+ "version": 1
+}

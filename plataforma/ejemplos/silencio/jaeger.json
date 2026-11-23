@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "processes": {"p1": {"serviceName": "orders"}},
+      "spans": [
+        {
+          "processID": "p1",
+          "operationName": "pay",
+          "tags": [
+            {"key": "span.kind", "value": "client"},
+            {"key": "http.url", "value": "http://payment/paymentAuth"}
+          ]
+        }
+      ]
+    }
+  ]
+}

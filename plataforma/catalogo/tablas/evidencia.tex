@@ -1,0 +1,26 @@
+% Generado desde el catálogo de la plataforma (plataforma/catalogo/tablas.py). No editar a mano.
+\begin{tabular}{L{1.1cm}L{2.4cm}L{7.8cm}L{3.3cm}}
+  \toprule
+  Regla & Nivel de evidencia & Evidencia propia & Campañas previstas \\
+  \midrule
+    R1 & Ninguna &
+    Ninguna propia: R1 no se ha aplicado nunca. En Sock Shop no se propone: el único par candidato mezcla Java y Go y confundiría el efecto con el cambio de entorno de ejecución. &
+    B3: conversión de divisas en proceso en frontend y checkoutservice, variante biblioteca; B6: ampliación \\
+    \addlinespace
+    R2 & Efecto propio medido &
+    Sock Shop, realización nativa: \(-\)19,1 \% y \(-\)18,8 \% del CPU del par por pedido a 10 y 20 usuarios; con adaptador, +16,1 \%. Parte del efecto nativo procede de omitir una lectura descartada en user; S2 lo descompone. &
+    S2: descomposición del efecto en Sock Shop; B2: GetProducts en Online Boutique \\
+    \addlinespace
+    R3 & Verificación estructural &
+    Mecanismo verificado sobre un componente mínimo: cociente silencio/meseta de 1,00 con sondeo y 0 con aviso. Ni Sock Shop ni Online Boutique tienen sondeo entre servicios de aplicación. &
+    S4: caso construido y declarado como tal \\
+    \addlinespace
+    R4 & Verificación estructural &
+    Sock Shop: la proyección redujo los bytes de orders \(\rightarrow\) user un 51,4 \% con el censo invariante; sin evidencia de recursos. Con la carga útil real (291 B por respuesta de media, 131 100 B en 450 llamadas) el ahorro esperado es del 0,1 al 0,4 \% del CPU del par, por debajo de lo detectable; con \(\beta_{\min}\) esa arista no satisface el predicado. &
+    S3: dosis--respuesta con relleno; B5 \\
+    \addlinespace
+    R5 & Ninguna &
+    Ninguna propia. &
+    S5: catálogo en el front-end de Sock Shop; B4: réplica de P3 de Xiao et al. con diseño pareado \\
+  \bottomrule
+\end{tabular}

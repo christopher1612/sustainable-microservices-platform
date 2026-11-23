@@ -1,0 +1,78 @@
+% Generado desde el catálogo de la plataforma. No editar a mano.
+\begin{tabular}{L{1.5cm}L{1.9cm}L{2.3cm}L{5.8cm}L{3.0cm}}
+  \toprule
+  Símbolo & Valor & Reglas & Principio & Sensibilidad \\
+  \midrule
+    \(m_{\min}\) & \(2\) & R1, R2 &
+    Mínimo de definición: más de una llamada puede reducirse a una. &
+    \(\{2, \allowbreak 3, \allowbreak 4\}\) \\
+    \addlinespace
+    \(\varphi_{\mathrm{rep}}\) & \(1/2\) & R1, R2 &
+    Mayoría: el patrón es de la transacción típica, no de una rama. &
+    \(\{1/4, \allowbreak 1/2, \allowbreak 3/4, \allowbreak 9/10\}\) \\
+    \addlinespace
+    \(N_{\min}\) & \(30\)~trazas & R1, R2 &
+    Con \(f_{\mathrm{rep}}\) \(\in\) \{0, 1\}, el intervalo de Wilson al 95 \% con N = 30 deja la frontera 1/2 a más de 0,38 (cota 0,886 o 0,114); con N = 10 la cota es 0,72. &
+    \(\{10, \allowbreak 30, \allowbreak 100\}\) \\
+    \addlinespace
+    \(\varepsilon_{\mathrm{cal}}\) & \(1/20\) & R1, R2 &
+    Robustez ante datos perdidos: si las trazas excluidas tuvieran el resultado contrario, \(f_{\mathrm{rep}}\) se movería a lo sumo \(\mathrm{inc}_{o}\); con \(\mathrm{inc}_{o}\) \(\le\) 0,05, una decisión con margen mayor que 0,05 no depende de la exclusión. &
+    \(\{1/100, \allowbreak 1/20, \allowbreak 1/10\}\) \\
+    \addlinespace
+    \(\varepsilon_{\mathrm{cob}}\) & \(1/50\) & R1, R5 &
+    Tolera desajustes de borde de ventana entre el span cliente y el servidor de una misma llamada; mayor desajuste indica llamadores sin trazar. &
+    \(\{1/100, \allowbreak 1/50, \allowbreak 1/20\}\) \\
+    \addlinespace
+    \(\theta_{\mathrm{sat}}\) & \(1/20\) & R1 (G1b) &
+    Estrangulamiento en al menos el 5 \% de los periodos de CFS: la cuota limita de forma sistemática, no por ráfagas aisladas. Convención declarada. &
+    \(\{1/100, \allowbreak 1/20, \allowbreak 1/10\}\) \\
+    \addlinespace
+    \(D_{s,\min}\) & \(60\)~s & R3 &
+    Duración de silencio de todos los protocolos previos. &
+    --- \\
+    \addlinespace
+    \(n_{s,\min}\) & \(2\)~llamadas & R3 &
+    Dos llamadas son el mínimo que muestra periodicidad; con \(D_{s}\) = 60 s implica un periodo de 30 s o menos y excluye latidos lentos (distinción de Kim et al.). &
+    \(\{2, \allowbreak 4\}\) \\
+    \addlinespace
+    \(q_{\min}\) & \(1/2\) & R3 &
+    Mayoría: al menos la mitad del tráfico del punto de acceso en meseta persiste sin carga. &
+    \(\{1/4, \allowbreak 1/2, \allowbreak 1\}\) \\
+    \addlinespace
+    \(N_{\min,5}\) & \(30\)~lecturas & R5 &
+    Igual que \(N_{\min}\). &
+    \(\{10, \allowbreak 30, \allowbreak 100\}\) \\
+    \addlinespace
+    \(h_{\min}\) & \(1/2\) & R5 &
+    Mayoría: la caché elimina la mayor parte de las llamadas del alcance; con menos, el costo (memoria, obsolescencia) es por un beneficio minoritario. &
+    \(\{1/4, \allowbreak 1/2, \allowbreak 3/4, \allowbreak 9/10\}\) y h con \(\tau\)/4, \(\tau\) y 4\(\tau\) \\
+    \addlinespace
+    \(\varepsilon_{\mathrm{var}}\) & \(1/20\) & R5 &
+    Misma tolerancia que \(\varepsilon_{\mathrm{cal}}\): a lo sumo 1 de cada 20 aciertos serviría una respuesta distinta. &
+    \(\{0, \allowbreak 1/20, \allowbreak 1/5\}\) \\
+    \addlinespace
+    \(\beta_{\min}\) & \(1448\)~B & R4 &
+    Un segmento TCP con MTU de 1500 B y marcas de tiempo (1500 \(-\) 20 \(-\) 20 \(-\) 12): un mensaje que cabe en un segmento sigue siendo un paquete tras podarlo, y por debajo de ese tamaño los costos fijos por mensaje dominan. Es el parámetro con el principio más débil del catálogo; se declara así. &
+    \(\{512, \allowbreak 1448, \allowbreak 4096, \allowbreak 16\,384\}\) \\
+    \addlinespace
+    \(u_{\min}\) & \(1/2\) & R4 &
+    Mayoría: la mayor parte de la carga útil no se usa. &
+    \(\{1/4, \allowbreak 1/2, \allowbreak 3/4\}\) \\
+    \addlinespace
+    \(S_{\min}\) & \(30\)~cuerpos & R4 &
+    Igual que \(N_{\min}\). &
+    --- \\
+    \addlinespace
+    \(\delta_{\mathrm{post}}\) & \(1/20\) & Postcondiciones R4, R5 &
+    Tolerancia de la verificación estructural. &
+    \(\{1/100, \allowbreak 1/20\}\) \\
+    \addlinespace
+    \(k\) & \(\{2, \allowbreak 4, \allowbreak 8\}\) & k/n &
+    Inscrito en el protocolo original; se conserva para comparar. &
+    de \(1\) a \(10\) en pasos de \(1/4\) \\
+    \addlinespace
+    \(q\) & \(\{1/4, \allowbreak 1/2, \allowbreak 1\}\) & R3 actual &
+    Inscrito en el protocolo original. &
+    --- \\
+  \bottomrule
+\end{tabular}

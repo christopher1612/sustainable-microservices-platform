@@ -1,0 +1,1431 @@
+{
+ "alfa": {
+  "final": true,
+  "ic95_bootstrap": [
+   3.7471,
+   5.2033
+  ],
+  "n": 4,
+  "no_lineal": true,
+  "p0_w": 2.902,
+  "paso": "cal",
+  "puntos": [
+   {
+    "nucleos_anfitrion": 0.241,
+    "package_w": 3.307
+   },
+   {
+    "nucleos_anfitrion": 1.248,
+    "package_w": 8.547
+   },
+   {
+    "nucleos_anfitrion": 2.2418,
+    "package_w": 12.456
+   },
+   {
+    "nucleos_anfitrion": 4.224,
+    "package_w": 19.884
+   }
+  ],
+  "r2": 0.9941,
+  "w_por_nucleo": 4.0962
+ },
+ "alfa_contraste": {
+  "e1": {
+   "ic95_bootstrap": [
+    3.6889,
+    5.3183
+   ],
+   "n": 4,
+   "no_lineal": true,
+   "p0_w": 2.829,
+   "puntos": [
+    {
+     "nucleos_anfitrion": 0.351,
+     "package_w": 3.59
+    },
+    {
+     "nucleos_anfitrion": 1.3558,
+     "package_w": 8.934
+    },
+    {
+     "nucleos_anfitrion": 2.3421,
+     "package_w": 12.591
+    },
+    {
+     "nucleos_anfitrion": 4.3283,
+     "package_w": 19.918
+    }
+   ],
+   "r2": 0.99243,
+   "w_por_nucleo": 4.0249
+  },
+  "s2": {
+   "ic95_bootstrap": [
+    3.7478,
+    5.5083
+   ],
+   "n": 4,
+   "no_lineal": true,
+   "p0_w": 2.811,
+   "puntos": [
+    {
+     "nucleos_anfitrion": 0.2978,
+     "package_w": 3.338
+    },
+    {
+     "nucleos_anfitrion": 1.2853,
+     "package_w": 8.777
+    },
+    {
+     "nucleos_anfitrion": 2.2876,
+     "package_w": 12.587
+    },
+    {
+     "nucleos_anfitrion": 4.2782,
+     "package_w": 20.048
+    }
+   ],
+   "r2": 0.99179,
+   "w_por_nucleo": 4.1119
+  }
+ },
+ "arranques": 2,
+ "costo_por_sondeo_reposo": {
+  "cpu_namespace": {
+   "hl": 0.670851997,
+   "ic95_bootstrap": [
+    0.61123405,
+    0.736290098
+   ],
+   "ic95_walsh": [
+    0.599285559,
+    0.762100163
+   ],
+   "n": 8,
+   "unidad": "CPU-ms por sondeo"
+  },
+  "cpu_par": {
+   "hl": 0.761046832,
+   "ic95_bootstrap": [
+    0.755854691,
+    0.769477137
+   ],
+   "ic95_walsh": [
+    0.752002874,
+    0.77041596
+   ],
+   "n": 8,
+   "unidad": "CPU-ms por sondeo"
+  },
+  "cpu_rabbitmq": {
+   "hl": -0.058007951,
+   "ic95_bootstrap": [
+    -0.129288197,
+    -0.025132757
+   ],
+   "ic95_walsh": [
+    -0.14811834,
+    -0.012723783
+   ],
+   "n": 8,
+   "unidad": "CPU-ms por sondeo"
+  }
+ },
+ "descriptivos": {
+  "L40": {
+   "diferencias": {
+    "cpu_envios": {
+     "aviso_vs_s1000": {
+      "hl": 0.293337013,
+      "ic95_walsh": [
+       0.291261357,
+       0.295239305
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.205641198,
+      "ic95_walsh": [
+       -0.209625241,
+       -0.201683145
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.107903555,
+      "ic95_walsh": [
+       0.100770805,
+       0.116642105
+      ],
+      "n": 8
+     }
+    },
+    "cpu_front_end": {
+     "aviso_vs_s1000": {
+      "hl": 0.032007265,
+      "ic95_walsh": [
+       -0.008755898,
+       0.073685624
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.040910027,
+      "ic95_walsh": [
+       -0.100585272,
+       0.020715566
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.012746799,
+      "ic95_walsh": [
+       -0.029180345,
+       0.090023742
+      ],
+      "n": 8
+     }
+    },
+    "cpu_namespace": {
+     "aviso_vs_s1000": {
+      "hl": 0.991071182,
+      "ic95_walsh": [
+       0.931854412,
+       1.050188628
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.788037463,
+      "ic95_walsh": [
+       -0.88738578,
+       -0.726601494
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.009399363,
+      "ic95_walsh": [
+       -0.124127511,
+       0.131987058
+      ],
+      "n": 8
+     }
+    },
+    "cpu_orders": {
+     "aviso_vs_s1000": {
+      "hl": 0.031968673,
+      "ic95_walsh": [
+       -0.001892618,
+       0.096155862
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.02754921,
+      "ic95_walsh": [
+       -0.085267681,
+       -0.009786383
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.005322282,
+      "ic95_walsh": [
+       -0.06876664,
+       0.018821327
+      ],
+      "n": 8
+     }
+    },
+    "cpu_par": {
+     "aviso_vs_s1000": {
+      "hl": 0.60783749,
+      "ic95_walsh": [
+       0.604540861,
+       0.611134119
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.41451214,
+      "ic95_walsh": [
+       -0.421872968,
+       -0.408103681
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.287231276,
+      "ic95_walsh": [
+       0.277323417,
+       0.303288937
+      ],
+      "n": 8
+     }
+    },
+    "cpu_rabbitmq": {
+     "aviso_vs_s1000": {
+      "hl": 0.281723664,
+      "ic95_walsh": [
+       0.209782331,
+       0.361789146
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.29383957,
+      "ic95_walsh": [
+       -0.363117186,
+       -0.229735734
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.333871882,
+      "ic95_walsh": [
+       -0.443809098,
+       -0.233626146
+      ],
+      "n": 8
+     }
+    },
+    "cpu_seguimiento": {
+     "aviso_vs_s1000": {
+      "hl": 0.314537319,
+      "ic95_walsh": [
+       0.312855888,
+       0.3162745
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -0.209338945,
+      "ic95_walsh": [
+       -0.212391127,
+       -0.20632856
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.179858386,
+      "ic95_walsh": [
+       0.170451841,
+       0.189851043
+      ],
+      "n": 8
+     }
+    },
+    "cpu_shipping": {
+     "aviso_vs_s1000": {
+      "hl": 0.002255898,
+      "ic95_walsh": [
+       -0.008147434,
+       0.009374769
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 0.001440977,
+      "ic95_walsh": [
+       -0.011048409,
+       0.005138671
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.005062582,
+      "ic95_walsh": [
+       -0.018206129,
+       0.001619458
+      ],
+      "n": 8
+     }
+    },
+    "rapl_package": {
+     "aviso_vs_s1000": {
+      "hl": 1.210205465,
+      "ic95_walsh": [
+       -10.035150565,
+       12.284427937
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -2.914774876,
+      "ic95_walsh": [
+       -7.755192949,
+       0.109938236
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 1.522453689,
+      "ic95_walsh": [
+       -6.265465889,
+       11.259872475
+      ],
+      "n": 8
+     }
+    }
+   },
+   "manipulacion": {
+    "avisos_publicados_por_pedido": {
+     "aviso": 0.9999,
+     "s1000": 0.0,
+     "s200": 0.0,
+     "s50": 0.0
+    },
+    "avisos_recibidos_por_pedido": {
+     "aviso": 1.0001,
+     "s1000": 0.0,
+     "s200": 0.0,
+     "s50": 0.0
+    },
+    "cambios_aplicados_por_pedido": {
+     "aviso": 1.0001,
+     "s1000": 0.9983,
+     "s200": 1.0008,
+     "s50": 1.0007
+    },
+    "consultas_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0013,
+     "s50": 20.0004
+    },
+    "consultas_sin_cambio_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.0,
+     "s200": 0.1109,
+     "s50": 7.9289
+    },
+    "mensajes_consumidos_por_pedido": {
+     "aviso": 0.9999,
+     "s1000": 1.0001,
+     "s200": 1.0003,
+     "s50": 1.0003
+    },
+    "sondeos_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0014,
+     "s50": 19.9993
+    },
+    "sondeos_sin_cambio_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.0,
+     "s200": 0.1109,
+     "s50": 7.9262
+    },
+    "tasa_lograda": {
+     "aviso": 18.1139,
+     "s1000": 17.9444,
+     "s200": 18.0556,
+     "s50": 18.0972
+    }
+   },
+   "mediana_por_brazo": {
+    "cpu_namespace": {
+     "aviso": 53.7666,
+     "s1000": 52.7743,
+     "s200": 52.9886,
+     "s50": 53.7599
+    },
+    "cpu_par": {
+     "aviso": 1.0182,
+     "s1000": 0.4099,
+     "s200": 0.6041,
+     "s50": 1.3031
+    },
+    "cpu_rabbitmq": {
+     "aviso": 1.9012,
+     "s1000": 1.6206,
+     "s200": 1.6148,
+     "s50": 1.5899
+    },
+    "rapl_package": {
+     "aviso": 483.7505,
+     "s1000": 483.5326,
+     "s200": 480.7515,
+     "s50": 483.6282
+    }
+   },
+   "relativos": {
+    "aviso_vs_s1000": {
+     "cpu_namespace": {
+      "hl_relativo": 0.018763,
+      "ic95_relativo": [
+       0.017646,
+       0.019876
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": 1.482135,
+      "ic95_relativo": [
+       1.474915,
+       1.493309
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": 0.002574,
+      "ic95_relativo": [
+       -0.02048,
+       0.025957
+      ],
+      "n": 8
+     }
+    },
+    "s200_vs_aviso": {
+     "cpu_namespace": {
+      "hl_relativo": -0.014655,
+      "ic95_relativo": [
+       -0.016471,
+       -0.013521
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": -0.407517,
+      "ic95_relativo": [
+       -0.413188,
+       -0.402641
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": -0.006017,
+      "ic95_relativo": [
+       -0.015871,
+       0.000228
+      ],
+      "n": 8
+     }
+    },
+    "s50_vs_aviso": {
+     "cpu_namespace": {
+      "hl_relativo": -0.000175,
+      "ic95_relativo": [
+       -0.002305,
+       0.002459
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": 0.282688,
+      "ic95_relativo": [
+       0.272287,
+       0.298369
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": 0.003131,
+      "ic95_relativo": [
+       -0.012706,
+       0.023439
+      ],
+      "n": 8
+     }
+    }
+   },
+   "unidad": "CPU-ms y mJ (RAPL) por pedido"
+  },
+  "reposo": {
+   "diferencias": {
+    "cpu_envios": {
+     "aviso_vs_s1000": {
+      "hl": -0.208086077,
+      "ic95_walsh": [
+       -0.21531094,
+       -0.202530447
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 1.57714029,
+      "ic95_walsh": [
+       1.550311546,
+       1.604333268
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 6.680767066,
+      "ic95_walsh": [
+       6.586519276,
+       6.774761012
+      ],
+      "n": 8
+     }
+    },
+    "cpu_front_end": {
+     "aviso_vs_s1000": {
+      "hl": -0.070906984,
+      "ic95_walsh": [
+       -0.103683113,
+       -0.000533094
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 0.031441722,
+      "ic95_walsh": [
+       0.000905563,
+       0.082510847
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.012259669,
+      "ic95_walsh": [
+       -0.035608049,
+       0.072805536
+      ],
+      "n": 8
+     }
+    },
+    "cpu_namespace": {
+     "aviso_vs_s1000": {
+      "hl": -0.235645307,
+      "ic95_walsh": [
+       -0.890360416,
+       0.527029752
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 2.579163535,
+      "ic95_walsh": [
+       1.936564034,
+       3.302566757
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 14.461756317,
+      "ic95_walsh": [
+       13.551969453,
+       15.313476365
+      ],
+      "n": 8
+     }
+    },
+    "cpu_orders": {
+     "aviso_vs_s1000": {
+      "hl": 0.004301429,
+      "ic95_walsh": [
+       -0.003144408,
+       0.009721836
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 0.0006596,
+      "ic95_walsh": [
+       -0.012502895,
+       0.004863794
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.004991629,
+      "ic95_walsh": [
+       -0.01396669,
+       0.020477576
+      ],
+      "n": 8
+     }
+    },
+    "cpu_par": {
+     "aviso_vs_s1000": {
+      "hl": -0.603770602,
+      "ic95_walsh": [
+       -0.61872742,
+       -0.586519333
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 3.725264957,
+      "ic95_walsh": [
+       3.662504433,
+       3.766435043
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 15.185471695,
+      "ic95_walsh": [
+       15.012133979,
+       15.362493088
+      ],
+      "n": 8
+     }
+    },
+    "cpu_rabbitmq": {
+     "aviso_vs_s1000": {
+      "hl": 0.340360776,
+      "ic95_walsh": [
+       -0.201940563,
+       1.053140651
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": -1.039282942,
+      "ic95_walsh": [
+       -1.730760063,
+       -0.353280305
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": -0.681979725,
+      "ic95_walsh": [
+       -1.393845791,
+       -0.120023417
+      ],
+      "n": 8
+     }
+    },
+    "cpu_seguimiento": {
+     "aviso_vs_s1000": {
+      "hl": -0.395116476,
+      "ic95_walsh": [
+       -0.40424996,
+       -0.384283236
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 2.143348455,
+      "ic95_walsh": [
+       2.103774983,
+       2.164761069
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 8.505313334,
+      "ic95_walsh": [
+       8.425964602,
+       8.610621056
+      ],
+      "n": 8
+     }
+    },
+    "cpu_shipping": {
+     "aviso_vs_s1000": {
+      "hl": -0.002095754,
+      "ic95_walsh": [
+       -0.011539068,
+       0.005016805
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 2.919e-05,
+      "ic95_walsh": [
+       -0.050703135,
+       0.008505881
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 0.001106858,
+      "ic95_walsh": [
+       -0.003497248,
+       0.011574913
+      ],
+      "n": 8
+     }
+    },
+    "rapl_package": {
+     "aviso_vs_s1000": {
+      "hl": -29.89905032,
+      "ic95_walsh": [
+       -116.073215079,
+       277.100244691
+      ],
+      "n": 8
+     },
+     "s200_vs_aviso": {
+      "hl": 43.997582476,
+      "ic95_walsh": [
+       -7.424131023,
+       98.130781735
+      ],
+      "n": 8
+     },
+     "s50_vs_aviso": {
+      "hl": 112.454256209,
+      "ic95_walsh": [
+       -119.472296568,
+       181.256947379
+      ],
+      "n": 8
+     }
+    }
+   },
+   "manipulacion": {
+    "consultas_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0014,
+     "s50": 20.0001
+    },
+    "consultas_sin_cambio_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0014,
+     "s50": 20.0001
+    },
+    "sondeos_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0015,
+     "s50": 20.0006
+    },
+    "sondeos_sin_cambio_por_s": {
+     "aviso": 0.0,
+     "s1000": 0.9981,
+     "s200": 5.0015,
+     "s50": 20.0006
+    }
+   },
+   "mediana_por_brazo": {
+    "cpu_namespace": {
+     "aviso": 41.4454,
+     "s1000": 41.4944,
+     "s200": 44.0016,
+     "s50": 55.8314
+    },
+    "cpu_par": {
+     "aviso": 0.5396,
+     "s1000": 1.1389,
+     "s200": 4.2801,
+     "s50": 15.7319
+    },
+    "cpu_rabbitmq": {
+     "aviso": 23.2012,
+     "s1000": 22.4506,
+     "s200": 21.9021,
+     "s50": 22.1176
+    },
+    "rapl_package": {
+     "aviso": 3351.6883,
+     "s1000": 3393.1892,
+     "s200": 3403.4008,
+     "s50": 3501.0869
+    }
+   },
+   "relativos": {
+    "aviso_vs_s1000": {
+     "cpu_namespace": {
+      "hl_relativo": -0.005694,
+      "ic95_relativo": [
+       -0.021431,
+       0.01273
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": -0.528154,
+      "ic95_relativo": [
+       -0.536661,
+       -0.520202
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": -0.008845,
+      "ic95_relativo": [
+       -0.033455,
+       0.078289
+      ],
+      "n": 8
+     }
+    },
+    "s200_vs_aviso": {
+     "cpu_namespace": {
+      "hl_relativo": 0.061854,
+      "ic95_relativo": [
+       0.046195,
+       0.079055
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": 6.886268,
+      "ic95_relativo": [
+       6.790756,
+       7.032103
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": 0.013022,
+      "ic95_relativo": [
+       -0.002244,
+       0.02942
+      ],
+      "n": 8
+     }
+    },
+    "s50_vs_aviso": {
+     "cpu_namespace": {
+      "hl_relativo": 0.350016,
+      "ic95_relativo": [
+       0.325802,
+       0.36984
+      ],
+      "n": 8
+     },
+     "cpu_par": {
+      "hl_relativo": 28.197427,
+      "ic95_relativo": [
+       27.702416,
+       28.716143
+      ],
+      "n": 8
+     },
+     "rapl_package": {
+      "hl_relativo": 0.033479,
+      "ic95_relativo": [
+       -0.029525,
+       0.054204
+      ],
+      "n": 8
+     }
+    }
+   },
+   "unidad": "milinúcleos (CPU) y mW (RAPL)"
+  }
+ },
+ "energia_reposo_modelada": {
+  "namespace": {
+   "por_sondeo_mj": {
+    "estimacion": 2.7479,
+    "ic95": [
+     2.3956,
+     3.5294
+    ]
+   },
+   "s1000_vs_aviso": {
+    "delta_cpu_milinucleos": 0.2356,
+    "delta_p_mw": 0.965,
+    "ic95_mw": [
+     -1.909,
+     3.276
+    ]
+   },
+   "s200_vs_aviso": {
+    "delta_cpu_milinucleos": 2.5792,
+    "delta_p_mw": 10.565,
+    "ic95_mw": [
+     8.12,
+     14.572
+    ]
+   },
+   "s50_vs_aviso": {
+    "delta_cpu_milinucleos": 14.4618,
+    "delta_p_mw": 59.238,
+    "ic95_mw": [
+     52.788,
+     75.308
+    ]
+   }
+  },
+  "par": {
+   "por_sondeo_mj": {
+    "estimacion": 3.1174,
+    "ic95": [
+     2.8517,
+     3.9615
+    ]
+   },
+   "s1000_vs_aviso": {
+    "delta_cpu_milinucleos": 0.6038,
+    "delta_p_mw": 2.473,
+    "ic95_mw": [
+     2.25,
+     3.145
+    ]
+   },
+   "s200_vs_aviso": {
+    "delta_cpu_milinucleos": 3.7253,
+    "delta_p_mw": 15.259,
+    "ic95_mw": [
+     13.938,
+     19.412
+    ]
+   },
+   "s50_vs_aviso": {
+    "delta_cpu_milinucleos": 15.1855,
+    "delta_p_mw": 62.203,
+    "ic95_mw": [
+     56.897,
+     79.057
+    ]
+   }
+  }
+ },
+ "esquema": "s4/resultados",
+ "hipotesis": {
+  "H1": {
+   "cola": "mayor",
+   "contraste": "pendiente",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl": 0.670851997,
+     "ic95_bootstrap": [
+      0.61123405,
+      0.736290098
+     ],
+     "ic95_walsh": [
+      0.599285559,
+      0.762100163
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true,
+     "unidad": "CPU-ms por sondeo"
+    },
+    "cpu_par": {
+     "contrastada": true,
+     "hl": 0.761046832,
+     "ic95_bootstrap": [
+      0.755854691,
+      0.769477137
+     ],
+     "ic95_walsh": [
+      0.752002874,
+      0.77041596
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true,
+     "unidad": "CPU-ms por sondeo"
+    },
+    "cpu_rabbitmq": {
+     "contrastada": true,
+     "hl": -0.058007951,
+     "ic95_bootstrap": [
+      -0.129288197,
+      -0.025132757
+     ],
+     "ic95_walsh": [
+      -0.14811834,
+      -0.012723783
+     ],
+     "n": 8,
+     "p": 0.992,
+     "rechaza": false,
+     "unidad": "CPU-ms por sondeo"
+    },
+    "energia": {
+     "contrastada": false,
+     "modelada": true,
+     "nota": "en reposo la energía es α · ΔCPU (sección 6.5): su signo es el de la principal y no se contrasta; el par y rabbitmq se contrastan si rechaza la principal"
+    }
+   },
+   "nivel_holm": 0.016667
+  },
+  "H2": {
+   "cola": "menor",
+   "contraste": "aviso_vs_s1000",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": -0.005694,
+     "ic95_relativo": [
+      -0.021431,
+      0.01273
+     ],
+     "n": 8,
+     "p": 0.191,
+     "rechaza": false
+    },
+    "cpu_par": {
+     "contrastada": false,
+     "hl_relativo": -0.528154,
+     "ic95_relativo": [
+      -0.536661,
+      -0.520202
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": false
+    },
+    "cpu_rabbitmq": {
+     "contrastada": false,
+     "hl_relativo": 0.015195,
+     "ic95_relativo": [
+      -0.008635,
+      0.047115
+     ],
+     "n": 8,
+     "p": 0.934,
+     "rechaza": false
+    },
+    "energia": {
+     "contrastada": false,
+     "modelada": true,
+     "nota": "en reposo la energía es α · ΔCPU (sección 6.5): su signo es el de la principal y no se contrasta; el par y rabbitmq se contrastan si rechaza la principal"
+    }
+   },
+   "nivel_holm": 0.05
+  },
+  "H3": {
+   "cola": "bilateral",
+   "contraste": "aviso_vs_s1000",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": 0.018763,
+     "ic95_relativo": [
+      0.017646,
+      0.019876
+     ],
+     "n": 8,
+     "p": 0.00781,
+     "rechaza": true
+    },
+    "cpu_par": {
+     "contrastada": false,
+     "hl_relativo": 1.482135,
+     "ic95_relativo": [
+      1.474915,
+      1.493309
+     ],
+     "n": 8,
+     "p": 0.00781,
+     "rechaza": false
+    },
+    "cpu_rabbitmq": {
+     "contrastada": false,
+     "hl_relativo": 0.174172,
+     "ic95_relativo": [
+      0.126997,
+      0.228445
+     ],
+     "n": 8,
+     "p": 0.00781,
+     "rechaza": false
+    },
+    "rapl_package": {
+     "contrastada": true,
+     "hl_relativo": 0.002574,
+     "ic95_relativo": [
+      -0.02048,
+      0.025957
+     ],
+     "n": 8,
+     "p": 0.906,
+     "rechaza": false
+    }
+   },
+   "nivel_holm": 0.025
+  }
+ },
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "no_calculado": {
+  "cuantiles_retraso": "el arnés registra el histograma por cubetas, no los retrasos individuales: los cuantiles son la cota superior de su cubeta",
+  "rapl_reposo_contraste": "la sección 6.5 fija la energía en reposo modelada; RAPL en reposo solo es descriptivo"
+ },
+ "obsolescencia_L40": {
+  "aviso": {
+   "cubeta_p50_ms": "1",
+   "cubeta_p95_ms": "2",
+   "cubeta_p99_ms": "5",
+   "esperado_ms": 1.0,
+   "histograma": {
+    "1": 18880,
+    "10": 6,
+    "100": 0,
+    "1000": 0,
+    "10000": 0,
+    "2": 6487,
+    "20": 0,
+    "200": 0,
+    "2000": 0,
+    "30000": 0,
+    "5": 565,
+    "50": 0,
+    "500": 0,
+    "5000": 0,
+    "inf": 0
+   },
+   "retraso_medio_ms_mediana": 1.002,
+   "retraso_medio_ms_por_ventana": [
+    1.01,
+    1.019,
+    1.007,
+    1.005,
+    0.995,
+    1.0,
+    0.985,
+    0.994
+   ],
+   "ventanas": 8
+  },
+  "s1000": {
+   "cubeta_p50_ms": "1000",
+   "cubeta_p95_ms": "1000",
+   "cubeta_p99_ms": "1000",
+   "esperado_ms": 500.0,
+   "histograma": {
+    "1": 9,
+    "10": 111,
+    "100": 1308,
+    "1000": 12990,
+    "10000": 0,
+    "2": 31,
+    "20": 234,
+    "200": 2746,
+    "2000": 11,
+    "30000": 0,
+    "5": 70,
+    "50": 779,
+    "500": 7648,
+    "5000": 0,
+    "inf": 0
+   },
+   "retraso_medio_ms_mediana": 500.775,
+   "retraso_medio_ms_por_ventana": [
+    498.131,
+    508.509,
+    499.376,
+    494.304,
+    502.174,
+    505.773,
+    504.129,
+    493.094
+   ],
+   "ventanas": 8
+  },
+  "s200": {
+   "cubeta_p50_ms": "100",
+   "cubeta_p95_ms": "200",
+   "cubeta_p99_ms": "200",
+   "esperado_ms": 100.0,
+   "histograma": {
+    "1": 67,
+    "10": 667,
+    "100": 6582,
+    "1000": 0,
+    "10000": 0,
+    "2": 136,
+    "20": 1300,
+    "200": 12977,
+    "2000": 0,
+    "30000": 0,
+    "5": 363,
+    "50": 3936,
+    "500": 36,
+    "5000": 0,
+    "inf": 0
+   },
+   "retraso_medio_ms_mediana": 100.035,
+   "retraso_medio_ms_por_ventana": [
+    100.984,
+    99.641,
+    98.598,
+    100.43,
+    100.703,
+    100.943,
+    99.242,
+    99.526
+   ],
+   "ventanas": 8
+  },
+  "s50": {
+   "cubeta_p50_ms": "50",
+   "cubeta_p95_ms": "50",
+   "cubeta_p99_ms": "50",
+   "esperado_ms": 25.0,
+   "histograma": {
+    "1": 323,
+    "10": 2666,
+    "100": 113,
+    "1000": 0,
+    "10000": 0,
+    "2": 563,
+    "20": 5262,
+    "200": 0,
+    "2000": 0,
+    "30000": 0,
+    "5": 1580,
+    "50": 15506,
+    "500": 0,
+    "5000": 0,
+    "inf": 0
+   },
+   "retraso_medio_ms_mediana": 25.102,
+   "retraso_medio_ms_por_ventana": [
+    25.629,
+    24.789,
+    25.028,
+    25.165,
+    24.795,
+    25.456,
+    25.038,
+    25.699
+   ],
+   "ventanas": 8
+  }
+ },
+ "p_principal": {
+  "H1": 0.00391,
+  "H2": 0.191,
+  "H3": 0.00781
+ },
+ "plan_sha256": "b1ca562f7498d2a3a99952077cd7755c32c87d816b6b6b4c2de8495fd673a88b",
+ "protocolo": "documentacion/solucion/protocoloS4.md",
+ "punto_de_cruce": {
+  "bloques": 8,
+  "c_aviso_ambito": "par + rabbitmq, L40 con aviso menos el reposo del aviso del mismo bloque",
+  "c_aviso_cpu_ms_por_cambio": 1.605465,
+  "c_sondeo_ambito": "par seguimiento + envios (pendiente en reposo)",
+  "c_sondeo_cpu_ms": 0.761047,
+  "contraste_h3": {
+   "cambios_por_s_L40": 18.1091,
+   "coinciden": true,
+   "signo_observado_h3": "aviso más caro",
+   "signo_predicho_1hz": "aviso más caro"
+  },
+  "nota": "c_aviso incluye todo el trabajo por pedido del par y de rabbitmq con aviso (también el consumo de shipping-task, que el sondeo también hace): es el costo por cambio de la sección 6.6, no un costo marginal del aviso",
+  "por_frecuencia": {
+   "s1000": {
+    "f_hz": 1.0,
+    "ic95": [
+     0.4531,
+     0.4956
+    ],
+    "lambda_estrella_por_s": 0.474,
+    "replicas_degeneradas": 0
+   },
+   "s200": {
+    "f_hz": 5.0,
+    "ic95": [
+     2.2656,
+     2.4779
+    ],
+    "lambda_estrella_por_s": 2.3702,
+    "replicas_degeneradas": 0
+   },
+   "s50": {
+    "f_hz": 20.0,
+    "ic95": [
+     9.0622,
+     9.9115
+    ],
+    "lambda_estrella_por_s": 9.4807,
+    "replicas_degeneradas": 0
+   }
+  }
+ },
+ "rapl_reposo_descriptivo": {
+  "s1000_vs_aviso_mw": {
+   "hl": 29.89905032,
+   "ic95_walsh": [
+    -277.100244691,
+    116.073215079
+   ],
+   "n": 8
+  },
+  "s200_vs_aviso_mw": {
+   "hl": 43.997582476,
+   "ic95_walsh": [
+    -7.424131023,
+    98.130781735
+   ],
+   "n": 8
+  },
+  "s50_vs_aviso_mw": {
+   "hl": 112.454256209,
+   "ic95_walsh": [
+    -119.472296568,
+    181.256947379
+   ],
+   "n": 8
+  }
+ },
+ "replicas_bootstrap": 10000,
+ "semilla_bootstrap": 20261121,
+ "sensibilidad": {
+  "sin_primer_bloque": {
+   "H1": {
+    "hl": 0.675608324,
+    "ic95_walsh": [
+     0.567431053,
+     0.763899666
+    ],
+    "n": 7,
+    "p": 0.00781
+   },
+   "H2": {
+    "hl_relativo": -0.009348,
+    "ic95_relativo": [
+     -0.023558,
+     0.010843
+    ],
+    "n": 7,
+    "p": 0.117
+   },
+   "H3": {
+    "hl_relativo": 0.018652,
+    "ic95_relativo": [
+     0.017453,
+     0.019876
+    ],
+    "n": 7,
+    "p": 0.0156
+   }
+  }
+ },
+ "unidades": {
+  "completas": 16,
+  "descartadas": [
+   {
+    "bloque": 1,
+    "nivel": "L40",
+    "original": 1,
+    "sustituida": true,
+    "validas": 3
+   }
+  ],
+  "por_nivel": {
+   "L40": 8,
+   "reposo": 8
+  },
+  "repeticiones_usadas": [
+   {
+    "nivel": "L40",
+    "original": 1,
+    "repeticion": 10
+   }
+  ]
+ },
+ "ventanas": {
+  "invalidas": [
+   "L40-b1-2 aviso: reposo: un segundo con 0.357 núcleos (máximo 0.25)"
+  ],
+  "invalidas_por_brazo": {
+   "aviso": 1,
+   "s1000": 0,
+   "s200": 0,
+   "s50": 0
+  },
+  "total": 68,
+  "validas": 67
+ },
+ "version": 1
+}

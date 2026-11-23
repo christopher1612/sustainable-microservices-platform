@@ -1,0 +1,259 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:observacion:metrica:1.0.0",
+ "title": "Registro de metricas.jsonl",
+ "$ref": "#/$defs/MetricaServicio",
+ "$defs": {
+  "Bordes": {
+   "type": "object",
+   "description": "Valor de un contador en el inicio y en el fin de la ventana (no solo la diferencia).",
+   "properties": {
+    "inicio": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "fin": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "inicio",
+    "fin"
+   ],
+   "additionalProperties": false
+  },
+  "CpuCgroup": {
+   "type": "object",
+   "properties": {
+    "usage_usec": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "nr_periods": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "nr_throttled": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "throttled_usec": {
+     "$ref": "#/$defs/Bordes"
+    }
+   },
+   "required": [
+    "usage_usec",
+    "nr_periods",
+    "nr_throttled",
+    "throttled_usec"
+   ],
+   "additionalProperties": false
+  },
+  "Lectura": {
+   "type": "object",
+   "description": "Cómo se obtuvo un registro de métricas o de energía (1.1.0). Ausente: lecturas por pod en los bordes.",
+   "properties": {
+    "nivel": {
+     "enum": [
+      "pod",
+      "servicio",
+      "anfitrion"
+     ]
+    },
+    "bordes": {
+     "enum": [
+      "lecturas",
+      "diferencia"
+     ]
+    },
+    "no_registrados": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "nivel",
+    "bordes",
+    "no_registrados"
+   ],
+   "additionalProperties": false
+  },
+  "MemoriaCgroup": {
+   "type": "object",
+   "properties": {
+    "current_muestras": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "pgfault": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "pgmajfault": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "workingset_refault_anon": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "workingset_refault_file": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "pswpin": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "pswpout": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "psi_some_total_us": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "psi_full_total_us": {
+     "$ref": "#/$defs/Bordes"
+    }
+   },
+   "required": [
+    "current_muestras",
+    "pgfault",
+    "pgmajfault",
+    "workingset_refault_anon",
+    "workingset_refault_file",
+    "pswpin",
+    "pswpout",
+    "psi_some_total_us",
+    "psi_full_total_us"
+   ],
+   "additionalProperties": false
+  },
+  "MetricaServicio": {
+   "type": "object",
+   "description": "Un registro de metricas.jsonl por (ventana, pod, contenedor).",
+   "properties": {
+    "ventana": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "pod": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "contenedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cgroup": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cpu": {
+     "$ref": "#/$defs/CpuCgroup"
+    },
+    "memoria": {
+     "$ref": "#/$defs/MemoriaCgroup"
+    },
+    "perf": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PerfCgroup"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "red": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RedPod"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "limite_cpu_milinucleos": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reiniciado": {
+     "type": "boolean"
+    },
+    "lectura": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/Lectura"
+    }
+   },
+   "required": [
+    "ventana",
+    "servicio",
+    "pod",
+    "contenedor",
+    "cgroup",
+    "cpu",
+    "memoria",
+    "perf",
+    "red",
+    "limite_cpu_milinucleos",
+    "reiniciado"
+   ],
+   "additionalProperties": false
+  },
+  "PerfCgroup": {
+   "type": "object",
+   "properties": {
+    "instrucciones": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "ciclos": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "ciclos_ref": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "time_enabled": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "time_running": {
+     "$ref": "#/$defs/Bordes"
+    }
+   },
+   "required": [
+    "instrucciones",
+    "ciclos",
+    "ciclos_ref",
+    "time_enabled",
+    "time_running"
+   ],
+   "additionalProperties": false
+  },
+  "RedPod": {
+   "type": "object",
+   "properties": {
+    "rx_bytes": {
+     "$ref": "#/$defs/Bordes"
+    },
+    "tx_bytes": {
+     "$ref": "#/$defs/Bordes"
+    }
+   },
+   "required": [
+    "rx_bytes",
+    "tx_bytes"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

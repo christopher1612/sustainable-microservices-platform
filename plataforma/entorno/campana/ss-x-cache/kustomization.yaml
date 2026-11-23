@@ -1,0 +1,15 @@
+# ss-x con la caché del front-end a catalogue precargada por ConfigMap (plataforma/refactor/s5/),
+# para la campaña S5 (R5) en una sola copia. Todo lo demás es ss-x: imágenes de referencia,
+# límites, nodos, puertos y NodePort 30103. La caché arranca apagada (comportamiento original) y
+# se conmuta con POST /admin/brazo en el puerto 8090 del pod del front-end.
+#
+#   kubectl apply -k plataforma/entorno/campana/ss-x-cache
+#   kubectl apply -k plataforma/entorno/campana/ss-x       # volver (quita la orden, el volumen y el ConfigMap del despliegue)
+#   kubectl -n ss-x delete configmap front-end-cache        # el ConfigMap queda huérfano tras volver
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- ../ss-x
+components:
+- ../../../refactor/s5

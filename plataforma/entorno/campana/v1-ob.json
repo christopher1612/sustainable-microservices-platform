@@ -1,0 +1,6848 @@
+{
+ "nombre": "v1-ob",
+ "descripcion": "V1 en online-boutique (documentacion/solucion/protocoloV1.md): antipatrones inyectados con verdad de referencia (plataforma/refactor/v1/verdad.json). Censos estructurales con el trazado encendido, sin energía: una celda por inyección y dosis, con su ventana de silencio trazada (R3) o su ventana medida (R1, cpu.stat) donde la fila la necesita y el volcado crudo guardado. Generado por plataforma/refactor/v1/celdas.py; no editar a mano.",
+ "borrador": true,
+ "duracion_estimada": {
+  "celdas": 33,
+  "captura_h": 1.09,
+  "total_h": 1.43,
+  "desglose": "censos, silencios y ventanas medidas de las celdas (captura_h); despliegue, conmutación del trazado y calentamiento 0,15–0,25 h; recolección y diagnóstico de todas las celdas unos 10 min"
+ },
+ "out": "material-local/campanas/v1/v1-ob.json",
+ "sistema": "online-boutique",
+ "perfil": {
+  "censo": "censo_v1",
+  "cuentas": false,
+  "reglas": []
+ },
+ "generador": {
+  "ruta": "plataforma/refactor/v1/viaje_v1.py",
+  "opciones": {
+   "proceso": "uniforme"
+  }
+ },
+ "precondiciones": {
+  "base": "humo",
+  "temp_max_c": 99.0,
+  "proceso_ajeno_max_nucleos": 1.5,
+  "ajenos_total_max_nucleos": 3.0
+ },
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 0,
+  "medida_s": 61,
+  "drenaje_max_s": 60,
+  "drenaje_nucleos": 0.1,
+  "muestreo_memoria_s": 5
+ },
+ "copias": {
+  "ob-x": {
+   "nodeport": 30114
+  }
+ },
+ "brazos": {
+  "esp-bucle-j2": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "bucle",
+      "j": 2,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-bucle-j3": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "bucle",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-bucle-j6": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "bucle",
+      "j": 6,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-par-j2-us": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "bucle",
+      "j": 2,
+      "paralelo": true,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-par-j2-ms": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": true,
+      "op": "bucle",
+      "j": 2,
+      "paralelo": true,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-par-j6-us": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "bucle",
+      "j": 6,
+      "paralelo": true,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-par-j6-ms": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": true,
+      "op": "bucle",
+      "j": 6,
+      "paralelo": true,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-comp-j2": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "comp",
+      "j": 2,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-comp-j3": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "comp",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-rama-1": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "rama",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 1,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-rama-2": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "rama",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 2,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-rama-3": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "rama",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 3,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-medio-j3": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "medio",
+      "j": 3,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-excl": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "excl",
+      "j": 2,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-excl-estrangulado": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "excl",
+      "j": 2,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 15
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-T1": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 1,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-T5": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 5,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-T20": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 20,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-T60": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 60,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-T120": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 120,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-salud": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 1,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-sondeo-util": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 1,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-perfil-0": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "perfil",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-perfil-1": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "perfil",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 1,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-perfil-4": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "perfil",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 4,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-perfil-16": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "perfil",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 16,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-perfil-64": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "perfil",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 64,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-cache-K10": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "cache",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 10,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-cache-K100": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "cache",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 100,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-cache-K1000": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "cache",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 1000,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "esp-cache-escrituras": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "cache",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 10,
+      "escritura_s": 60,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "sis-control": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "sis-ajeno": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": true,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  },
+  "calentar": {
+   "copia": "ob-x",
+   "banderas": [
+    {
+     "servicio": "frontend",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "checkoutservice",
+     "puerto": 8081,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "lote": false,
+      "divisas_en_proceso": false
+     }
+    },
+    {
+     "servicio": "v1-entrada",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-medio",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-prov",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-excl",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-panel",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-sonda",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-a",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    },
+    {
+     "servicio": "v1-ajeno-b",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "trazas": false,
+      "resolucion_ms": false,
+      "op": "base",
+      "j": 1,
+      "paralelo": false,
+      "cuartos": 0,
+      "k": 0,
+      "escritura_s": 0,
+      "sondeo_s": 0,
+      "salud_s": 0,
+      "relleno_kib": 0,
+      "trabajo_ms": 0
+     }
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "E2",
+   "tasa": 2.0
+  },
+  {
+   "nombre": "E4",
+   "tasa": 4.0
+  },
+  {
+   "nombre": "S0",
+   "sin_carga": true
+  }
+ ],
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/v1-ob-x"
+   ],
+   "podar": true,
+   "replicas": 1
+  },
+  {
+   "id": "sis-calentar",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "calentar",
+   "viajes": 40,
+   "tasa": 2.0,
+   "semilla": 20261114,
+   "limite": 5000,
+   "variante": {
+    "tipo": "sistema",
+    "sistema": "online-boutique",
+    "nodeport": 30110
+   },
+   "nota": "calentamiento del sistema tras desplegar y conmutar el trazado; no se analiza"
+  },
+  {
+   "id": "esp-bucle-j2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-bucle-j2",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261215,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-bucle-j3",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-bucle-j3",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261216,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-bucle-j6",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-bucle-j6",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261217,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-par-j2-us",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-par-j2-us",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261218,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-par-j2-ms",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-par-j2-ms",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261219,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-par-j6-us",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-par-j6-us",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261220,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-par-j6-ms",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-par-j6-ms",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261221,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-comp-j2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-comp-j2",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261222,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-comp-j3",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-comp-j3",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261223,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-rama-1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-rama-1",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261226,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-rama-2",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-rama-2",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261227,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-rama-3",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-rama-3",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261228,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-medio-j3",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-medio-j3",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261229,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-medio-j3-v",
+   "tipo": "ventana",
+   "brazo": "esp-medio-j3",
+   "nivel": "E4"
+  },
+  {
+   "id": "esp-excl",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-excl",
+   "viajes": 120,
+   "tasa": 2.0,
+   "semilla": 20261230,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-excl-v",
+   "tipo": "ventana",
+   "brazo": "esp-excl",
+   "nivel": "E2"
+  },
+  {
+   "id": "esp-excl-estrangulado",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-excl-estrangulado",
+   "viajes": 120,
+   "tasa": 2.0,
+   "semilla": 20261231,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-excl-estrangulado-v",
+   "tipo": "ventana",
+   "brazo": "esp-excl-estrangulado",
+   "nivel": "E2"
+  },
+  {
+   "id": "esp-sondeo-T1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-T1",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261232,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-sondeo-T5",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-T5",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261234,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-sondeo-T20",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-T20",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261236,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-sondeo-T60",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-T60",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261238,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-sondeo-T120",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-T120",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261240,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-salud",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-salud",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261242,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-sondeo-util",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-sondeo-util",
+   "viajes": 240,
+   "tasa": 2.0,
+   "semilla": 20261243,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   },
+   "silencio": "S0"
+  },
+  {
+   "id": "esp-perfil-0",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-perfil-0",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261244,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-perfil-1",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-perfil-1",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261246,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-perfil-4",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-perfil-4",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261247,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-perfil-16",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-perfil-16",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261249,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-perfil-64",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-perfil-64",
+   "viajes": 120,
+   "tasa": 4.0,
+   "semilla": 20261251,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-cache-K10",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-cache-K10",
+   "viajes": 600,
+   "tasa": 5.0,
+   "semilla": 20261253,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-cache-K100",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-cache-K100",
+   "viajes": 600,
+   "tasa": 5.0,
+   "semilla": 20261254,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-cache-K1000",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-cache-K1000",
+   "viajes": 600,
+   "tasa": 5.0,
+   "semilla": 20261255,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "esp-cache-escrituras",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "esp-cache-escrituras",
+   "viajes": 600,
+   "tasa": 5.0,
+   "semilla": 20261256,
+   "limite": 5000,
+   "variante": {
+    "tipo": "especimen"
+   }
+  },
+  {
+   "id": "sis-control",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "sis-control",
+   "viajes": 40,
+   "tasa": 2.0,
+   "semilla": 20261258,
+   "limite": 5000,
+   "variante": {
+    "tipo": "sistema",
+    "sistema": "online-boutique",
+    "nodeport": 30110
+   }
+  },
+  {
+   "id": "sis-ajeno",
+   "tipo": "censo",
+   "copia": "ob-x",
+   "brazo": "sis-ajeno",
+   "viajes": 40,
+   "tasa": 2.0,
+   "semilla": 20261259,
+   "limite": 5000,
+   "variante": {
+    "tipo": "sistema",
+    "sistema": "online-boutique",
+    "nodeport": 30110,
+    "ajeno_hz": 10
+   }
+  },
+  {
+   "id": "restaurar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ob-x"
+   ],
+   "podar": true,
+   "replicas": 0
+  }
+ ]
+}

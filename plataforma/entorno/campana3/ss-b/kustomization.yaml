@@ -1,0 +1,51 @@
+# Campaign 3, copy ss-b. Both copies share the Campaign 2 base and component and
+# run orders and user on port 80 with the same configuration; only the images
+# differ. campana3/ holds the first half of the blocks (reference in ss-a, native
+# R2 in ss-b); campana3/intercambio/ holds the second half, with the images
+# swapped between the copies.
+# orders listens on 8080 in both copies: the rebuilt image runs as a non-root user
+# that cannot bind port 80 (the same override Campaign 2 used for its R2 copy).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-b
+resources:
+- namespace.yaml
+- ../../campana2/base
+components:
+- ../../campana2/componente
+images:
+- name: weaveworksdemos/orders
+  newName: tesis-orders-r2n
+  newTag: 0.4.7
+- name: weaveworksdemos/user
+  newName: tesis-user-r2n
+  newTag: 0.4.7
+patches:
+- target:
+    kind: Service
+    name: front-end
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30102
+- target:
+    kind: Service
+    name: orders
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 8080
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders
+    spec:
+      template:
+        spec:
+          containers:
+          - name: orders
+            command:
+            - sh
+            - -c
+            - exec java $JAVA_OPTS -jar ./app.jar --port=8080

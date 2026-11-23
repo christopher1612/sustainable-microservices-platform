@@ -1,0 +1,1240 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:informe:1.1.0",
+ "title": "plataforma/informe 1.1.0",
+ "$comment": "Además, en código: con evaluable falso no hay resultados; con verdadero, calidad, operaciones, aristas, linea_base y resultados son obligatorios; no_emitida lleva un término falso con margen negativo, abstenida un requisito y bloqueada su guarda; identificadores de resultado únicos.",
+ "$ref": "#/$defs/Informe",
+ "$defs": {
+  "Alcance": {
+   "type": "object",
+   "properties": {
+    "operacion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "u": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "v": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "punto_de_acceso": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "direccion": {
+     "anyOf": [
+      {
+       "enum": [
+        "respuesta",
+        "peticion"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "operacion",
+    "u",
+    "v",
+    "punto_de_acceso",
+    "direccion"
+   ],
+   "additionalProperties": false
+  },
+  "AristaInforme": {
+   "type": "object",
+   "properties": {
+    "u": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "v": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "llamadas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "cob_v": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ex": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "consumidores_v": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "k_estrella": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "k_superados": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+     }
+    }
+   },
+   "required": [
+    "u",
+    "v",
+    "llamadas",
+    "cob_v",
+    "ex",
+    "consumidores_v",
+    "k_estrella",
+    "k_superados"
+   ],
+   "additionalProperties": false
+  },
+  "Calidad": {
+   "type": "object",
+   "properties": {
+    "trazas": {
+     "$ref": "#/$defs/ConteoTrazas"
+    },
+    "spans_leidos": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "raices_extra_hoja": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "descartes": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "inc_W": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "orf": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OrfArista"
+     }
+    },
+    "resolucion_us": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "required": [
+    "trazas",
+    "spans_leidos",
+    "raices_extra_hoja",
+    "descartes",
+    "inc_W",
+    "orf",
+    "resolucion_us"
+   ],
+   "additionalProperties": false
+  },
+  "CarbonoInforme": {
+   "type": "object",
+   "description": "Carbono operacional por unidad funcional en las ventanas de diagnóstico (04 §4.3–§4.4; 1.1.0).",
+   "properties": {
+    "ventanas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "dominios": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "package",
+       "dram"
+      ]
+     }
+    },
+    "clase_energia": {
+     "const": "medida"
+    },
+    "energia_j_uf": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "potencia_w": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "productividad_uf_s": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "factor": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {}
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "clase_carbono": {
+     "const": "modelada"
+    },
+    "operacional_ug_uf": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "incorporado_ug_uf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sci_ug_uf": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sensibilidad_factor": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": {}
+     }
+    },
+    "frontera": {
+     "type": "string"
+    },
+    "motivos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "ventanas",
+    "dominios",
+    "clase_energia",
+    "energia_j_uf",
+    "potencia_w",
+    "productividad_uf_s",
+    "factor",
+    "clase_carbono",
+    "operacional_ug_uf",
+    "incorporado_ug_uf",
+    "sci_ug_uf",
+    "sensibilidad_factor",
+    "frontera",
+    "motivos"
+   ],
+   "additionalProperties": false
+  },
+  "ConteoTrazas": {
+   "type": "object",
+   "properties": {
+    "leidas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "admitidas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ambiguas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "huerfanas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "incompletas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "no_nominales": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "leidas",
+    "admitidas",
+    "ambiguas",
+    "huerfanas",
+    "incompletas",
+    "no_nominales"
+   ],
+   "additionalProperties": false
+  },
+  "Entradas": {
+   "type": "object",
+   "properties": {
+    "observacion_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "catalogo": {
+     "$ref": "#/$defs/VersionHuella"
+    },
+    "plataforma": {
+     "$ref": "#/$defs/Plataforma"
+    },
+    "parametros": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/ParametroEfectivo"
+     }
+    },
+    "enmiendas_aplicadas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "observacion_sha256",
+    "catalogo",
+    "plataforma",
+    "parametros",
+    "enmiendas_aplicadas"
+   ],
+   "additionalProperties": false
+  },
+  "Evaluable": {
+   "type": "object",
+   "properties": {
+    "valor": {
+     "type": "boolean"
+    },
+    "motivos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "valor",
+    "motivos"
+   ],
+   "additionalProperties": false
+  },
+  "Ficha": {
+   "type": "object",
+   "properties": {
+    "transformacion": {
+     "type": "string"
+    },
+    "compromisos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "alcance_metrologico": {
+     "type": "string"
+    },
+    "evidencia": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "transformacion",
+    "compromisos",
+    "alcance_metrologico",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "GuardaInforme": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "enum": [
+      "G1a",
+      "G1b",
+      "G3",
+      "G4",
+      "G5"
+     ]
+    },
+    "estado": {
+     "enum": [
+      "activa",
+      "inactiva",
+      "satisfecha_por_construccion",
+      "no_aplicable",
+      "no_evaluada"
+     ]
+    },
+    "origen": {
+     "enum": [
+      "declarada",
+      "evidenciada",
+      "ambas",
+      "catalogo"
+     ]
+    },
+    "conflicto": {
+     "type": "boolean"
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "estado",
+    "origen",
+    "conflicto",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "GuardaResultado": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "enum": [
+      "G1a",
+      "G1b",
+      "G3",
+      "G4",
+      "G5"
+     ]
+    },
+    "origen": {
+     "enum": [
+      "declarada",
+      "evidenciada",
+      "ambas",
+      "catalogo"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "origen",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "Hotspot": {
+   "type": "object",
+   "properties": {
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cuota": {
+     "$ref": "#/$defs/Intervalo"
+    },
+    "en_H": {
+     "type": "boolean"
+    },
+    "recomendaciones": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "etiqueta": {
+     "enum": [
+      "tocado",
+      "cobertura_incompleta",
+      "sin_causa_comunicacional"
+     ]
+    }
+   },
+   "required": [
+    "servicio",
+    "cuota",
+    "en_H",
+    "recomendaciones",
+    "etiqueta"
+   ],
+   "additionalProperties": false
+  },
+  "Informe": {
+   "type": "object",
+   "properties": {
+    "esquema": {
+     "const": "plataforma/informe"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "entradas": {
+     "$ref": "#/$defs/Entradas"
+    },
+    "evaluable": {
+     "$ref": "#/$defs/Evaluable"
+    },
+    "calidad": {
+     "$ref": "#/$defs/Calidad"
+    },
+    "operaciones": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OperacionInforme"
+     }
+    },
+    "aristas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AristaInforme"
+     }
+    },
+    "linea_base": {
+     "$ref": "#/$defs/LineaBase"
+    },
+    "guardas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/GuardaInforme"
+     }
+    },
+    "resultados": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Resultado"
+     }
+    },
+    "prioridad": {
+     "$ref": "#/$defs/Prioridad"
+    },
+    "hotspots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Hotspot"
+     }
+    },
+    "carbono": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/CarbonoInforme"
+    },
+    "sensibilidad": {
+     "description": "Rejilla de sensibilidad del catálogo sobre la misma observación (desde 1.2.0)",
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "advertencias": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "esquema",
+    "version",
+    "entradas",
+    "evaluable",
+    "guardas",
+    "advertencias"
+   ],
+   "additionalProperties": false
+  },
+  "Ingenua": {
+   "type": "object",
+   "properties": {
+    "elige": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ParArista"
+     }
+    },
+    "eleccion_unica": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "elige",
+    "eleccion_unica"
+   ],
+   "additionalProperties": false
+  },
+  "Intervalo": {
+   "type": "object",
+   "properties": {
+    "mediana": {
+     "type": "number"
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "mediana",
+    "min",
+    "max"
+   ],
+   "additionalProperties": false
+  },
+  "LineaBase": {
+   "type": "object",
+   "properties": {
+    "k_n": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaBaseKN"
+     }
+    },
+    "ingenua": {
+     "$ref": "#/$defs/Ingenua"
+    }
+   },
+   "required": [
+    "k_n",
+    "ingenua"
+   ],
+   "additionalProperties": false
+  },
+  "LineaBaseKN": {
+   "type": "object",
+   "properties": {
+    "u": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "v": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "magnitud": {
+     "enum": [
+      "llamadas",
+      "bytes"
+     ]
+    },
+    "p": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "k_superados": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+     }
+    }
+   },
+   "required": [
+    "u",
+    "v",
+    "magnitud",
+    "p",
+    "k_superados"
+   ],
+   "additionalProperties": false
+  },
+  "OperacionInforme": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "N_o": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "inc_o": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "w": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "nu": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "N_o",
+    "inc_o",
+    "w",
+    "nu"
+   ],
+   "additionalProperties": false
+  },
+  "OrdenPrioridad": {
+   "type": "object",
+   "properties": {
+    "resultado_id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "rango": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "grupo_empate": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "W": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Intervalo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "componentes": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "energia_j_uf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "carbono_ug_uf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "instrucciones_uf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "criterio_desempate": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "resultado_id",
+    "rango",
+    "grupo_empate",
+    "W",
+    "componentes",
+    "energia_j_uf",
+    "carbono_ug_uf",
+    "instrucciones_uf",
+    "criterio_desempate"
+   ],
+   "additionalProperties": false
+  },
+  "OrfArista": {
+   "type": "object",
+   "properties": {
+    "u": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "v": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "valor": {
+     "type": "string",
+     "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    }
+   },
+   "required": [
+    "u",
+    "v",
+    "valor"
+   ],
+   "additionalProperties": false
+  },
+  "ParArista": {
+   "type": "object",
+   "properties": {
+    "u": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "v": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "u",
+    "v"
+   ],
+   "additionalProperties": false
+  },
+  "ParametroEfectivo": {
+   "type": "object",
+   "description": "Valor con que se evaluó, valor inscrito (02 §2.9) y si difieren.",
+   "properties": {
+    "valor": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      }
+     ]
+    },
+    "inscrito": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      }
+     ]
+    },
+    "desviado": {
+     "type": "boolean"
+    },
+    "en_rejilla": {
+     "description": "Si el valor efectivo está en la rejilla de sensibilidad inscrita",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "valor",
+    "inscrito",
+    "desviado",
+    "en_rejilla"
+   ],
+   "additionalProperties": false
+  },
+  "Plataforma": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "commit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "version",
+    "commit"
+   ],
+   "additionalProperties": false
+  },
+  "Postcondicion": {
+   "type": "object",
+   "properties": {
+    "magnitud": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "comparador": {
+     "enum": [
+      ">=",
+      "<=",
+      "="
+     ]
+    },
+    "valor": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      }
+     ]
+    },
+    "en_toda_transaccion": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "magnitud",
+    "comparador",
+    "valor"
+   ],
+   "additionalProperties": false
+  },
+  "Prioridad": {
+   "type": "object",
+   "properties": {
+    "estado": {
+     "enum": [
+      "calculada",
+      "abstenida"
+     ]
+    },
+    "motivos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "ventanas_diagnostico": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "orden": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/OrdenPrioridad"
+     }
+    }
+   },
+   "required": [
+    "estado",
+    "motivos",
+    "ventanas_diagnostico",
+    "orden"
+   ],
+   "additionalProperties": false
+  },
+  "Resultado": {
+   "type": "object",
+   "description": "Un candidato (01 §1.5) con su estado; el informe incluye todos, no solo los emitidos.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "regla": {
+     "type": "string",
+     "pattern": "^R[1-9][0-9]*$"
+    },
+    "alcance": {
+     "$ref": "#/$defs/Alcance"
+    },
+    "estado": {
+     "enum": [
+      "emitida",
+      "no_emitida",
+      "abstenida",
+      "bloqueada"
+     ]
+    },
+    "terminos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Termino"
+     }
+    },
+    "estadisticos": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "calificadores": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "requisitos_faltantes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "guarda": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/GuardaResultado"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "postcondicion": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Postcondicion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ficha": {
+     "$ref": "#/$defs/Ficha"
+    }
+   },
+   "required": [
+    "id",
+    "regla",
+    "alcance",
+    "estado",
+    "terminos",
+    "estadisticos",
+    "calificadores",
+    "requisitos_faltantes",
+    "guarda",
+    "postcondicion",
+    "ficha"
+   ],
+   "additionalProperties": false
+  },
+  "Termino": {
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "valor": {
+     "description": "null si el dato falta (término desconocido)",
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^(-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?|\\+inf)$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "umbral": {
+     "type": "string",
+     "pattern": "^(-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?|\\+inf)$"
+    },
+    "margen": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^(-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?|\\+inf)$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "verdad": {
+     "description": "null: desconocido (evaluación trivalente, enmienda E2)",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "valor_redondeado": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "nombre",
+    "valor",
+    "umbral",
+    "verdad"
+   ],
+   "additionalProperties": false
+  },
+  "VersionHuella": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "version",
+    "sha256"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

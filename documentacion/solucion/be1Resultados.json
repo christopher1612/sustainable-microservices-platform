@@ -1,0 +1,426 @@
+{
+ "bloques": {
+  "completos": 9,
+  "estratos": {
+   "L40-AB": 1,
+   "L40-BA": 3,
+   "L75-AB": 2,
+   "L75-BA": 3
+  },
+  "incompletos": [
+   {
+    "bloque": 4,
+    "nivel": "L40",
+    "paso": "p3"
+   },
+   {
+    "bloque": 5,
+    "nivel": "L40",
+    "paso": "p3"
+   },
+   {
+    "bloque": 8,
+    "nivel": "L40",
+    "paso": "p3"
+   },
+   {
+    "bloque": 9,
+    "nivel": "L40",
+    "paso": "p3"
+   },
+   {
+    "bloque": 1,
+    "nivel": "L75",
+    "paso": "p1"
+   },
+   {
+    "bloque": 8,
+    "nivel": "L75",
+    "paso": "p1"
+   }
+  ],
+  "incompletos_sin_repeticion_completa": [
+   [
+    "L40",
+    4,
+    "p3"
+   ],
+   [
+    "L40",
+    5,
+    "p3"
+   ],
+   [
+    "L40",
+    8,
+    "p3"
+   ],
+   [
+    "L40",
+    9,
+    "p3"
+   ],
+   [
+    "L75",
+    1,
+    "p1"
+   ],
+   [
+    "L75",
+    8,
+    "p1"
+   ]
+  ],
+  "primer_bloque_de_cada_periodo": {
+   "p1": 1,
+   "p2": 2,
+   "p3": 4,
+   "p4": 6
+  },
+  "sustituidos_por_repeticion": []
+ },
+ "efecto_copia": {
+  "diferencia": 0.013349,
+  "media_d_AB": 0.013025,
+  "media_d_BA": -0.000324,
+  "nota": "descriptivo; con A en ob-a (AB), d = efecto + copia; con A en ob-b (BA), d = efecto − copia"
+ },
+ "equivalencia_funcional": {
+  "equiv-1": {
+   "codigo": 0,
+   "ok": true
+  },
+  "equiv-2": {
+   "codigo": 0,
+   "ok": true
+  },
+  "equiv-3": {
+   "codigo": 0,
+   "ok": true
+  },
+  "equiv-4": {
+   "codigo": 0,
+   "ok": true
+  },
+  "equiv-final": {
+   "codigo": 0,
+   "ok": true
+  }
+ },
+ "esquema": "be1/resultados",
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "latencia_p95_no_inferioridad": {
+  "hl_relativo": 0.013073,
+  "ic90_relativo": [
+   -0.00842,
+   0.033677
+  ],
+  "margen": 0.05,
+  "no_inferior": true
+ },
+ "por_nivel": {
+  "L40": {
+   "equivalente": false,
+   "hl_relativo": 0.000317,
+   "ic90_relativo": null,
+   "margen": 0.01,
+   "n_bloques": 4,
+   "p_tost": [
+    0.0625,
+    0.125
+   ]
+  },
+  "L75": {
+   "equivalente": false,
+   "hl_relativo": 0.006298,
+   "ic90_relativo": [
+    -0.001537,
+    0.015498
+   ],
+   "margen": 0.01,
+   "n_bloques": 5,
+   "p_tost": [
+    0.03125,
+    0.125
+   ]
+  }
+ },
+ "principal": {
+  "equivalente": true,
+  "hl_relativo": 0.00512,
+  "ic90_relativo": [
+   -0.000475,
+   0.007629
+  ],
+  "margen": 0.01,
+  "n_bloques": 9,
+  "p_tost": [
+   0.001953,
+   0.015625
+  ],
+  "por_bloque": [
+   {
+    "a": 0.095058,
+    "b": 0.096105,
+    "bloque": 1,
+    "d": 0.01096,
+    "nivel": "L40",
+    "orientacion": "AB",
+    "original": 1
+   },
+   {
+    "a": 0.095061,
+    "b": 0.09499,
+    "bloque": 2,
+    "d": -0.000745,
+    "nivel": "L40",
+    "orientacion": "BA",
+    "original": 2
+   },
+   {
+    "a": 0.095036,
+    "b": 0.095092,
+    "bloque": 3,
+    "d": 0.000588,
+    "nivel": "L40",
+    "orientacion": "BA",
+    "original": 3
+   },
+   {
+    "a": 0.095565,
+    "b": 0.095517,
+    "bloque": 6,
+    "d": -0.000497,
+    "nivel": "L40",
+    "orientacion": "BA",
+    "original": 6
+   },
+   {
+    "a": 0.095891,
+    "b": 0.095874,
+    "bloque": 2,
+    "d": -0.00018,
+    "nivel": "L75",
+    "orientacion": "BA",
+    "original": 2
+   },
+   {
+    "a": 0.095753,
+    "b": 0.095794,
+    "bloque": 3,
+    "d": 0.000428,
+    "nivel": "L75",
+    "orientacion": "BA",
+    "original": 3
+   },
+   {
+    "a": 0.095368,
+    "b": 0.09659,
+    "bloque": 4,
+    "d": 0.012736,
+    "nivel": "L75",
+    "orientacion": "AB",
+    "original": 4
+   },
+   {
+    "a": 0.09516,
+    "b": 0.096634,
+    "bloque": 5,
+    "d": 0.015379,
+    "nivel": "L75",
+    "orientacion": "AB",
+    "original": 5
+   },
+   {
+    "a": 0.096371,
+    "b": 0.096223,
+    "bloque": 6,
+    "d": -0.001539,
+    "nivel": "L75",
+    "orientacion": "BA",
+    "original": 6
+   }
+  ]
+ },
+ "protocolo": "documentacion/solucion/protocoloBE1.md",
+ "secundarias": {
+  "cpu_checkoutservice": {
+   "equivalente": false,
+   "hl_relativo": 0.017221,
+   "ic90_relativo": [
+    0.01373,
+    0.019737
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.996094
+   ]
+  },
+  "cpu_con_bandera": {
+   "equivalente": false,
+   "hl_relativo": 0.007606,
+   "ic90_relativo": [
+    0.004971,
+    0.010286
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.068359
+   ]
+  },
+  "cpu_frontend": {
+   "equivalente": false,
+   "hl_relativo": 0.011834,
+   "ic90_relativo": [
+    0.007088,
+    0.017038
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.804688
+   ]
+  },
+  "cpu_productcatalogservice": {
+   "equivalente": false,
+   "hl_relativo": -0.014299,
+   "ic90_relativo": [
+    -0.01591,
+    -0.011027
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.986328,
+    0.001953
+   ]
+  },
+  "cpu_recommendationservice": {
+   "equivalente": false,
+   "hl_relativo": 0.014603,
+   "ic90_relativo": [
+    0.010286,
+    0.019093
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.958984
+   ]
+  },
+  "instrucciones_con_bandera": {
+   "equivalente": true,
+   "hl_relativo": -0.001011,
+   "ic90_relativo": [
+    -0.003757,
+    0.00581
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.007812
+   ]
+  },
+  "instrucciones_namespace": {
+   "equivalente": true,
+   "hl_relativo": -0.000442,
+   "ic90_relativo": [
+    -0.009403,
+    0.0046
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.017578,
+    0.009766
+   ]
+  },
+  "rapl_package": {
+   "equivalente": true,
+   "hl_relativo": 0.000267,
+   "ic90_relativo": [
+    -0.003271,
+    0.009626
+   ],
+   "margen": 0.01,
+   "n_bloques": 9,
+   "p_tost": [
+    0.001953,
+    0.025391
+   ]
+  }
+ },
+ "sensibilidad": {
+  "modelo": {
+   "efecto_brazo_relativo": 0.006121,
+   "efecto_copia_obb_relativo": 0.006329,
+   "ventanas": 52
+  },
+  "sin_primer_bloque_de_cada_periodo": {
+   "equivalente": false,
+   "hl_relativo": 0.004255,
+   "ic90_relativo": null,
+   "margen": 0.01,
+   "n_bloques": 3,
+   "p_tost": [
+    0.125,
+    0.25
+   ]
+  }
+ },
+ "tasa_lograda": {
+  "equivalente": true,
+  "hl_relativo": 0.00055,
+  "ic90_relativo": [
+   -0.010048,
+   0.004585
+  ],
+  "margen": 0.02,
+  "n_bloques": 9,
+  "p_tost": [
+   0.001953,
+   0.001953
+  ]
+ },
+ "ventanas": {
+  "invalidas": {
+   "p1-L75-b1-4": [
+    "memoria: 56 fallos mayores en el espacio de nombres"
+   ],
+   "p1-L75-b8-1": [
+    "memoria: pswpin +447 páginas"
+   ],
+   "p3-L40-b4-1": [
+    "frecuencia: 11.4% de la referencia"
+   ],
+   "p3-L40-b4-2": [
+    "frecuencia: 10.4% de la referencia"
+   ],
+   "p3-L40-b5-2": [
+    "frecuencia: 11.0% de la referencia"
+   ],
+   "p3-L40-b8-1": [
+    "frecuencia: 10.7% de la referencia"
+   ],
+   "p3-L40-b8-3": [
+    "frecuencia: 10.3% de la referencia"
+   ],
+   "p3-L40-b9-1": [
+    "frecuencia: 11.3% de la referencia"
+   ]
+  },
+  "total": 60,
+  "validas": 52
+ },
+ "veredicto": "equivalencia: B2 se mide por bandera en ob-x",
+ "version": 1
+}

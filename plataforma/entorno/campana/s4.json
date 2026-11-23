@@ -1,0 +1,540 @@
+{
+ "nombre": "s4",
+ "descripcion": "S4: R3 sobre el caso construido «estado del envío» (plataforma/refactor/s4/, overlay ss-x-s4): seguimiento conoce el despacho de cada pedido por aviso de la cola existente o sondeando envios cada 1000, 200 o 50 ms; cuatro brazos por bandera en una sola copia, secuencias de Williams, niveles de reposo y de carga (protocoloS4.md). Caso construido y declarado como tal. Nivel de carga de E0 (L40 = 18 viajes/s).",
+ "regla_generador": "emision",
+ "borrador": false,
+ "duracion_estimada": {
+  "ventanas": 64,
+  "min_por_ventana": 4.34,
+  "captura_h": 4.6,
+  "total_h": 5.4,
+  "desglose": "8 bloques x 2 niveles (reposo y L40) x 4 brazos = 64 ventanas (decisión de 2026-11-17, previa a la captura: 2/3 de los 12 bloques del borrador); con carga 4,43 min (reposo 30 s, rampa 30 s, 180 s medidos, drenaje y sobrecosto), sin carga unos 4,25 min (60 s sin carga antes de abrir, 180 s medidos, lecturas) = 4,6 h; despliegue y calentamiento 0,3 h; dos comprobaciones de cuatro brazos 0,3 h; calibración 0,1 h; vuelta a ss-x 0,1 h. Cada reintento de bloque suma 0,6 h (tope 10 h)."
+ },
+ "out": "material-local/campanas/s4/s4.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ],
+  "frecuencia_sin_carga": false,
+  "tolerancia_frecuencia": 0.10
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "aviso": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "aviso",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "aviso",
+      "periodo_ms": 1000,
+      "trazas": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "sondeos_por_s_reposo": 0.0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "seguimiento.cambios_aplicados",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "envios.mensajes_consumidos",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "seguimiento.duplicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.consultas_error",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "envios.consultas",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.avisos_recibidos",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "seguimiento.avisos_recibidos",
+     "por": "total",
+     "valor": 0,
+     "niveles": [
+      "reposo"
+     ]
+    }
+   ]
+  },
+  "s1000": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 1000,
+      "trazas": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "sondeos_por_s_reposo": 1.0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "seguimiento.cambios_aplicados",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "envios.mensajes_consumidos",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "seguimiento.duplicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.consultas_error",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos",
+     "por": "segundo",
+     "valor": 1.0,
+     "tolerancia": 0.05
+    },
+    {
+     "clave": "envios.consultas",
+     "por": "segundo",
+     "valor": 1.0,
+     "tolerancia": 0.05
+    },
+    {
+     "clave": "seguimiento.avisos_recibidos",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "envios.avisos_publicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos_sin_cambio",
+     "por": "segundo",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "reposo"
+     ]
+    }
+   ]
+  },
+  "s200": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 200,
+      "trazas": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "sondeos_por_s_reposo": 5.0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "seguimiento.cambios_aplicados",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "envios.mensajes_consumidos",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "seguimiento.duplicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.consultas_error",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos",
+     "por": "segundo",
+     "valor": 5.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "envios.consultas",
+     "por": "segundo",
+     "valor": 5.0,
+     "tolerancia": 0.25
+    },
+    {
+     "clave": "seguimiento.avisos_recibidos",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "envios.avisos_publicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos_sin_cambio",
+     "por": "segundo",
+     "valor": 5.0,
+     "tolerancia": 0.25,
+     "niveles": [
+      "reposo"
+     ]
+    }
+   ]
+  },
+  "s50": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 50,
+      "trazas": false
+     }
+    }
+   ],
+   "manipulacion": {
+    "sondeos_por_s_reposo": 20.0
+   },
+   "contadores_esperados": [
+    {
+     "clave": "seguimiento.cambios_aplicados",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "envios.mensajes_consumidos",
+     "por": "pedido",
+     "valor": 1.0,
+     "tolerancia": 0.05,
+     "niveles": [
+      "L40"
+     ]
+    },
+    {
+     "clave": "seguimiento.duplicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.consultas_error",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos",
+     "por": "segundo",
+     "valor": 20.0,
+     "tolerancia": 1.0
+    },
+    {
+     "clave": "envios.consultas",
+     "por": "segundo",
+     "valor": 20.0,
+     "tolerancia": 1.0
+    },
+    {
+     "clave": "seguimiento.avisos_recibidos",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "envios.avisos_publicados",
+     "por": "total",
+     "valor": 0
+    },
+    {
+     "clave": "seguimiento.sondeos_sin_cambio",
+     "por": "segundo",
+     "valor": 20.0,
+     "tolerancia": 1.0,
+     "niveles": [
+      "reposo"
+     ]
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "reposo",
+   "sin_carga": true
+  },
+  {
+   "nombre": "L40",
+   "tasa": 18.0
+  }
+ ],
+ "contadores": [
+  {
+   "nombre": "seguimiento",
+   "tipo": "json",
+   "servicio": "seguimiento",
+   "puerto": 8080,
+   "ruta": "/admin/estado",
+   "claves": [
+    "sondeos",
+    "sondeos_sin_cambio",
+    "sondeos_atrasados",
+    "reconciliaciones",
+    "avisos_recibidos",
+    "cambios_aplicados",
+    "duplicados",
+    "consultas_error",
+    "retraso_suma_ms",
+    "retraso_hist"
+   ]
+  },
+  {
+   "nombre": "envios",
+   "tipo": "json",
+   "servicio": "envios",
+   "puerto": 8080,
+   "ruta": "/admin/estado",
+   "claves": [
+    "mensajes_consumidos",
+    "cambios",
+    "avisos_publicados",
+    "consultas",
+    "consultas_sin_cambio"
+   ]
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120,
+  "colas_drenaje": [
+   "shipping-task",
+   "seguimiento-avisos"
+  ]
+ },
+ "parada": {
+  "reintentos": 1,
+  "tope_horas": 10
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x-s4"
+   ],
+   "calentar_s": 900,
+   "tasa": 10
+  },
+  {
+   "id": "comprobar-inicio",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/refactor/s4/prueba.py",
+    "comprobar",
+    "--ns",
+    "ss-x",
+    "--plan",
+    "plataforma/entorno/campana/s4.json",
+    "--salida",
+    "material-local/campanas/s4/comprobacion-inicio.json"
+   ],
+   "abortar_si_falla": true,
+   "timeout": 1200
+  },
+  {
+   "id": "p",
+   "tipo": "bloques",
+   "bloques": 8,
+   "semilla": 20261121,
+   "niveles": [
+    "reposo",
+    "L40"
+   ],
+   "diseno": "williams"
+  },
+  {
+   "id": "comprobar-fin",
+   "tipo": "comprobacion",
+   "orden": [
+    "python3",
+    "plataforma/refactor/s4/prueba.py",
+    "comprobar",
+    "--ns",
+    "ss-x",
+    "--plan",
+    "plataforma/entorno/campana/s4.json",
+    "--salida",
+    "material-local/campanas/s4/comprobacion-fin.json"
+   ],
+   "abortar_si_falla": false,
+   "timeout": 1200
+  },
+  {
+   "id": "cal",
+   "tipo": "calibracion",
+   "nucleos": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "segundos": 60
+  },
+  {
+   "id": "restaurar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x"
+   ]
+  }
+ ],
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "reglas_e0": {
+  "ref_nucleos": 0.0536
+ },
+ "parametros_e0": {
+  "fuente": "documentacion/solucion/e0.md y e0Resultados.json (E0, 2026-11-15)",
+  "C": 45,
+  "L40": 18.0,
+  "L75": 34.0,
+  "freq_ref_khz": 2507475,
+  "umbral_majfault": 10,
+  "reposo_previo_s": 30,
+  "reglas": "reposo y drenaje de E0 (reglas_e0) con la referencia propia de S4, 0.0536 núcleos (s4ReferenciaReposo.json)"
+ },
+ "regla_pasos_sin_respuesta": true
+}

@@ -1,0 +1,37 @@
+# Brazo tratado de B3 (R1, variante biblioteca): currencyservice retirado del despliegue y la
+# conversión de divisas en proceso en frontend y checkoutservice desde el arranque
+# (TESIS_DIVISAS_EN_PROCESO=1), sin posibilidad de volver a llamar a un servicio que no existe
+# (TESIS_DIVISAS_FIJAS=1). Las mismas imágenes que el brazo de control: solo cambian el entorno
+# y la ausencia del despliegue. CURRENCY_SERVICE_ADDR sigue definida (el cliente gRPC es perezoso
+# y no conecta mientras no se use).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+- patch: |-
+    $patch: delete
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: currencyservice
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: currencyservice
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: currencyservice
+- target:
+    kind: Deployment
+    name: "(frontend|checkoutservice)"
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value: {name: TESIS_DIVISAS_EN_PROCESO, value: "1"}
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value: {name: TESIS_DIVISAS_FIJAS, value: "1"}

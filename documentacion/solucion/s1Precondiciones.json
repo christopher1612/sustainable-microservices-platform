@@ -1,0 +1,115 @@
+{
+ "ok": true,
+ "perfil": "humo",
+ "t": 1794814120.972884,
+ "comprobaciones": [
+  {
+   "nombre": "rapl:intel-rapl:0",
+   "ok": true,
+   "valor": 95454273702
+  },
+  {
+   "nombre": "rapl:intel-rapl:0:0",
+   "ok": true,
+   "valor": 128707662206
+  },
+  {
+   "nombre": "perf_event_paranoid",
+   "ok": true,
+   "valor": -1
+  },
+  {
+   "nombre": "swappiness",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "pswpin_por_s",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "psi_memoria_some_avg60",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "mem_disponible_gib",
+   "ok": true,
+   "valor": 9.27
+  },
+  {
+   "nombre": "pswpout_por_s",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "gobernador",
+   "ok": true,
+   "valor": [
+    "powersave"
+   ]
+  },
+  {
+   "nombre": "frecuencia_media_mhz",
+   "ok": true,
+   "valor": 2300
+  },
+  {
+   "nombre": "epp",
+   "ok": true,
+   "valor": [
+    "performance"
+   ]
+  },
+  {
+   "nombre": "no_turbo",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "temperatura_paquete_c",
+   "ok": true,
+   "valor": 44.0
+  },
+  {
+   "nombre": "bateria",
+   "ok": true,
+   "valor": {
+    "baterias": {
+     "BAT0": "Full"
+    },
+    "red": null
+   }
+  },
+  {
+   "nombre": "procesos_ajenos",
+   "ok": true,
+   "valor": {
+    "total_nucleos": 0.112,
+    "mayores": [
+     {
+      "pid": 243874,
+      "comm": "ajeno",
+      "nucleos": 0.112
+     }
+    ]
+   }
+  },
+  {
+   "nombre": "nmi_watchdog",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "kernel",
+   "ok": true,
+   "valor": "7.2.3-arch1-3"
+  },
+  {
+   "nombre": "modelo",
+   "ok": true,
+   "valor": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz"
+  }
+ ]
+}

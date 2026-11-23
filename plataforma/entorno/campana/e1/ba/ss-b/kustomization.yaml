@@ -1,0 +1,15 @@
+# E1, orientación BA: ss-b corre el brazo A (original).
+# Igual que campana3/ss-b salvo las imágenes. Las imágenes tesis-*-x se construyen con
+# plataforma/refactor/construir.sh --cargar orders-x user-x (protocoloE1.md §2).
+# campana3/ss-b corre tesis-orders-r2n y tesis-user-r2n: se sustituyen esos nombres.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../../../campana3/ss-b
+images:
+- name: tesis-orders-r2n
+  newName: tesis-orders-ref
+  newTag: 0.4.7
+- name: tesis-user-r2n
+  newName: tesis-user-ref
+  newTag: 0.4.7

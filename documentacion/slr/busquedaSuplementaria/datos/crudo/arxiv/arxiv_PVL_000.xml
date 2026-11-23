@@ -1,0 +1,839 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/IRicUVlFgkdEHb9F5OK01wX/4rY</id>
+  <title>arXiv Query: search_query=(ti:microservice OR abs:microservice OR ti:microservices OR abs:microservices OR ti:"micro-service" OR abs:"micro-service" OR ti:"micro-services" OR abs:"micro-services") AND (ti:"energy consumption" OR abs:"energy consumption" OR ti:"energy efficiency" OR abs:"energy efficiency" OR ti:"energy-efficient" OR abs:"energy-efficient" OR ti:"energy efficient" OR abs:"energy efficient" OR ti:"power consumption" OR abs:"power consumption" OR ti:"energy-aware" OR abs:"energy-aware" OR ti:"power-aware" OR abs:"power-aware" OR ti:"carbon-aware" OR abs:"carbon-aware" OR ti:"carbon intensity" OR abs:"carbon intensity" OR ti:"carbon footprint" OR abs:"carbon footprint" OR ti:"software carbon" OR abs:"software carbon" OR ti:"green software" OR abs:"green software" OR ti:"green computing" OR abs:"green computing" OR ti:greenability OR abs:greenability OR ti:"sustainable microservice" OR abs:"sustainable microservice" OR ti:"sustainable microservices" OR abs:"sustainable microservices" OR ti:"microservice sustainability" OR abs:"microservice sustainability" OR ti:"microservices sustainability" OR abs:"microservices sustainability" OR ti:"sustainable micro-service" OR abs:"sustainable micro-service" OR ti:"sustainable micro-services" OR abs:"sustainable micro-services") AND (ti:architecture OR abs:architecture OR ti:architectural OR abs:architectural OR ti:architectures OR abs:architectures OR ti:refactoring OR abs:refactoring OR ti:refactor OR abs:refactor OR ti:tactic OR abs:tactic OR ti:tactics OR abs:tactics OR ti:"design pattern" OR abs:"design pattern" OR ti:"design patterns" OR abs:"design patterns" OR ti:observability OR abs:observability OR ti:monitoring OR abs:monitoring OR ti:monitor OR abs:monitor OR ti:metric OR abs:metric OR ti:metrics OR abs:metrics OR ti:measurement OR abs:measurement OR ti:measurements OR abs:measurements) AND submittedDate:"202001010000 TO 202611142359"&amp;id_list=&amp;start=0&amp;max_results=500</title>
+  <updated>2026-11-14T22:14:03Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(ti:microservice+OR+(abs:microservice+OR+(ti:microservices+OR+(abs:microservices+OR+(ti:%22micro-service%22+OR+(abs:%22micro-service%22+OR+(ti:%22micro-services%22+OR+abs:%22micro-services%22)))))))+AND+((ti:%22energy+consumption%22+OR+(abs:%22energy+consumption%22+OR+(ti:%22energy+efficiency%22+OR+(abs:%22energy+efficiency%22+OR+(ti:%22energy-efficient%22+OR+(abs:%22energy-efficient%22+OR+(ti:%22energy+efficient%22+OR+(abs:%22energy+efficient%22+OR+(ti:%22power+consumption%22+OR+(abs:%22power+consumption%22+OR+(ti:%22energy-aware%22+OR+(abs:%22energy-aware%22+OR+(ti:%22power-aware%22+OR+(abs:%22power-aware%22+OR+(ti:%22carbon-aware%22+OR+(abs:%22carbon-aware%22+OR+(ti:%22carbon+intensity%22+OR+(abs:%22carbon+intensity%22+OR+(ti:%22carbon+footprint%22+OR+(abs:%22carbon+footprint%22+OR+(ti:%22software+carbon%22+OR+(abs:%22software+carbon%22+OR+(ti:%22green+software%22+OR+(abs:%22green+software%22+OR+(ti:%22green+computing%22+OR+(abs:%22green+computing%22+OR+(ti:greenability+OR+(abs:greenability+OR+(ti:%22sustainable+microservice%22+OR+(abs:%22sustainable+microservice%22+OR+(ti:%22sustainable+microservices%22+OR+(abs:%22sustainable+microservices%22+OR+(ti:%22microservice+sustainability%22+OR+(abs:%22microservice+sustainability%22+OR+(ti:%22microservices+sustainability%22+OR+(abs:%22microservices+sustainability%22+OR+(ti:%22sustainable+micro-service%22+OR+(abs:%22sustainable+micro-service%22+OR+(ti:%22sustainable+micro-services%22+OR+abs:%22sustainable+micro-services%22)))))))))))))))))))))))))))))))))))))))+AND+((ti:architecture+OR+(abs:architecture+OR+(ti:architectural+OR+(abs:architectural+OR+(ti:architectures+OR+(abs:architectures+OR+(ti:refactoring+OR+(abs:refactoring+OR+(ti:refactor+OR+(abs:refactor+OR+(ti:tactic+OR+(abs:tactic+OR+(ti:tactics+OR+(abs:tactics+OR+(ti:%22design+pattern%22+OR+(abs:%22design+pattern%22+OR+(ti:%22design+patterns%22+OR+(abs:%22design+patterns%22+OR+(ti:observability+OR+(abs:observability+OR+(ti:monitoring+OR+(abs:monitoring+OR+(ti:monitor+OR+(abs:monitor+OR+(ti:metric+OR+(abs:metric+OR+(ti:metrics+OR+(abs:metrics+OR+(ti:measurement+OR+(abs:measurement+OR+(ti:measurements+OR+abs:measurements)))))))))))))))))))))))))))))))+AND+submittedDate:%22202001010000+TO+202611142359%22))&amp;start=0&amp;max_results=500&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>500</opensearch:itemsPerPage>
+  <opensearch:totalResults>34</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.04070v1</id>
+    <title>Energy Efficiency in Microservice Architectures: A Systematic Literature Review</title>
+    <updated>2026-08-04T15:52:04Z</updated>
+    <link href="https://arxiv.org/abs/2608.04070v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.04070v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Context. Microservice architectures are widely adopted for building scalable cloud-native systems, enabling independent deployment, fine-grained service composition, and operational elasticity. Problem. Despite growing interest in sustainable software, research on energy efficiency in microservices spans operational, infrastructural, and architectural perspectives, but these are typically addressed in isolation. Existing studies focus on optimisation techniques or measurement approaches, with limited synthesis of how energy efficiency is considered, measured, and addressed at the architectural level. Goal. This study synthesises research on energy-efficient microservices by examining where energy efficiency is considered, how it is measured, and which architectural solutions have been proposed. Method. We conduct a systematic literature review following Kitchenham's guidelines, screening publications from four major digital libraries through a six-stage process with backward and forward snowballing, resulting in 40 primary studies. Results. Energy efficiency is predominantly addressed at runtime through monitoring, scheduling, and resource management, while design-time integration remains limited. Measurement practices are largely infrastructure-oriented and rely on model-based estimation and coarse-grained monitoring. Conclusion. Energy efficiency in microservices is primarily treated as an operational optimisation problem rather than a lifecycle-spanning architectural concern, highlighting the need for earlier architectural integration and improved measurement practices.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T15:52:04Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Eoan O'Dea</name>
+    </author>
+    <author>
+      <name>Roberta Capuano</name>
+    </author>
+    <author>
+      <name>Paris Avgeriou</name>
+    </author>
+    <author>
+      <name>Henry Muccini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.16706v1</id>
+    <title>Architectural Tactics to Improve the Environmental Sustainability of Microservices: A Rapid Review</title>
+    <updated>2024-07-19T22:44:58Z</updated>
+    <link href="https://arxiv.org/abs/2407.16706v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.16706v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservices are a popular architectural style adopted by the industry when it comes to deploying software that requires scalability, maintainability, and agile development. There is an increasing demand for improving the sustainability of microservice systems in the industry. This rapid review gathers 22 peer-reviewed studies and synthesizes architectural tactics that improve the environmental sustainability of microservices from them. We list 6 tactics that are presented in an actionable way and categorized according to their sustainability aspects and context. The sustainability aspects include energy efficiency, carbon efficiency, and resource efficiency, among which resource efficiency is the most researched one while energy efficiency and carbon efficiency are still in the early stage of study. The context categorization, including serverless platforms, decentralized networks, etc., helps to identify the tactics that we can use in a specific setting. Additionally, we present how the evidence of optimization after adopting these tactics is presented, like the measurement unit and statistical methods, and how experiments are generally set up so that this review is both instructive for our future study and our industrial practitioners' interest. We further study the insufficiencies of the current study and hope to provide insight for other researchers and the industry.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-19T22:44:58Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xingwen Xiao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.14402v3</id>
+    <title>On the Effectiveness of Microservices Tactics and Patterns to Reduce Energy Consumption: An Experimental Study on Trade-Offs</title>
+    <updated>2025-12-03T08:37:24Z</updated>
+    <link href="https://arxiv.org/abs/2501.14402v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.14402v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Context: Microservice-based systems have established themselves in the software industry. However, sustainability-related legislation and the growing costs of energy-hungry software increase the importance of energy efficiency for these systems. While some proposals for architectural tactics and patterns exist, their effectiveness as well as potential trade-offs on other quality attributes (QAs) remain unclear. Goal: We therefore aim to study the effectiveness of microservices tactics and patterns to reduce energy consumption, as well as potential trade-offs with performance and maintainability. Method: Using the open-source Online Boutique system, we conducted a controlled experiment with three tactics and three patterns, and analyzed the impact of each technique compared to a baseline. We also tested with three levels of simulated request loads (low, medium, high). Results: Request load moderated the effectiveness of reducing energy consumption. All techniques (tactics and patterns) reduced the energy consumption for at least one load level, up to 5.6%. For performance, the techniques could negatively impact response time by increasing it by up to 25.9%, while some also decreased it by up to 72.5%. Two techniques increased the throughput, by 1.9% and 34.0%. For maintainability, three techniques had a negative, one a positive, and two no impact. Conclusion: Some techniques reduced energy consumption while also improving performance. However, these techniques usually involved a trade-off in maintainability, e.g., via more code duplication and module coupling. Overall, all techniques significantly reduced energy consumption at higher loads, but most of them sacrificed one of the other QAs. This highlights that the real challenge is not simply reducing energy consumption of microservices, but to achieve energy efficiency.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-24T11:15:23Z</published>
+    <arxiv:comment>Accepted for publication at the International Conference on Software Architecture 2025 (ICSA'25, see https://conf.researchr.org/home/icsa-2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xingwen Xiao</name>
+    </author>
+    <author>
+      <name>Chushu Gao</name>
+    </author>
+    <author>
+      <name>Justus Bogner</name>
+    </author>
+    <arxiv:doi>10.1109/ICSA65012.2025.00025</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ICSA65012.2025.00025" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.12081v1</id>
+    <title>PPTAM$η$: Energy Aware CI/CD Pipeline for Container Based Applications</title>
+    <updated>2026-02-12T15:38:35Z</updated>
+    <link href="https://arxiv.org/abs/2602.12081v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.12081v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern container-based microservices evolve through rapid deployment cycles, but CI/CD pipelines still rarely measure energy consumption, even though prior work shows that design patterns, code smells and refactorings affect energy efficiency. We present PPTAM$η$, an automated pipeline that integrates power and energy measurement into GitLab CI for containerised API systems, coordinating load generation, container monitoring and hardware power probes to collect comparable metrics at each commit. The pipeline makes energy visible to developers, supports version comparison for test engineers and enables trend analysis for researchers. We evaluate PPTAM$η$ on a JWT-authenticated API across four commits, collecting performance and energy metrics and summarising the architecture, measurement methodology and validation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-12T15:38:35Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Alessandro Aneggi</name>
+    </author>
+    <author>
+      <name>Xiaozhou Li</name>
+    </author>
+    <author>
+      <name>Andrea Janes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.22454v1</id>
+    <title>Gamifying Architectural Governance to Reduce Organizational Coupling in Microservice Systems</title>
+    <updated>2026-04-24T11:16:41Z</updated>
+    <link href="https://arxiv.org/abs/2604.22454v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.22454v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice is a popular software architecture that relies on decentralized teams and clear service ownership to support modularity and scalability. However, in practice, developers frequently contribute across multiple services, creating organizational coupling (OC) that gradually erodes architectural boundaries and increases coordination overhead. This study proposes a vision for behavior-driven architectural governance through gamification in microservice systems to influence developer behavior and reduce OC. Our approach introduces a gamified framework that continuously mines repository data to detect architectural boundary violations and increasing service dependencies, and translates those signals into gameful designs, including points, badges, leaderboards, and architecture improvement quests. We outline a conceptual framework that integrates repository mining, architectural metrics, and gamification mechanisms to encourage developers to maintain service boundaries and improve architectural maintainability. Furthermore, we present an evaluation roadmap to assess the impact of gamified OC governance and developer engagement. This work aims to open a new research direction at the intersection of software architecture governance, socio-technical analysis, and gamification, highlighting the potential of behavioral incentives to support sustainable microservice evolution.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-24T11:16:41Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xiaozhou Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.00080v1</id>
+    <title>An Empirical Study on How Architectural Topology Affects Microservice Performance and Energy Usage</title>
+    <updated>2026-03-31T17:14:41Z</updated>
+    <link href="https://arxiv.org/abs/2604.00080v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.00080v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice architectures form the backbone of modern software systems for their scalability, resilience, and maintainability, but their rise in cloud-native environments raises energy efficiency concerns. While prior research addresses microservice decomposition and placement, the impact of topology, the structural arrangement and interaction pattern among services, on energy efficiency remains largely underexplored. This study quantifies the impact of topologies on energy efficiency and performance across six canonical ones (Sequential Fan-Out, Parallel Fan-Out, Chain, Hierarchical, Probabilistic, Mesh), each instantiated at 5-, 10-, and 20-service scales using the $μ\text{Bench}$ framework. We measure throughput, response time, energy usage, CPU utilization, and failure rates under an identical workload. The results indicate that topology influences the energy efficiency of microservices under the studied conditions. As system size increases, energy consumption grows, with the steepest rise observed in dense Mesh and Chain topologies. Mesh topologies perform worst overall, with low throughput, long response times, and high failure rates. Hierarchical, Chain, and Fan-Out designs balance performance and energy use better. As systems scale, metrics converge, with Probabilistic and Parallel Fan-Out emerging as the most energy-efficient under CPU-bound loads. These results guide greener microservice architecture design and serve as a baseline for future research on workload and deployment impacts.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-31T17:14:41Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Irena Ristova</name>
+    </author>
+    <author>
+      <name>Vincenzo Stoico</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.13447v1</id>
+    <title>Service-Level Energy Modeling and Experimentation for Cloud-Native Microservices</title>
+    <updated>2025-10-15T11:47:09Z</updated>
+    <link href="https://arxiv.org/abs/2510.13447v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.13447v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice architectures have become the dominant paradigm for cloud-native systems, offering flexibility and scalability. However, this shift has also led to increased demand for cloud resources, contributing to higher energy consumption and carbon emissions. While existing research has focused on measuring fine-grained energy usage of CPU and memory at the container level, or on system-wide assessments, these approaches often overlook the energy impact of cross-container service interactions, especially those involving network and storage for auxiliary services such as observability and system monitoring. To address this gap, we introduce a service-level energy model that captures the distributed nature of microservice execution across containers. Our model is supported by an experimentation tool that accounts for energy consumption not just in CPU and memory, but also in network and storage components. We validate our approach through extensive experimentation with diverse experiment configurations of auxiliary services for a popular open-source cloud-native microservice application. Results show that omitting network and storage can lead to an underestimation of auxiliary service energy use by up to 63%, highlighting the need for more comprehensive energy assessments in the design of energy-efficient microservice architectures.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-15T11:47:09Z</published>
+    <arxiv:comment>Accepted at ICSOC 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <arxiv:journal_ref>23rd International Conference on Service-Oriented Computing (ICSOC 2025)</arxiv:journal_ref>
+    <author>
+      <name>Julian Legler</name>
+    </author>
+    <author>
+      <name>Sebastian Werner</name>
+    </author>
+    <author>
+      <name>Maria C. Borges</name>
+    </author>
+    <author>
+      <name>Stefan Tai</name>
+    </author>
+    <arxiv:doi>10.1007/978-981-95-5012-8_17</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-981-95-5012-8_17" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24902v1</id>
+    <title>Spanergy: Energy-aware Distributed Tracing for Microservices</title>
+    <updated>2026-07-27T17:15:29Z</updated>
+    <link href="https://arxiv.org/abs/2607.24902v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24902v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cloud computing is gaining popularity by giving access to seemingly unlimited virtual resources. However, Cloud data centres are built with physical resources and their electricity consumption has been continuously growing over the past decades. Microservices are an important building block of Cloud applications, calling for new solutions to observe their energy consumption. Distributed tracing is widely deployed to diagnose latency and failures in microservice-based applications, yet it does not expose the energy cost of individual end-user requests. Such a gap limits energy-aware debugging, accountability, and control. This paper presents Spanergy, an energy-aware distributed tracing approach that correlates per-microservice power measurements with traces and that attributes measured energy consumption to request segments, i.e. trace spans. We showcase Spanergy with synchronous request chains and asynchronous interactions across microservices. We present a rigorous experimental protocol and statistical analysis plan to quantify overhead and to validate conservation and coverage properties on realistic configurations. Enabling OpenTelemetry tracing increased total experiment energy by 59.1% relative to the uninstrumented baseline, and Spanergy post-processing added 15.2% of the baseline energy. Hence, Spanergy's incremental energy cost is smaller than the energy overhead of enabling tracing itself, making the approach lightweight in practice. Spanergy also reveals that a non-negligible fraction of request energy comes from spans outside the latency-critical path. These results show that energy-aware tracing is feasible at modest overhead and provides actionable insights for energy-efficient microservices.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T17:15:29Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>César Perdigão Batista</name>
+    </author>
+    <author>
+      <name>Denis Conan</name>
+    </author>
+    <author>
+      <name>Sophie Chabridon</name>
+    </author>
+    <arxiv:doi>10.1109/CCGrid68966.2026.00036</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/CCGrid68966.2026.00036" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.11238v1</id>
+    <title>Exploring sustainable alternatives for the deployment of microservices architectures in the cloud</title>
+    <updated>2024-02-17T10:06:26Z</updated>
+    <link href="https://arxiv.org/abs/2402.11238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.11238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As organizations increasingly migrate their applications to the cloud, the optimization of microservices architectures becomes imperative for achieving sustainability goals. Nonetheless, sustainable deployments may increase costs and deteriorate performance, thus the identification of optimal tradeoffs among these conflicting requirements is a key objective not easy to achieve. This paper introduces a novel approach to support cloud deployment of microservices architectures by targeting optimal combinations of application performance, deployment costs, and power consumption. By leveraging genetic algorithms, specifically NSGA-II, we automate the generation of alternative architectural deployments. The results demonstrate the potential of our approach through a comprehensive assessment of the Train Ticket case study.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-17T10:06:26Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <arxiv:journal_ref>International Conference on Software Architecture 2024</arxiv:journal_ref>
+    <author>
+      <name>Vittorio Cortellessa</name>
+    </author>
+    <author>
+      <name>Daniele Di Pompeo</name>
+    </author>
+    <author>
+      <name>Michele Tucci</name>
+    </author>
+    <arxiv:doi>10.1109/ICSA59870.2024.00012</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ICSA59870.2024.00012" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.09450v1</id>
+    <title>Energy Metrics for Edge Microservice Request Placement Strategies</title>
+    <updated>2025-03-12T14:52:08Z</updated>
+    <link href="https://arxiv.org/abs/2503.09450v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.09450v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservices are a way of splitting the logic of an application into small blocks that can be run on different computing units and used by other applications. It has been successful for cloud applications and is now increasingly used for edge applications. This new architecture brings many benefits but it makes deciding where a given service request should be executed (i.e. its placement) more complex as every small block needed for the request has to be placed.
+  In this paper, we investigate energy-centric request placement for services that use the microservice architecture, and specifically whether using different energy metrics for optimization leads to different placement strategies. We consider the problem as an instance of a traveling purchaser problem and propose an integer linear programming formulation. This formulation aims at minimizing energy consumption while respecting latency requirements. We consider two different energy consumption metrics, namely overall or marginal energy, when applied as a measure to determine a placement.
+  Our simulations show that using different energy metrics indeed results in different request placements. The paper presents several parameters influencing the extent of this difference.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-12T14:52:08Z</published>
+    <arxiv:comment>This is a revised and extended version of arXiv:2408.13748. A shortened version of this work is accepted at ICPE'25</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Klervie Toczé</name>
+    </author>
+    <author>
+      <name>Simin Nadjm-Tehrani</name>
+    </author>
+    <arxiv:doi>10.1145/3676151.3719380</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3676151.3719380" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.08244v1</id>
+    <title>Energy Efficient Placement of Workloads in Composable Data Center Networks</title>
+    <updated>2021-01-20T18:36:02Z</updated>
+    <link href="https://arxiv.org/abs/2101.08244v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.08244v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper studies the energy efficiency of composable datacentre (DC) infrastructures over network topologies. Using a mixed integer linear programming (MILP) model, we compare the performance of disaggregation at rack-scale and pod-scale over selected electrical, optical and hybrid network topologies relative to a traditional DC. Relative to a pod-scale DC, the results show that physical disaggregation at rack-scale is sufficient for optimal efficiency when the optical network topology is adopted and resource components are allocated in a suitable manner. The optical network topology also enables optimal energy efficiency in composable DCs. The paper also studies logical disaggregation of traditional DC servers over an optical network topology. Relative to physical disaggregation at rack-scale, logical disaggregation of server resources within each rack enables marginal fall in the total DC power consumption (TDPC) due to improved resource demands placement. Hence, an adaptable composable infrastructure that can support both in memory (access) latency sensitive and insensitive workloads is enabled. We also conduct a study of the adoption of micro-service architecture in both traditional and composable DCs. Our results show that increasing the modularity of workloads improves the energy efficiency in traditional DCs, but disproportionate utilization of DC resources persists. A combination of disaggregation and micro-services achieved up to 23% reduction in the TDPC of the traditional DC by enabling optimal resources utilization and energy efficiencies. Finally, we propose a heuristic for energy efficient placement of workloads in composable DCs which replicates the trends produced by the MILP model formulated in this paper.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-20T18:36:02Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Opeyemi O. Ajibola</name>
+    </author>
+    <author>
+      <name>Taisir E. H. El-Gorashi</name>
+    </author>
+    <author>
+      <name>Jaafar M. H. Elmirghani</name>
+    </author>
+    <arxiv:doi>10.1109/JLT.2021.3063325</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/JLT.2021.3063325" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.13748v1</id>
+    <title>Energy-aware Distributed Microservice Request Placement at the Edge</title>
+    <updated>2024-08-25T07:25:19Z</updated>
+    <link href="https://arxiv.org/abs/2408.13748v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.13748v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservice is a way of splitting the logic of an application into small blocks that can be run on different computing units and used by other applications. It has been successful for cloud applications and is now increasingly used for edge applications. This new architecture brings many benefits but it makes deciding where a given service request should be executed (i.e. its placement) more complex as every small block needed for the request has to be placed.
+  In this paper, we investigate decentralized request placement (DRP) for services using the microservice architecture. We consider the DRP problem as an instance of a traveling purchaser problem and propose an integer linear programming formulation. This formulation aims at minimizing energy consumption while respecting latency requirements. We consider two different energy consumption metrics, namely overall or marginal energy, to study how optimizing towards these impacts the request placement decision.
+  Our simulations show that the request placement decision can indeed be influenced by the energy metric chosen, leading to different energy reduction strategies.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-25T07:25:19Z</published>
+    <arxiv:comment>Seventh article included in the PhD thesis "Orchestrating a Resource-aware Edge" by Klervie Toczé</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Klervie Toczé</name>
+    </author>
+    <author>
+      <name>Simin Nadjm-Tehrani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.12079v1</id>
+    <title>Performance Antipatterns: Angel or Devil for Power Consumption?</title>
+    <updated>2026-02-12T15:37:21Z</updated>
+    <link href="https://arxiv.org/abs/2602.12079v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.12079v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Performance antipatterns are known to degrade the responsiveness of microservice-based systems, but their impact on energy consumption remains largely unexplored. This paper empirically investigates whether widely studied performance antipatterns defined by Smith and Williams also negatively influence power usage. We implement ten antipatterns as isolated microservices and evaluate them under controlled load conditions, collecting synchronized measurements of performance, CPU and DRAM power consumption, and resource utilization across 30 repeated runs per antipattern. The results show that while all antipatterns degrade performance as expected, only a subset exhibit a statistically significant relationship between response time and increased power consumption. Specifically, several antipatterns reach CPU saturation, capping power draw regardless of rising response time, whereas others (\eg Unnecessary Processing, The Ramp) demonstrate energy-performance coupling indicative of inefficiency. Our results show that, while all injected performance antipatterns increase response time as expected, only a subset also behaves as clear energy antipatterns, with several cases reaching a nearly constant CPU power level where additional slowdowns mainly translate into longer execution time rather than higher instantaneous power consumption. The study provides a systematic foundation for identifying performance antipatterns that also behave as energy antipatterns and offers actionable insights for designing more energy-efficient microservices architectures.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-12T15:37:21Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Alessandro Aneggi</name>
+    </author>
+    <author>
+      <name>Vincenzo Stoico</name>
+    </author>
+    <author>
+      <name>Andrea Janes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.01578v1</id>
+    <title>Empowering IoT Applications with Flexible, Energy-Efficient Remote Management of Low-Power Edge Devices</title>
+    <updated>2024-04-26T10:04:22Z</updated>
+    <link href="https://arxiv.org/abs/2405.01578v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.01578v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the context of the Internet of Things (IoT), reliable and energy-efficient provision of IoT applications has become critical. Equipping IoT systems with tools that enable a flexible, well-performing, and automated way of monitoring and managing IoT edge devices is an essential prerequisite. In current IoT systems, low-power edge appliances have been utilized in a way that can not be controlled and re-configured in a timely manner. Hence, conducting a trade-off solution between manageability, performance and design requirements are demanded. This paper introduces a novel approach for fine-grained monitoring and managing individual micro-services within low-power edge devices, which improves system reliability and energy efficiency. The proposed method enables operational flexibility for IoT edge devices by leveraging a modularization technique. Following a review of existing solutions for remote-managed IoT services, a detailed description of the suggested approach is presented. Also, to explore the essential design principles that must be considered in this approach, the suggested architecture is elaborated in detail. Finally, the advantages of the proposed solution to deal with disruptions are demonstrated in the proof of concept-based experiments.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-26T10:04:22Z</published>
+    <arxiv:comment>4 pages, Proceedings of the 2023 International Conference on Embedded Wireless Systems and Networks</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Shadi Attarha</name>
+    </author>
+    <author>
+      <name>Anna Förster</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.00482v2</id>
+    <title>How Does Microservice Granularity Impact Energy Consumption and Performance? A Controlled Experiment</title>
+    <updated>2025-11-26T15:48:40Z</updated>
+    <link href="https://arxiv.org/abs/2502.00482v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.00482v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Context: Microservice architectures are a widely used software deployment approach, with benefits regarding flexibility and scalability. However, their impact on energy consumption is poorly understood, and often overlooked in favor of performance and other quality attributes (QAs). One understudied concept in this area is microservice granularity, i.e., over how many services the system functionality is distributed. Objective: We therefore aim to analyze the relationship between microservice granularity and two critical QAs in microservice-based systems: energy consumption and performance. Method: We conducted a controlled experiment using two open-source microservice-based systems of different scales: the small Pet Clinic system and the large Train Ticket system. For each system, we created three levels of granularity by merging or splitting services (coarse, medium, and fine) and then exposed them to five levels of request frequency. Results: Our findings revealed that: i) granularity significantly affected both energy consumption and response time, e.g., in the large system, fine granularity consumed on average 461 J more energy (13%) and added 5.2 ms to response time (14%) compared to coarse granularity; ii) higher request loads significantly increased both energy consumption and response times, with moving from 40 to 400 requests / s resulting in 651 J higher energy consumption (23%) and 41.2 ms longer response times (98%); iii) there is a complex relationship between granularity, system scale, energy consumption, and performance that warrants careful consideration in microservice design. We derive generalizable takeaways from our results. Conclusion: Microservices practitioners should take our findings into account when making granularity-related decisions, especially for large-scale systems.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-01T16:10:14Z</published>
+    <arxiv:comment>Accepted for publication at the International Conference on Software Architecture 2025 (ICSA'25, see https://conf.researchr.org/home/icsa-2025)</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yiming Zhao</name>
+    </author>
+    <author>
+      <name>Tiziano De Matteis</name>
+    </author>
+    <author>
+      <name>Justus Bogner</name>
+    </author>
+    <arxiv:doi>10.1109/ICSA65012.2025.00018</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/ICSA65012.2025.00018" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01196v1</id>
+    <title>A Domain Driven Design Based Reference Architecture for IoT Systems Engineering</title>
+    <updated>2026-10-31T18:52:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.01196v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.01196v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Internet of Things (IoT) paradigm continues to gain significant traction across diverse do-mains, primarily driven by its transformative and socio-economic benefits. However, engineering robust IoT systems remains a formidable challenge, largely due to the inherent dynamism, volatility, and uncertainty of their operational environments. To mitigate this architectural complexity, microservices have emerged as a viable alternative to traditional, rigid monolithic frameworks, offering a scalable mechanism to fulfill critical quality attributes. To maximize the efficacy of a microservices architecture, its technical boundaries must align precisely with domain-specific business requirements. Domain-Driven Design (DDD) addresses this need by strategically decomposing complex domains into modular, highly manageable subdomains that map directly to individual microservices. Furthermore, to minimize architectural coupling, enhance system integrability, and optimize device energy efficiency, Event-Driven Architecture (EDA) serves as a critical operational enabler. This paper proposes a comprehensive reference architecture for IoT systems engineering, systematically leveraging DDD and EDA principles to harmonize business logic with decoupled, event-driven microservices.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-31T18:52:20Z</published>
+    <arxiv:comment>19 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <arxiv:journal_ref>Vol. 3 No. 01 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Yousef Abuseta</name>
+    </author>
+    <arxiv:doi>10.5281/zenodo.23127749</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.5281/zenodo.23127749" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2009.10369v1</id>
+    <title>Goals and Measures for Analyzing Power Consumption Data in Manufacturing Enterprises</title>
+    <updated>2020-09-22T07:55:03Z</updated>
+    <link href="https://arxiv.org/abs/2009.10369v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2009.10369v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Internet of Things adoption in the manufacturing industry allows enterprises to monitor their electrical power consumption in real time and at machine level. In this paper, we follow up on such emerging opportunities for data acquisition and show that analyzing power consumption in manufacturing enterprises can serve a variety of purposes. Apart from the prevalent goal of reducing overall power consumption for economical and ecological reasons, such data can, for example, be used to improve production processes.
+  Based on a literature review and expert interviews, we discuss how analyzing power consumption data can serve the goals reporting, optimization, fault detection, and predictive maintenance. To tackle these goals, we propose to implement the measures real-time data processing, multi-level monitoring, temporal aggregation, correlation, anomaly detection, forecasting, visualization, and alerting in software.
+  We transfer our findings to two manufacturing enterprises and show how the presented goals reflect in these enterprises. In a pilot implementation of a power consumption analytics platform, we show how our proposed measures can be implemented with a microservice-based architecture, stream processing techniques, and the fog computing paradigm. We provide the implementations as open source as well as a public demo allowing to reproduce and extend our research.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-09-22T07:55:03Z</published>
+    <arxiv:comment>24 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <arxiv:journal_ref>Journal of Data, Information and Management (2021)</arxiv:journal_ref>
+    <author>
+      <name>Sören Henning</name>
+    </author>
+    <author>
+      <name>Wilhelm Hasselbring</name>
+    </author>
+    <author>
+      <name>Heinz Burmester</name>
+    </author>
+    <author>
+      <name>Armin Möbius</name>
+    </author>
+    <author>
+      <name>Maik Wojcieszak</name>
+    </author>
+    <arxiv:doi>10.1007/s42488-021-00043-5</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s42488-021-00043-5" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.23498v1</id>
+    <title>Adaptable Teastore with Energy Consumption Awareness: A Case Study</title>
+    <updated>2025-12-29T14:35:33Z</updated>
+    <link href="https://arxiv.org/abs/2512.23498v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.23498v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>[Context and Motivation] Global energy consumption has been steadily increasing in recent years, with data centers emerging as major contributors. This growth is largely driven by the widespread migration of applications to the Cloud, alongside a rising number of users consuming digital content. Dynamic adaptation (or self-adaptive) approaches appear as a way to reduce, at runtime and under certain constraints, the energy consumption of software applications.
+  [Question/Problem] Despite efforts to make energy-efficiency a primary goal in the dynamic adaptation of software applications, there is still a gap in understanding how to equip these self-adaptive software systems (SAS), which are dynamically adapted at runtime, with effective energy consumption monitoring tools that enable energy-awareness. Furthermore, the extent to which such an energy consumption monitoring tool impacts the overall energy consumption of the SAS ecosystem has not yet been thoroughly explored.
+  [Methodology] To address this gap, we introduce the EnCoMSAS (Energy Consumption Monitoring for Self-Adaptive Systems) tool that allows to gather the energy consumed by distributed software applications deployed, for instance, in the Cloud. EnCoMSAS enables the evaluation of energy consumption of SAS variants at runtime. It allows to integrate energy-efficiency as a main goal in the analysis and execution of new adaptation plans for the SAS. In order to evaluate the effectiveness of EnCoMSAS and investigate its impact on the overall energy consumption of the SAS ecosystem, we conduct an empirical study by using the Adaptable TeaStore case study. Adaptable TeaStore is a self-adaptive extension of the TeaStore application, a microservice benchmarking application. For this study, we focus on the recommender service of Adaptable TeaStore. Regarding the experiments, we first equip Adaptable TeaStore with EnCoMSAS. Next, we execute Adaptable TeaStore by varying workload conditions that simulate users interactions. Finally, we use EnCoMSAS for gathering and assessing the energy consumption of the recommender algorithms of Adaptable TeaStore. To run these experiments, we use nodes of the Grid5000 testbed.
+  [Results] The results show that EnCoMSAS is effective in collecting energy consumption of software applications for enabling dynamic adaptation at runtime. The observed correlation between CPU usage and energy consumption collected by EnCoMSAS provides evidence supporting the validity of the collected energy measurements. Moreover, we point out, through EnCoMSAS, that energy consumption is influenced not only by the algorithmic complexity but also by the characteristics of the deployment environment. Finally, the results show that the impact of EnCoMSAS on the overall energy consumption of the SAS ecosystem is comparatively modest with respect to the entire set of the TeaStore applications microservices.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-29T14:35:33Z</published>
+    <arxiv:comment>In Proceedings WACA 2025, arXiv:2512.22054</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <arxiv:journal_ref>EPTCS 438, 2025, pp. 100-122</arxiv:journal_ref>
+    <author>
+      <name>Henrique De Medeiros</name>
+      <arxiv:affiliation>SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Denisse Muñante</name>
+      <arxiv:affiliation>ENSIIE &amp; SAMOVAR, Évry, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sophie Chabridon</name>
+      <arxiv:affiliation>SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>César Perdigão Batista</name>
+      <arxiv:affiliation>SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Denis Conan</name>
+      <arxiv:affiliation>SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.4204/EPTCS.438.6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4204/EPTCS.438.6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.10768v3</id>
+    <title>Aceso: Latency-Aware Geo-Distribution of Microservices for Cost-Effective Carbon Reduction</title>
+    <updated>2026-10-29T15:49:09Z</updated>
+    <link href="https://arxiv.org/abs/2603.10768v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.10768v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microservices are a dominant architecture in cloud computing, offering scalability and modularity, but also posing complex deployment challenges. As data centers contribute significantly to global carbon emissions, carbon-aware scheduling is a promising mitigation strategy. However, most existing solutions target batch, HPC, or serverless workloads and assume global-scale infrastructure. Such an assumption does not hold for many regional small to medium-sized enterprises (SMEs) with microservice applications, due to geographic, cost, and data sovereignty constraints. In this paper, we present Aceso, an Adaptive Carbon- and Efficiency-aware placement for microservices that considers carbon, cost, and latency constraints. Aceso dynamically places microservices across geographically constrained regions using a scalable optimization with insight-based search space pruning techniques. Evaluation on a real-world deployment shows that Aceso adapts to real-time changes in workload and carbon intensity and reduces carbon emissions by up to 37.4% and operational cost by up to 3.36%, on average across days, compared to a static deployment within a single country, while maintaining the application's latency targets. In this way, Aceso enables carbon- and cost-aware microservice deployment for latency-sensitive applications in regionally limited infrastructures.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-11T13:45:58Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Georgia Christofidi</name>
+    </author>
+    <author>
+      <name>Francisco Álvarez-Terribas</name>
+    </author>
+    <author>
+      <name>Ioannis Roumpos</name>
+    </author>
+    <author>
+      <name>Nicolas Kourtellis</name>
+    </author>
+    <author>
+      <name>Jesus Omaña Iglesias</name>
+    </author>
+    <author>
+      <name>Thaleia Dimitra Doudali</name>
+    </author>
+    <arxiv:doi>10.1145/3801927.3858642</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3801927.3858642" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.21910v1</id>
+    <title>PRISM: Predictive Runtime In-place Scaling and Model Selection for Edge Microservices</title>
+    <updated>2026-08-22T10:45:59Z</updated>
+    <link href="https://arxiv.org/abs/2608.21910v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.21910v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Latency-sensitive edge AI services must balance strict deadlines, output quality, and limited compute and energy budgets. However, static CPU provisioning wastes resources because inference cost varies substantially across inputs, model variants, and runtime conditions. We present PRISM, a prediction-guided runtime framework that jointly selects model variants and CPU allocations for containerized edge microservices. Using container-level energy monitoring and lightweight regression models, PRISM adapts each pipeline stage in place and minimizes predicted CPU-package energy under deadline, resource, and offline model-level Quality of Result (QoR) constraints. We evaluate PRISM on more than 52,000 requests in an Automatic License Plate Recognition (ALPR) pipeline with detection and recognition stages. For detection, PRISM reduces energy consumption by 36 % compared to the strongest static configuration while preserving a comparable success rate and using less than half of the average CPU allocation. For recognition, it reaches near-static-best performance with lower average CPU allocation. These results show that predictive in-place adaptation is a practical mechanism for making time-sensitive AI microservice pipelines more energy-efficient at the edge.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-22T10:45:59Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Uwe Gropengießer</name>
+    </author>
+    <author>
+      <name>Thomas Reuter</name>
+    </author>
+    <author>
+      <name>Dominik Schön</name>
+    </author>
+    <author>
+      <name>Osama Abboud</name>
+    </author>
+    <author>
+      <name>Xun Xiao</name>
+    </author>
+    <author>
+      <name>Max Mühlhäuser</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.12874v1</id>
+    <title>LIFE -- an energy efficient advanced continual learning agentic AI framework for frontier systems</title>
+    <updated>2026-04-14T15:23:36Z</updated>
+    <link href="https://arxiv.org/abs/2604.12874v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.12874v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The rapid advancement of AI has changed the character of HPC usage such as dimensioning, provisioning, and execution. Not only has energy demand been amplified, but existing rudimentary continual learning capabilities limit ability of AI to effectively manage HPCs. This paper reviews emerging directions beyond monolithic transformers, emphasizing agentic AI and brain inspired architectures as complementary paths toward sustainable, adaptive systems. We propose LIFE, a reasoning and Learning framework that is Incremental, Flexible, and Energy efficient that is implemented as an agent centric system rather than a single monolithic model. LIFE uniquely combines four components to realize self evolving network management and operations in HPCs. The components are an orchestrator, Agentic Context Engineering, a novel memory system, and information lattice learning. LIFE can also generalize to enable a variety of orthogonal use cases. We ground LIFE in a specific closed loop HPC operations example for detecting and mitigating latency spikes experienced by critical micro services running on a Kubernetes like cluster.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-14T15:23:36Z</published>
+    <arxiv:comment>9 pages, 4 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Anne Lee</name>
+    </author>
+    <author>
+      <name>Gurudutt Hosangadi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.12875v1</id>
+    <title>A Microservice-Based Platform for Sustainable and Intelligent SLO Fulfilment and Service Management</title>
+    <updated>2026-02-13T12:24:49Z</updated>
+    <link href="https://arxiv.org/abs/2602.12875v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.12875v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Microservices Architecture (MSA) design pattern has become a staple for modern applications, allowing functionalities to be divided across fine-grained microservices, fostering reusability, distribution, and interoperability. As MSA-based applications are deployed to the Computing Continuum (CC), meeting their Service Level Objectives (SLOs) becomes a challenge. Trading off performance and sustainability SLOs is especially challenging. This challenge can be addressed with intelligent decision systems, able to reconfigure the services during runtime to meet the SLOs. However, developing these agents while adhering to the MSA pattern is complex, especially because CC providers, who have key know-how and information to fulfill these SLOs, must comply with the privacy requirements of application developers. This work presents the Carbon-Aware SLO and Control plAtform (CASCA), an open-source MSA-based platform that allows CC providers to reconfigure services and fulfill their SLOs while maintaining the privacy of developers. CASCA is architected to be highly reusable, distributable, and easy to use, extend, and modify. CASCA has been evaluated in a real CC testbed for a media streaming service, where decision systems implemented in Bash, Rust, and Python successfully reconfigured the service, unaffected by upholding privacy.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-13T12:24:49Z</published>
+    <arxiv:comment>This work has been submitted to the IEEE for possible publication</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Juan Luis Herrera</name>
+    </author>
+    <author>
+      <name>Daniel Wang</name>
+    </author>
+    <author>
+      <name>Schahram Dustdar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.18797v1</id>
+    <title>Carbon-aware decentralized dynamic task offloading in MIMO-MEC networks via multi-agent reinforcement learning</title>
+    <updated>2026-02-21T11:07:11Z</updated>
+    <link href="https://arxiv.org/abs/2602.18797v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.18797v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Massive internet of things microservices require integrating renewable energy harvesting into mobile edge computing (MEC) for sustainable eScience infrastructures. Spatiotemporal mismatches between stochastic task arrivals and intermittent green energy along with complex inter-user interference in multi-antenna (MIMO) uplinks complicate real-time resource management. Traditional centralized optimization and off-policy reinforcement learning struggle with scalability and signaling overhead in dense networks. This paper proposes CADDTO-PPO, a carbon-aware decentralized dynamic task offloading framework based on multi-agent proximal policy optimization. The multi-user MIMO-MEC system is modeled as a Decentralized Partially Observable Markov Decision Process (DEC-POMDP) to jointly minimize carbon emissions and buffer latency and energy wastage. A scalable architecture utilizes decentralized execution with parameter sharing (DEPS), which enables autonomous IoT agents to make fine-grained power control and offloading decisions based solely on local observations. Additionally, a carbon-first reward structure adaptively prioritizes green time slots for data transmission to decouple system throughput from grid-dependent carbon footprints. Finally, experimental results demonstrate CADDTO-PPO outperforms deep deterministic policy gradient (DDPG) and lyapunov-based baselines. The framework achieves the lowest carbon intensity and maintains near-zero packet overflow rates under extreme traffic loads. Architectural profiling validates the framework to demonstrate a constant $O(1)$ inference complexity and theoretical lightweight feasibility for future generation sustainable IoT deployments.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-21T11:07:11Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Mubshra Zulfiqar</name>
+    </author>
+    <author>
+      <name>Muhammad Ayzed Mirza</name>
+    </author>
+    <author>
+      <name>Basit Qureshi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.02746v1</id>
+    <title>Empowering the 6G Cellular Architecture with Open RAN</title>
+    <updated>2023-12-05T13:20:04Z</updated>
+    <link href="https://arxiv.org/abs/2312.02746v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.02746v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Innovation and standardization in 5G have brought advancements to every facet of the cellular architecture. This ranges from the introduction of new frequency bands and signaling technologies for the radio access network (RAN), to a core network underpinned by micro-services and network function virtualization (NFV). However, like any emerging technology, the pace of real-world deployments does not instantly match the pace of innovation. To address this discrepancy, one of the key aspects under continuous development is the RAN with the aim of making it more open, adaptive, functional, and easy to manage. In this paper, we highlight the transformative potential of embracing novel cellular architectures by transitioning from conventional systems to the progressive principles of Open RAN. This promises to make 6G networks more agile, cost-effective, energy-efficient, and resilient. It opens up a plethora of novel use cases, ranging from ubiquitous support for autonomous devices to cost-effective expansions in regions previously underserved. The principles of Open RAN encompass: (i) a disaggregated architecture with modular and standardized interfaces; (ii) cloudification, programmability and orchestration; and (iii) AI-enabled data-centric closed-loop control and automation. We first discuss the transformative role Open RAN principles have played in the 5G era. Then, we adopt a system-level approach and describe how these Open RAN principles will support 6G RAN and architecture innovation. We qualitatively discuss potential performance gains that Open RAN principles yield for specific 6G use cases. For each principle, we outline the steps that research, development and standardization communities ought to take to make Open RAN principles central to next-generation cellular network designs.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-05T13:20:04Z</published>
+    <arxiv:comment>This paper is part of the IEEE JSAC SI on Open RAN. Please cite as: M. Polese, M. Dohler, F. Dressler, M. Erol-Kantarci, R. Jana, R. Knopp, T. Melodia, "Empowering the 6G Cellular Architecture with Open RAN," in IEEE Journal on Selected Areas in Communications, doi: 10.1109/JSAC.2023.3334610</arxiv:comment>
+    <arxiv:primary_category term="cs.NI"/>
+    <arxiv:journal_ref>IEEE Journal on Selected Areas in Communications, 2024</arxiv:journal_ref>
+    <author>
+      <name>Michele Polese</name>
+    </author>
+    <author>
+      <name>Mischa Dohler</name>
+    </author>
+    <author>
+      <name>Falko Dressler</name>
+    </author>
+    <author>
+      <name>Melike Erol-Kantarci</name>
+    </author>
+    <author>
+      <name>Rittwik Jana</name>
+    </author>
+    <author>
+      <name>Raymond Knopp</name>
+    </author>
+    <author>
+      <name>Tommaso Melodia</name>
+    </author>
+    <arxiv:doi>10.1109/JSAC.2023.3334610</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/JSAC.2023.3334610" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.10693v1</id>
+    <title>Towards Sustainable Computing: Exploring Energy Consumption Efficiency of Alternative Configurations and Workloads in an Open Source Messaging System</title>
+    <updated>2025-06-12T13:45:25Z</updated>
+    <link href="https://arxiv.org/abs/2506.10693v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.10693v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Energy consumption in current large scale computing infrastructures is becoming a critical issue, especially with the growing demand for centralized systems such as cloud environments. With the advancement of microservice architectures and the Internet of Things, messaging systems have become an integral and mainstream part of modern computing infrastructures, carrying out significant workload in a majority of applications. In this paper, we describe an experimental process to explore energy-based benchmarking for RabbitMQ, one of the main open source messaging frameworks. The involved system is described, as well as required components, and setup scenarios, involving different workloads and configurations among the tests as well as messaging system use cases. Alternative architectures are investigated and compared from an energy consumption point of view, for different message rates and consumer numbers. Differences in architectural selection have been quantified and can lead to up to 31\% reduction in power consumption. The resulting dataset is made publicly available and can thus prove helpful for architectures' comparison, energy-based cost modeling, and beyond.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-12T13:45:25Z</published>
+    <arxiv:comment>2025 20th Annual System of Systems Engineering Conference (SoSE)</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Maria Voreakou</name>
+    </author>
+    <author>
+      <name>George Kousiouris</name>
+    </author>
+    <author>
+      <name>Mara Nikolaidou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.06870v2</id>
+    <title>Junkyard Computing: Repurposing Discarded Smartphones to Minimize Carbon</title>
+    <updated>2022-10-25T04:04:06Z</updated>
+    <link href="https://arxiv.org/abs/2110.06870v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.06870v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>1.5 billion smartphones are sold annually, and most are decommissioned less than two years later. Most of these unwanted smartphones are neither discarded nor recycled but languish in junk drawers and storage units. This computational stockpile represents a substantial wasted potential: modern smartphones have increasingly high-performance and energy-efficient processors, extensive networking capabilities, and a reliable built-in power supply. This project studies the ability to reuse smartphones as "junkyard computers." Junkyard computers grow global computing capacity by extending device lifetimes, which supplants the manufacture of new devices. We show that the capabilities of even decade-old smartphones are within those demanded by modern cloud microservices and discuss how to combine phones to perform increasingly complex tasks. We describe how current operation-focused metrics do not capture the actual carbon costs of compute. We propose Computational Carbon Intensity -- a performance metric that balances the continued service of older devices with the superlinear runtime improvements of newer machines. We use this metric to redefine device service lifetime in terms of carbon efficiency. We develop a cloudlet of reused Pixel 3A phones. We analyze the carbon benefits of deploying large, end-to-end microservice-based applications on these smartphones. Finally, we describe system architectures and associated challenges to scale to cloudlets with hundreds and thousands of smartphones.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-13T17:05:19Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jennifer Switzer</name>
+    </author>
+    <author>
+      <name>Gabriel Marcano</name>
+    </author>
+    <author>
+      <name>Ryan Kastner</name>
+    </author>
+    <author>
+      <name>Pat Pannuto</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.14789v1</id>
+    <title>Valinor: Architectural Support for Fast, Energy-Efficient and Programmable Physical Memory Allocation</title>
+    <updated>2026-07-16T10:08:26Z</updated>
+    <link href="https://arxiv.org/abs/2607.14789v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.14789v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Physical memory allocation establishes virtual-to-physical mappings on demand. In current systems, each minor page fault traps into the kernel and triggers pipeline flushes, stalls, and a long sequence of allocation steps that can cost tens of thousands of cycles. These overheads are increasingly significant for short-lived workloads such as serverless functions and microservices, where minor faults can account for up to 54% of runtime and up to 40% of system energy. Prior hardware allocation proposals avoid traps and context switches, but either sacrifice useful placement optimizations or rely on fixed-function logic that cannot adapt to new policies or changing hardware conditions.
+  We present Valinor, a hardware-OS cooperative memory allocation substrate that combines software flexibility with hardware-class performance. Valinor introduces a programmable hardware allocation engine that executes compact OS-supplied allocation libraries at close to fixed-hardware speed. It supports diverse policies, including short-lived object allocators, integrity mechanisms, and hardware-telemetry-guided placement. We implement Valinor on a BOOM RISC-V soft core running Linux and in a full-system simulator. On real hardware, Valinor accelerates allocation by 17x, improves end-to-end performance by 16%, and reduces energy consumption by up to 8%. Full-system simulation further evaluates the programmable allocation engine and six allocation libraries, showing that Valinor provides hardware-class performance without sacrificing programmability.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-16T10:08:26Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Konstantinos Kanellopoulos</name>
+    </author>
+    <author>
+      <name>Spiros Galanopoulos</name>
+    </author>
+    <author>
+      <name>Konstantinos Sgouras</name>
+    </author>
+    <author>
+      <name>Vlad-Petru Nitu</name>
+    </author>
+    <author>
+      <name>Ilias Papalamprou</name>
+    </author>
+    <author>
+      <name>Andreas Kosmas Kakolyris</name>
+    </author>
+    <author>
+      <name>Rahul Bera</name>
+    </author>
+    <author>
+      <name>Dimosthenis Masouros</name>
+    </author>
+    <author>
+      <name>Dimitrios Soudris</name>
+    </author>
+    <author>
+      <name>Onur Mutlu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.12879v1</id>
+    <title>Autonomous Resource Management in Microservice Systems via Reinforcement Learning</title>
+    <updated>2025-07-17T07:58:16Z</updated>
+    <link href="https://arxiv.org/abs/2507.12879v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.12879v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a reinforcement learning-based method for microservice resource scheduling and optimization, aiming to address issues such as uneven resource allocation, high latency, and insufficient throughput in traditional microservice architectures. In microservice systems, as the number of services and the load increase, efficiently scheduling and allocating resources such as computing power, memory, and storage becomes a critical research challenge. To address this, the paper employs an intelligent scheduling algorithm based on reinforcement learning. Through the interaction between the agent and the environment, the resource allocation strategy is continuously optimized. In the experiments, the paper considers different resource conditions and load scenarios, evaluating the proposed method across multiple dimensions, including response time, throughput, resource utilization, and cost efficiency. The experimental results show that the reinforcement learning-based scheduling method significantly improves system response speed and throughput under low load and high concurrency conditions, while also optimizing resource utilization and reducing energy consumption. Under multi-dimensional resource conditions, the proposed method can consider multiple objectives and achieve optimized resource scheduling. Compared to traditional static resource allocation methods, the reinforcement learning model demonstrates stronger adaptability and optimization capability. It can adjust resource allocation strategies in real time, thereby maintaining good system performance in dynamically changing load and resource environments.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-17T07:58:16Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yujun Zou</name>
+    </author>
+    <author>
+      <name>Nia Qi</name>
+    </author>
+    <author>
+      <name>Yingnan Deng</name>
+    </author>
+    <author>
+      <name>Zhihao Xue</name>
+    </author>
+    <author>
+      <name>Ming Gong</name>
+    </author>
+    <author>
+      <name>Wuyang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.04941v1</id>
+    <title>A Comprehensive Analysis of Process Energy Consumption on Multi-Socket Systems with GPUs</title>
+    <updated>2024-09-08T01:31:47Z</updated>
+    <link href="https://arxiv.org/abs/2409.04941v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.04941v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robustly estimating energy consumption in High-Performance Computing (HPC) is essential for assessing the energy footprint of modern workloads, particularly in fields such as Artificial Intelligence (AI) research, development, and deployment. The extensive use of supercomputers for AI training has heightened concerns about energy consumption and carbon emissions. Existing energy estimation tools often assume exclusive use of computing nodes, a premise that becomes problematic with the advent of supercomputers integrating microservices, as seen in initiatives like Acceleration as a Service (XaaS) and cloud computing.
+  This work investigates the impact of executed instructions on overall power consumption, providing insights into the comprehensive behaviour of HPC systems. We introduce two novel mathematical models to estimate a process's energy consumption based on the total node energy, process usage, and a normalised vector of the probability distribution of instruction types for CPU and GPU processes. Our approach enables energy accounting for specific processes without the need for isolation.
+  Our models demonstrate high accuracy, predicting CPU power consumption with a mere 1.9% error. For GPU predictions, the models achieve a central relative error of 9.7%, showing a clear tendency to fit the test data accurately. These results pave the way for new tools to measure and account for energy consumption in shared supercomputing environments.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-08T01:31:47Z</published>
+    <arxiv:comment>Accepted in Latin American High-Performance Computing Conference (CARLA 2024)</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Luis G. León-Vega</name>
+    </author>
+    <author>
+      <name>Niccolò Tosato</name>
+    </author>
+    <author>
+      <name>Stefano Cozzini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.14948v2</id>
+    <title>kube-volttron: Rearchitecting the VOLTTRON Building Energy Management System for Cloud Native Deployment</title>
+    <updated>2023-02-27T03:52:21Z</updated>
+    <link href="https://arxiv.org/abs/2210.14948v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.14948v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Managing the energy consumption of the built environment is an important source of flexible load and decarbonization, enabling building managers and utilities to schedule consumption to avoid costly demand charges and peak times when carbon emissions from grid generated electricity are highest. A key technology component in building energy management is the building energy management system. Eclipse VOLTTRON is a legacy software platform which enables building energy management. It was developed for the US Department of Energy (DOE) at Pacific Northwest National Labs (PNNL) written in Python and based on a monolithic build-configure-and-run-in-place system architecture that predates cloud native architectural concepts. Yet the software architecture is componentized in a way that anticipates modular containerized applications, with software agents handling functions like data storage, web access, and communication with IoT devices over specific IoT protocols such as BACnet and Modbus. The agents communicate among themselves over a message bus. This paper describes a proof-of-concept prototype to rearchitect VOLTTRON into a collection of microservices suitable for deployment on the Kubernetes cloud native container orchestration platform. The agents are packaged in redistributable containers that perform specific functions and which can be configured when they are deployed. The deployment architecture consists of single Kubernetes cluster containing a central node, nominally in a cloud-based VM, where a microservice containing the database agent (called a "historian") and the web site agent for the service run, and gateway nodes running on sites in buildings where a microservice containing IoT protocol-specific agents handles control and data collection to and from devices, and communication back to the central node.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-26T18:04:22Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>James Kempf</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.09851v1</id>
+    <title>QONNECT: A QoS-Aware Orchestration System for Distributed Kubernetes Clusters</title>
+    <updated>2025-10-10T20:27:28Z</updated>
+    <link href="https://arxiv.org/abs/2510.09851v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.09851v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern applications increasingly span across cloud, fog, and edge environments, demanding orchestration systems that can adapt to diverse deployment contexts while meeting Quality-of-Service (QoS) requirements. Standard Kubernetes schedulers do not account for user-defined objectives such as energy efficiency, cost optimization, and global performance, often leaving operators to make manual, cluster-by-cluster placement decisions. To address this need, we present QONNECT, a vendor-agnostic orchestration framework that enables declarative, QoS-driven application deployment across heterogeneous Kubernetes and K3s clusters. QONNECT introduces a distributed architecture composed of a central Knowledge Base, Raft-replicated Resource Lead Agents, and lightweight Resource Agents in each cluster. Through a minimal YAML-based interface, users specify high-level QoS goals, which the system translates into concrete placement and migration actions. Our implementation is evaluated on a federated testbed of up to nine cloud-fog-edge clusters using the Istio Bookinfo microservice application. The system demonstrates dynamic, policy-driven microservice placement, automated failover, QoS-compliant rescheduling, and leader re-election after node failure, all without manual intervention. By bridging the gap between declarative deployment models and operational QoS goals, QONNECT transforms the cloud-edge continuum into a unified, self-optimizing platform.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-10T20:27:28Z</published>
+    <arxiv:comment>Accepted at the International Conference on Service-Oriented Computing (ICSOC) 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Haci Ismail Aslan</name>
+    </author>
+    <author>
+      <name>Syed Muhammad Mahmudul Haque</name>
+    </author>
+    <author>
+      <name>Joel Witzke</name>
+    </author>
+    <author>
+      <name>Odej Kao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35818v1</id>
+    <title>IMPACT: Intent-driven Multi-agent Policy with Attention for SLO-guaranteed Microservice Migration in Cloud-edge Systems</title>
+    <updated>2026-09-21T15:49:48Z</updated>
+    <link href="https://arxiv.org/abs/2609.35818v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35818v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensuring strict tail-latency service-level objectives (SLOs) in dynamic mobile edge computing (MEC) systems remains challenging because user mobility, wireless fading, bursty workloads, and partial observability jointly undermine reliable cloud-edge orchestration. Existing microservice migration methods predominantly optimize average delay and often decouple migration from bandwidth control, leading to uncoordinated decisions, queue oscillation, and frequent high-percentile latency violations. To address this issue, we propose IMPACT, an intent-driven Agentic AI framework for cooperative microservice migration and bandwidth control in cloud-edge systems. Under centralized training with decentralized execution (CTDE), each edge cloud is modeled as an autonomous agent that encodes local SLO risk, migration urgency, and computational pressure into compact, semantic intent representations. IMPACT further introduces a double-attention mechanism that first selectively aggregates relevant peer intents for efficient inter-agent communication and then filters local observations to emphasize goal-relevant state information. This design enables robust coordination under partial observability and jointly optimizes service migration and discrete uplink bandwidth allocation. Extensive experiments in 5-edge and 20-edge scenarios show that IMPACT reduces mean latency by 30-50% and tail-latency deviation by 40-70% compared with state-of-the-art factorized multi-agent reinforcement learning (MARL) and heuristic baselines, while achieving near-zero SLO violation rates under tight thresholds and energy consumption close to the best heuristic baseline. These results demonstrate that intent-driven agentic coordination provides an effective and scalable solution for SLO-aware orchestration in complex cloud-edge intelligent systems.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-21T15:49:48Z</published>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Xinjin Li</name>
+    </author>
+    <author>
+      <name>Siru Tao</name>
+    </author>
+    <author>
+      <name>Shihan Yin</name>
+    </author>
+    <author>
+      <name>Yujian Long</name>
+    </author>
+    <author>
+      <name>Qingze Wang</name>
+    </author>
+    <author>
+      <name>Lu Cheng</name>
+    </author>
+    <author>
+      <name>Yeyang Zhou</name>
+    </author>
+    <author>
+      <name>Calvin Chang Liu</name>
+    </author>
+    <author>
+      <name>Yu Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.03432v1</id>
+    <title>Femto-Containers: Lightweight Virtualization and Fault Isolation For Small Software Functions on Low-Power IoT Microcontrollers</title>
+    <updated>2022-10-07T10:03:55Z</updated>
+    <link href="https://arxiv.org/abs/2210.03432v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.03432v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Low-power operating system runtimes used on IoT microcontrollers typically provide rudimentary APIs, basic connectivity and, sometimes, a (secure) firmware update mechanism. In contrast, on less constrained hardware, networked software has entered the age of serverless, microservices and agility. With a view to bridge this gap, in the paper we design Femto-Containers, a new middleware runtime which can be embedded on heterogeneous low-power IoT devices. Femto-Containers enable the secure deployment, execution and isolation of small virtual software functions on low-power IoT devices, over the network. We implement Femto-Containers, and provide integration in RIOT, a popular open source IoT operating system. We then evaluate the performance of our implementation, which was formally verified for fault-isolation, guaranteeing that RIOT is shielded from logic loaded and executed in a Femto-Container. Our experiments on various popular microcontroller architectures (Arm Cortex-M, ESP32 and RISC-V) show that Femto-Containers offer an attractive trade-off in terms of memory footprint overhead, energy consumption, and security</summary>
+    <category term="cs.OS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-07T10:03:55Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:2106.12553</arxiv:comment>
+    <arxiv:primary_category term="cs.OS"/>
+    <arxiv:journal_ref>23rd ACM/IFIP International Middleware Conference (MIDDLEWARE 2022)</arxiv:journal_ref>
+    <author>
+      <name>Koen Zandberg</name>
+    </author>
+    <author>
+      <name>Emmanuel Baccelli</name>
+    </author>
+    <author>
+      <name>Shenghao Yuan</name>
+    </author>
+    <author>
+      <name>Frédéric Besson</name>
+    </author>
+    <author>
+      <name>Jean-Pierre Talpin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.00178v1</id>
+    <title>VNF and Container Placement: Recent Advances and Future Trends</title>
+    <updated>2022-04-01T03:03:14Z</updated>
+    <link href="https://arxiv.org/abs/2204.00178v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.00178v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the growing demand for openness, scalability, and granularity, mobile network function virtualization (NFV) has emerged as a key enabler for most mobile network operators. NFV decouples network functions from hardware devices. This decoupling allows network services, referred to as Virtualized Network Functions (VNFs), to be hosted on commodity hardware which simplifies and enhances service deployment and management for providers, improves flexibility, and leads to efficient and scalable resource usage, and lower costs. The proper placement of VNFs in the hosting infrastructures is one of the main technical challenges. This placement significantly influences the network's performance, reliability, and operating costs. The VNF placement is NP-Hard. Hence, there is a need for placement methods that can scale with the issue's complexity and find appropriate solutions in a reasonable duration. The primary purpose of this study is to provide a taxonomy of optimization techniques used to tackle the VNF placement problems. We classify the studied papers based on performance metrics, methods, algorithms, and environment. Virtualization is not limited to simply replacing physical machines with virtual machines or VNFs, but may also include micro-services, containers, and cloud-native systems. In this context, the second part of our article focuses on the placement of containers in edge/fog computing. Many issues have been considered as traffic congestion, resource utilization, energy consumption, performance degradation, security, etc. For each matter, various solutions are proposed through different surveys and research papers in which each one addresses the placement problem in a specific manner by suggesting single objective or multi-objective methods based on different types of algorithms such as heuristic, meta-heuristic, and machine learning algorithms.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-01T03:03:14Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Wissal Attaoui</name>
+    </author>
+    <author>
+      <name>Essaid Sabir</name>
+    </author>
+    <author>
+      <name>Halima Elbiaze</name>
+    </author>
+    <author>
+      <name>Mohsen Guizani</name>
+    </author>
+  </entry>
+</feed>

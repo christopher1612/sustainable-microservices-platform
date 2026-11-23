@@ -1,0 +1,2719 @@
+{
+ "ns": "ob-x",
+ "variante": "base",
+ "viajes": 25,
+ "banderas": {
+  "frontend/10.244.2.177": {
+   "cache": {
+    "aciertos": 1779,
+    "desalojos": 0,
+    "entradas": 0,
+    "expirados": 0,
+    "fallos": 21,
+    "por_clase": {
+     "GetProduct": {
+      "aciertos": 1582,
+      "fallos": 18
+     },
+     "GetSupportedCurrencies": {
+      "aciertos": 149,
+      "fallos": 1
+     },
+     "ListProducts": {
+      "aciertos": 48,
+      "fallos": 2
+     }
+    }
+   },
+   "cache_catalogo": false,
+   "cache_divisas": false,
+   "cache_max": 64,
+   "cache_ttl_s": 300,
+   "divisas_en_proceso": false,
+   "divisas_fijas": false,
+   "lote": false
+  },
+  "checkoutservice/10.244.2.174": {
+   "divisas_en_proceso": false,
+   "divisas_fijas": false,
+   "lote": false
+  },
+  "recommendationservice/10.244.1.140": {
+   "solo_ids": false
+  }
+ },
+ "intervalo_us": [
+  1794739794688068,
+  1794739818536321
+ ],
+ "prediccion": {
+  "llamadas_por_viaje": 89,
+  "aristas": 14,
+  "por_arista": {
+   "frontend→productcatalogservice": 33,
+   "frontend→currencyservice": 22,
+   "frontend→cartservice": 7,
+   "frontend→recommendationservice": 5,
+   "recommendationservice→productcatalogservice": 5,
+   "frontend→adservice": 3,
+   "frontend→shippingservice": 2,
+   "frontend→checkoutservice": 1,
+   "checkoutservice→cartservice": 2,
+   "checkoutservice→productcatalogservice": 2,
+   "checkoutservice→currencyservice": 3,
+   "checkoutservice→shippingservice": 2,
+   "checkoutservice→paymentservice": 1,
+   "checkoutservice→emailservice": 1
+  }
+ },
+ "traza": {
+  "llamadas_por_viaje": 89.0,
+  "aristas": 14,
+  "por_arista": {
+   "checkoutservice→cartservice": 2.0,
+   "checkoutservice→currencyservice": 3.0,
+   "checkoutservice→emailservice": 1.0,
+   "checkoutservice→paymentservice": 1.0,
+   "checkoutservice→productcatalogservice": 2.0,
+   "checkoutservice→shippingservice": 2.0,
+   "frontend→adservice": 3.0,
+   "frontend→cartservice": 7.0,
+   "frontend→checkoutservice": 1.0,
+   "frontend→currencyservice": 22.0,
+   "frontend→productcatalogservice": 33.0,
+   "frontend→recommendationservice": 5.0,
+   "frontend→shippingservice": 2.0,
+   "recommendationservice→productcatalogservice": 5.0
+  },
+  "por_metodo": {
+   "checkoutservice→hipstershop.CartService/EmptyCart": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 38.0,
+    "respuesta_media_B": 0.0,
+    "respuestas_distintas": 1
+   },
+   "checkoutservice→hipstershop.CartService/GetCart": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 38.0,
+    "respuesta_media_B": 70.0,
+    "respuestas_distintas": 25
+   },
+   "checkoutservice→hipstershop.CurrencyService/Convert": {
+    "llamadas_por_viaje": 3.0,
+    "con_tamano": 75,
+    "peticion_media_B": 20.0,
+    "respuesta_media_B": 12.9,
+    "respuestas_distintas": 8
+   },
+   "checkoutservice→hipstershop.EmailService/SendOrderConfirmation": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 229.8,
+    "respuesta_media_B": 0.0,
+    "respuestas_distintas": 1
+   },
+   "checkoutservice→hipstershop.PaymentService/Charge": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 42.9,
+    "respuesta_media_B": 38.0,
+    "respuestas_distintas": 25
+   },
+   "checkoutservice→hipstershop.ProductCatalogService/GetProduct": {
+    "llamadas_por_viaje": 2.0,
+    "con_tamano": 50,
+    "peticion_media_B": 12.0,
+    "respuesta_media_B": 148.3,
+    "respuestas_distintas": 9
+   },
+   "checkoutservice→hipstershop.ShippingService/GetQuote": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 99.0,
+    "respuesta_media_B": 15.0,
+    "respuestas_distintas": 1
+   },
+   "checkoutservice→hipstershop.ShippingService/ShipOrder": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 99.0,
+    "respuesta_media_B": 20.0,
+    "respuestas_distintas": 25
+   },
+   "frontend→hipstershop.AdService/GetAds": {
+    "llamadas_por_viaje": 3.0,
+    "con_tamano": 75,
+    "peticion_media_B": 7.8,
+    "respuesta_media_B": 98.7,
+    "respuestas_distintas": 26
+   },
+   "frontend→hipstershop.CartService/AddItem": {
+    "llamadas_por_viaje": 2.0,
+    "con_tamano": 50,
+    "peticion_media_B": 54.0,
+    "respuesta_media_B": 0.0,
+    "respuestas_distintas": 1
+   },
+   "frontend→hipstershop.CartService/GetCart": {
+    "llamadas_por_viaje": 5.0,
+    "con_tamano": 125,
+    "peticion_media_B": 38.0,
+    "respuesta_media_B": 35.6,
+    "respuestas_distintas": 51
+   },
+   "frontend→hipstershop.CheckoutService/PlaceOrder": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 159.0,
+    "respuesta_media_B": 208.8,
+    "respuestas_distintas": 25
+   },
+   "frontend→hipstershop.CurrencyService/Convert": {
+    "llamadas_por_viaje": 16.0,
+    "con_tamano": 400,
+    "peticion_media_B": 20.0,
+    "respuesta_media_B": 12.9,
+    "respuestas_distintas": 8
+   },
+   "frontend→hipstershop.CurrencyService/GetSupportedCurrencies": {
+    "llamadas_por_viaje": 6.0,
+    "con_tamano": 150,
+    "peticion_media_B": 0.0,
+    "respuesta_media_B": 165.0,
+    "respuestas_distintas": 1
+   },
+   "frontend→hipstershop.ProductCatalogService/GetProduct": {
+    "llamadas_por_viaje": 32.0,
+    "con_tamano": 800,
+    "peticion_media_B": 12.0,
+    "respuesta_media_B": 148.5,
+    "respuestas_distintas": 9
+   },
+   "frontend→hipstershop.ProductCatalogService/ListProducts": {
+    "llamadas_por_viaje": 1.0,
+    "con_tamano": 25,
+    "peticion_media_B": 0.0,
+    "respuesta_media_B": 1365.0,
+    "respuestas_distintas": 1
+   },
+   "frontend→hipstershop.RecommendationService/ListRecommendations": {
+    "llamadas_por_viaje": 5.0,
+    "con_tamano": 125,
+    "peticion_media_B": 50.0,
+    "respuesta_media_B": 60.0,
+    "respuestas_distintas": 124
+   },
+   "frontend→hipstershop.ShippingService/GetQuote": {
+    "llamadas_por_viaje": 2.0,
+    "con_tamano": 50,
+    "peticion_media_B": 24.0,
+    "respuesta_media_B": 15.0,
+    "respuestas_distintas": 1
+   },
+   "recommendationservice→hipstershop.ProductCatalogService/ListProducts": {
+    "llamadas_por_viaje": 5.0,
+    "con_tamano": 125,
+    "peticion_media_B": 0.0,
+    "respuesta_media_B": 1365.0,
+    "respuestas_distintas": 1
+   }
+  }
+ },
+ "contador_por_arista": {
+  "checkoutservice→cartservice": 2.0,
+  "checkoutservice→currencyservice": 3.0,
+  "checkoutservice→emailservice": 1.0,
+  "checkoutservice→paymentservice": 1.0,
+  "checkoutservice→productcatalogservice": 2.0,
+  "checkoutservice→shippingservice": 2.0,
+  "frontend→adservice": 3.0,
+  "frontend→cartservice": 7.0,
+  "frontend→checkoutservice": 1.0,
+  "frontend→currencyservice": 22.0,
+  "frontend→productcatalogservice": 33.0,
+  "frontend→recommendationservice": 5.0,
+  "frontend→shippingservice": 2.0
+ },
+ "contador_llamadas_por_viaje": 84.0,
+ "capturas": [
+  {
+   "productos": [
+    "0PUK6V6EV0",
+    "1YMWWN1N4O"
+   ],
+   "admitido": true,
+   "confirmacion": "4ace52d4-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€97.29",
+      "€7.95",
+      "€122.04"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€122.04"
+     ],
+     "enlaces_producto": 4,
+     "total": "€122.04"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "1YMWWN1N4O",
+    "2ZYFJ3GM2N"
+   ],
+   "admitido": true,
+   "confirmacion": "4b0240ec-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€7.95",
+      "€105.24"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€22.10",
+      "€7.95",
+      "€127.35"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€127.35"
+     ],
+     "enlaces_producto": 4,
+     "total": "€127.35"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "2ZYFJ3GM2N",
+    "66VCHSJNUP"
+   ],
+   "admitido": true,
+   "confirmacion": "4b358686-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€7.95",
+      "€30.05"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€16.79",
+      "€7.95",
+      "€46.85"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€46.85"
+     ],
+     "enlaces_producto": 4,
+     "total": "€46.85"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "66VCHSJNUP",
+    "6E92ZMYYFZ"
+   ],
+   "admitido": true,
+   "confirmacion": "4b675008-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€7.95",
+      "€32.70"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€32.70"
+     ],
+     "enlaces_producto": 4,
+     "total": "€32.70"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "6E92ZMYYFZ",
+    "9SIQT8TOJO"
+   ],
+   "admitido": true,
+   "confirmacion": "4b97e6a7-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€7.95",
+      "€15.90"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€4.85",
+      "€7.95",
+      "€20.76"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€20.76"
+     ],
+     "enlaces_producto": 4,
+     "total": "€20.76"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "9SIQT8TOJO",
+    "L9ECAV7KIM"
+   ],
+   "admitido": true,
+   "confirmacion": "4bc249b7-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€7.95",
+      "€12.80"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€79.60",
+      "€7.95",
+      "€92.41"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€92.41"
+     ],
+     "enlaces_producto": 4,
+     "total": "€92.41"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "L9ECAV7KIM",
+    "LS4PSXUNUM"
+   ],
+   "admitido": true,
+   "confirmacion": "4beb938d-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€7.95",
+      "€87.55"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€16.35",
+      "€7.95",
+      "€103.90"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€103.90"
+     ],
+     "enlaces_producto": 4,
+     "total": "€103.90"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "LS4PSXUNUM",
+    "OLJCESPC7Z"
+   ],
+   "admitido": true,
+   "confirmacion": "4c15c123-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35",
+      "€7.95",
+      "€24.30"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35",
+      "€17.68",
+      "€7.95",
+      "€41.99"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€41.99"
+     ],
+     "enlaces_producto": 4,
+     "total": "€41.99"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "OLJCESPC7Z",
+    "0PUK6V6EV0"
+   ],
+   "admitido": true,
+   "confirmacion": "4c400ce3-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€7.95",
+      "€25.63"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€7.95",
+      "€42.43"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€42.43"
+     ],
+     "enlaces_producto": 4,
+     "total": "€42.43"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "0PUK6V6EV0",
+    "1YMWWN1N4O"
+   ],
+   "admitido": true,
+   "confirmacion": "4c69f8a0-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€97.29",
+      "€7.95",
+      "€122.04"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€122.04"
+     ],
+     "enlaces_producto": 4,
+     "total": "€122.04"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "1YMWWN1N4O",
+    "2ZYFJ3GM2N"
+   ],
+   "admitido": true,
+   "confirmacion": "4c978c2b-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€7.95",
+      "€105.24"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€22.10",
+      "€7.95",
+      "€127.35"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€127.35"
+     ],
+     "enlaces_producto": 4,
+     "total": "€127.35"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "2ZYFJ3GM2N",
+    "66VCHSJNUP"
+   ],
+   "admitido": true,
+   "confirmacion": "4cc195d7-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€7.95",
+      "€30.05"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€16.79",
+      "€7.95",
+      "€46.85"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€46.85"
+     ],
+     "enlaces_producto": 4,
+     "total": "€46.85"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "66VCHSJNUP",
+    "6E92ZMYYFZ"
+   ],
+   "admitido": true,
+   "confirmacion": "4ceb23c9-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€7.95",
+      "€32.70"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€32.70"
+     ],
+     "enlaces_producto": 4,
+     "total": "€32.70"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "6E92ZMYYFZ",
+    "9SIQT8TOJO"
+   ],
+   "admitido": true,
+   "confirmacion": "4d14d033-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€7.95",
+      "€15.90"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€4.85",
+      "€7.95",
+      "€20.76"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€20.76"
+     ],
+     "enlaces_producto": 4,
+     "total": "€20.76"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "9SIQT8TOJO",
+    "L9ECAV7KIM"
+   ],
+   "admitido": true,
+   "confirmacion": "4d3e68d5-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€7.95",
+      "€12.80"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€79.60",
+      "€7.95",
+      "€92.41"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€92.41"
+     ],
+     "enlaces_producto": 4,
+     "total": "€92.41"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "L9ECAV7KIM",
+    "LS4PSXUNUM"
+   ],
+   "admitido": true,
+   "confirmacion": "4d676f23-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€7.95",
+      "€87.55"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€16.35",
+      "€7.95",
+      "€103.90"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€103.90"
+     ],
+     "enlaces_producto": 4,
+     "total": "€103.90"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "LS4PSXUNUM",
+    "OLJCESPC7Z"
+   ],
+   "admitido": true,
+   "confirmacion": "4d95daa1-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35",
+      "€7.95",
+      "€24.30"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35",
+      "€17.68",
+      "€7.95",
+      "€41.99"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€41.99"
+     ],
+     "enlaces_producto": 4,
+     "total": "€41.99"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "OLJCESPC7Z",
+    "0PUK6V6EV0"
+   ],
+   "admitido": true,
+   "confirmacion": "4dbf9b1a-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€7.95",
+      "€25.63"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€7.95",
+      "€42.43"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€42.43"
+     ],
+     "enlaces_producto": 4,
+     "total": "€42.43"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "0PUK6V6EV0",
+    "1YMWWN1N4O"
+   ],
+   "admitido": true,
+   "confirmacion": "4df622b0-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€97.29",
+      "€7.95",
+      "€122.04"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€122.04"
+     ],
+     "enlaces_producto": 4,
+     "total": "€122.04"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "1YMWWN1N4O",
+    "2ZYFJ3GM2N"
+   ],
+   "admitido": true,
+   "confirmacion": "4e200f56-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€7.95",
+      "€105.24"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€97.29",
+      "€22.10",
+      "€7.95",
+      "€127.35"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€127.35"
+     ],
+     "enlaces_producto": 4,
+     "total": "€127.35"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "2ZYFJ3GM2N",
+    "66VCHSJNUP"
+   ],
+   "admitido": true,
+   "confirmacion": "4e517e9d-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€7.95",
+      "€30.05"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€22.10",
+      "€16.79",
+      "€7.95",
+      "€46.85"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€46.85"
+     ],
+     "enlaces_producto": 4,
+     "total": "€46.85"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "66VCHSJNUP",
+    "6E92ZMYYFZ"
+   ],
+   "admitido": true,
+   "confirmacion": "4e7ab42b-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€24.75"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.79",
+      "€7.95",
+      "€7.95",
+      "€32.70"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€32.70"
+     ],
+     "enlaces_producto": 4,
+     "total": "€32.70"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "6E92ZMYYFZ",
+    "9SIQT8TOJO"
+   ],
+   "admitido": true,
+   "confirmacion": "4eba7427-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€7.95",
+      "€15.90"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€7.95",
+      "€4.85",
+      "€7.95",
+      "€20.76"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€20.76"
+     ],
+     "enlaces_producto": 4,
+     "total": "€20.76"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "9SIQT8TOJO",
+    "L9ECAV7KIM"
+   ],
+   "admitido": true,
+   "confirmacion": "4eee7f9c-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€7.95",
+      "€12.80"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€4.85",
+      "€79.60",
+      "€7.95",
+      "€92.41"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€92.41"
+     ],
+     "enlaces_producto": 4,
+     "total": "€92.41"
+    }
+   ]
+  },
+  {
+   "productos": [
+    "L9ECAV7KIM",
+    "LS4PSXUNUM"
+   ],
+   "admitido": true,
+   "confirmacion": "4f1eceaf-e0e2-11f1-9f7f-7eea22fd9ca0",
+   "paginas": [
+    {
+     "paso": "GET /",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€17.68",
+      "€16.79",
+      "€97.29",
+      "€79.60",
+      "€22.10",
+      "€16.79",
+      "€16.35",
+      "€4.85",
+      "€7.95"
+     ],
+     "enlaces_producto": 9,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€7.95",
+      "€87.55"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "GET /product/{id}",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€16.35"
+     ],
+     "enlaces_producto": 5,
+     "total": null
+    },
+    {
+     "paso": "POST /cart",
+     "estado": 302,
+     "titulo": null,
+     "importes": [],
+     "enlaces_producto": 0,
+     "total": null
+    },
+    {
+     "paso": "GET /cart",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€79.60",
+      "€16.35",
+      "€7.95",
+      "€103.90"
+     ],
+     "enlaces_producto": 6,
+     "total": null
+    },
+    {
+     "paso": "POST /cart/checkout",
+     "estado": 200,
+     "titulo": "Online Boutique",
+     "importes": [
+      "€103.90"
+     ],
+     "enlaces_producto": 4,
+     "total": "€103.90"
+    }
+   ]
+  }
+ ],
+ "errores": [],
+ "ok": true
+}

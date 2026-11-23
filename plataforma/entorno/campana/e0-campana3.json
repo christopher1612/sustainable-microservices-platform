@@ -1,0 +1,36 @@
+{
+ "name": "e0-replica-campana3",
+ "descripcion": "E0, parte D.1: un bloque ABBA a 10 usuarios con el arnés de la campaña 3 sin cambios (formato de campana3.py). Ejecutar bajo taskset -c 5,11.",
+ "out": "material-local/campanas/e0/e0-campana3.json",
+ "steps": [
+  {
+   "id": "warm",
+   "type": "warm",
+   "users": 10,
+   "seconds": 900,
+   "pause": 0
+  },
+  {
+   "id": "equivalence-A",
+   "type": "equivalence",
+   "arm": "A"
+  },
+  {
+   "id": "equivalence-B",
+   "type": "equivalence",
+   "arm": "B"
+  },
+  {
+   "id": "blk",
+   "type": "blocks",
+   "levels": [
+    10
+   ],
+   "blocks": 1,
+   "seed": 20261115,
+   "pause": 0,
+   "first": 1,
+   "last": 1
+  }
+ ]
+}

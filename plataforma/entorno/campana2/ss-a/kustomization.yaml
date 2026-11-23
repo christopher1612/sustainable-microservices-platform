@@ -1,0 +1,17 @@
+# Copy A: original orders and user (weaveworksdemos 0.4.7), tracing off.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-a
+resources:
+- namespace.yaml
+- ../base
+components:
+- ../componente
+patches:
+- target:
+    kind: Service
+    name: front-end
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30101

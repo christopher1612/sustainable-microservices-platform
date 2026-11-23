@@ -1,0 +1,96 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: teastore
+resources:
+- src/teastore-clusterip.yaml
+- otel-collector.yaml
+images:
+- name: descartesresearch/teastore-db
+  newTag: 1.4.2
+- name: descartesresearch/teastore-registry
+  newTag: 1.4.2
+- name: descartesresearch/teastore-persistence
+  newTag: 1.4.2
+- name: descartesresearch/teastore-auth
+  newTag: 1.4.2
+- name: descartesresearch/teastore-image
+  newTag: 1.4.2
+- name: descartesresearch/teastore-recommender
+  newTag: 1.4.2
+- name: descartesresearch/teastore-webui
+  newTag: 1.4.2
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: teastore-persistence
+    spec:
+      template:
+        spec:
+          containers:
+          - name: teastore-persistence
+            env:
+            - name: JAEGER_ENDPOINT
+              value: http://opentelemetrycollector:14268/api/traces
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: teastore-auth
+    spec:
+      template:
+        spec:
+          containers:
+          - name: teastore-auth
+            env:
+            - name: JAEGER_ENDPOINT
+              value: http://opentelemetrycollector:14268/api/traces
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: teastore-image
+    spec:
+      template:
+        spec:
+          containers:
+          - name: teastore-image
+            env:
+            - name: JAEGER_ENDPOINT
+              value: http://opentelemetrycollector:14268/api/traces
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: teastore-recommender
+    spec:
+      template:
+        spec:
+          containers:
+          - name: teastore-recommender
+            env:
+            - name: JAEGER_ENDPOINT
+              value: http://opentelemetrycollector:14268/api/traces
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: teastore-webui
+    spec:
+      template:
+        spec:
+          containers:
+          - name: teastore-webui
+            env:
+            - name: JAEGER_ENDPOINT
+              value: http://opentelemetrycollector:14268/api/traces
+- target:
+    kind: Service
+    name: teastore-webui
+  patch: |-
+    - op: replace
+      path: /spec/type
+      value: ClusterIP
+    - op: remove
+      path: /spec/ports/0/nodePort

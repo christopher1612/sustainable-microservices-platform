@@ -1,0 +1,2388 @@
+{
+ "_recorte": {
+  "de": "material-local/tmp/entorno/humo-bloque.json (registro de la prueba de humo del arnés, 2026-11-15, no versionado)",
+  "sha256": "a7831a1ca997f88bf714b7e9cdfa9536d31db33fbdf1a4e5a6f3f2e2e1f8d159",
+  "quitado": "meta.params.pasos y descripcion; en cada fila: cpu_groups, confinement, flags, rabbit_idle_cores, standby_ratio, orders_db, generator_log, drain.history, counters.cpu_por_cpu, perf.por_pedido, memory.{nodos,host,descriptivos,namespace}; en reposo: counters.cpu_por_cpu"
+ },
+ "meta": {
+  "params": {
+   "nombre": "humo-bloque",
+   "out": "material-local/tmp/entorno/humo-bloque.json",
+   "precondiciones": {
+    "base": "humo",
+    "temp_max_c": 97
+   },
+   "confinamiento": "auto",
+   "copias": {
+    "ss-x": {
+     "nodeport": 30103
+    }
+   },
+   "brazos": {
+    "A": {
+     "copia": "ss-x",
+     "banderas": []
+    },
+    "B": {
+     "copia": "ss-x",
+     "banderas": []
+    }
+   },
+   "niveles": [
+    {
+     "nombre": "L40",
+     "tasa": 20
+    }
+   ],
+   "ventana": {
+    "reposo_s": 30,
+    "rampa_s": 20,
+    "medida_s": 60,
+    "drenaje_max_s": 90
+   },
+   "parada": {
+    "reintentos": 0,
+    "tope_horas": 1
+   },
+   "estado_esperado": {
+    "temp_max_c": 99
+   }
+  },
+  "plan_sha256": "fb2c703dcaac4ca28190ee089b43ffa47c8b958579cca44f92313302ec133c66",
+  "accounts": "carga-01..40 en cada copia",
+  "utc_start": "2026-11-15T00:51:48.696376Z",
+  "confinamiento": {
+   "nodos": "1-4,7-10",
+   "generador": "5,11",
+   "arnes": "0,6"
+  },
+  "precondiciones": [
+   {
+    "ok": true,
+    "t": 1794703911.7677417,
+    "perfil": "humo ajustado",
+    "fallos": []
+   },
+   {
+    "ok": true,
+    "t": 1794703945.0193996,
+    "perfil": "humo ajustado",
+    "fallos": []
+   }
+  ]
+ },
+ "steps": {
+  "pre": {
+   "type": "preconditions",
+   "final": true,
+   "utc": "2026-11-15T00:51:51.793203Z"
+  },
+  "reposo": {
+   "type": "idle",
+   "final": true,
+   "utc_open": "2026-11-15T00:51:51.869393Z",
+   "utc_close": "2026-11-15T00:52:21.874815Z",
+   "counters": {
+    "duration_s": 30.005422115325928,
+    "cpu": {
+     "_missing": [],
+     "ss-x": {
+      "carts": {
+       "cpu_s": 0.041091,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "carts-db": {
+       "cpu_s": 0.231735,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "catalogue": {
+       "cpu_s": 0.010161,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "catalogue-db": {
+       "cpu_s": 0.023039,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "front-end": {
+       "cpu_s": 0.031138,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "orders": {
+       "cpu_s": 0.043043,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "orders-db": {
+       "cpu_s": 0.226469,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "payment": {
+       "cpu_s": 0.01043,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "queue-master": {
+       "cpu_s": 0.040201,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "rabbitmq": {
+       "cpu_s": 1.4267,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "session-db": {
+       "cpu_s": 0.10364,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "shipping": {
+       "cpu_s": 0.038305,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "user": {
+       "cpu_s": 0.022133,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "user-db": {
+       "cpu_s": 0.203525,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      },
+      "_total": {
+       "cpu_s": 2.45161,
+       "nr_throttled": 0,
+       "throttled_s": 0.0
+      }
+     }
+    },
+    "nodes_cpu_s": {
+     "tesis-control-plane": 7.254835,
+     "tesis-worker": 9.484261,
+     "tesis-worker2": 12.722371
+    },
+    "host_cpu_s": 42.52,
+    "rapl_j": {
+     "package": 263.358274,
+     "core": 217.032709
+    }
+   },
+   "host": {
+    "n": 30,
+    "errors": 0,
+    "power_states": [
+     "Full"
+    ],
+    "on_ac_throughout": true,
+    "no_turbo": [
+     0
+    ],
+    "epp": [
+     "balance_performance"
+    ],
+    "governor": [
+     "powersave"
+    ],
+    "freq_mean_khz": 1987690.05,
+    "freq_min_khz": 800000,
+    "freq_max_khz": 4126720,
+    "pkg_temp_max_c": 79.0,
+    "mem_available_min_bytes": 5385732096,
+    "pswpin_delta": 0,
+    "pswpout_delta": 0,
+    "outside_kind_cores_mean": 0.4424490860353171
+   },
+   "memory_reasons": [],
+   "cores_por_copia": {
+    "ss-x": 0.0817
+   },
+   "package_w": 8.777022799005517
+  },
+  "blq-L40-b1-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "label": "abba",
+     "copy": "A",
+     "arm": "A",
+     "namespace": "ss-x",
+     "level": "L40",
+     "rate": 20,
+     "tracing": false,
+     "simultaneous": false,
+     "utc_open": "2026-11-15T00:53:17.337926Z",
+     "utc_close": "2026-11-15T00:54:17.337915Z",
+     "counters": {
+      "duration_s": 59.99998903274536,
+      "cpu": {
+       "_missing": [],
+       "ss-x": {
+        "carts": {
+         "cpu_s": 7.721327,
+         "nr_throttled": 5,
+         "throttled_s": 0.210835
+        },
+        "carts-db": {
+         "cpu_s": 8.211877,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue": {
+         "cpu_s": 1.31266,
+         "nr_throttled": 1,
+         "throttled_s": 0.031328
+        },
+        "catalogue-db": {
+         "cpu_s": 1.049097,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "front-end": {
+         "cpu_s": 21.935393,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "orders": {
+         "cpu_s": 6.05083,
+         "nr_throttled": 7,
+         "throttled_s": 1.784286
+        },
+        "orders-db": {
+         "cpu_s": 0.720582,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "payment": {
+         "cpu_s": 0.321019,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "queue-master": {
+         "cpu_s": 1.16157,
+         "nr_throttled": 1,
+         "throttled_s": 0.046809
+        },
+        "rabbitmq": {
+         "cpu_s": 1.686287,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "session-db": {
+         "cpu_s": 0.662991,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "shipping": {
+         "cpu_s": 1.02292,
+         "nr_throttled": 0,
+         "throttled_s": 0.010436
+        },
+        "user": {
+         "cpu_s": 4.856785,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "user-db": {
+         "cpu_s": 2.062403,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "_total": {
+         "cpu_s": 58.775741000000004,
+         "nr_throttled": 14,
+         "throttled_s": 2.083694
+        }
+       }
+      },
+      "nodes_cpu_s": {
+       "tesis-control-plane": 11.363779,
+       "tesis-worker": 57.77294,
+       "tesis-worker2": 34.310581
+      },
+      "host_cpu_s": 171.13,
+      "rapl_j": {
+       "package": 2029.538628,
+       "core": 1910.539298
+      }
+     },
+     "journeys": {
+      "orders_in_window": 1204,
+      "journeys_total": 1603,
+      "orders_201_total": 1603,
+      "errors_total": 0,
+      "throughput_per_s": 20.066666666666666,
+      "order_latency_p50_s": 0.056902,
+      "order_latency_p95_s": 0.06797574999999999,
+      "journey_latency_p50_s": 0.132715,
+      "journey_latency_p95_s": 0.18057499999999996,
+      "journey_latency_p99_s": 0.20721783000000002
+     },
+     "generator": {
+      "rate_requested_per_s": 20.0,
+      "rate_achieved_per_s": 20.066666666666666,
+      "rate_ratio": 1.0033333333333334,
+      "sustained": true,
+      "start_delay_p50_s": 0.000125,
+      "start_delay_p99_s": 0.0006671000000000009,
+      "start_delay_max_s": 0.002722,
+      "aborted": null,
+      "generator_cpu_s": 4.55,
+      "generator_wall_s": 82.043,
+      "cpus": [
+       5,
+       11
+      ],
+      "schedule_sha256": "761c0a2a9af05b5b02b5c5ffc369b019d55446e7096d04b56553edf815471f73",
+      "seed": 656557464,
+      "arrivals": 1603,
+      "accounts": 40,
+      "emitter": "python"
+     },
+     "perf": {
+      "total": {
+       "cycles": 214200199660,
+       "instructions": 106910029459,
+       "cpi": 2.0035557070176075
+      },
+      "por_servicio": {
+       "carts": {
+        "cycles": 28132438164,
+        "instructions": 13294213664,
+        "cpi": 2.116141569183674
+       },
+       "carts-db": {
+        "cycles": 29119714425,
+        "instructions": 22061484694,
+        "cpi": 1.3199344844148049
+       },
+       "catalogue": {
+        "cycles": 4688432646,
+        "instructions": 2138069796,
+        "cpi": 2.192834235239344
+       },
+       "catalogue-db": {
+        "cycles": 3791424849,
+        "instructions": 1490136481,
+        "cpi": 2.5443473784734487
+       },
+       "front-end": {
+        "cycles": 81131407607,
+        "instructions": 42120264780,
+        "cpi": 1.926184653177292
+       },
+       "orders": {
+        "cycles": 22088068853,
+        "instructions": 7874735073,
+        "cpi": 2.8049285021324804
+       },
+       "orders-db": {
+        "cycles": 2456037836,
+        "instructions": 1066763723,
+        "cpi": 2.302325981889431
+       },
+       "payment": {
+        "cycles": 1190340308,
+        "instructions": 436484246,
+        "cpi": 2.7271094407379826
+       },
+       "queue-master": {
+        "cycles": 4173452280,
+        "instructions": 1434638198,
+        "cpi": 2.909062567703917
+       },
+       "rabbitmq": {
+        "cycles": 5845167166,
+        "instructions": 1505579893,
+        "cpi": 3.882336097324594
+       },
+       "session-db": {
+        "cycles": 2487631200,
+        "instructions": 709093890,
+        "cpi": 3.5081830982918216
+       },
+       "shipping": {
+        "cycles": 3807152748,
+        "instructions": 1425632121,
+        "cpi": 2.670501521338828
+       },
+       "user": {
+        "cycles": 17539758983,
+        "instructions": 9080390140,
+        "cpi": 1.9316085226047346
+       },
+       "user-db": {
+        "cycles": 7749172595,
+        "instructions": 2272542760,
+        "cpi": 3.409912777614798
+       }
+      },
+      "razon_programado_min": 1.0,
+      "faltan": []
+     },
+     "memory": {
+      "por_servicio": {
+       "carts": {
+        "current_fin": 357257216,
+        "swap_current_fin": 0,
+        "pgfault": 10894,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "carts-db": {
+        "current_fin": 162652160,
+        "swap_current_fin": 0,
+        "pgfault": 237,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue": {
+        "current_fin": 7991296,
+        "swap_current_fin": 0,
+        "pgfault": 2,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue-db": {
+        "current_fin": 67837952,
+        "swap_current_fin": 0,
+        "pgfault": 2,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "front-end": {
+        "current_fin": 114872320,
+        "swap_current_fin": 0,
+        "pgfault": 38110,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders": {
+        "current_fin": 459239424,
+        "swap_current_fin": 0,
+        "pgfault": 33142,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders-db": {
+        "current_fin": 232886272,
+        "swap_current_fin": 0,
+        "pgfault": 167,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "payment": {
+        "current_fin": 6979584,
+        "swap_current_fin": 0,
+        "pgfault": 8,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "queue-master": {
+        "current_fin": 318132224,
+        "swap_current_fin": 0,
+        "pgfault": 362,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "rabbitmq": {
+        "current_fin": 107847680,
+        "swap_current_fin": 0,
+        "pgfault": 1,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "session-db": {
+        "current_fin": 29335552,
+        "swap_current_fin": 0,
+        "pgfault": 4828,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "shipping": {
+        "current_fin": 330805248,
+        "swap_current_fin": 0,
+        "pgfault": 4,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user": {
+        "current_fin": 13312000,
+        "swap_current_fin": 0,
+        "pgfault": 26,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user-db": {
+        "current_fin": 59084800,
+        "swap_current_fin": 0,
+        "pgfault": 187,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       }
+      },
+      "faltan": [],
+      "reasons": []
+     },
+     "images": {
+      "carts": [
+       "weaveworksdemos/carts:0.4.8"
+      ],
+      "carts-db": [
+       "mongo:4.4"
+      ],
+      "catalogue": [
+       "weaveworksdemos/catalogue:0.3.5"
+      ],
+      "catalogue-db": [
+       "weaveworksdemos/catalogue-db:0.3.0"
+      ],
+      "front-end": [
+       "weaveworksdemos/front-end:0.3.12"
+      ],
+      "orders": [
+       "tesis-orders-ref:0.4.7"
+      ],
+      "orders-db": [
+       "mongo:4.4"
+      ],
+      "payment": [
+       "weaveworksdemos/payment:0.4.3"
+      ],
+      "queue-master": [
+       "weaveworksdemos/queue-master:0.3.1"
+      ],
+      "rabbitmq": [
+       "kbudde/rabbitmq-exporter",
+       "rabbitmq:3.6.8-management"
+      ],
+      "session-db": [
+       "redis:alpine"
+      ],
+      "shipping": [
+       "weaveworksdemos/shipping:0.4.8"
+      ],
+      "user": [
+       "tesis-user-ref:0.4.7"
+      ],
+      "user-db": [
+       "weaveworksdemos/user-db:0.3.0"
+      ]
+     },
+     "idle_s": 30.2,
+     "drain": {
+      "ok": true,
+      "drain_s": 11.82
+     },
+     "restart_problems": [],
+     "missing_pods": [],
+     "host": {
+      "n": 60,
+      "errors": 0,
+      "power_states": [
+       "Full"
+      ],
+      "on_ac_throughout": true,
+      "no_turbo": [
+       0
+      ],
+      "epp": [
+       "balance_performance"
+      ],
+      "governor": [
+       "powersave"
+      ],
+      "freq_mean_khz": 3574305.5847222223,
+      "freq_min_khz": 800000,
+      "freq_max_khz": 4101667,
+      "pkg_temp_max_c": 95.0,
+      "mem_available_min_bytes": 5103407104,
+      "pswpin_delta": 1,
+      "pswpout_delta": 0,
+      "outside_kind_cores_mean": 1.1216041113659891
+     },
+     "block": 1,
+     "order": "ABBA",
+     "position": 1,
+     "seed": 20261114,
+     "design": "abba",
+     "retry_of": null,
+     "phase": null,
+     "step_id": "blq-L40-b1-1",
+     "reasons": [
+      "rabbitmq_reposo: 0.06201031465676026 núcleos antes de abrir"
+     ],
+     "valid": false
+    }
+   ],
+   "final": true,
+   "valid": false
+  },
+  "blq-L40-b1-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "label": "abba",
+     "copy": "B",
+     "arm": "B",
+     "namespace": "ss-x",
+     "level": "L40",
+     "rate": 20,
+     "tracing": false,
+     "simultaneous": false,
+     "utc_open": "2026-11-15T00:55:21.772753Z",
+     "utc_close": "2026-11-15T00:56:21.772754Z",
+     "counters": {
+      "duration_s": 60.00000047683716,
+      "cpu": {
+       "_missing": [],
+       "ss-x": {
+        "carts": {
+         "cpu_s": 7.419698,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "carts-db": {
+         "cpu_s": 8.724507,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue": {
+         "cpu_s": 1.456063,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue-db": {
+         "cpu_s": 1.159931,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "front-end": {
+         "cpu_s": 23.489933,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "orders": {
+         "cpu_s": 5.649713,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "orders-db": {
+         "cpu_s": 0.807007,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "payment": {
+         "cpu_s": 0.330042,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "queue-master": {
+         "cpu_s": 1.183043,
+         "nr_throttled": 2,
+         "throttled_s": 0.386629
+        },
+        "rabbitmq": {
+         "cpu_s": 1.957384,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "session-db": {
+         "cpu_s": 0.704407,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "shipping": {
+         "cpu_s": 1.114205,
+         "nr_throttled": 2,
+         "throttled_s": 0.158568
+        },
+        "user": {
+         "cpu_s": 5.133276,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "user-db": {
+         "cpu_s": 2.1858,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "_total": {
+         "cpu_s": 61.315008999999996,
+         "nr_throttled": 4,
+         "throttled_s": 0.5451969999999999
+        }
+       }
+      },
+      "nodes_cpu_s": {
+       "tesis-control-plane": 12.553146,
+       "tesis-worker": 60.494301,
+       "tesis-worker2": 35.594903
+      },
+      "host_cpu_s": 152.72,
+      "rapl_j": {
+       "package": 1659.654687,
+       "core": 1532.966901
+      }
+     },
+     "journeys": {
+      "orders_in_window": 1232,
+      "journeys_total": 1585,
+      "orders_201_total": 1585,
+      "errors_total": 0,
+      "throughput_per_s": 20.533333333333335,
+      "order_latency_p50_s": 0.0569635,
+      "order_latency_p95_s": 0.06855055,
+      "journey_latency_p50_s": 0.1355715,
+      "journey_latency_p95_s": 0.1813191,
+      "journey_latency_p99_s": 0.20598626000000006
+     },
+     "generator": {
+      "rate_requested_per_s": 20.0,
+      "rate_achieved_per_s": 20.533333333333335,
+      "rate_ratio": 1.0266666666666668,
+      "sustained": true,
+      "start_delay_p50_s": 0.000137,
+      "start_delay_p99_s": 0.000581520000000001,
+      "start_delay_max_s": 0.003572,
+      "aborted": null,
+      "generator_cpu_s": 4.686,
+      "generator_wall_s": 81.987,
+      "cpus": [
+       5,
+       11
+      ],
+      "schedule_sha256": "8e045e7d41f015038fb8e3475e09e01ef5375dd43e64a419e323d076e812402c",
+      "seed": 199530559,
+      "arrivals": 1585,
+      "accounts": 40,
+      "emitter": "python"
+     },
+     "perf": {
+      "total": {
+       "cycles": 214923338675,
+       "instructions": 105659249934,
+       "cpi": 2.034117588467188
+      },
+      "por_servicio": {
+       "carts": {
+        "cycles": 26333565906,
+        "instructions": 11095445456,
+        "cpi": 2.373367163168721
+       },
+       "carts-db": {
+        "cycles": 29807861160,
+        "instructions": 22564447503,
+        "cpi": 1.321010016134318
+       },
+       "catalogue": {
+        "cycles": 4815262886,
+        "instructions": 2204926200,
+        "cpi": 2.183865784714246
+       },
+       "catalogue-db": {
+        "cycles": 3866646290,
+        "instructions": 1531145131,
+        "cpi": 2.5253297102376377
+       },
+       "front-end": {
+        "cycles": 82230289338,
+        "instructions": 42731463287,
+        "cpi": 1.924349952298885
+       },
+       "orders": {
+        "cycles": 21098334479,
+        "instructions": 7014304117,
+        "cpi": 3.0079013009809024
+       },
+       "orders-db": {
+        "cycles": 2474772452,
+        "instructions": 1052787169,
+        "cpi": 2.3506863731543066
+       },
+       "payment": {
+        "cycles": 1237041493,
+        "instructions": 456945361,
+        "cpi": 2.7071978371611043
+       },
+       "queue-master": {
+        "cycles": 4235326525,
+        "instructions": 1339033346,
+        "cpi": 3.1629731534706678
+       },
+       "rabbitmq": {
+        "cycles": 6281058953,
+        "instructions": 1608802505,
+        "cpi": 3.9041827281341783
+       },
+       "session-db": {
+        "cycles": 2500553201,
+        "instructions": 705717067,
+        "cpi": 3.543280045117571
+       },
+       "shipping": {
+        "cycles": 4143714421,
+        "instructions": 1676974443,
+        "cpi": 2.4709466732165337
+       },
+       "user": {
+        "cycles": 17980813630,
+        "instructions": 9337161598,
+        "cpi": 1.9257258687534606
+       },
+       "user-db": {
+        "cycles": 7918097941,
+        "instructions": 2340096751,
+        "cpi": 3.3836626360069673
+       }
+      },
+      "razon_programado_min": 1.0,
+      "faltan": []
+     },
+     "memory": {
+      "por_servicio": {
+       "carts": {
+        "current_fin": 357056512,
+        "swap_current_fin": 0,
+        "pgfault": 265,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "carts-db": {
+        "current_fin": 164696064,
+        "swap_current_fin": 0,
+        "pgfault": 128,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue": {
+        "current_fin": 7708672,
+        "swap_current_fin": 0,
+        "pgfault": 4,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue-db": {
+        "current_fin": 67846144,
+        "swap_current_fin": 0,
+        "pgfault": 12,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "front-end": {
+        "current_fin": 115613696,
+        "swap_current_fin": 0,
+        "pgfault": 30762,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders": {
+        "current_fin": 459591680,
+        "swap_current_fin": 0,
+        "pgfault": 33370,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders-db": {
+        "current_fin": 235933696,
+        "swap_current_fin": 0,
+        "pgfault": 277,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "payment": {
+        "current_fin": 6979584,
+        "swap_current_fin": 0,
+        "pgfault": 1,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "queue-master": {
+        "current_fin": 318443520,
+        "swap_current_fin": 0,
+        "pgfault": 19,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "rabbitmq": {
+        "current_fin": 108105728,
+        "swap_current_fin": 0,
+        "pgfault": 3,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "session-db": {
+        "current_fin": 29941760,
+        "swap_current_fin": 0,
+        "pgfault": 4600,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "shipping": {
+        "current_fin": 330383360,
+        "swap_current_fin": 0,
+        "pgfault": 538,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user": {
+        "current_fin": 11993088,
+        "swap_current_fin": 0,
+        "pgfault": 4,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user-db": {
+        "current_fin": 59088896,
+        "swap_current_fin": 0,
+        "pgfault": 181,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       }
+      },
+      "faltan": [],
+      "reasons": []
+     },
+     "images": {
+      "carts": [
+       "weaveworksdemos/carts:0.4.8"
+      ],
+      "carts-db": [
+       "mongo:4.4"
+      ],
+      "catalogue": [
+       "weaveworksdemos/catalogue:0.3.5"
+      ],
+      "catalogue-db": [
+       "weaveworksdemos/catalogue-db:0.3.0"
+      ],
+      "front-end": [
+       "weaveworksdemos/front-end:0.3.12"
+      ],
+      "orders": [
+       "tesis-orders-ref:0.4.7"
+      ],
+      "orders-db": [
+       "mongo:4.4"
+      ],
+      "payment": [
+       "weaveworksdemos/payment:0.4.3"
+      ],
+      "queue-master": [
+       "weaveworksdemos/queue-master:0.3.1"
+      ],
+      "rabbitmq": [
+       "kbudde/rabbitmq-exporter",
+       "rabbitmq:3.6.8-management"
+      ],
+      "session-db": [
+       "redis:alpine"
+      ],
+      "shipping": [
+       "weaveworksdemos/shipping:0.4.8"
+      ],
+      "user": [
+       "tesis-user-ref:0.4.7"
+      ],
+      "user-db": [
+       "weaveworksdemos/user-db:0.3.0"
+      ]
+     },
+     "idle_s": 30.2,
+     "drain": {
+      "ok": true,
+      "drain_s": 11.75
+     },
+     "restart_problems": [],
+     "missing_pods": [],
+     "host": {
+      "n": 60,
+      "errors": 0,
+      "power_states": [
+       "Full"
+      ],
+      "on_ac_throughout": true,
+      "no_turbo": [
+       0
+      ],
+      "epp": [
+       "balance_performance"
+      ],
+      "governor": [
+       "powersave"
+      ],
+      "freq_mean_khz": 3231848.5875,
+      "freq_min_khz": 800000,
+      "freq_max_khz": 4102398,
+      "pkg_temp_max_c": 94.0,
+      "mem_available_min_bytes": 5126709248,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "outside_kind_cores_mean": 0.7202674922106681
+     },
+     "block": 1,
+     "order": "ABBA",
+     "position": 2,
+     "seed": 20261114,
+     "design": "abba",
+     "retry_of": null,
+     "phase": null,
+     "step_id": "blq-L40-b1-2",
+     "reasons": [],
+     "valid": true
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blq-L40-b1-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "label": "abba",
+     "copy": "B",
+     "arm": "B",
+     "namespace": "ss-x",
+     "level": "L40",
+     "rate": 20,
+     "tracing": false,
+     "simultaneous": false,
+     "utc_open": "2026-11-15T00:57:26.175480Z",
+     "utc_close": "2026-11-15T00:58:26.175517Z",
+     "counters": {
+      "duration_s": 60.00003719329834,
+      "cpu": {
+       "_missing": [],
+       "ss-x": {
+        "carts": {
+         "cpu_s": 7.29719,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "carts-db": {
+         "cpu_s": 8.722261,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue": {
+         "cpu_s": 1.432744,
+         "nr_throttled": 0,
+         "throttled_s": 0.006672
+        },
+        "catalogue-db": {
+         "cpu_s": 1.146481,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "front-end": {
+         "cpu_s": 23.319528,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "orders": {
+         "cpu_s": 5.715334,
+         "nr_throttled": 2,
+         "throttled_s": 0.10172
+        },
+        "orders-db": {
+         "cpu_s": 0.749633,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "payment": {
+         "cpu_s": 0.33233,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "queue-master": {
+         "cpu_s": 1.138638,
+         "nr_throttled": 0,
+         "throttled_s": 0.005557
+        },
+        "rabbitmq": {
+         "cpu_s": 2.108959,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "session-db": {
+         "cpu_s": 0.692798,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "shipping": {
+         "cpu_s": 1.048516,
+         "nr_throttled": 0,
+         "throttled_s": 0.031197
+        },
+        "user": {
+         "cpu_s": 5.033358,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "user-db": {
+         "cpu_s": 2.150771,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "_total": {
+         "cpu_s": 60.888541000000004,
+         "nr_throttled": 2,
+         "throttled_s": 0.145146
+        }
+       }
+      },
+      "nodes_cpu_s": {
+       "tesis-control-plane": 12.571062,
+       "tesis-worker": 59.99277,
+       "tesis-worker2": 35.423439
+      },
+      "host_cpu_s": 161.88,
+      "rapl_j": {
+       "package": 1686.699784,
+       "core": 1555.385423
+      }
+     },
+     "journeys": {
+      "orders_in_window": 1210,
+      "journeys_total": 1642,
+      "orders_201_total": 1642,
+      "errors_total": 0,
+      "throughput_per_s": 20.166666666666668,
+      "order_latency_p50_s": 0.0574265,
+      "order_latency_p95_s": 0.06724545,
+      "journey_latency_p50_s": 0.13655499999999998,
+      "journey_latency_p95_s": 0.18121474999999998,
+      "journey_latency_p99_s": 0.2075175300000003
+     },
+     "generator": {
+      "rate_requested_per_s": 20.0,
+      "rate_achieved_per_s": 20.166666666666668,
+      "rate_ratio": 1.0083333333333333,
+      "sustained": true,
+      "start_delay_p50_s": 0.000133,
+      "start_delay_p99_s": 0.0007436800000000022,
+      "start_delay_max_s": 0.003377,
+      "aborted": null,
+      "generator_cpu_s": 4.783,
+      "generator_wall_s": 82.01,
+      "cpus": [
+       5,
+       11
+      ],
+      "schedule_sha256": "6df716cafc260752f3798996765b6dfc4422e7a21cbc4a950c816e1eeca5155d",
+      "seed": 2717481272,
+      "arrivals": 1642,
+      "accounts": 40,
+      "emitter": "python"
+     },
+     "perf": {
+      "total": {
+       "cycles": 210048429940,
+       "instructions": 103528356614,
+       "cpi": 2.02889755821349
+      },
+      "por_servicio": {
+       "carts": {
+        "cycles": 25449253500,
+        "instructions": 10837115842,
+        "cpi": 2.3483419270438763
+       },
+       "carts-db": {
+        "cycles": 29335908433,
+        "instructions": 22139849244,
+        "cpi": 1.3250274701373663
+       },
+       "catalogue": {
+        "cycles": 4699582269,
+        "instructions": 2153547308,
+        "cpi": 2.182251697718451
+       },
+       "catalogue-db": {
+        "cycles": 3775790817,
+        "instructions": 1497933951,
+        "cpi": 2.5206657573114852
+       },
+       "front-end": {
+        "cycles": 80596830025,
+        "instructions": 42065440196,
+        "cpi": 1.91598684453239
+       },
+       "orders": {
+        "cycles": 20748685277,
+        "instructions": 6894422399,
+        "cpi": 3.009488551210539
+       },
+       "orders-db": {
+        "cycles": 2402369958,
+        "instructions": 1043247042,
+        "cpi": 2.3027814710065577
+       },
+       "payment": {
+        "cycles": 1229919946,
+        "instructions": 456979692,
+        "cpi": 2.6914105102070924
+       },
+       "queue-master": {
+        "cycles": 4008608513,
+        "instructions": 1274359840,
+        "cpi": 3.1455860324349203
+       },
+       "rabbitmq": {
+        "cycles": 6216535689,
+        "instructions": 1601044201,
+        "cpi": 3.8828007903324586
+       },
+       "session-db": {
+        "cycles": 2435529467,
+        "instructions": 694574353,
+        "cpi": 3.5065064762044273
+       },
+       "shipping": {
+        "cycles": 3808290164,
+        "instructions": 1425785365,
+        "cpi": 2.671012241733874
+       },
+       "user": {
+        "cycles": 17607155426,
+        "instructions": 9157924177,
+        "cpi": 1.922614239395007
+       },
+       "user-db": {
+        "cycles": 7733970456,
+        "instructions": 2286133004,
+        "cpi": 3.382992346669258
+       }
+      },
+      "razon_programado_min": 1.0,
+      "faltan": []
+     },
+     "memory": {
+      "por_servicio": {
+       "carts": {
+        "current_fin": 357097472,
+        "swap_current_fin": 0,
+        "pgfault": 11,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "carts-db": {
+        "current_fin": 166744064,
+        "swap_current_fin": 0,
+        "pgfault": 175,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue": {
+        "current_fin": 7471104,
+        "swap_current_fin": 0,
+        "pgfault": 7,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue-db": {
+        "current_fin": 67301376,
+        "swap_current_fin": 0,
+        "pgfault": 7,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "front-end": {
+        "current_fin": 113942528,
+        "swap_current_fin": 0,
+        "pgfault": 38134,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders": {
+        "current_fin": 460587008,
+        "swap_current_fin": 0,
+        "pgfault": 32626,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders-db": {
+        "current_fin": 238587904,
+        "swap_current_fin": 0,
+        "pgfault": 258,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "payment": {
+        "current_fin": 7266304,
+        "swap_current_fin": 0,
+        "pgfault": 7,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "queue-master": {
+        "current_fin": 318509056,
+        "swap_current_fin": 0,
+        "pgfault": 21,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "rabbitmq": {
+        "current_fin": 108138496,
+        "swap_current_fin": 0,
+        "pgfault": 7,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "session-db": {
+        "current_fin": 30298112,
+        "swap_current_fin": 0,
+        "pgfault": 4602,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "shipping": {
+        "current_fin": 331173888,
+        "swap_current_fin": 0,
+        "pgfault": 1,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user": {
+        "current_fin": 11374592,
+        "swap_current_fin": 0,
+        "pgfault": 0,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user-db": {
+        "current_fin": 58802176,
+        "swap_current_fin": 0,
+        "pgfault": 181,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       }
+      },
+      "faltan": [],
+      "reasons": []
+     },
+     "images": {
+      "carts": [
+       "weaveworksdemos/carts:0.4.8"
+      ],
+      "carts-db": [
+       "mongo:4.4"
+      ],
+      "catalogue": [
+       "weaveworksdemos/catalogue:0.3.5"
+      ],
+      "catalogue-db": [
+       "weaveworksdemos/catalogue-db:0.3.0"
+      ],
+      "front-end": [
+       "weaveworksdemos/front-end:0.3.12"
+      ],
+      "orders": [
+       "tesis-orders-ref:0.4.7"
+      ],
+      "orders-db": [
+       "mongo:4.4"
+      ],
+      "payment": [
+       "weaveworksdemos/payment:0.4.3"
+      ],
+      "queue-master": [
+       "weaveworksdemos/queue-master:0.3.1"
+      ],
+      "rabbitmq": [
+       "kbudde/rabbitmq-exporter",
+       "rabbitmq:3.6.8-management"
+      ],
+      "session-db": [
+       "redis:alpine"
+      ],
+      "shipping": [
+       "weaveworksdemos/shipping:0.4.8"
+      ],
+      "user": [
+       "tesis-user-ref:0.4.7"
+      ],
+      "user-db": [
+       "weaveworksdemos/user-db:0.3.0"
+      ]
+     },
+     "idle_s": 30.2,
+     "drain": {
+      "ok": false,
+      "drain_s": null
+     },
+     "restart_problems": [],
+     "missing_pods": [],
+     "host": {
+      "n": 60,
+      "errors": 0,
+      "power_states": [
+       "Full"
+      ],
+      "on_ac_throughout": true,
+      "no_turbo": [
+       0
+      ],
+      "epp": [
+       "balance_performance"
+      ],
+      "governor": [
+       "powersave"
+      ],
+      "freq_mean_khz": 3285785.198611111,
+      "freq_min_khz": 800000,
+      "freq_max_khz": 4104899,
+      "pkg_temp_max_c": 96.0,
+      "mem_available_min_bytes": 5106757632,
+      "pswpin_delta": 0,
+      "pswpout_delta": 1,
+      "outside_kind_cores_mean": 0.9025602470599191
+     },
+     "block": 1,
+     "order": "ABBA",
+     "position": 3,
+     "seed": 20261114,
+     "design": "abba",
+     "retry_of": null,
+     "phase": null,
+     "step_id": "blq-L40-b1-3",
+     "reasons": [
+      "drenaje: no se alcanzó"
+     ],
+     "valid": false
+    }
+   ],
+   "final": true,
+   "valid": false
+  },
+  "blq-L40-b1-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "label": "abba",
+     "copy": "A",
+     "arm": "A",
+     "namespace": "ss-x",
+     "level": "L40",
+     "rate": 20,
+     "tracing": false,
+     "simultaneous": false,
+     "utc_open": "2026-11-15T01:00:49.184676Z",
+     "utc_close": "2026-11-15T01:01:49.184748Z",
+     "counters": {
+      "duration_s": 60.00007200241089,
+      "cpu": {
+       "_missing": [],
+       "ss-x": {
+        "carts": {
+         "cpu_s": 7.456681,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "carts-db": {
+         "cpu_s": 8.759789,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue": {
+         "cpu_s": 1.557048,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "catalogue-db": {
+         "cpu_s": 1.229596,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "front-end": {
+         "cpu_s": 24.467864,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "orders": {
+         "cpu_s": 5.69867,
+         "nr_throttled": 1,
+         "throttled_s": 0.018553
+        },
+        "orders-db": {
+         "cpu_s": 0.774861,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "payment": {
+         "cpu_s": 0.329055,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "queue-master": {
+         "cpu_s": 1.120373,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "rabbitmq": {
+         "cpu_s": 1.889938,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "session-db": {
+         "cpu_s": 0.72943,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "shipping": {
+         "cpu_s": 1.083864,
+         "nr_throttled": 0,
+         "throttled_s": 0.005167
+        },
+        "user": {
+         "cpu_s": 5.126096,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "user-db": {
+         "cpu_s": 2.18503,
+         "nr_throttled": 0,
+         "throttled_s": 0.0
+        },
+        "_total": {
+         "cpu_s": 62.408294999999995,
+         "nr_throttled": 1,
+         "throttled_s": 0.023719999999999998
+        }
+       }
+      },
+      "nodes_cpu_s": {
+       "tesis-control-plane": 13.103233,
+       "tesis-worker": 61.717035,
+       "tesis-worker2": 36.22214
+      },
+      "host_cpu_s": 141.33,
+      "rapl_j": {
+       "package": 1492.611841,
+       "core": 1372.50912
+      }
+     },
+     "journeys": {
+      "orders_in_window": 1260,
+      "journeys_total": 1691,
+      "orders_201_total": 1691,
+      "errors_total": 0,
+      "throughput_per_s": 21.0,
+      "order_latency_p50_s": 0.057082999999999995,
+      "order_latency_p95_s": 0.06957659999999999,
+      "journey_latency_p50_s": 0.1377305,
+      "journey_latency_p95_s": 0.18547915,
+      "journey_latency_p99_s": 0.20342059
+     },
+     "generator": {
+      "rate_requested_per_s": 20.0,
+      "rate_achieved_per_s": 21.0,
+      "rate_ratio": 1.05,
+      "sustained": true,
+      "start_delay_p50_s": 0.000143,
+      "start_delay_p99_s": 0.0005832400000000034,
+      "start_delay_max_s": 0.002152,
+      "aborted": null,
+      "generator_cpu_s": 4.911,
+      "generator_wall_s": 82.072,
+      "cpus": [
+       5,
+       11
+      ],
+      "schedule_sha256": "a3717c8e3641ff1b70812a5b964275fd55ee90a3be572d9db9f0299cd0425a6a",
+      "seed": 2338679914,
+      "arrivals": 1691,
+      "accounts": 40,
+      "emitter": "python"
+     },
+     "perf": {
+      "total": {
+       "cycles": 216073084645,
+       "instructions": 106709893781,
+       "cpi": 2.0248645836762367
+      },
+      "por_servicio": {
+       "carts": {
+        "cycles": 26278437001,
+        "instructions": 11203451740,
+        "cpi": 2.345566135406051
+       },
+       "carts-db": {
+        "cycles": 29699775410,
+        "instructions": 22758999325,
+        "cpi": 1.3049684208820107
+       },
+       "catalogue": {
+        "cycles": 4875730979,
+        "instructions": 2242625225,
+        "cpi": 2.174117603176429
+       },
+       "catalogue-db": {
+        "cycles": 3905911584,
+        "instructions": 1555339392,
+        "cpi": 2.5112921360381772
+       },
+       "front-end": {
+        "cycles": 83082056398,
+        "instructions": 43434140913,
+        "cpi": 1.9128283569465796
+       },
+       "orders": {
+        "cycles": 21628299782,
+        "instructions": 7148051074,
+        "cpi": 3.025761785708248
+       },
+       "orders-db": {
+        "cycles": 2402330428,
+        "instructions": 992475641,
+        "cpi": 2.420543466013389
+       },
+       "payment": {
+        "cycles": 1263520605,
+        "instructions": 460248341,
+        "cpi": 2.745301813048795
+       },
+       "queue-master": {
+        "cycles": 4153902694,
+        "instructions": 1314287225,
+        "cpi": 3.1605745037961546
+       },
+       "rabbitmq": {
+        "cycles": 6108460004,
+        "instructions": 1535829163,
+        "cpi": 3.9773043455354675
+       },
+       "session-db": {
+        "cycles": 2493455894,
+        "instructions": 708881481,
+        "cpi": 3.517451027896157
+       },
+       "shipping": {
+        "cycles": 4048913502,
+        "instructions": 1557220077,
+        "cpi": 2.600090739775377
+       },
+       "user": {
+        "cycles": 18167422365,
+        "instructions": 9444746196,
+        "cpi": 1.9235479692079172
+       },
+       "user-db": {
+        "cycles": 7964867999,
+        "instructions": 2353597988,
+        "cpi": 3.3841242385528414
+       }
+      },
+      "razon_programado_min": 1.0,
+      "faltan": []
+     },
+     "memory": {
+      "por_servicio": {
+       "carts": {
+        "current_fin": 357658624,
+        "swap_current_fin": 0,
+        "pgfault": 8,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "carts-db": {
+        "current_fin": 168497152,
+        "swap_current_fin": 0,
+        "pgfault": 348,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue": {
+        "current_fin": 8101888,
+        "swap_current_fin": 0,
+        "pgfault": 23,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "catalogue-db": {
+        "current_fin": 66211840,
+        "swap_current_fin": 0,
+        "pgfault": 11,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "front-end": {
+        "current_fin": 114495488,
+        "swap_current_fin": 0,
+        "pgfault": 40556,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders": {
+        "current_fin": 459091968,
+        "swap_current_fin": 0,
+        "pgfault": 33789,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "orders-db": {
+        "current_fin": 237662208,
+        "swap_current_fin": 0,
+        "pgfault": 265,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "payment": {
+        "current_fin": 7012352,
+        "swap_current_fin": 0,
+        "pgfault": 0,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "queue-master": {
+        "current_fin": 317775872,
+        "swap_current_fin": 0,
+        "pgfault": 19,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "rabbitmq": {
+        "current_fin": 107880448,
+        "swap_current_fin": 0,
+        "pgfault": 1,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "session-db": {
+        "current_fin": 30412800,
+        "swap_current_fin": 0,
+        "pgfault": 4509,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "shipping": {
+        "current_fin": 330948608,
+        "swap_current_fin": 0,
+        "pgfault": 4,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user": {
+        "current_fin": 11120640,
+        "swap_current_fin": 0,
+        "pgfault": 4,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       },
+       "user-db": {
+        "current_fin": 57597952,
+        "swap_current_fin": 0,
+        "pgfault": 181,
+        "pgmajfault": 0,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "events_high": 0,
+        "events_max": 0,
+        "events_oom": 0,
+        "events_oom_kill": 0,
+        "psi_some_us": 0,
+        "psi_full_us": 0
+       }
+      },
+      "faltan": [],
+      "reasons": []
+     },
+     "images": {
+      "carts": [
+       "weaveworksdemos/carts:0.4.8"
+      ],
+      "carts-db": [
+       "mongo:4.4"
+      ],
+      "catalogue": [
+       "weaveworksdemos/catalogue:0.3.5"
+      ],
+      "catalogue-db": [
+       "weaveworksdemos/catalogue-db:0.3.0"
+      ],
+      "front-end": [
+       "weaveworksdemos/front-end:0.3.12"
+      ],
+      "orders": [
+       "tesis-orders-ref:0.4.7"
+      ],
+      "orders-db": [
+       "mongo:4.4"
+      ],
+      "payment": [
+       "weaveworksdemos/payment:0.4.3"
+      ],
+      "queue-master": [
+       "weaveworksdemos/queue-master:0.3.1"
+      ],
+      "rabbitmq": [
+       "kbudde/rabbitmq-exporter",
+       "rabbitmq:3.6.8-management"
+      ],
+      "session-db": [
+       "redis:alpine"
+      ],
+      "shipping": [
+       "weaveworksdemos/shipping:0.4.8"
+      ],
+      "user": [
+       "tesis-user-ref:0.4.7"
+      ],
+      "user-db": [
+       "weaveworksdemos/user-db:0.3.0"
+      ]
+     },
+     "idle_s": 30.2,
+     "drain": {
+      "ok": true,
+      "drain_s": 75.35
+     },
+     "restart_problems": [],
+     "missing_pods": [],
+     "host": {
+      "n": 60,
+      "errors": 0,
+      "power_states": [
+       "Full"
+      ],
+      "on_ac_throughout": true,
+      "no_turbo": [
+       0
+      ],
+      "epp": [
+       "balance_performance"
+      ],
+      "governor": [
+       "powersave"
+      ],
+      "freq_mean_khz": 3376624.470833333,
+      "freq_min_khz": 800000,
+      "freq_max_khz": 4107182,
+      "pkg_temp_max_c": 85.0,
+      "mem_available_min_bytes": 5330513920,
+      "pswpin_delta": 2,
+      "pswpout_delta": 0,
+      "outside_kind_cores_mean": 0.504959064107891
+     },
+     "block": 1,
+     "order": "ABBA",
+     "position": 4,
+     "seed": 20261114,
+     "design": "abba",
+     "retry_of": null,
+     "phase": null,
+     "step_id": "blq-L40-b1-4",
+     "reasons": [
+      "rabbitmq_reposo: 0.05172708412962855 núcleos antes de abrir"
+     ],
+     "valid": false
+    }
+   ],
+   "final": true,
+   "valid": false
+  }
+ }
+}

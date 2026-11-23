@@ -1,0 +1,13 @@
+# ss-x-banderas con orders de observación (tesis-orders-x-obs:0.4.7: tesis-orders-x con las
+# etiquetas de tamaño http.request.size y http.response.size en sus spans cliente), para censos
+# estructurales con el trazado encendido sobre los brazos por bandera. No se usa en ventanas de
+# medición. Construir y cargar antes: plataforma/refactor/construir.sh --cargar orders-x-obs.
+# Volver con: kubectl apply -k plataforma/entorno/campana/ss-x-banderas
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../ss-x-banderas
+images:
+- name: tesis-orders-x
+  newName: tesis-orders-x-obs
+  newTag: 0.4.7

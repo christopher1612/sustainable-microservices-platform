@@ -1,0 +1,109 @@
+{
+ "ok": true,
+ "perfil": "campana",
+ "t": 1795013269.6756742,
+ "comprobaciones": [
+  {
+   "nombre": "rapl:intel-rapl:0",
+   "ok": true,
+   "valor": 3541366483
+  },
+  {
+   "nombre": "rapl:intel-rapl:0:0",
+   "ok": true,
+   "valor": 179088828213
+  },
+  {
+   "nombre": "perf_event_paranoid",
+   "ok": true,
+   "valor": -1
+  },
+  {
+   "nombre": "swappiness",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "pswpin_por_s",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "psi_memoria_some_avg60",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "mem_disponible_gib",
+   "ok": true,
+   "valor": 11.37
+  },
+  {
+   "nombre": "pswpout_por_s",
+   "ok": true,
+   "valor": 0.0
+  },
+  {
+   "nombre": "gobernador",
+   "ok": true,
+   "valor": [
+    "powersave"
+   ]
+  },
+  {
+   "nombre": "frecuencia_media_mhz",
+   "ok": true,
+   "valor": 2150
+  },
+  {
+   "nombre": "epp",
+   "ok": true,
+   "valor": [
+    "performance"
+   ]
+  },
+  {
+   "nombre": "no_turbo",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "temperatura_paquete_c",
+   "ok": true,
+   "valor": 46.0
+  },
+  {
+   "nombre": "bateria",
+   "ok": true,
+   "valor": {
+    "baterias": {
+     "BAT0": "Full"
+    },
+    "red": true
+   }
+  },
+  {
+   "nombre": "procesos_ajenos",
+   "ok": true,
+   "valor": {
+    "total_nucleos": 0,
+    "mayores": []
+   }
+  },
+  {
+   "nombre": "nmi_watchdog",
+   "ok": true,
+   "valor": 1
+  },
+  {
+   "nombre": "kernel",
+   "ok": true,
+   "valor": "7.2.11-arch1-1"
+  },
+  {
+   "nombre": "modelo",
+   "ok": true,
+   "valor": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz"
+  }
+ ]
+}

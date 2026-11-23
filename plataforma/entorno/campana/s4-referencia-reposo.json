@@ -1,0 +1,263 @@
+{
+ "nombre": "s4-referencia-reposo",
+ "descripcion": "Preparación de S4 (no confirmatoria, antes de inscribir): CPU de la copia ss-x-s4 en reposo con cada brazo, para fijar la referencia de la regla de reposo de E0 (ref_nucleos) de S4. Una ventana sin carga de 180 s por brazo, dos rondas en orden aviso, s1000, s200, s50 y el inverso; regla de reposo y drenaje anteriores (sin reglas_e0), frecuencia exenta en ventanas sin carga (protocoloS4.md, preparación).",
+ "out": "material-local/campanas/s4/s4-referencia-reposo.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ],
+  "frecuencia_sin_carga": false
+ },
+ "regla_generador": "emision",
+ "regla_pasos_sin_respuesta": true,
+ "freq_ref_khz": 2507475,
+ "umbral_majfault": 10,
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "aviso": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "aviso",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "aviso",
+      "periodo_ms": 1000,
+      "trazas": false
+     }
+    }
+   ]
+  },
+  "s1000": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 1000,
+      "trazas": false
+     }
+    }
+   ]
+  },
+  "s200": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 200,
+      "trazas": false
+     }
+    }
+   ]
+  },
+  "s50": {
+   "copia": "ss-x",
+   "banderas": [
+    {
+     "servicio": "envios",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "trazas": false
+     }
+    },
+    {
+     "servicio": "seguimiento",
+     "puerto": 8080,
+     "ruta": "/admin/brazo",
+     "estado": "/admin/estado",
+     "cuerpo": {
+      "modo": "sondeo",
+      "periodo_ms": 50,
+      "trazas": false
+     }
+    }
+   ]
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "reposo",
+   "sin_carga": true
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 180,
+  "drenaje_max_s": 120,
+  "drenaje_nucleos": 0.15,
+  "colas_drenaje": [
+   "shipping-task",
+   "seguimiento-avisos"
+  ]
+ },
+ "contadores": [
+  {
+   "nombre": "seguimiento",
+   "tipo": "json",
+   "servicio": "seguimiento",
+   "puerto": 8080,
+   "ruta": "/admin/estado",
+   "claves": [
+    "sondeos",
+    "sondeos_sin_cambio",
+    "sondeos_atrasados",
+    "reconciliaciones",
+    "avisos_recibidos",
+    "cambios_aplicados",
+    "duplicados",
+    "consultas_error",
+    "retraso_suma_ms",
+    "retraso_hist"
+   ]
+  },
+  {
+   "nombre": "envios",
+   "tipo": "json",
+   "servicio": "envios",
+   "puerto": 8080,
+   "ruta": "/admin/estado",
+   "claves": [
+    "mensajes_consumidos",
+    "cambios",
+    "avisos_publicados",
+    "consultas",
+    "consultas_sin_cambio"
+   ]
+  }
+ ],
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 2
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "desplegar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x-s4"
+   ],
+   "calentar_s": 300,
+   "tasa": 10
+  },
+  {
+   "id": "r1-aviso",
+   "tipo": "ventana",
+   "brazo": "aviso",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r1-s1000",
+   "tipo": "ventana",
+   "brazo": "s1000",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r1-s200",
+   "tipo": "ventana",
+   "brazo": "s200",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r1-s50",
+   "tipo": "ventana",
+   "brazo": "s50",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r2-s50",
+   "tipo": "ventana",
+   "brazo": "s50",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r2-s200",
+   "tipo": "ventana",
+   "brazo": "s200",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r2-s1000",
+   "tipo": "ventana",
+   "brazo": "s1000",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "r2-aviso",
+   "tipo": "ventana",
+   "brazo": "aviso",
+   "nivel": "reposo",
+   "etiqueta": "referencia_reposo"
+  },
+  {
+   "id": "restaurar",
+   "tipo": "aplicar",
+   "overlays": [
+    "plataforma/entorno/campana/ss-x"
+   ]
+  }
+ ]
+}

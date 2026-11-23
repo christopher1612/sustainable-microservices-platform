@@ -1,0 +1,106 @@
+{
+  "esquema": "plataforma/visor-caso",
+  "version": "1.0.0",
+  "id": "minimo",
+  "nombre": "Caso sintético mínimo",
+  "descripcion": "Caso de prueba del visor: documentos reales con los servicios renombrados y un registro de campaña sintético. Sus cifras no significan nada.",
+  "sistema": {
+    "aplicacion": "Sistema sintético",
+    "espacio_de_nombres": null,
+    "nota": null
+  },
+  "raiz": ".",
+  "principal": "antes",
+  "documentos": [
+    {
+      "id": "catalogo",
+      "tipo": "catalogo",
+      "ruta": "minimo/catalogo.json",
+      "sha256": "66b337b4fed6e45121a83dc1fcd7fff68dcc790f43cfc6b07f4b33e25e588606",
+      "etiqueta": "Catálogo (copia congelada)"
+    },
+    {
+      "id": "antes",
+      "tipo": "informe",
+      "ruta": "minimo/antes.json",
+      "sha256": "4a0492e9860a1631ab2cca31056ca791015e29d9ba6e2168ba2c5f9951321f45",
+      "etiqueta": "Antes",
+      "condicion": "antes",
+      "nivel": "10"
+    },
+    {
+      "id": "despues",
+      "tipo": "informe",
+      "ruta": "minimo/despues.json",
+      "sha256": "c48e7434157ad06cfb4eed9323c0d3fe53f030ee2666264618fe8663af9bb765",
+      "etiqueta": "Después",
+      "condicion": "después",
+      "nivel": "10"
+    },
+    {
+      "id": "registro",
+      "tipo": "registro_campana",
+      "ruta": "minimo/registro.json",
+      "sha256": "c1405a403a8faef543d4af2558b05d563671dc764a2562e49da15958fa28a2db",
+      "etiqueta": "Campaña sintética",
+      "brazos": {
+        "A": "Referencia",
+        "B": "Intervenida"
+      },
+      "metricas_bloque": [
+        {
+          "clave": "cpu_namespace",
+          "etiqueta": "CPU del espacio de nombres por UF",
+          "unidad": "ms·núcleo/UF",
+          "escala": 1000,
+          "metrica": "cpu_namespace"
+        }
+      ],
+      "metricas_ventana": [
+        {
+          "clave": "package_w",
+          "etiqueta": "Potencia del paquete",
+          "unidad": "W",
+          "rol": "potencia"
+        },
+        {
+          "clave": "throughput_per_s",
+          "etiqueta": "Productividad",
+          "unidad": "UF/s",
+          "rol": "productividad"
+        },
+        {
+          "clave": "rapl_package",
+          "etiqueta": "Energía del paquete por UF",
+          "unidad": "J/UF",
+          "rol": "energia_uf"
+        }
+      ]
+    },
+    {
+      "id": "comparacion",
+      "tipo": "comparacion",
+      "ruta": "minimo/comparacion.json",
+      "sha256": "26a8120477f2619b38a1d2bfa6fc532896171d0ffcf017a6fa8f07108d3dec19",
+      "etiqueta": "Comparación",
+      "registro": "registro",
+      "antes": "antes",
+      "despues": "despues"
+    },
+    {
+      "id": "sensibilidad",
+      "tipo": "sensibilidad",
+      "ruta": "minimo/sensibilidad.json",
+      "sha256": "b2b6cc0e7df6b1fc3993d6613fcd256213fdc1d1c44761c7e4d7106931ca65dc",
+      "etiqueta": "Sensibilidad",
+      "informe": "antes"
+    }
+  ],
+  "pares": [
+    {
+      "antes": "antes",
+      "despues": "despues",
+      "etiqueta": "Intervención"
+    }
+  ]
+}

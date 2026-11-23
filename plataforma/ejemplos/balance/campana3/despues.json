@@ -1,0 +1,24 @@
+{
+ "nota": "Generado por plataforma/entorno/balance_campanas.py --escribir desde documentacion/solucion/campana3.json: suma de los segundos de CPU (cpu.stat) por servicio, del total del namespace y de los pedidos completados en las 14 ventanas válidas de los 7 bloques completos del brazo B (R2 nativo en el binario user) a 10 usuarios. No se edita a mano; --check lo verifica.",
+ "namespace": "brazo B: ss-a, ss-b",
+ "magnitud": "cpu_s",
+ "unidad_funcional": "pedido completado",
+ "unidades": 110669,
+ "total": 5488.100654,
+ "servicios": {
+  "carts": 709.395839,
+  "carts-db": 555.1352710000002,
+  "catalogue": 139.203062,
+  "catalogue-db": 116.72072100000001,
+  "front-end": 2319.205994,
+  "orders": 498.871949,
+  "orders-db": 54.817583000000006,
+  "payment": 34.786547999999996,
+  "queue-master": 120.93068300000002,
+  "rabbitmq": 115.351358,
+  "session-db": 60.612744,
+  "shipping": 105.068715,
+  "user": 471.5414119999999,
+  "user-db": 186.458775
+ }
+}

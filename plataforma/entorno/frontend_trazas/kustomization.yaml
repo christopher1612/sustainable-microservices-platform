@@ -1,0 +1,37 @@
+# Componente de kustomize: trazado del front-end por ConfigMap, sin cambiar la imagen.
+# Equivale a `conmutar.py encender` para el front-end (no toca los demás servicios).
+# Uso en un overlay:
+#   components:
+#   - ../../frontend_trazas      (ruta relativa al overlay)
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+- name: front-end-trazas
+  files:
+  - trazas.js
+  - prueba_trazas.js
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: front-end
+    spec:
+      template:
+        spec:
+          containers:
+          - name: front-end
+            command: ["node", "-r", "/trazas/trazas.js", "server.js"]
+            env:
+            - name: TRAZAS_ZIPKIN
+              value: http://zipkin.jaeger.svc.cluster.local:9411/api/v2/spans
+            volumeMounts:
+            - name: trazas
+              mountPath: /trazas
+              readOnly: true
+          volumes:
+          - name: trazas
+            configMap:
+              name: front-end-trazas

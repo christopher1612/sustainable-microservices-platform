@@ -1,0 +1,944 @@
+{
+ "tipo": "plataforma/sensibilidad",
+ "observacion_sha256": "51968624d61feb211de11ad5e6b5ff9f1e1a236ee860b948f40b0e50534bc0c0",
+ "catalogo": {
+  "version": "1.0.0",
+  "sha256": "66b337b4fed6e45121a83dc1fcd7fff68dcc790f43cfc6b07f4b33e25e588606"
+ },
+ "evaluable": true,
+ "motivos": [],
+ "inscrito": {
+  "emitidas": [
+   "R2|POST /srv-a|orders->srv-b"
+  ],
+  "candidatos": 26
+ },
+ "parametros": [
+  {
+   "id": "m_min",
+   "inscrito": "2",
+   "rejilla": [
+    "2",
+    "3",
+    "4"
+   ],
+   "valores": [
+    {
+     "valor": "2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "3",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "4",
+     "inscrito": false,
+     "emitidas": [],
+     "aparecen": [],
+     "desaparecen": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "cambios": [
+      {
+       "id": "R1|orders->srv-b",
+       "de": "abstenida",
+       "a": "no_emitida"
+      },
+      {
+       "id": "R2|POST /srv-a|orders->srv-b",
+       "de": "emitida",
+       "a": "no_emitida"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phi_rep",
+   "inscrito": "1/2",
+   "rejilla": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10"
+   ],
+   "valores": [
+    {
+     "valor": "1/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "3/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "9/10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "N_min",
+   "inscrito": "30",
+   "rejilla": [
+    "10",
+    "30",
+    "100"
+   ],
+   "valores": [
+    {
+     "valor": "10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "30",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "eps_cal",
+   "inscrito": "1/20",
+   "rejilla": [
+    "1/100",
+    "1/20",
+    "1/10"
+   ],
+   "valores": [
+    {
+     "valor": "1/100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/20",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "eps_cob",
+   "inscrito": "1/50",
+   "rejilla": [
+    "1/100",
+    "1/50",
+    "1/20"
+   ],
+   "valores": [
+    {
+     "valor": "1/100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/50",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/20",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "theta_sat",
+   "inscrito": "1/20",
+   "rejilla": [
+    "1/100",
+    "1/20",
+    "1/10"
+   ],
+   "valores": [
+    {
+     "valor": "1/100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/20",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "n_s_min",
+   "inscrito": "2",
+   "rejilla": [
+    "2",
+    "4"
+   ],
+   "valores": [
+    {
+     "valor": "2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "q_min",
+   "inscrito": "1/2",
+   "rejilla": [
+    "1/4",
+    "1/2",
+    "1"
+   ],
+   "valores": [
+    {
+     "valor": "1/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "N_min_5",
+   "inscrito": "30",
+   "rejilla": [
+    "10",
+    "30",
+    "100"
+   ],
+   "valores": [
+    {
+     "valor": "10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "30",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "h_min",
+   "inscrito": "1/2",
+   "rejilla": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10"
+   ],
+   "valores": [
+    {
+     "valor": "1/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "3/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "9/10",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "eps_var",
+   "inscrito": "1/20",
+   "rejilla": [
+    "0",
+    "1/20",
+    "1/5"
+   ],
+   "valores": [
+    {
+     "valor": "0",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/20",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/5",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "beta_min",
+   "inscrito": "1448",
+   "rejilla": [
+    "512",
+    "1448",
+    "4096",
+    "16384"
+   ],
+   "valores": [
+    {
+     "valor": "512",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1448",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "4096",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "16384",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "u_min",
+   "inscrito": "1/2",
+   "rejilla": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "valores": [
+    {
+     "valor": "1/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/2",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "3/4",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  },
+  {
+   "id": "delta_post",
+   "inscrito": "1/20",
+   "rejilla": [
+    "1/100",
+    "1/20"
+   ],
+   "valores": [
+    {
+     "valor": "1/100",
+     "inscrito": false,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valor": "1/20",
+     "inscrito": true,
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    }
+   ]
+  }
+ ],
+ "pares": [
+  {
+   "parametros": [
+    "m_min",
+    "phi_rep"
+   ],
+   "celdas": [
+    {
+     "valores": {
+      "m_min": "3",
+      "phi_rep": "1/4"
+     },
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valores": {
+      "m_min": "3",
+      "phi_rep": "3/4"
+     },
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valores": {
+      "m_min": "3",
+      "phi_rep": "9/10"
+     },
+     "emitidas": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "aparecen": [],
+     "desaparecen": [],
+     "cambios": []
+    },
+    {
+     "valores": {
+      "m_min": "4",
+      "phi_rep": "1/4"
+     },
+     "emitidas": [],
+     "aparecen": [],
+     "desaparecen": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "cambios": [
+      {
+       "id": "R1|orders->srv-b",
+       "de": "abstenida",
+       "a": "no_emitida"
+      },
+      {
+       "id": "R2|POST /srv-a|orders->srv-b",
+       "de": "emitida",
+       "a": "no_emitida"
+      }
+     ]
+    },
+    {
+     "valores": {
+      "m_min": "4",
+      "phi_rep": "3/4"
+     },
+     "emitidas": [],
+     "aparecen": [],
+     "desaparecen": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "cambios": [
+      {
+       "id": "R1|orders->srv-b",
+       "de": "abstenida",
+       "a": "no_emitida"
+      },
+      {
+       "id": "R2|POST /srv-a|orders->srv-b",
+       "de": "emitida",
+       "a": "no_emitida"
+      }
+     ]
+    },
+    {
+     "valores": {
+      "m_min": "4",
+      "phi_rep": "9/10"
+     },
+     "emitidas": [],
+     "aparecen": [],
+     "desaparecen": [
+      "R2|POST /srv-a|orders->srv-b"
+     ],
+     "cambios": [
+      {
+       "id": "R1|orders->srv-b",
+       "de": "abstenida",
+       "a": "no_emitida"
+      },
+      {
+       "id": "R2|POST /srv-a|orders->srv-b",
+       "de": "emitida",
+       "a": "no_emitida"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "linea_base_k": {
+  "inscrito": [
+   "2",
+   "4",
+   "8"
+  ],
+  "rejilla": {
+   "desde": "1",
+   "hasta": "10",
+   "paso": "1/4"
+  },
+  "por_k": [
+   {
+    "k": "1",
+    "inscrito": false,
+    "aristas": [
+     "orders->srv-b"
+    ]
+   },
+   {
+    "k": "5/4",
+    "inscrito": false,
+    "aristas": [
+     "orders->srv-b"
+    ]
+   },
+   {
+    "k": "3/2",
+    "inscrito": false,
+    "aristas": [
+     "orders->srv-b"
+    ]
+   },
+   {
+    "k": "7/4",
+    "inscrito": false,
+    "aristas": [
+     "orders->srv-b"
+    ]
+   },
+   {
+    "k": "2",
+    "inscrito": true,
+    "aristas": [
+     "orders->srv-b"
+    ]
+   },
+   {
+    "k": "9/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "5/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "11/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "3",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "13/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "7/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "15/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "4",
+    "inscrito": true,
+    "aristas": []
+   },
+   {
+    "k": "17/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "9/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "19/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "5",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "21/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "11/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "23/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "6",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "25/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "13/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "27/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "7",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "29/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "15/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "31/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "8",
+    "inscrito": true,
+    "aristas": []
+   },
+   {
+    "k": "33/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "17/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "35/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "9",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "37/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "19/2",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "39/4",
+    "inscrito": false,
+    "aristas": []
+   },
+   {
+    "k": "10",
+    "inscrito": false,
+    "aristas": []
+   }
+  ]
+ },
+ "advertencias": [
+  "parámetros sin rejilla inscrita (no se recorren): D_s_min, S_min, q",
+  "h_min: la rejilla inscrita añade «y h con τ/4, τ y 4τ», que no es un parámetro del catálogo y no se recorre aquí",
+  "delta_post solo interviene en las postcondiciones de R4 y R5: el conjunto de emisiones no depende de él",
+  "la sensibilidad no sugiere valores: ninguna rejilla se usa para elegir un umbral (02 §2.9)"
+ ]
+}

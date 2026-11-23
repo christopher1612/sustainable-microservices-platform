@@ -1,0 +1,1050 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:comparacion:1.1.0",
+ "title": "plataforma/comparacion 1.1.0",
+ "$comment": "Además, en código: no comparables implica sin postcondiciones, sin lazo, sin efecto ni veredictos y con motivos; en una comparable, ninguna ventana en los dos lados (un mismo identificador en dos observaciones solo se admite con los intervalos de ambos lados, que no se solapan); una postcondición concuerda con sus términos; sin bloques pareados no hay veredicto corroborado, contrario ni no detectado; no_atribuible y solo él nombra lo que lo impide.",
+ "$ref": "#/$defs/Comparacion",
+ "$defs": {
+  "BalanceEfecto": {
+   "type": "object",
+   "description": "Balance por servicio de todo el espacio de nombres, por nivel (04 §4.5; 1.1.0).",
+   "properties": {
+    "nivel": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tolerancia": {
+     "type": "number"
+    },
+    "afectados": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "servicios": {
+     "type": "object",
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "afectados_relativo": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "terceros_relativo": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "namespace_relativo": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "clasificacion": {
+     "enum": [
+      "optimizacion_neta",
+      "desplazamiento",
+      "empeoramiento_neto",
+      "sin_efecto",
+      "indeterminado"
+     ]
+    },
+    "detalle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "nivel",
+    "tolerancia",
+    "afectados",
+    "servicios",
+    "afectados_relativo",
+    "terceros_relativo",
+    "namespace_relativo",
+    "clasificacion",
+    "detalle"
+   ],
+   "additionalProperties": false
+  },
+  "Comparable": {
+   "type": "object",
+   "properties": {
+    "valor": {
+     "type": "boolean"
+    },
+    "motivos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "valor",
+    "motivos"
+   ],
+   "additionalProperties": false
+  },
+  "Comparacion": {
+   "type": "object",
+   "properties": {
+    "esquema": {
+     "const": "plataforma/comparacion"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "entradas": {
+     "$ref": "#/$defs/EntradasComparacion"
+    },
+    "comparable": {
+     "$ref": "#/$defs/Comparable"
+    },
+    "postcondiciones": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PostcondicionComprobada"
+     }
+    },
+    "guardas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/GuardaComparacion"
+     }
+    },
+    "advertencias": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "lazo": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/Lazo"
+    },
+    "controles": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Control"
+     }
+    },
+    "efecto": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/Efecto"
+    },
+    "veredictos": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Veredicto"
+     }
+    }
+   },
+   "required": [
+    "esquema",
+    "version",
+    "entradas",
+    "comparable",
+    "postcondiciones",
+    "guardas",
+    "advertencias"
+   ],
+   "additionalProperties": false
+  },
+  "Control": {
+   "type": "object",
+   "description": "Un aspecto de G3, G4 o del control del anfitrión, comparado entre antes y después (1.1.0).",
+   "properties": {
+    "id": {
+     "enum": [
+      "G3",
+      "G4",
+      "anfitrion"
+     ]
+    },
+    "aspecto": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "estado": {
+     "enum": [
+      "activa",
+      "inactiva",
+      "no_evaluada"
+     ]
+    },
+    "origen": {
+     "anyOf": [
+      {
+       "enum": [
+        "evidenciada",
+        "declarada",
+        "ambas"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "antes": {},
+    "despues": {},
+    "bloquea": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "efecto",
+       "carbono"
+      ]
+     }
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "aspecto",
+    "estado",
+    "origen",
+    "antes",
+    "despues",
+    "bloquea",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "Efecto": {
+   "type": "object",
+   "properties": {
+    "fuente": {
+     "enum": [
+      "observaciones",
+      "registro",
+      "ninguna"
+     ]
+    },
+    "estimador": {
+     "anyOf": [
+      {
+       "enum": [
+        "diferencia",
+        "razon_logaritmica",
+        "descriptivo"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "marcas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "metrica_principal": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "metricas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/MetricaEfecto"
+     }
+    },
+    "balance": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/BalanceEfecto"
+     }
+    },
+    "carbono": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {}
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "motivos": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "fuente",
+    "estimador",
+    "marcas",
+    "metrica_principal",
+    "metricas",
+    "balance",
+    "carbono",
+    "motivos"
+   ],
+   "additionalProperties": false
+  },
+  "EntradasComparacion": {
+   "type": "object",
+   "properties": {
+    "antes": {
+     "$ref": "#/$defs/Lado"
+    },
+    "despues": {
+     "$ref": "#/$defs/Lado"
+    },
+    "catalogo": {
+     "$ref": "#/$defs/VersionHuella"
+    },
+    "plataforma": {
+     "$ref": "#/$defs/Plataforma"
+    },
+    "registro": {
+     "description": "Desde 1.1.0",
+     "$ref": "#/$defs/RegistroCampana"
+    },
+    "parametros": {
+     "description": "Desde 1.1.0",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/ParametroEfectivo"
+     }
+    },
+    "tratadas": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "intervencion": {
+     "description": "Desde 1.1.0",
+     "type": "object",
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "antes",
+    "despues",
+    "catalogo",
+    "plataforma"
+   ],
+   "additionalProperties": false
+  },
+  "GuardaComparacion": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "enum": [
+      "G3",
+      "G4"
+     ]
+    },
+    "estado": {
+     "enum": [
+      "activa",
+      "inactiva",
+      "no_evaluada"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "estado",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "IntervaloVentana": {
+   "type": "object",
+   "description": "Una ventana de una observación con sus bordes (1.1.0).",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "inicio_us": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "fin_us": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "id",
+    "inicio_us",
+    "fin_us"
+   ],
+   "additionalProperties": false
+  },
+  "Lado": {
+   "type": "object",
+   "properties": {
+    "observacion_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "informe_sha256": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ventanas": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "intervalos": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/IntervaloVentana"
+     }
+    }
+   },
+   "required": [
+    "observacion_sha256",
+    "informe_sha256",
+    "ventanas"
+   ],
+   "additionalProperties": false
+  },
+  "Lazo": {
+   "type": "object",
+   "description": "Rediagnóstico de la observación posterior (1.1.0).",
+   "properties": {
+    "informe_despues_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "deja_de_emitirse": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "sigue": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "aparece": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "transiciones": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Transicion"
+     }
+    }
+   },
+   "required": [
+    "informe_despues_sha256",
+    "deja_de_emitirse",
+    "sigue",
+    "aparece",
+    "transiciones"
+   ],
+   "additionalProperties": false
+  },
+  "MetricaEfecto": {
+   "type": "object",
+   "description": "Una métrica por unidad funcional, antes y después, en un nivel de carga (1.1.0).",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string"
+    },
+    "clase": {
+     "enum": [
+      "medida",
+      "estimada",
+      "modelada"
+     ]
+    },
+    "rol": {
+     "enum": [
+      "efecto",
+      "compromiso",
+      "contexto",
+      "validez"
+     ]
+    },
+    "nivel": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "unidad": {
+     "type": "string"
+    },
+    "n": {
+     "description": "Bloques pareados completos, o ventanas por lado si no hay bloques",
+     "type": "integer",
+     "minimum": 0
+    },
+    "antes": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "despues": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "diferencia": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "relativo": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ic95_relativo": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "p": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "p_holm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "sentido": {
+     "enum": [
+      "baja",
+      "sube",
+      "sin_cambio_detectado",
+      "descriptivo",
+      "sin_datos"
+     ]
+    },
+    "equivalencia": {
+     "enum": [
+      "equivalente",
+      "no_equivalente",
+      "no_evaluable"
+     ]
+    },
+    "detalle": {
+     "type": "object",
+     "additionalProperties": {}
+    }
+   },
+   "required": [
+    "id",
+    "descripcion",
+    "clase",
+    "rol",
+    "nivel",
+    "unidad",
+    "n",
+    "antes",
+    "despues",
+    "diferencia",
+    "relativo",
+    "ic95_relativo",
+    "p",
+    "p_holm",
+    "sentido"
+   ],
+   "additionalProperties": false
+  },
+  "ParametroEfectivo": {
+   "type": "object",
+   "description": "Valor con que se evaluó, valor inscrito (02 §2.9) y si difieren.",
+   "properties": {
+    "valor": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      }
+     ]
+    },
+    "inscrito": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+       }
+      }
+     ]
+    },
+    "desviado": {
+     "type": "boolean"
+    },
+    "en_rejilla": {
+     "description": "Si el valor efectivo está en la rejilla de sensibilidad inscrita",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "valor",
+    "inscrito",
+    "desviado",
+    "en_rejilla"
+   ],
+   "additionalProperties": false
+  },
+  "Plataforma": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "commit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "version",
+    "commit"
+   ],
+   "additionalProperties": false
+  },
+  "PostcondicionComprobada": {
+   "type": "object",
+   "properties": {
+    "resultado_id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "regla": {
+     "type": "string",
+     "pattern": "^R[1-9][0-9]*$"
+    },
+    "descripcion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "cumplida": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "detalle": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "terminos": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TerminoPostcondicion"
+     }
+    }
+   },
+   "required": [
+    "resultado_id",
+    "regla",
+    "descripcion",
+    "cumplida",
+    "detalle"
+   ],
+   "additionalProperties": false
+  },
+  "RegistroCampana": {
+   "type": "object",
+   "description": "Registro de campaña con bloques pareados del que sale el efecto (1.1.0).",
+   "properties": {
+    "archivo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "brazo_antes": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "brazo_despues": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "ventanas_antes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "ventanas_despues": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "archivo",
+    "sha256",
+    "brazo_antes",
+    "brazo_despues",
+    "ventanas_antes",
+    "ventanas_despues"
+   ],
+   "additionalProperties": false
+  },
+  "TerminoPostcondicion": {
+   "type": "object",
+   "description": "Un término de la postcondición evaluado en la observación posterior (1.1.0).",
+   "properties": {
+    "nombre": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "comparador": {
+     "enum": [
+      ">=",
+      "<=",
+      "="
+     ]
+    },
+    "valor": {
+     "description": "null si no es evaluable en la observación posterior",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "umbral": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "margen": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "cumple": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "detalle": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "nombre",
+    "comparador",
+    "valor",
+    "umbral",
+    "margen",
+    "cumple"
+   ],
+   "additionalProperties": false
+  },
+  "Transicion": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "antes": {
+     "anyOf": [
+      {
+       "enum": [
+        "emitida",
+        "no_emitida",
+        "abstenida",
+        "bloqueada"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "despues": {
+     "anyOf": [
+      {
+       "enum": [
+        "emitida",
+        "no_emitida",
+        "abstenida",
+        "bloqueada"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "antes",
+    "despues"
+   ],
+   "additionalProperties": false
+  },
+  "Veredicto": {
+   "type": "object",
+   "properties": {
+    "resultado_id": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "regla": {
+     "type": "string",
+     "pattern": "^R[1-9][0-9]*$"
+    },
+    "transformacion": {
+     "enum": [
+      "verificada",
+      "no_verificada",
+      "no_evaluable"
+     ]
+    },
+    "efecto": {
+     "enum": [
+      "corroborado",
+      "no_detectado",
+      "contrario",
+      "no_atribuible",
+      "descriptivo",
+      "sin_datos"
+     ]
+    },
+    "impedido_por": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "balance": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "explicacion": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "resultado_id",
+    "regla",
+    "transformacion",
+    "efecto",
+    "impedido_por",
+    "balance",
+    "explicacion"
+   ],
+   "additionalProperties": false
+  },
+  "VersionHuella": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "version",
+    "sha256"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

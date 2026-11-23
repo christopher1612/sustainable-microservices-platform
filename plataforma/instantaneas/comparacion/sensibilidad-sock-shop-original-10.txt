@@ -1,0 +1,68 @@
+Sensibilidad: observación 51968624d61f; catálogo 1.1.0 (66b584078912).
+Valores inscritos: 1 emitidas (R2|POST /orders|orders->user) de 26 candidatos.
+
+parámetro     valor  emitidas  cambios respecto del valor inscrito
+m_min            2*         1  sin cambios
+m_min            3          1  sin cambios
+m_min            4          0  desaparecen R2|POST /orders|orders->user; 1 candidatos más cambian de estado
+phi_rep        1/4          1  sin cambios
+phi_rep        1/2*         1  sin cambios
+phi_rep        3/4          1  sin cambios
+phi_rep       9/10          1  sin cambios
+N_min           10          1  sin cambios
+N_min           30*         1  sin cambios
+N_min          100          1  sin cambios
+eps_cal      1/100          1  sin cambios
+eps_cal       1/20*         1  sin cambios
+eps_cal       1/10          1  sin cambios
+eps_cob      1/100          1  sin cambios
+eps_cob       1/50*         1  sin cambios
+eps_cob       1/20          1  sin cambios
+theta_sat    1/100          1  sin cambios
+theta_sat     1/20*         1  sin cambios
+theta_sat     1/10          1  sin cambios
+n_s_min          2*         1  sin cambios
+n_s_min          4          1  sin cambios
+q_min          1/4          1  sin cambios
+q_min          1/2*         1  sin cambios
+q_min            1          1  sin cambios
+N_min_5         10          1  sin cambios
+N_min_5         30*         1  sin cambios
+N_min_5        100          1  sin cambios
+h_min          1/4          1  sin cambios
+h_min          1/2*         1  sin cambios
+h_min          3/4          1  sin cambios
+h_min         9/10          1  sin cambios
+eps_var          0          1  sin cambios
+eps_var       1/20*         1  sin cambios
+eps_var        1/5          1  sin cambios
+beta_min       512          1  sin cambios
+beta_min      1448*         1  sin cambios
+beta_min      4096          1  sin cambios
+beta_min     16384          1  sin cambios
+u_min          1/4          1  sin cambios
+u_min          1/2*         1  sin cambios
+u_min          3/4          1  sin cambios
+delta_post   1/100          1  sin cambios
+delta_post    1/20*         1  sin cambios
+
+Par m_min × phi_rep:
+  m_min = 3, phi_rep = 1/4: 1 emitidas; sin cambios
+  m_min = 3, phi_rep = 3/4: 1 emitidas; sin cambios
+  m_min = 3, phi_rep = 9/10: 1 emitidas; sin cambios
+  m_min = 4, phi_rep = 1/4: 0 emitidas; desaparecen R2|POST /orders|orders->user; 1 candidatos más cambian de estado
+  m_min = 4, phi_rep = 3/4: 0 emitidas; desaparecen R2|POST /orders|orders->user; 1 candidatos más cambian de estado
+  m_min = 4, phi_rep = 9/10: 0 emitidas; desaparecen R2|POST /orders|orders->user; 1 candidatos más cambian de estado
+
+Línea base k/n (k inscrito 2, 4, 8; rejilla 1 a 10 en pasos de 1/4):
+  k = 1: orders->user
+  k = 2*: orders->user
+  k = 9/4: ninguna
+  k = 4*: ninguna
+  k = 8*: ninguna
+
+(*) valor inscrito.
+- parámetros sin rejilla inscrita (no se recorren): D_s_min, S_min, q
+- h_min: la rejilla inscrita añade «y h con τ/4, τ y 4τ», que no es un parámetro del catálogo y no se recorre aquí
+- delta_post solo interviene en las postcondiciones de R4 y R5: el conjunto de emisiones no depende de él
+- la sensibilidad no sugiere valores: ninguna rejilla se usa para elegir un umbral (02 §2.9)

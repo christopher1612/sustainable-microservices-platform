@@ -1,0 +1,29 @@
+--- a/protos/demo.proto
++++ b/protos/demo.proto
+@@ -72,6 +72,11 @@
+     rpc ListProducts(Empty) returns (ListProductsResponse) {}
+     rpc GetProduct(GetProductRequest) returns (Product) {}
+     rpc SearchProducts(SearchProductsRequest) returns (SearchProductsResponse) {}
++    // Thesis, treatment B2 (rule R2, batch): the products of `ids`, in the same order
++    // and with the same repetitions; NotFound if any id is unknown, as GetProduct.
++    rpc GetProducts(GetProductsRequest) returns (ListProductsResponse) {}
++    // Thesis, treatment B5 (rule R4): the ids of ListProducts, in the same order.
++    rpc ListProductIds(Empty) returns (ProductIds) {}
+ }
+ 
+ message Product {
+@@ -260,3 +265,14 @@
+     // short advertisement text to display.
+     string text = 2;
+ }
++
++// Thesis, treatment B2: request of ProductCatalogService.GetProducts. Declared last so
++// that the descriptors of the upstream messages keep their indices.
++message GetProductsRequest {
++    repeated string ids = 1;
++}
++
++// Thesis, treatment B5: answer of ProductCatalogService.ListProductIds.
++message ProductIds {
++    repeated string ids = 1;
++}

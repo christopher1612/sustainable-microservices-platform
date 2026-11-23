@@ -1,0 +1,260 @@
+{
+ "ns": "ss-x",
+ "plan": "plataforma/entorno/campana/s6.json",
+ "imagenes": {
+  "orders": "tesis-orders-x:0.4.7",
+  "user": "tesis-user-x:0.4.7"
+ },
+ "brazos": [
+  {
+   "brazo": "ref16",
+   "estado": [
+    {
+     "servicio": "orders",
+     "respuesta": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":false,\"proyeccion\":false}"
+     },
+     "estado": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":false,\"proyeccion\":false}"
+     }
+    },
+    {
+     "servicio": "user",
+     "respuesta": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":false,\"relleno_kib\":16}\n"
+     },
+     "estado": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":false,\"relleno_kib\":16}\n"
+     }
+    }
+   ],
+   "medido": {
+    "pedidos": 20,
+    "peticiones_por_pedido": {
+     "GET cards": 1.0,
+     "GET addresses": 1.0,
+     "GET customers": 1.0
+    },
+    "peticiones_user_por_pedido": 3.0,
+    "consultas_por_pedido": {
+     "customers": 1.0,
+     "addresses": 2.0,
+     "cards": 2.0
+    },
+    "tx_bytes_por_pedido": 19270.8,
+    "tx_reposo_bytes_s": 352.5,
+    "bytes_respuestas": {
+     "customers": 16786,
+     "addresses": 259,
+     "cards": 226,
+     "total": 17271
+    },
+    "bytes_respuestas_orders": 17271,
+    "multidireccion": {
+     "ok": true,
+     "checks": {
+      "address_is_chosen": true,
+      "card_is_chosen": true,
+      "address_is_not_first": true,
+      "card_is_not_first": true
+     },
+     "chosen": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     },
+     "stored": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     }
+    }
+   },
+   "fallos": []
+  },
+  {
+   "brazo": "p16",
+   "estado": [
+    {
+     "servicio": "orders",
+     "respuesta": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":false,\"proyeccion\":true}"
+     },
+     "estado": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":false,\"proyeccion\":true}"
+     }
+    },
+    {
+     "servicio": "user",
+     "respuesta": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":true,\"relleno_kib\":16}\n"
+     },
+     "estado": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":true,\"relleno_kib\":16}\n"
+     }
+    }
+   ],
+   "medido": {
+    "pedidos": 20,
+    "peticiones_por_pedido": {
+     "GET cards": 1.0,
+     "GET addresses": 1.0,
+     "GET customers": 1.0
+    },
+    "peticiones_user_por_pedido": 3.0,
+    "consultas_por_pedido": {
+     "customers": 1.0,
+     "addresses": 2.0,
+     "cards": 2.0
+    },
+    "tx_bytes_por_pedido": 2244.9,
+    "tx_reposo_bytes_s": 316.9,
+    "bytes_respuestas": {
+     "customers": 136,
+     "addresses": 159,
+     "cards": 133,
+     "total": 428
+    },
+    "bytes_respuestas_orders": 428,
+    "multidireccion": {
+     "ok": true,
+     "checks": {
+      "address_is_chosen": true,
+      "card_is_chosen": true,
+      "address_is_not_first": true,
+      "card_is_not_first": true
+     },
+     "chosen": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     },
+     "stored": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     }
+    }
+   },
+   "fallos": []
+  },
+  {
+   "brazo": "a16",
+   "estado": [
+    {
+     "servicio": "orders",
+     "respuesta": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":true,\"proyeccion\":false}"
+     },
+     "estado": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":true,\"proyeccion\":false}"
+     }
+    },
+    {
+     "servicio": "user",
+     "respuesta": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":false,\"relleno_kib\":16}\n"
+     },
+     "estado": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":false,\"relleno_kib\":16}\n"
+     }
+    }
+   ],
+   "medido": {
+    "pedidos": 20,
+    "peticiones_por_pedido": {
+     "GET customers_id_checkout": 1.0
+    },
+    "peticiones_user_por_pedido": 1.0,
+    "consultas_por_pedido": {
+     "customers": 1.0,
+     "addresses": 1.0,
+     "cards": 1.0
+    },
+    "tx_bytes_por_pedido": 17855.2,
+    "tx_reposo_bytes_s": 354.6,
+    "bytes_respuestas": {
+     "checkout": 16753,
+     "total": 16753
+    },
+    "bytes_respuestas_orders": 16753,
+    "multidireccion": {
+     "ok": true,
+     "checks": {
+      "address_is_chosen": true,
+      "card_is_chosen": true,
+      "address_is_not_first": true,
+      "card_is_not_first": true
+     },
+     "chosen": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     },
+     "stored": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     }
+    }
+   },
+   "fallos": []
+  },
+  {
+   "brazo": "ap16",
+   "estado": [
+    {
+     "servicio": "orders",
+     "respuesta": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":true,\"proyeccion\":true}"
+     },
+     "estado": {
+      "orders-6b88ddf697-fd4dw": "{\"agregacion\":true,\"proyeccion\":true}"
+     }
+    },
+    {
+     "servicio": "user",
+     "respuesta": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":true,\"relleno_kib\":16}\n"
+     },
+     "estado": {
+      "user-6f67c4f649-lt4cq": "{\"lectura_descartada\":true,\"proyeccion\":true,\"relleno_kib\":16}\n"
+     }
+    }
+   ],
+   "medido": {
+    "pedidos": 20,
+    "peticiones_por_pedido": {
+     "GET customers_id_checkout": 1.0
+    },
+    "peticiones_user_por_pedido": 1.0,
+    "consultas_por_pedido": {
+     "customers": 1.0,
+     "addresses": 1.0,
+     "cards": 1.0
+    },
+    "tx_bytes_por_pedido": 1312.7,
+    "tx_reposo_bytes_s": 194.4,
+    "bytes_respuestas": {
+     "checkout": 356,
+     "total": 356
+    },
+    "bytes_respuestas_orders": 356,
+    "multidireccion": {
+     "ok": true,
+     "checks": {
+      "address_is_chosen": true,
+      "card_is_chosen": true,
+      "address_is_not_first": true,
+      "card_is_not_first": true
+     },
+     "chosen": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     },
+     "stored": {
+      "street": "Calle 2",
+      "longNum": "4111111111111003"
+     }
+    }
+   },
+   "fallos": []
+  }
+ ],
+ "ok": true,
+ "utc": "2026-11-15T10:59:23Z"
+}

@@ -1,0 +1,24 @@
+# ss-x-cache con el front-end trazado (frontend_trazas) para censos estructurales de S5: la orden
+# precarga los dos módulos; la caché envuelve la biblioteca request y el trazado http.request,
+# así que un acierto no produce span cliente. No se usa en ventanas de medición.
+# Volver con: kubectl apply -k plataforma/entorno/campana/ss-x-cache (o ss-x).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- ../ss-x
+components:
+- ../../frontend_trazas
+- ../../../refactor/s5
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: front-end
+    spec:
+      template:
+        spec:
+          containers:
+          - name: front-end
+            command: ["node", "-r", "/trazas/trazas.js", "-r", "/cache/cache.js", "server.js"]

@@ -1,0 +1,162 @@
+--- a/src/frontend/handlers.go
++++ b/src/frontend/handlers.go
+@@ -262,10 +262,15 @@
+ 		return
+ 	}
+ 
+-	// ignores the error retrieving recommendations since it is not critical
+-	recommendations, err := fe.getRecommendations(r.Context(), sessionID(r), cartIDs(cart))
+-	if err != nil {
+-		log.WithField("error", err).Warn("failed to get product recommendations")
++	// thesis B2: with flag lote the cart products and the recommendations go in one
++	// GetProducts, after the shipping quote
++	var recommendations, cartProducts []*pb.Product
++	if !conLote() {
++		// ignores the error retrieving recommendations since it is not critical
++		recommendations, err = fe.getRecommendations(r.Context(), sessionID(r), cartIDs(cart))
++		if err != nil {
++			log.WithField("error", err).Warn("failed to get product recommendations")
++		}
+ 	}
+ 
+ 	shippingCost, err := fe.getShippingQuote(r.Context(), cart, currentCurrency(r))
+@@ -274,6 +279,18 @@
+ 		return
+ 	}
+ 
++	if conLote() {
++		var recErr error
++		cartProducts, recommendations, recErr, err = fe.cartProductsBatch(r.Context(), sessionID(r), cart)
++		if recErr != nil {
++			log.WithField("error", recErr).Warn("failed to get product recommendations")
++		}
++		if err != nil {
++			renderHTTPError(log, r, w, errors.Wrap(err, "could not retrieve products"), http.StatusInternalServerError)
++			return
++		}
++	}
++
+ 	type cartItemView struct {
+ 		Item     *pb.Product
+ 		Quantity int32
+@@ -282,7 +299,12 @@
+ 	items := make([]cartItemView, len(cart))
+ 	totalPrice := pb.Money{CurrencyCode: currentCurrency(r)}
+ 	for i, item := range cart {
+-		p, err := fe.getProduct(r.Context(), item.GetProductId())
++		var p *pb.Product
++		if conLote() {
++			p = cartProducts[i]
++		} else {
++			p, err = fe.getProduct(r.Context(), item.GetProductId())
++		}
+ 		if err != nil {
+ 			renderHTTPError(log, r, w, errors.Wrapf(err, "could not retrieve product #%s", item.GetProductId()), http.StatusInternalServerError)
+ 			return
+--- a/src/frontend/main.go
++++ b/src/frontend/main.go
+@@ -161,6 +161,9 @@
+ 	r.HandleFunc(baseUrl+"/_healthz", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, "ok") })
+ 	r.HandleFunc(baseUrl+"/product-meta/{ids}", svc.getProductByID).Methods(http.MethodGet)
+ 	r.HandleFunc(baseUrl+"/bot", svc.chatBotHandler).Methods(http.MethodPost)
++	r.HandleFunc("/admin/estado", tesisManejarEstado).Methods(http.MethodGet) // thesis: flags
++	r.HandleFunc("/admin/brazo", tesisManejarBrazo).Methods(http.MethodPost)
++	r.HandleFunc("/admin/llamadas", tesisManejarLlamadas).Methods(http.MethodGet)
+ 
+ 	var handler http.Handler = r
+ 	handler = &logHandler{log: log, next: handler}     // add logging
+@@ -228,7 +231,7 @@
+ 	defer cancel()
+ 	*conn, err = grpc.NewClient(addr,
+ 		grpc.WithTransportCredentials(insecure.NewCredentials()),
+-		grpc.WithStatsHandler(otelgrpc.NewClientHandler()))
++		grpc.WithStatsHandler(conTamanos(otelgrpc.NewClientHandler()))) // thesis B1: sizes
+ 	if err != nil {
+ 		panic(errors.Wrapf(err, "grpc: failed to connect %s", addr))
+ 	}
+--- a/src/frontend/rpc.go
++++ b/src/frontend/rpc.go
+@@ -18,6 +18,8 @@
+ 	"context"
+ 	"time"
+ 
++	"github.com/GoogleCloudPlatform/microservices-demo/src/frontend/catalogo"
++	"github.com/GoogleCloudPlatform/microservices-demo/src/frontend/divisas"
+ 	pb "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto"
+ 
+ 	"github.com/pkg/errors"
+@@ -28,13 +30,24 @@
+ )
+ 
+ func (fe *frontendServer) getCurrencies(ctx context.Context) ([]string, error) {
+-	currs, err := pb.NewCurrencyServiceClient(fe.currencySvcConn).
+-		GetSupportedCurrencies(ctx, &pb.Empty{})
+-	if err != nil {
+-		return nil, err
++	var codes []string
++	if conDivisasEnProceso() { // thesis B3: in process
++		codes = divisas.Codigos()
++	} else if conCacheDivisas() { // thesis B4: cached
++		var err error
++		if codes, err = fe.supportedCurrenciesCached(ctx); err != nil {
++			return nil, err
++		}
++	} else {
++		currs, err := pb.NewCurrencyServiceClient(fe.currencySvcConn).
++			GetSupportedCurrencies(ctx, &pb.Empty{})
++		if err != nil {
++			return nil, err
++		}
++		codes = currs.CurrencyCodes
+ 	}
+ 	var out []string
+-	for _, c := range currs.CurrencyCodes {
++	for _, c := range codes {
+ 		if _, ok := whitelistedCurrencies[c]; ok {
+ 			out = append(out, c)
+ 		}
+@@ -43,12 +56,24 @@
+ }
+ 
+ func (fe *frontendServer) getProducts(ctx context.Context) ([]*pb.Product, error) {
++	if conCatalogoEnProceso() { // thesis B6: in process
++		return catalogo.Lista()
++	}
++	if conCacheCatalogo() { // thesis B4: cached
++		return fe.listProductsCached(ctx)
++	}
+ 	resp, err := pb.NewProductCatalogServiceClient(fe.productCatalogSvcConn).
+ 		ListProducts(ctx, &pb.Empty{})
+ 	return resp.GetProducts(), err
+ }
+ 
+ func (fe *frontendServer) getProduct(ctx context.Context, id string) (*pb.Product, error) {
++	if conCatalogoEnProceso() { // thesis B6: in process
++		return catalogo.Producto(id)
++	}
++	if conCacheCatalogo() { // thesis B4: cached
++		return fe.getProductCached(ctx, id)
++	}
+ 	resp, err := pb.NewProductCatalogServiceClient(fe.productCatalogSvcConn).
+ 		GetProduct(ctx, &pb.GetProductRequest{Id: id})
+ 	return resp, err
+@@ -78,6 +103,9 @@
+ 	if avoidNoopCurrencyConversionRPC && money.GetCurrencyCode() == currency {
+ 		return money, nil
+ 	}
++	if conDivisasEnProceso() { // thesis B3: in process
++		return convertirEnProceso(money, currency), nil
++	}
+ 	return pb.NewCurrencyServiceClient(fe.currencySvcConn).
+ 		Convert(ctx, &pb.CurrencyConversionRequest{
+ 			From:   money,
+@@ -97,6 +125,9 @@
+ }
+ 
+ func (fe *frontendServer) getRecommendations(ctx context.Context, userID string, productIDs []string) ([]*pb.Product, error) {
++	if conLote() { // thesis B2: one GetProducts
++		return fe.recommendationsBatch(ctx, userID, productIDs)
++	}
+ 	resp, err := pb.NewRecommendationServiceClient(fe.recommendationSvcConn).ListRecommendations(ctx,
+ 		&pb.ListRecommendationsRequest{UserId: userID, ProductIds: productIDs})
+ 	if err != nil {

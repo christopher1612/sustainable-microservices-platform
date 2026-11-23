@@ -1,0 +1,96 @@
+{
+  "esquema": "plataforma/figuras-registro",
+  "version": "1.0.0",
+  "descripcion": "Figuras de R2 en Sock Shop desde los registros de las campañas 2 (R2 con intermediario) y 3 (R2 nativo): equivalentes de las de plataforma/entorno/figuras_campana2.py y figuras_campana3.py, con las primitivas del visor.",
+  "raiz": "../../../..",
+  "figuras": [
+    {
+      "id": "cpu-por-pedido-r2",
+      "tipo": "cpu_por_unidad",
+      "nivel": 10,
+      "nombre_nivel": "usuarios",
+      "unidad_funcional": "pedido",
+      "unidad": "ms de CPU por pedido",
+      "factor_unidad": 1000,
+      "estimador": "diferencia",
+      "etiqueta_referencia": "referencia",
+      "brazos": [
+        {"registro": "documentacion/solucion/campana3.json", "antes": "A", "despues": "B", "etiqueta": "R2 nativo (campaña 3)", "clase": "trat"},
+        {"registro": "documentacion/solucion/campana2.json", "antes": "A", "despues": "B", "etiqueta": "R2 con proxy (campaña 2)", "clase": "sube"}
+      ],
+      "grupos": [
+        {"etiqueta": "orders", "servicios": ["orders"]},
+        {"etiqueta": "user", "servicios": ["user"]},
+        {"etiqueta": "orders + user", "servicios": ["orders", "user"], "principal": true}
+      ]
+    },
+    {
+      "id": "efectos-r2-campana3",
+      "tipo": "efectos",
+      "registro": "documentacion/solucion/campana3.json",
+      "antes": "A",
+      "despues": "B",
+      "estimador": "diferencia",
+      "etiqueta": "R2 nativo (campaña 3)",
+      "niveles": [10, 20],
+      "nombre_nivel": "usuarios",
+      "nivel_corto": "u",
+      "metricas": [
+        {"etiqueta": "CPU de orders", "servicios": ["orders"]},
+        {"etiqueta": "CPU de user", "servicios": ["user"]},
+        {"etiqueta": "CPU de user-db", "servicios": ["user-db"]},
+        {"etiqueta": "CPU de orders + user", "servicios": ["orders", "user"], "principal": true},
+        {"etiqueta": "CPU del namespace", "campana": "cpu_namespace"},
+        {"etiqueta": "RAPL package", "campana": "rapl_package"},
+        {"etiqueta": "RAPL dram", "campana": "rapl_dram"},
+        {"etiqueta": "Latencia p50 de pedido", "campana": "order_latency_p50_s"},
+        {"etiqueta": "Latencia p95 de pedido", "campana": "order_latency_p95_s"}
+      ]
+    },
+    {
+      "id": "efectos-r2-campana2",
+      "tipo": "efectos",
+      "registro": "documentacion/solucion/campana2.json",
+      "antes": "A",
+      "despues": "B",
+      "estimador": "diferencia",
+      "etiqueta": "R2 con proxy (campaña 2)",
+      "niveles": [10, 20],
+      "nombre_nivel": "usuarios",
+      "nivel_corto": "u",
+      "metricas": [
+        {"etiqueta": "CPU de orders", "servicios": ["orders"]},
+        {"etiqueta": "CPU de user", "servicios": ["user"]},
+        {"etiqueta": "CPU de orders + user", "servicios": ["orders", "user"], "principal": true},
+        {"etiqueta": "CPU del namespace", "campana": "cpu_namespace"},
+        {"etiqueta": "RAPL package", "campana": "rapl_package"},
+        {"etiqueta": "RAPL dram", "campana": "rapl_dram"},
+        {"etiqueta": "Latencia p50 de pedido", "campana": "order_latency_p50_s"},
+        {"etiqueta": "Latencia p95 de pedido", "campana": "order_latency_p95_s"}
+      ]
+    },
+    {
+      "id": "bloques-r2",
+      "tipo": "bloques",
+      "registro": "documentacion/solucion/campana3.json",
+      "antes": "A",
+      "despues": "B",
+      "estimador": "diferencia",
+      "etiqueta": "R2 nativo (campaña 3)",
+      "niveles": [10, 20],
+      "nombre_nivel": "usuarios",
+      "metrica": {"etiqueta": "CPU de orders + user", "servicios": ["orders", "user"]}
+    },
+    {
+      "id": "balance-r2-campana3",
+      "tipo": "balance",
+      "registro": "documentacion/solucion/campana3.json",
+      "antes": "A",
+      "despues": "B",
+      "etiqueta": "R2 nativo (campaña 3)",
+      "nivel": 10,
+      "nombre_nivel": "usuarios",
+      "afectados": ["orders", "user", "user-db"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+Diagnóstico: 2 emitidas, 0 bloqueadas, 36 abstenidas, 31 no emitidas; prioridad abstenida.
+Observación 10935480d807; catálogo 1.1.0 (66b584078912); plataforma 0.3.0; enmiendas E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23; parámetros desviados: ninguno.
+Calidad: 1389 trazas leídas, 1389 admitidas, 0 ambiguas, 0 huérfanas, 0 incompletas, 0 no nominales; inc_W = 0; orf: ninguna.
+
+Recomendaciones emitidas (2), por preferencia y prioridad:
+  1. R2 (agregar) POST /orders front-end -> user [composicion, secuencial]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 1 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+  2. R2 (agregar) POST /orders orders -> user [composicion, secuencial]
+     f_rep(m=2) >= phi_rep: 1 frente a 1/2, margen 1/2
+     prioridad: rango 2 sin peso (sin_cpu_stat, menos_de_3_ventanas_de_diagnostico (0))
+
+Abstenidas por un requisito que falta (36):
+  sin_silencio (16):
+    - R3 (notificar) front-end -> carts DELETE /carts/{id}
+    - R3 (notificar) front-end -> carts GET /carts/{id}/merge
+    - R3 (notificar) front-end -> carts POST /carts/{id}/items
+    - R3 (notificar) front-end -> catalogue GET /catalogue
+    - R3 (notificar) front-end -> catalogue GET /catalogue/{id}
+    - R3 (notificar) front-end -> orders POST /orders
+    - R3 (notificar) front-end -> user GET /customers/{id}
+    - R3 (notificar) front-end -> user GET /customers/{id}/addresses
+    - R3 (notificar) front-end -> user GET /customers/{id}/cards
+    - R3 (notificar) front-end -> user GET /login
+    - R3 (notificar) orders -> carts GET /carts/{id}/items
+    - R3 (notificar) orders -> payment POST /paymentAuth
+    - R3 (notificar) orders -> shipping POST /shipping
+    - R3 (notificar) orders -> user GET /addresses/{id}
+    - R3 (notificar) orders -> user GET /cards/{id}
+    - R3 (notificar) orders -> user GET /customers/{id}
+  tamanos_incompletos, proyeccion_no_declarada (9):
+    - R4 (proyectar) orders -> carts GET /carts/{id}/items respuesta: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> carts GET /carts/{id}/items peticion: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> payment POST /paymentAuth respuesta: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> payment POST /paymentAuth peticion: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> shipping POST /shipping respuesta: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> shipping POST /shipping peticion: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> user GET /addresses/{id} peticion: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> user GET /cards/{id} peticion: tamanos_incompletos (150 de 150)
+    - R4 (proyectar) orders -> user GET /customers/{id} peticion: tamanos_incompletos (150 de 150)
+  instancia_del_consumidor, tolerancia_no_declarada (6):
+    - R5 (cachear) front-end -> catalogue GET /catalogue
+    - R5 (cachear) front-end -> catalogue GET /catalogue/{id}
+    - R5 (cachear) front-end -> user GET /customers/{id}
+    - R5 (cachear) front-end -> user GET /customers/{id}/addresses
+    - R5 (cachear) front-end -> user GET /customers/{id}/cards
+    - R5 (cachear) front-end -> user GET /login
+  instancia_del_consumidor, tolerancia_no_declarada, huella_de_respuesta (3):
+    - R5 (cachear) orders -> user GET /addresses/{id}: huella_de_respuesta (150 de 150)
+    - R5 (cachear) orders -> user GET /cards/{id}: huella_de_respuesta (150 de 150)
+    - R5 (cachear) orders -> user GET /customers/{id}: huella_de_respuesta (150 de 150)
+  proyeccion_no_declarada (1):
+    - R4 (proyectar) front-end -> catalogue GET /catalogue respuesta
+  tamanos_incompletos (1):
+    - R4 (proyectar) orders -> user GET /customers/{id} respuesta: tamanos_incompletos (150 de 150)
+
+Por qué no (31 no emitidas): término que falla y distancia al umbral.
+  - R1 (consolidar) front-end -> carts: [DELETE /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [GET /login] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [POST /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; ex = 1: 3/4 frente a 1, margen -1/4; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) front-end -> catalogue: [GET /catalogue] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; [POST /cart] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) front-end -> orders: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) front-end -> user: [GET /login] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; ex = 1: 4/7 frente a 1, margen -3/7; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) orders -> carts: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; ex = 1: 1/4 frente a 1, margen -3/4; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) orders -> payment: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R1 (consolidar) orders -> shipping: [POST /orders] f_tx(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2; n_almacenes = 0: 1 frente a 0, margen -1
+  - R1 (consolidar) orders -> user: ex = 1: 3/7 frente a 1, margen -4/7; n_almacenes = 0: 1 frente a 0, margen -1
+  - R2 (agregar) DELETE /cart front-end -> carts: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /catalogue front-end -> catalogue: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /login front-end -> carts: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) GET /login front-end -> user: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /cart front-end -> carts: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /cart front-end -> catalogue: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders front-end -> orders: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> carts: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> payment: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R2 (agregar) POST /orders orders -> shipping: f_rep(m=2) >= phi_rep: 0 frente a 1/2, margen -1/2
+  - R4 (proyectar) front-end -> carts POST /carts/{id}/items respuesta: beta(dir=respuesta) >= beta_min: 111 frente a 1448, margen -1337
+  - R4 (proyectar) front-end -> carts POST /carts/{id}/items peticion: beta(dir=peticion) >= beta_min: 64 frente a 1448, margen -1384
+  - R4 (proyectar) front-end -> catalogue GET /catalogue/{id} respuesta: beta(dir=respuesta) >= beta_min: 286 frente a 1448, margen -1162
+  - R4 (proyectar) front-end -> orders POST /orders respuesta: beta(dir=respuesta) >= beta_min: 845 frente a 1448, margen -603
+  - R4 (proyectar) front-end -> orders POST /orders peticion: beta(dir=peticion) >= beta_min: 232 frente a 1448, margen -1216
+  - R4 (proyectar) front-end -> user GET /customers/{id} respuesta: beta(dir=respuesta) >= beta_min: 389 frente a 1448, margen -1059
+  - R4 (proyectar) front-end -> user GET /customers/{id}/addresses respuesta: beta(dir=respuesta) >= beta_min: 523 frente a 1448, margen -925
+  - R4 (proyectar) front-end -> user GET /customers/{id}/cards respuesta: beta(dir=respuesta) >= beta_min: 293 frente a 1448, margen -1155
+  - R4 (proyectar) front-end -> user GET /login respuesta: beta(dir=respuesta) >= beta_min: 120 frente a 1448, margen -1328
+  - R4 (proyectar) orders -> user GET /addresses/{id} respuesta: u_frac(dir=respuesta) >= u_min: 100/259 frente a 1/2, margen -59/518
+  - R4 (proyectar) orders -> user GET /cards/{id} respuesta: u_frac(dir=respuesta) >= u_min: 93/226 frente a 1/2, margen -10/113
+  - R5 (cachear) front-end -> carts GET /carts/{id}/merge: W = 0: 300 frente a 0, margen -300
+  - R5 (cachear) orders -> carts GET /carts/{id}/items: W = 0: 300 frente a 0, margen -300
+
+Líneas base: k/n dispara en ninguna arista; regla ingenua: front-end->user.

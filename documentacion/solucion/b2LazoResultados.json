@@ -1,0 +1,571 @@
+{
+ "censos": {
+  "censo-divisas": {
+   "emitidas": [
+    "R2|GET /cart|frontend->productcatalogservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|POST /cart/checkout|checkoutservice->cartservice",
+    "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+    "R2|POST /cart/checkout|checkoutservice->shippingservice",
+    "R2|POST /cart/checkout|frontend->productcatalogservice"
+   ],
+   "variante": "divisas"
+  },
+  "censo-fin": {
+   "emitidas": [
+    "R2|GET /cart|frontend->currencyservice",
+    "R2|GET /product/{id}|frontend->currencyservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|GET /|frontend->currencyservice",
+    "R2|POST /cart/checkout|checkoutservice->cartservice",
+    "R2|POST /cart/checkout|checkoutservice->shippingservice"
+   ],
+   "variante": "lote"
+  },
+  "censo-lote": {
+   "emitidas": [
+    "R2|GET /cart|frontend->currencyservice",
+    "R2|GET /product/{id}|frontend->currencyservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|GET /|frontend->currencyservice",
+    "R2|POST /cart/checkout|checkoutservice->cartservice",
+    "R2|POST /cart/checkout|checkoutservice->shippingservice"
+   ],
+   "variante": "lote"
+  },
+  "censo-ref": {
+   "emitidas": [
+    "R2|GET /cart|frontend->currencyservice",
+    "R2|GET /cart|frontend->productcatalogservice",
+    "R2|GET /product/{id}|frontend->currencyservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|GET /|frontend->currencyservice",
+    "R2|POST /cart/checkout|checkoutservice->cartservice",
+    "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+    "R2|POST /cart/checkout|checkoutservice->shippingservice",
+    "R2|POST /cart/checkout|frontend->productcatalogservice"
+   ],
+   "variante": "base"
+  }
+ },
+ "comparaciones": {
+  "divisas": {
+   "advertencias": [],
+   "comparable": {
+    "motivos": [],
+    "valor": true
+   },
+   "intervencion": {
+    "declaraciones": {},
+    "estimador": "descriptivo",
+    "margen_equivalencia": null,
+    "metrica_principal": "cpu_namespace",
+    "tolerancia": 0.01
+   },
+   "lazo": {
+    "aparece": [],
+    "deja_de_emitirse": [
+     "R2|GET /cart|frontend->currencyservice",
+     "R2|GET /product/{id}|frontend->currencyservice",
+     "R2|GET /|frontend->currencyservice"
+    ],
+    "sigue": [
+     "R2|GET /cart|frontend->productcatalogservice",
+     "R2|GET /product/{id}|frontend->productcatalogservice",
+     "R2|POST /cart/checkout|checkoutservice->cartservice",
+     "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "R2|POST /cart/checkout|checkoutservice->shippingservice",
+     "R2|POST /cart/checkout|frontend->productcatalogservice"
+    ]
+   },
+   "postcondiciones": [
+    {
+     "cumplida": null,
+     "detalle": [
+      "sin postcondición en el informe de antes (estado abstenida): tratamiento fuera del motor, no se verifica"
+     ],
+     "regla": "R1",
+     "resultado_id": "R1|frontend->currencyservice",
+     "terminos": []
+    }
+   ],
+   "tratadas": [
+    "R1|frontend->currencyservice"
+   ],
+   "veredictos": [
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R1",
+     "resultado_id": "R1|frontend->currencyservice",
+     "transformacion": "no_evaluable"
+    }
+   ]
+  },
+  "lote": {
+   "advertencias": [
+    "varias recomendaciones tratadas a la vez: las aristas propias de cada una cuentan como efecto lateral de las demás en sus postcondiciones",
+    "varias recomendaciones tratadas a la vez: el efecto se mide sobre los servicios afectados de R2|GET /cart|frontend->productcatalogservice y no se separa entre ellas"
+   ],
+   "comparable": {
+    "motivos": [],
+    "valor": true
+   },
+   "intervencion": {
+    "declaraciones": {},
+    "estimador": "descriptivo",
+    "m_desp": {
+     "R2|GET /product/{id}|frontend->productcatalogservice": "2"
+    },
+    "margen_equivalencia": null,
+    "metrica_principal": "cpu_namespace",
+    "tolerancia": 0.01
+   },
+   "lazo": {
+    "aparece": [],
+    "deja_de_emitirse": [
+     "R2|GET /cart|frontend->productcatalogservice",
+     "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "R2|POST /cart/checkout|frontend->productcatalogservice"
+    ],
+    "sigue": [
+     "R2|GET /cart|frontend->currencyservice",
+     "R2|GET /product/{id}|frontend->currencyservice",
+     "R2|GET /product/{id}|frontend->productcatalogservice",
+     "R2|GET /|frontend->currencyservice",
+     "R2|POST /cart/checkout|checkoutservice->cartservice",
+     "R2|POST /cart/checkout|checkoutservice->shippingservice"
+    ]
+   },
+   "postcondiciones": [
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /cart: 1 frente a 1",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|GET /cart|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {6: 40, 7: 40}, después {1: 80} (80 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /cart",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /product/{id}: 2 frente a 2",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|GET /product/{id}|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {6: 80}, después {2: 80} (80 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /product/{id}",
+       "umbral": "2",
+       "valor": "2"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(checkoutservice->productcatalogservice) en las transacciones nominales de POST /cart/checkout: 1 frente a 1",
+      "aristas ajenas a checkoutservice->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {2: 40}, después {1: 40} (40 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(checkoutservice->productcatalogservice) en las transacciones nominales de POST /cart/checkout",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a checkoutservice->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de POST /cart/checkout: 1 frente a 1",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {5: 40}, después {1: 40} (40 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de POST /cart/checkout",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    }
+   ],
+   "tratadas": [
+    "R2|GET /cart|frontend->productcatalogservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+    "R2|POST /cart/checkout|frontend->productcatalogservice"
+   ],
+   "veredictos": [
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|GET /cart|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|GET /product/{id}|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    }
+   ]
+  },
+  "lote_fin": {
+   "advertencias": [
+    "varias recomendaciones tratadas a la vez: las aristas propias de cada una cuentan como efecto lateral de las demás en sus postcondiciones",
+    "varias recomendaciones tratadas a la vez: el efecto se mide sobre los servicios afectados de R2|GET /cart|frontend->productcatalogservice y no se separa entre ellas"
+   ],
+   "comparable": {
+    "motivos": [],
+    "valor": true
+   },
+   "intervencion": {
+    "declaraciones": {},
+    "estimador": "descriptivo",
+    "m_desp": {
+     "R2|GET /product/{id}|frontend->productcatalogservice": "2"
+    },
+    "margen_equivalencia": null,
+    "metrica_principal": "cpu_namespace",
+    "tolerancia": 0.01
+   },
+   "lazo": {
+    "aparece": [],
+    "deja_de_emitirse": [
+     "R2|GET /cart|frontend->productcatalogservice",
+     "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "R2|POST /cart/checkout|frontend->productcatalogservice"
+    ],
+    "sigue": [
+     "R2|GET /cart|frontend->currencyservice",
+     "R2|GET /product/{id}|frontend->currencyservice",
+     "R2|GET /product/{id}|frontend->productcatalogservice",
+     "R2|GET /|frontend->currencyservice",
+     "R2|POST /cart/checkout|checkoutservice->cartservice",
+     "R2|POST /cart/checkout|checkoutservice->shippingservice"
+    ]
+   },
+   "postcondiciones": [
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /cart: 1 frente a 1",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|GET /cart|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {6: 40, 7: 40}, después {1: 80} (80 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /cart",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /product/{id}: 2 frente a 2",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|GET /product/{id}|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {6: 80}, después {2: 80} (80 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de GET /product/{id}",
+       "umbral": "2",
+       "valor": "2"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(checkoutservice->productcatalogservice) en las transacciones nominales de POST /cart/checkout: 1 frente a 1",
+      "aristas ajenas a checkoutservice->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {2: 40}, después {1: 40} (40 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(checkoutservice->productcatalogservice) en las transacciones nominales de POST /cart/checkout",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a checkoutservice->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    },
+    {
+     "cumplida": true,
+     "detalle": [
+      "max M_t(frontend->productcatalogservice) en las transacciones nominales de POST /cart/checkout: 1 frente a 1",
+      "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo: 0 frente a 0",
+      "operaciones distintas entre antes y después: 0 frente a 0"
+     ],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|frontend->productcatalogservice",
+     "terminos": [
+      {
+       "comparador": "<=",
+       "cumple": true,
+       "detalle": "M_t antes {5: 40}, después {1: 40} (40 transacciones)",
+       "margen": "0",
+       "nombre": "max M_t(frontend->productcatalogservice) en las transacciones nominales de POST /cart/checkout",
+       "umbral": "1",
+       "valor": "1"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "R_t (mediana por transacción) igual en todas",
+       "margen": "0",
+       "nombre": "aristas ajenas a frontend->productcatalogservice con R_t distinto del previo",
+       "umbral": "0",
+       "valor": "0"
+      },
+      {
+       "comparador": "=",
+       "cumple": true,
+       "detalle": "sin cambios",
+       "margen": "0",
+       "nombre": "operaciones distintas entre antes y después",
+       "umbral": "0",
+       "valor": "0"
+      }
+     ]
+    }
+   ],
+   "tratadas": [
+    "R2|GET /cart|frontend->productcatalogservice",
+    "R2|GET /product/{id}|frontend->productcatalogservice",
+    "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+    "R2|POST /cart/checkout|frontend->productcatalogservice"
+   ],
+   "veredictos": [
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|GET /cart|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|GET /product/{id}|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|checkoutservice->productcatalogservice",
+     "transformacion": "verificada"
+    },
+    {
+     "efecto": "sin_datos",
+     "impedido_por": [],
+     "regla": "R2",
+     "resultado_id": "R2|POST /cart/checkout|frontend->productcatalogservice",
+     "transformacion": "verificada"
+    }
+   ]
+  }
+ },
+ "declaraciones": "plataforma/entorno/campana/declaraciones/online-boutique.json",
+ "esquema": "b2/lazo",
+ "faltan": [],
+ "protocolo": "documentacion/solucion/protocoloB2.md §2",
+ "version": 1
+}

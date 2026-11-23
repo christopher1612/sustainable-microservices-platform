@@ -1,0 +1,611 @@
+{
+ "calibracion": {
+  "final": true,
+  "puntos": 4
+ },
+ "censos": {
+  "censo-fin": {
+   "admitidos": 40,
+   "archivo_trazas": "b3-viajes/censo-fin-jaeger.json.gz",
+   "aristas_trazas": 12,
+   "errores": [],
+   "jaeger_estable": true,
+   "llamadas_por_viaje_contadores": 59.0,
+   "llamadas_por_viaje_trazas": 64.0,
+   "ok": true,
+   "por_arista_trazas": {
+    "checkoutservice→cartservice": 2.0,
+    "checkoutservice→emailservice": 1.0,
+    "checkoutservice→paymentservice": 1.0,
+    "checkoutservice→productcatalogservice": 2.0,
+    "checkoutservice→shippingservice": 2.0,
+    "frontend→adservice": 3.0,
+    "frontend→cartservice": 7.0,
+    "frontend→checkoutservice": 1.0,
+    "frontend→productcatalogservice": 33.0,
+    "frontend→recommendationservice": 5.0,
+    "frontend→shippingservice": 2.0,
+    "recommendationservice→productcatalogservice": 5.0
+   },
+   "sha256_trazas": "094431d03e74fe93b43067a19823a7ae0c57eb4090e2f0f22213840e2714dd1d",
+   "truncado": false,
+   "variante": "sin_divisas",
+   "viajes": 40
+  }
+ },
+ "controles_negativos": {
+  "adservice": {
+   "equivalente": false,
+   "hl_relativo": -0.066679,
+   "ic90_relativo": [
+    -0.103042,
+    -0.028842
+   ],
+   "margen": 0.02,
+   "n": 8,
+   "p_tost": [
+    0.977,
+    0.00391
+   ]
+  },
+  "cartservice": {
+   "equivalente": false,
+   "hl_relativo": -0.025281,
+   "ic90_relativo": [
+    -0.043259,
+    -0.006124
+   ],
+   "margen": 0.02,
+   "n": 8,
+   "p_tost": [
+    0.73,
+    0.00391
+   ]
+  },
+  "productcatalogservice": {
+   "equivalente": false,
+   "hl_relativo": -0.029922,
+   "ic90_relativo": [
+    -0.038242,
+    -0.021516
+   ],
+   "margen": 0.02,
+   "n": 8,
+   "p_tost": [
+    0.992,
+    0.00391
+   ]
+  },
+  "shippingservice": {
+   "equivalente": false,
+   "hl_relativo": -0.050377,
+   "ic90_relativo": [
+    -0.055027,
+    -0.046258
+   ],
+   "margen": 0.02,
+   "n": 8,
+   "p_tost": [
+    1.0,
+    0.00391
+   ]
+  }
+ },
+ "descriptivos": {
+  "b2_divisas_cpu_namespace": {
+   "contrastada": true,
+   "hl_relativo": -0.255316,
+   "ic95_relativo": [
+    -0.258145,
+    -0.252631
+   ],
+   "n": 16,
+   "p": 1.53e-05,
+   "rechaza": true
+  },
+  "balance": {
+   "cpu_currencyservice_control_us_por_viaje": 14182.876,
+   "delta_checkoutservice_us_por_viaje": {
+    "hl": -1186.380983404,
+    "ic95_walsh": [
+     -1208.919553635,
+     -1152.68860073
+    ],
+    "n": 8
+   },
+   "delta_frontend_mas_checkoutservice_us_por_viaje": {
+    "hl": -8464.616914809,
+    "ic95_walsh": [
+     -8840.910309884,
+     -8115.705402828
+    ],
+    "n": 8
+   },
+   "delta_frontend_us_por_viaje": {
+    "hl": -7286.164873622,
+    "ic95_walsh": [
+     -7704.359054862,
+     -6908.07035018
+    ],
+    "n": 8
+   }
+  },
+  "fraccion_del_ahorro_en_carga_no_explicada_por_b2_divisas": 0.004,
+  "fraccion_nota": null,
+  "memoria_por_pod_mib_reposo": {
+   "adservice": {
+    "control": 108.01,
+    "tratado": 108.08
+   },
+   "cartservice": {
+    "control": 44.08,
+    "tratado": 44.37
+   },
+   "checkoutservice": {
+    "control": 15.52,
+    "tratado": 15.37
+   },
+   "currencyservice": {
+    "control": 24.88
+   },
+   "emailservice": {
+    "control": 33.75,
+    "tratado": 33.74
+   },
+   "frontend": {
+    "control": 17.06,
+    "tratado": 17.88
+   },
+   "paymentservice": {
+    "control": 34.56,
+    "tratado": 34.42
+   },
+   "productcatalogservice": {
+    "control": 15.81,
+    "tratado": 15.64
+   },
+   "recommendationservice": {
+    "control": 32.03,
+    "tratado": 32.03
+   },
+   "redis-cart": {
+    "control": 9.81,
+    "tratado": 9.81
+   },
+   "shippingservice": {
+    "control": 13.52,
+    "tratado": 13.4
+   }
+  },
+  "por_nivel": {
+   "L40": {
+    "hl_relativo": -0.258715,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4
+   },
+   "L75": {
+    "hl_relativo": -0.253584,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 4
+   }
+  },
+  "por_rotacion": {
+   "1": {
+    "hl_relativo": -0.252593,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "2": {
+    "hl_relativo": -0.260487,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "3": {
+    "hl_relativo": -0.25156,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "4": {
+    "hl_relativo": -0.25993,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   }
+  },
+  "reposo_por_rotacion": {
+   "1": {
+    "hl_relativo": -0.014414,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "2": {
+    "hl_relativo": -0.042852,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "3": {
+    "hl_relativo": 0.008306,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   },
+   "4": {
+    "hl_relativo": -0.050796,
+    "ic95_relativo": [
+     null,
+     null
+    ],
+    "n": 2
+   }
+  },
+  "servicios": {
+   "checkoutservice": {
+    "hl_relativo": -0.253184,
+    "ic95_relativo": [
+     -0.257254,
+     -0.248406
+    ],
+    "n": 8
+   },
+   "emailservice": {
+    "hl_relativo": -0.023893,
+    "ic95_relativo": [
+     -0.037534,
+     -0.012932
+    ],
+    "n": 8
+   },
+   "frontend": {
+    "hl_relativo": -0.235932,
+    "ic95_relativo": [
+     -0.245671,
+     -0.227353
+    ],
+    "n": 8
+   },
+   "paymentservice": {
+    "hl_relativo": -0.013945,
+    "ic95_relativo": [
+     -0.036692,
+     0.006092
+    ],
+    "n": 8
+   },
+   "recommendationservice": {
+    "hl_relativo": -0.060471,
+    "ic95_relativo": [
+     -0.067722,
+     -0.051618
+    ],
+    "n": 8
+   }
+  }
+ },
+ "efecto_copia": {
+  "aa_entre_copias_b0": {
+   "hl_relativo": 0.007577,
+   "ic95_relativo": [
+    null,
+    null
+   ],
+   "n": 4,
+   "sd": 0.001639,
+   "semiancho_ic95": null
+  },
+  "modelos": {
+   "carga": {
+    "copia_mayor_que_mitad_del_tratamiento": false,
+    "copia_obb_relativo": 0.005127,
+    "tratamiento_relativo": -0.256244,
+    "ventanas": 35
+   },
+   "reposo": {
+    "copia_mayor_que_mitad_del_tratamiento": true,
+    "copia_obb_relativo": 0.020545,
+    "tratamiento_relativo": -0.027249,
+    "ventanas": 16
+   }
+  }
+ },
+ "efecto_minimo_detectable_b0": {
+  "relativo": 0.001625,
+  "unidades": 8
+ },
+ "esquema": "b3/resultados",
+ "hipotesis": {
+  "H1": {
+   "cola": "menor",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": -0.25619,
+     "ic95_relativo": [
+      -0.260487,
+      -0.25156
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true
+    },
+    "cpu_par": {
+     "contrastada": true,
+     "hl_relativo": -0.455545,
+     "ic95_relativo": [
+      -0.458898,
+      -0.452622
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true
+    },
+    "instrucciones_namespace": {
+     "hl_relativo": -0.23706,
+     "ic95_relativo": [
+      -0.243454,
+      -0.231069
+     ],
+     "n": 8
+    },
+    "instrucciones_par": {
+     "hl_relativo": -0.414346,
+     "ic95_relativo": [
+      -0.421498,
+      -0.407432
+     ],
+     "n": 8
+    },
+    "rapl_package": {
+     "contrastada": true,
+     "hl_relativo": -0.15265,
+     "ic95_relativo": [
+      -0.158786,
+      -0.146126
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true
+    }
+   },
+   "nivel_holm": 0.016667,
+   "unidad": "bloque × nivel (media de sus dos pares)"
+  },
+  "H2": {
+   "alfa": {
+    "ic95_bootstrap": [
+     3.8068,
+     5.3664
+    ],
+    "n": 4,
+    "no_lineal": false,
+    "p0_w": 3.019,
+    "puntos": [
+     {
+      "nucleos_anfitrion": 0.2027,
+      "package_w": 3.278
+     },
+     {
+      "nucleos_anfitrion": 1.2143,
+      "package_w": 8.706
+     },
+     {
+      "nucleos_anfitrion": 2.2318,
+      "package_w": 12.58
+     },
+     {
+      "nucleos_anfitrion": 4.2052,
+      "package_w": 20.28
+     }
+    ],
+    "r2": 0.99431,
+    "w_por_nucleo": 4.1721
+   },
+   "cola": "menor",
+   "energia_modelada": {
+    "delta_cpu_milinucleos": {
+     "hl": -0.18201984,
+     "ic95_walsh": [
+      -0.381873907,
+      0.060763994
+     ],
+     "n": 8
+    },
+    "delta_p_mw": -0.759,
+    "ic95_mw": [
+     -1.585,
+     0.036
+    ],
+    "replicas": 10000,
+    "semilla": 20261211
+   },
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": -0.024921,
+     "ic95_relativo": [
+      -0.05109,
+      0.008306
+     ],
+     "n": 8,
+     "p": 0.0352,
+     "rechaza": true,
+     "unidades": "CPU-s por segundo"
+    },
+    "rapl_package": {
+     "contrastada": true,
+     "hl_relativo": 0.003784,
+     "ic95_relativo": [
+      -0.006889,
+      0.017763
+     ],
+     "n": 8,
+     "p": 0.734,
+     "rechaza": false
+    }
+   },
+   "nivel_holm": 0.05,
+   "unidad": "par ABBA de reposo"
+  },
+  "H3": {
+   "cola": "menor",
+   "metricas": {
+    "memoria_anon": {
+     "contrastada": true,
+     "hl_relativo": -0.081653,
+     "ic95_relativo": [
+      -0.084378,
+      -0.064761
+     ],
+     "n": 8,
+     "p": 0.00391,
+     "rechaza": true
+    },
+    "memoria_current": {
+     "hl_relativo": -0.064339,
+     "ic95_relativo": [
+      -0.115236,
+      -0.010342
+     ],
+     "n": 8
+    }
+   },
+   "nivel_holm": 0.025,
+   "unidad": "par ABBA de reposo"
+  }
+ },
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "latencia_p95_no_inferioridad": {
+  "hl_relativo": -0.328656,
+  "ic90_relativo": [
+   -0.350413,
+   -0.307258
+  ],
+  "margen": 0.05,
+  "n": 8,
+  "no_inferior": true,
+  "p": 0.00391
+ },
+ "latencia_por_paso_nota": null,
+ "latencia_por_paso_p95": {
+  "GET /": {
+   "hl_relativo": -0.715667,
+   "ic95_relativo": [
+    -0.729998,
+    -0.697019
+   ],
+   "n": 16
+  },
+  "GET /cart": {
+   "hl_relativo": -0.312903,
+   "ic95_relativo": [
+    -0.330876,
+    -0.295292
+   ],
+   "n": 16
+  },
+  "GET /product/{id}": {
+   "hl_relativo": -0.206003,
+   "ic95_relativo": [
+    -0.23338,
+    -0.191742
+   ],
+   "n": 16
+  },
+  "POST /cart": {
+   "hl_relativo": -0.125042,
+   "ic95_relativo": [
+    -0.154242,
+    -0.086195
+   ],
+   "n": 16
+  },
+  "POST /cart/checkout": {
+   "hl_relativo": -0.279018,
+   "ic95_relativo": [
+    -0.297731,
+    -0.256359
+   ],
+   "n": 16
+  }
+ },
+ "p_principal": {
+  "H1": 0.00391,
+  "H2": 0.0352,
+  "H3": 0.00391
+ },
+ "protocolo": "documentacion/solucion/protocoloB3.md",
+ "tasa_lograda": {
+  "equivalente": true,
+  "hl_relativo": -0.004704,
+  "ic90_relativo": [
+   -0.017209,
+   0.008483
+  ],
+  "margen": 0.02,
+  "n": 8,
+  "p_tost": [
+   0.0312,
+   0.00391
+  ]
+ },
+ "unidades": {
+  "bloques_carga": 8,
+  "bloques_reposo": 4,
+  "descartados": [
+   {
+    "bloque": 1,
+    "nivel": "L75",
+    "original": 1,
+    "paso": "rot4-carga",
+    "sustituido": true
+   }
+  ],
+  "pares_reposo": 8,
+  "por_nivel": {
+   "L40": 4,
+   "L75": 4
+  },
+  "repeticiones_usadas": [
+   {
+    "nivel": "L75",
+    "original": 1,
+    "paso": "rot4-carga",
+    "repeticion": 2
+   }
+  ]
+ },
+ "ventanas": {
+  "invalidas": [
+   "rot4-carga-L75-b1-2 control_b: frecuencia: 21.4% de la referencia; copia en espera: 91.8% de la activa; generador: abortado (viaje 48 arrancó con 1.810 s de atraso (máximo 1.0 s)); manipulación: f_llamadas.por_servicio.productcatalogservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.currencyservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.cartservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.recommendationservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.adservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.shippingservice por pedido sin denominador; manipulación: f_llamadas.por_servicio.checkoutservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.cartservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.productcatalogservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.currencyservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.shippingservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.paymentservice por pedido sin denominador; manipulación: co_llamadas.por_servicio.emailservice por pedido sin denominador"
+  ],
+  "total": 52,
+  "validas": 51
+ },
+ "version": 1
+}

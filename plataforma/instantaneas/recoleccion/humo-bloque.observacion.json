@@ -1,0 +1,404 @@
+{
+ "esquema": "plataforma/observacion",
+ "version": "1.2.0",
+ "sistema": {
+  "nombre": "sock-shop",
+  "version": null,
+  "namespace": "ss-x",
+  "imagenes": [
+   {
+    "servicio": "carts",
+    "imagen": "weaveworksdemos/carts:0.4.8",
+    "digest": null
+   },
+   {
+    "servicio": "carts-db",
+    "imagen": "mongo:4.4",
+    "digest": null
+   },
+   {
+    "servicio": "catalogue",
+    "imagen": "weaveworksdemos/catalogue:0.3.5",
+    "digest": null
+   },
+   {
+    "servicio": "catalogue-db",
+    "imagen": "weaveworksdemos/catalogue-db:0.3.0",
+    "digest": null
+   },
+   {
+    "servicio": "front-end",
+    "imagen": "weaveworksdemos/front-end:0.3.12",
+    "digest": null
+   },
+   {
+    "servicio": "orders",
+    "imagen": "tesis-orders-ref:0.4.7",
+    "digest": null
+   },
+   {
+    "servicio": "orders-db",
+    "imagen": "mongo:4.4",
+    "digest": null
+   },
+   {
+    "servicio": "payment",
+    "imagen": "weaveworksdemos/payment:0.4.3",
+    "digest": null
+   },
+   {
+    "servicio": "queue-master",
+    "imagen": "weaveworksdemos/queue-master:0.3.1",
+    "digest": null
+   },
+   {
+    "servicio": "rabbitmq",
+    "imagen": "kbudde/rabbitmq-exporter",
+    "digest": null
+   },
+   {
+    "servicio": "rabbitmq",
+    "imagen": "rabbitmq:3.6.8-management",
+    "digest": null
+   },
+   {
+    "servicio": "session-db",
+    "imagen": "redis:alpine",
+    "digest": null
+   },
+   {
+    "servicio": "shipping",
+    "imagen": "weaveworksdemos/shipping:0.4.8",
+    "digest": null
+   },
+   {
+    "servicio": "user",
+    "imagen": "tesis-user-ref:0.4.7",
+    "digest": null
+   },
+   {
+    "servicio": "user-db",
+    "imagen": "weaveworksdemos/user-db:0.3.0",
+    "digest": null
+   }
+  ]
+ },
+ "protocolo": {
+  "id": "humo-bloque",
+  "archivo": null,
+  "sha256": null,
+  "commit": null,
+  "condicion": "A,B",
+  "nivel_carga": "L40",
+  "repeticion": null,
+  "bloque": 1
+ },
+ "anfitrion": {
+  "no_turbo": false,
+  "perf_event_paranoid": -1,
+  "nmi_watchdog": null,
+  "swappiness": 1,
+  "gobernador": "powersave",
+  "cpuset_generador": "5,11",
+  "kernel": null,
+  "modelo": null,
+  "epp": "balance_performance"
+ },
+ "ventanas": [
+  {
+   "id": "reposo",
+   "tramo": "reposo",
+   "inicio_us": 1794703911869393,
+   "fin_us": 1794703941874815,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-1-arranque",
+   "tramo": "arranque",
+   "inicio_us": 1794703977337926,
+   "fin_us": 1794703997337926,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-1",
+   "tramo": "meseta",
+   "inicio_us": 1794703997337926,
+   "fin_us": 1794704057337915,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-1-drenaje",
+   "tramo": "drenaje",
+   "inicio_us": 1794704057337915,
+   "fin_us": 1794704069157915,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-2-arranque",
+   "tramo": "arranque",
+   "inicio_us": 1794704101772753,
+   "fin_us": 1794704121772753,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-2",
+   "tramo": "meseta",
+   "inicio_us": 1794704121772753,
+   "fin_us": 1794704181772754,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-2-drenaje",
+   "tramo": "drenaje",
+   "inicio_us": 1794704181772754,
+   "fin_us": 1794704193522754,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-3-arranque",
+   "tramo": "arranque",
+   "inicio_us": 1794704226175480,
+   "fin_us": 1794704246175480,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-3",
+   "tramo": "meseta",
+   "inicio_us": 1794704246175480,
+   "fin_us": 1794704306175517,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-4-arranque",
+   "tramo": "arranque",
+   "inicio_us": 1794704429184676,
+   "fin_us": 1794704449184676,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-4",
+   "tramo": "meseta",
+   "inicio_us": 1794704449184676,
+   "fin_us": 1794704509184748,
+   "trazado": false
+  },
+  {
+   "id": "blq-L40-b1-4-drenaje",
+   "tramo": "drenaje",
+   "inicio_us": 1794704509184748,
+   "fin_us": 1794704584534748,
+   "trazado": false
+  }
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "front-end",
+   "metodo": "POST",
+   "ruta_plantilla": "/orders"
+  },
+  "criterio_exito": 201,
+  "conteo_externo": [
+   {
+    "ventana": "blq-L40-b1-1",
+    "conteo": 1204,
+    "fuente": "generador"
+   },
+   {
+    "ventana": "blq-L40-b1-2",
+    "conteo": 1232,
+    "fuente": "generador"
+   },
+   {
+    "ventana": "blq-L40-b1-3",
+    "conteo": 1210,
+    "fuente": "generador"
+   },
+   {
+    "ventana": "blq-L40-b1-4",
+    "conteo": 1260,
+    "fuente": "generador"
+   }
+  ]
+ },
+ "fuentes": [
+  {
+   "id": "arnes-cgroup",
+   "tipo": "cgroup",
+   "archivo": "../entrada/humo-bloque-recorte.json",
+   "sha256": "284216fa8c8ffc4a4d6c2277ea58d75088e4572b3da39dbc5e140fe6ba33f0bf",
+   "consulta": "blq-L40-b1-1, blq-L40-b1-2, blq-L40-b1-3, blq-L40-b1-4",
+   "limite": null,
+   "truncada": false,
+   "descartes": {}
+  },
+  {
+   "id": "arnes-rapl",
+   "tipo": "rapl",
+   "archivo": "../entrada/humo-bloque-recorte.json",
+   "sha256": "284216fa8c8ffc4a4d6c2277ea58d75088e4572b3da39dbc5e140fe6ba33f0bf",
+   "consulta": "blq-L40-b1-1, blq-L40-b1-2, blq-L40-b1-3, blq-L40-b1-4",
+   "limite": null,
+   "truncada": false,
+   "descartes": {}
+  },
+  {
+   "id": "arnes-perf",
+   "tipo": "perf",
+   "archivo": "../entrada/humo-bloque-recorte.json",
+   "sha256": "284216fa8c8ffc4a4d6c2277ea58d75088e4572b3da39dbc5e140fe6ba33f0bf",
+   "consulta": "blq-L40-b1-1, blq-L40-b1-2, blq-L40-b1-3, blq-L40-b1-4",
+   "limite": null,
+   "truncada": false,
+   "descartes": {}
+  }
+ ],
+ "clasificacion_servicios": {
+  "clases": {
+   "carts-db": "almacen",
+   "catalogue-db": "almacen",
+   "jaeger": "telemetria",
+   "orders-db": "almacen",
+   "rabbitmq": "intermediario",
+   "session-db": "almacen",
+   "user-db": "almacen",
+   "zipkin": "telemetria"
+  },
+  "servicio_entrada": "front-end",
+  "servicios_con_actividad_propia": [],
+  "almacenes_de": {
+   "carts": [
+    "carts-db"
+   ],
+   "catalogue": [
+    "catalogue-db"
+   ],
+   "front-end": [
+    "session-db"
+   ],
+   "orders": [
+    "orders-db"
+   ],
+   "queue-master": [
+    "rabbitmq"
+   ],
+   "shipping": [
+    "rabbitmq"
+   ],
+   "user": [
+    "user-db"
+   ]
+  }
+ },
+ "puntos_de_acceso": {
+  "plantillas_ruta": [],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": []
+ },
+ "declaraciones": {
+  "proyecciones": [
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "firstName",
+     "lastName",
+     "username"
+    ],
+    "muestra": "declaraciones/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "number",
+     "street",
+     "city",
+     "postcode",
+     "country"
+    ],
+    "muestra": "declaraciones/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "longNum",
+     "expires",
+     "ccv"
+    ],
+    "muestra": "declaraciones/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   }
+  ],
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  }
+ },
+ "carga": {
+  "generador": "generador_abierto",
+  "modelo": "abierto",
+  "tasa": 20.0,
+  "usuarios": null,
+  "cardinalidad_claves": {
+   "cuentas": 40
+  },
+  "semilla": 20261114
+ },
+ "tablas": {
+  "metricas": {
+   "archivo": "metricas.jsonl.gz",
+   "sha256": "a79f5f4a04707674f767a77c741ed0c722ee9d99ea00af211e6bd0ca7d6c1194",
+   "registros": 56
+  },
+  "energia": {
+   "archivo": "energia.jsonl.gz",
+   "sha256": "731caee339e50a2fe4cceb94b39e3075ea0c4f276034d98a03a3f5f73aad855d",
+   "registros": 8
+  }
+ },
+ "archivo_declaraciones": {
+  "archivo": "sock-shop.json",
+  "sha256": "dd8ea8a81db8412755e293fa98caeaebeeef1799ca38ee03ea2347e4e838f23e",
+  "version": "1.1.0"
+ }
+}

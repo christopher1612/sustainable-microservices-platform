@@ -1,0 +1,2615 @@
+{
+  "version": 1,
+  "sistema": {
+    "aplicacion": "Google Online Boutique v0.10.7",
+    "manifiesto": "https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/v0.10.7/release/kubernetes-manifests.yaml",
+    "manifiesto_sha256": "ae3c20181c051048e6a5cae51fa530681affa4043ba60ae95d4f39e1262f2744",
+    "colector": "otelcol-contrib 0.160.0",
+    "jaeger": "all-in-one 1.22.0",
+    "namespace": "boutique"
+  },
+  "parametros": {
+    "niveles_usuarios": [
+      1,
+      5,
+      10
+    ],
+    "repeticiones": [
+      1,
+      2
+    ],
+    "rate": 1,
+    "arranque_s": 60,
+    "meseta_s": 300,
+    "drenaje_s": 10,
+    "silencio_s": 60,
+    "jaeger_limite": 20000,
+    "servicios_consultados": [
+      "frontend",
+      "checkoutservice",
+      "productcatalogservice",
+      "currencyservice",
+      "paymentservice",
+      "emailservice",
+      "recommendationservice"
+    ]
+  },
+  "celdas": [
+    {
+      "nivel": 1,
+      "repeticion": 1,
+      "usuarios": 1,
+      "rate": 1,
+      "arranque_inicio_us": 1794091207798348,
+      "tramos_us": {
+        "meseta": [
+          1794091267798469,
+          1794091567863209
+        ],
+        "drenaje": [
+          1794091567863209,
+          1794091579092654
+        ],
+        "silencio": [
+          1794091579092654,
+          1794091639092726
+        ]
+      },
+      "duracion_arranque_s": 60.0,
+      "duracion_meseta_s": 300.065,
+      "duracion_drenaje_s": 11.229,
+      "generador_fuera_tras_s": 1.229,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": false,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": false,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": [
+          "1 spans servidor del frontend con HTTP >= 500 en la meseta"
+        ]
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 133,
+      "frontend_estados_http": {
+        "200": 117,
+        "302": 15,
+        "500": 1
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 227,
+        "checkoutservice": 166,
+        "productcatalogservice": 222,
+        "currencyservice": 145,
+        "paymentservice": 80,
+        "emailservice": 155,
+        "recommendationservice": 202
+      },
+      "jaeger_trazas": 1010,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 791,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 3,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0038,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 10,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0126,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 1,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0013,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 2,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0025,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 8,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0101,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 3,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0038,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 40,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0506,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 65,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0822,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 2,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0025,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 222,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2807,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 323,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4083,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 48,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0607,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 16,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0202,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 48,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0607,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 3,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 10,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 1,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 2,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 8,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 3,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 40,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 65,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 2,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 222,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 323,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 48,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 16,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 48,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.065,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "grafo_incompleto",
+            "texto": "El grafo no está declarado completo. No se calcula 1/n.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    },
+    {
+      "nivel": 1,
+      "repeticion": 2,
+      "usuarios": 1,
+      "rate": 1,
+      "arranque_inicio_us": 1794091656652017,
+      "tramos_us": {
+        "meseta": [
+          1794091716652084,
+          1794092016719132
+        ],
+        "drenaje": [
+          1794092016719132,
+          1794092027951100
+        ],
+        "silencio": [
+          1794092027951100,
+          1794092087951165
+        ]
+      },
+      "duracion_arranque_s": 60.0,
+      "duracion_meseta_s": 300.067,
+      "duracion_drenaje_s": 11.232,
+      "generador_fuera_tras_s": 1.232,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": true,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": true,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": []
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 136,
+      "frontend_estados_http": {
+        "200": 125,
+        "302": 11
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 230,
+        "checkoutservice": 162,
+        "productcatalogservice": 225,
+        "currencyservice": 147,
+        "paymentservice": 78,
+        "emailservice": 156,
+        "recommendationservice": 211
+      },
+      "jaeger_trazas": 1004,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 839,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 4,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0048,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 6,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0072,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 2,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0024,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 2,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0024,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 4,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0048,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 4,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0048,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 46,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0548,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 69,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0822,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 2,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0024,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 212,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2527,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 357,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4255,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 57,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0679,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 17,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0203,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 57,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0679,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 4,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 6,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 2,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 2,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 4,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 4,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 46,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 69,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 2,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 212,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 357,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 57,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 17,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 57,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    },
+    {
+      "nivel": 5,
+      "repeticion": 1,
+      "usuarios": 5,
+      "rate": 1,
+      "arranque_inicio_us": 1794092105505473,
+      "tramos_us": {
+        "meseta": [
+          1794092165505536,
+          1794092465567536
+        ],
+        "drenaje": [
+          1794092465567536,
+          1794092476808398
+        ],
+        "silencio": [
+          1794092476808398,
+          1794092536808421
+        ]
+      },
+      "duracion_arranque_s": 60.0,
+      "duracion_meseta_s": 300.062,
+      "duracion_drenaje_s": 11.241,
+      "generador_fuera_tras_s": 1.241,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": true,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": true,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": []
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 478,
+      "frontend_estados_http": {
+        "200": 401,
+        "302": 77
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 572,
+        "checkoutservice": 229,
+        "productcatalogservice": 539,
+        "currencyservice": 474,
+        "paymentservice": 94,
+        "emailservice": 172,
+        "recommendationservice": 447
+      },
+      "jaeger_trazas": 1397,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 4579,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 36,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0079,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 57,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0124,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 18,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0039,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 18,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0039,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 39,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0085,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 36,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0079,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 235,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0513,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 367,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0801,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 18,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0039,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 1193,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2605,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 1888,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4123,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 293,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.064,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 88,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0192,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 293,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.064,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 36,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 57,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 18,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 18,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 39,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 36,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 235,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 367,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 18,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 1193,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 1888,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 293,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 88,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 293,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.062,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    },
+    {
+      "nivel": 5,
+      "repeticion": 2,
+      "usuarios": 5,
+      "rate": 1,
+      "arranque_inicio_us": 1794093058269810,
+      "tramos_us": {
+        "meseta": [
+          1794093118270072,
+          1794093418336645
+        ],
+        "drenaje": [
+          1794093418336645,
+          1794093429570162
+        ],
+        "silencio": [
+          1794093429570162,
+          1794093489570228
+        ]
+      },
+      "duracion_arranque_s": 60.0,
+      "duracion_meseta_s": 300.067,
+      "duracion_drenaje_s": 11.234,
+      "generador_fuera_tras_s": 1.233,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": true,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": true,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": []
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 467,
+      "frontend_estados_http": {
+        "200": 392,
+        "302": 75
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 561,
+        "checkoutservice": 215,
+        "productcatalogservice": 528,
+        "currencyservice": 458,
+        "paymentservice": 93,
+        "emailservice": 169,
+        "recommendationservice": 432
+      },
+      "jaeger_trazas": 1380,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 4430,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 30,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0068,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 48,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0108,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 15,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0034,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 15,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0034,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 33,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0074,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 30,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0068,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 237,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0535,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 358,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0808,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 15,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0034,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 1213,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2738,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 1800,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4063,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 278,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0628,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 80,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0181,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 278,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0628,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 30,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 48,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 15,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 15,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 33,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 30,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 237,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 358,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 15,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 1213,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 1800,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 278,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 80,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 278,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.067,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    },
+    {
+      "nivel": 10,
+      "repeticion": 1,
+      "usuarios": 10,
+      "rate": 1,
+      "arranque_inicio_us": 1794093509093639,
+      "tramos_us": {
+        "meseta": [
+          1794093569093707,
+          1794093869172915
+        ],
+        "drenaje": [
+          1794093869172915,
+          1794093880406288
+        ],
+        "silencio": [
+          1794093880406288,
+          1794093940406355
+        ]
+      },
+      "duracion_arranque_s": 60.0,
+      "duracion_meseta_s": 300.079,
+      "duracion_drenaje_s": 11.233,
+      "generador_fuera_tras_s": 1.233,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": true,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": true,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": []
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 853,
+      "frontend_estados_http": {
+        "200": 713,
+        "302": 140
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 945,
+        "checkoutservice": 293,
+        "productcatalogservice": 896,
+        "currencyservice": 836,
+        "paymentservice": 109,
+        "emailservice": 185,
+        "recommendationservice": 732
+      },
+      "jaeger_trazas": 1818,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 8858,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 66,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0075,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 107,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0121,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 33,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0037,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 33,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0037,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 74,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0084,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 66,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0075,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 436,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0492,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 710,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0802,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 33,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0037,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 2233,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2521,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 3731,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4212,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 576,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.065,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 184,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0208,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 576,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.065,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 66,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 107,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 33,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 33,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 74,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 66,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 436,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 710,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 33,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 2233,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 3731,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 576,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 184,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 576,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.079,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    },
+    {
+      "nivel": 10,
+      "repeticion": 2,
+      "usuarios": 10,
+      "rate": 1,
+      "arranque_inicio_us": 1794094443832948,
+      "tramos_us": {
+        "meseta": [
+          1794094503834912,
+          1794094803931906
+        ],
+        "drenaje": [
+          1794094803931906,
+          1794094815171859
+        ],
+        "silencio": [
+          1794094815171859,
+          1794094875172129
+        ]
+      },
+      "duracion_arranque_s": 60.002,
+      "duracion_meseta_s": 300.097,
+      "duracion_drenaje_s": 11.24,
+      "generador_fuera_tras_s": 1.24,
+      "duracion_silencio_s": 60.0,
+      "completitud": {
+        "completo": true,
+        "condiciones": {
+          "despliegues_disponibles": true,
+          "frontend_sin_5xx": true,
+          "jaeger_sin_truncar": true
+        },
+        "motivos": []
+      },
+      "despliegues_no_disponibles": [],
+      "pods_reiniciados": [],
+      "sondeos_disponibilidad": 31,
+      "frontend_peticiones_meseta": 808,
+      "frontend_estados_http": {
+        "200": 676,
+        "302": 132
+      },
+      "jaeger_limite": 20000,
+      "jaeger_trazas_por_servicio": {
+        "frontend": 900,
+        "checkoutservice": 214,
+        "productcatalogservice": 851,
+        "currencyservice": 741,
+        "paymentservice": 89,
+        "emailservice": 167,
+        "recommendationservice": 696
+      },
+      "jaeger_trazas": 1718,
+      "jaeger_truncado": [],
+      "errores_colector": 0,
+      "n": 14,
+      "llamadas_totales": 8502,
+      "aristas": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas": 26,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0031,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas": 49,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0058,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas": 13,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0015,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas": 13,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0015,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas": 36,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0042,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas": 26,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0031,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas": 442,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.052,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas": 683,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0803,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas": 13,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0015,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas": 2332,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.2743,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas": 3628,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.4267,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas": 540,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0635,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas": 161,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0189,
+          "r": null,
+          "llamadas_silencio": 0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas": 540,
+          "bytes_peticion": null,
+          "bytes_respuesta": null,
+          "bytes": null,
+          "p": 0.0635,
+          "r": null,
+          "llamadas_silencio": 0
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "checkoutservice",
+          "target": "cartservice",
+          "llamadas_meseta": 26,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "currencyservice",
+          "llamadas_meseta": 49,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "emailservice",
+          "llamadas_meseta": 13,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "paymentservice",
+          "llamadas_meseta": 13,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 36,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "checkoutservice",
+          "target": "shippingservice",
+          "llamadas_meseta": 26,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "adservice",
+          "llamadas_meseta": 442,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "cartservice",
+          "llamadas_meseta": 683,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "checkoutservice",
+          "llamadas_meseta": 13,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "currencyservice",
+          "llamadas_meseta": 2332,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 3628,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "recommendationservice",
+          "llamadas_meseta": 540,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "frontend",
+          "target": "shippingservice",
+          "llamadas_meseta": 161,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "recommendationservice",
+          "target": "productcatalogservice",
+          "llamadas_meseta": 540,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 300.097,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "currencyservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R1",
+            "estado": "provisional",
+            "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+            "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+            "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          },
+          {
+            "tipo": "alternativa",
+            "regla": "R2",
+            "estado": "provisional",
+            "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+            "tradeoff": "El trade-off declarado es de mantenibilidad y latencia, sin cifra.",
+            "limite": "La energía, si el experimento la estima, no es la del servicio.",
+            "source": "frontend",
+            "target": "productcatalogservice",
+            "alternativa_de": "R1-R2",
+            "k_informados": [
+              2,
+              4,
+              8
+            ],
+            "k_superados": [
+              2,
+              4
+            ],
+            "k_elegido": null,
+            "q_informados": null,
+            "q_superados": null,
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": [
+          {
+            "tipo": "silencio",
+            "guarda": null,
+            "motivo": "r4_sin_bytes_de_arista",
+            "texto": "Ninguna arista trae bytes. R4 no dispara.",
+            "etiqueta": null,
+            "k_elegido": null,
+            "hueco": "no_se_emite_regla"
+          }
+        ]
+      }
+    }
+  ]
+}

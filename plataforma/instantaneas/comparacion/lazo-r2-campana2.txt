@@ -1,0 +1,67 @@
+Comparación: antes 51968624d61f, después 9bfe7116a2ff; catálogo 1.1.0 (66b584078912); plataforma 0.3.0.
+Registro de campaña campana2.json (466c6644064f): brazo antes A (26 ventanas), brazo después B (26 ventanas).
+Comparables. Tratadas: R2|POST /orders|orders->user.
+
+Postcondición estructural (observación de después, mismas magnitudes del motor):
+  R2|POST /orders|orders->user (agregar): cumplida
+    - max M_t(orders->user) en las transacciones nominales de POST /orders <= 1: 1, margen 0 [M_t antes {3: 150}, después {1: 150} (150 transacciones)]
+    - aristas ajenas a orders->user con R_t distinto del previo = 0: 0, margen 0 [R_t (mediana por transacción) igual en todas]
+    - operaciones distintas entre antes y después = 0: 0, margen 0 [sin cambios]
+
+Lazo cerrado (rediagnóstico de la observación de después):
+  deja de emitirse: R2|POST /orders|orders->user
+  sigue emitida: ninguna
+  aparece emitida: ninguna
+  candidatos que cambian de estado: 14
+
+Guardas de comparar y control del anfitrión:
+  - G3 factor_emision: inactiva, evidenciada. factor de emisión declarado en las dos observaciones
+  - G3 region: inactiva, declarada. sin etiquetas de región en ningún lado: la región es la que nombra el factor declarado (misma fuente en los dos lados)
+  - G4 autoescalado: inactiva, declarada. el registro no guarda volcados de manifiestos declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)
+  - G4 replicas: inactiva, declarada. el registro no guarda el número de réplicas; el arnés solo comprueba que estén los pods esperados pods ausentes: ninguno antes, ninguno después; reinicios: ninguno antes, ninguno después declarado sin_politicas_operacionales: plataforma/entorno/campana2/base/sock-shop.yaml: replicas: 1 en los 14 despliegues; ningún HorizontalPodAutoscaler, ScaledObject ni VerticalPodAutoscaler en el repositorio (02 §2.8)
+  - G4 asignacion: inactiva, declarada. el registro no guarda la asignación de pods a nodos declarado asignacion_fija: documentacion/solucion/protocoloCampana2.md: cada servicio y su gemelo fijados al mismo nodo por nodeSelector (plataforma/entorno/campana2/componente/kustomization.yaml); protocoloCampana3.md: las dos copias comparten la base y el componente y difieren solo en el namespace, el NodePort y las imágenes
+  - anfitrion turbo: inactiva, evidenciada. turbo en las ventanas usadas: [1] antes, [1] después
+  - anfitrion gobernador: inactiva, evidenciada. gobernador en las ventanas usadas: ['powersave'] antes, ['powersave'] después
+  - anfitrion epp: inactiva, evidenciada. epp en las ventanas usadas: ['performance'] antes, ['performance'] después
+  - anfitrion cpuset: no_evaluada. cpuset del generador no registrado en algún lado: no bloquea, porque con carga abierta el trabajo del generador es igual en los dos brazos y se cancela en la diferencia pareada (04 §4.3)
+
+Efecto por unidad funcional (fuente registro, estimador diferencia, métrica principal cpu_par) [estimador_inscrito_de_la_campana]:
+  - cpu_namespace [10] (medida, efecto): 0.0523611 -> 0.0551155 s·núcleo/UF, +5.2% IC95 [+4.7%, +5.5%] p = 0.007812, n = 8: sube
+  - cpu_namespace [20] (medida, efecto): 0.0518495 -> 0.0544149 s·núcleo/UF, +4.7% p = 0.125, n = 5: sin_cambio_detectado
+  - rapl_package [10] (medida, efecto): 0.419408 -> 0.430108 J/UF, +2.4% IC95 [+1.2%, +3.3%] p = 0.007812, n = 8: sube
+  - rapl_package [20] (medida, efecto): 0.392851 -> 0.404966 J/UF, +2.7% p = 0.625, n = 5: sin_cambio_detectado
+  - cpu_par [10] (medida, efecto): 0.0107934 -> 0.0125253 s·núcleo/UF, +16.1% IC95 [+15.4%, +16.5%] p = 0.007812 p_holm = 0.01562, n = 8: sube
+  - cpu_par [20] (medida, efecto): 0.0110698 -> 0.0126753 s·núcleo/UF, +13.8% p = 0.125 p_holm = 0.125, n = 5: sin_cambio_detectado
+  - cpu_afectados [10] (medida, efecto): 0.0127524 -> 0.0148789 s·núcleo/UF, +16.7% IC95 [+16.1%, +17.0%] p = 0.007812, n = 8: sube
+  - cpu_afectados [20] (medida, efecto): 0.0130997 -> 0.0150935 s·núcleo/UF, +14.7% p = 0.125, n = 5: sin_cambio_detectado
+  - cpu_terceros [10] (medida, efecto): 0.039672 -> 0.0402369 s·núcleo/UF, +1.5% IC95 [+1.0%, +1.9%] p = 0.007812, n = 8: sube
+  - cpu_terceros [20] (medida, efecto): 0.0387639 -> 0.0392892 s·núcleo/UF, +1.3% p = 0.4375, n = 5: sin_cambio_detectado
+  - rapl_dram [10] (medida, efecto): 0.0418912 -> 0.043323 J/UF, +3.1% IC95 [+1.8%, +3.9%] p = 0.007812, n = 8: sube
+  - rapl_dram [20] (medida, efecto): 0.0387347 -> 0.0400401 J/UF, +3.3% p = 0.625, n = 5: sin_cambio_detectado
+  - rapl_paquete_dram [10] (medida, efecto): 0.461221 -> 0.473488 J/UF, +2.4% IC95 [+1.3%, +3.4%] p = 0.007812, n = 8: sube
+  - rapl_paquete_dram [20] (medida, efecto): 0.431595 -> 0.445007 J/UF, +2.7% p = 0.625, n = 5: sin_cambio_detectado
+  - order_latency_p50_s [10] (medida, compromiso): 0.0355 -> 0.038 s, +7.0% IC95 [+4.9%, +8.5%] p = 0.007812, n = 8: sube
+  - order_latency_p50_s [20] (medida, compromiso): 0.0695 -> 0.073 s, +4.3% p = 0.625, n = 5: sin_cambio_detectado
+  - order_latency_p95_s [10] (medida, compromiso): 0.05975 -> 0.0582375 s, -2.5% IC95 [-3.8%, -1.7%] p = 0.007812, n = 8: baja
+  - order_latency_p95_s [20] (medida, compromiso): 0.129 -> 0.101 s, -22.5% p = 0.0625, n = 5: sin_cambio_detectado
+  - throughput_per_s [10] (medida, compromiso): 43.5736 -> 43.2125 UF/s, -0.8% IC95 [-1.1%, -0.4%] p = 0.007812, n = 8: baja
+  - throughput_per_s [20] (medida, compromiso): 48.9222 -> 47.9916 UF/s, -1.4% p = 0.625, n = 5: sin_cambio_detectado
+  balance [10]: desplazamiento: desplazamiento hacia el proveedor: bajan ['orders'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'rabbitmq', 'shipping', 'user', 'user-db'], espacio de nombres +5.2% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque)
+    servicios fuera de la tolerancia (1%): carts-db +1.3%, catalogue +1.5%, front-end +2.0%, orders -19.6%, orders-db +1.0%, rabbitmq +1.6%, shipping +3.5%, user +57.7%, user-db +19.8%
+  balance [20]: desplazamiento: desplazamiento hacia el proveedor: bajan ['orders', 'payment'], suben ['carts-db', 'catalogue', 'front-end', 'orders-db', 'shipping', 'user', 'user-db'], espacio de nombres +4.7% (efecto relativo de Hodges–Lehmann por servicio, diferencias por bloque)
+    servicios fuera de la tolerancia (1%): carts-db +1.2%, catalogue +1.8%, front-end +1.7%, orders -22.3%, orders-db +1.3%, payment -1.3%, shipping +1.1%, user +56.6%, user-db +20.1%
+  carbono operacional (calculado, modelada):
+    factor 161.6 gCO2e/kWh (medio, 2024)
+    [10] energía 0.461221 -> 0.473488 J/UF (medida); O/R 20.7037 -> 21.2544 µgCO2e/UF, cambio 0.506693 (modelado)
+      sensibilidad del cambio al factor: medio 161.6: 0.506693; margen_combinado 335.3: 1.05132; margen_combinado 492.2: 1.54328; margen_operacion 649.2: 2.03555; ciclo_de_vida 203.6: 0.638383
+    [20] energía 0.431595 -> 0.445007 J/UF (medida); O/R 19.3738 -> 19.9758 µgCO2e/UF, cambio 0.522156 (modelado)
+      sensibilidad del cambio al factor: medio 161.6: 0.522156; margen_combinado 335.3: 1.08341; margen_combinado 492.2: 1.59038; margen_operacion 649.2: 2.09767; ciclo_de_vida 203.6: 0.657865
+    atribuible al diseño: sí
+
+Veredicto por recomendación:
+  R2|POST /orders|orders->user: transformación verificada; efecto contrario
+    - cpu_par (10): +16.1% IC95 [+15.4%, +16.5%], p = 0.007812, p_holm = 0.01562 -> sube
+    - cpu_par (20): +13.8%, p = 0.125, p_holm = 0.125 -> sin_cambio_detectado
+
+Advertencias:
+  - ninguna observación registra su archivo de declaraciones (archivo_declaraciones, 1.2.0): no se comprueba que sean las mismas

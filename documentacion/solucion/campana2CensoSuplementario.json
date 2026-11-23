@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "params": {
+   "name": "censo-suplementario",
+   "steps": [
+    {
+     "id": "tracing-on",
+     "type": "tracing",
+     "enabled": true
+    },
+    {
+     "id": "warm-tracing",
+     "type": "warm",
+     "users": 10,
+     "seconds": 120
+    },
+    {
+     "id": "census-A",
+     "type": "census",
+     "copy": "A"
+    },
+    {
+     "id": "census-B",
+     "type": "census",
+     "copy": "B"
+    },
+    {
+     "id": "tracing-off",
+     "type": "tracing",
+     "enabled": false
+    }
+   ]
+  },
+  "accounts": "carga-01..40 in each copy",
+  "utc_start": "2026-11-09T07:59:05.799593Z",
+  "utc_end": "2026-11-09T08:09:54.478549Z"
+ },
+ "steps": {
+  "tracing-on": {
+   "type": "tracing",
+   "enabled": true,
+   "final": true,
+   "utc": "2026-11-09T08:02:11.984057Z"
+  },
+  "warm-tracing": {
+   "type": "warm",
+   "final": true,
+   "utc": "2026-11-09T08:06:12.568314Z"
+  },
+  "census-A": {
+   "type": "census",
+   "copy": "A",
+   "admitted": 150,
+   "calls_from_orders": {
+    "carts": 150,
+    "payment": 150,
+    "shipping": 150,
+    "user": 450
+   },
+   "truncated": false,
+   "ok": true,
+   "utc": "2026-11-09T08:06:29.239020Z",
+   "final": true
+  },
+  "census-B": {
+   "type": "census",
+   "copy": "B",
+   "admitted": 150,
+   "calls_from_orders": {
+    "carts": 150,
+    "payment": 150,
+    "shipping": 150,
+    "user": 150
+   },
+   "truncated": false,
+   "ok": true,
+   "utc": "2026-11-09T08:06:42.138064Z",
+   "final": true
+  },
+  "tracing-off": {
+   "type": "tracing",
+   "enabled": false,
+   "final": true,
+   "utc": "2026-11-09T08:09:54.478279Z"
+  }
+ }
+}

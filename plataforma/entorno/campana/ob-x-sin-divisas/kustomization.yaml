@@ -1,0 +1,8 @@
+# ob-x con el componente sin-divisas (plataforma/entorno/segundo_sistema/boutique-x/componentes/sin-divisas).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ob-x
+resources:
+- ../ob-x
+components:
+- ../../segundo_sistema/boutique-x/componentes/sin-divisas

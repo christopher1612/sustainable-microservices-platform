@@ -1,0 +1,55 @@
+# Copia única de Sock Shop para las campañas de nueva generación (E0, E1, S1 y las
+# que conmutan el tratamiento por bandera). Comparte la base y el componente de la
+# campaña 2: mismos límites de CPU (front-end, user y carts a 1000m), mismo
+# envoltorio de descriptores de RabbitMQ, mismos nodos por servicio y trazado
+# apagado. Corre las imágenes de referencia de la campaña 3 (tesis-orders-ref y
+# tesis-user-ref, upstream 0.4.7 recompilado con la cadena de los tratamientos).
+# orders escucha en 8080 porque la imagen recompilada no corre como root.
+# NodePort 30103, distinto de ss-a (30101), ss-b (30102) y sock-shop (30001).
+#
+#   kubectl apply -k plataforma/entorno/campana/ss-x
+#   kubectl delete namespace ss-x        # retirar (no toca sock-shop)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ss-x
+resources:
+- namespace.yaml
+- ../../campana2/base
+components:
+- ../../campana2/componente
+images:
+- name: weaveworksdemos/orders
+  newName: tesis-orders-ref
+  newTag: 0.4.7
+- name: weaveworksdemos/user
+  newName: tesis-user-ref
+  newTag: 0.4.7
+patches:
+- target:
+    kind: Service
+    name: front-end
+  patch: |-
+    - op: add
+      path: /spec/ports/0/nodePort
+      value: 30103
+- target:
+    kind: Service
+    name: orders
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 8080
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders
+    spec:
+      template:
+        spec:
+          containers:
+          - name: orders
+            command:
+            - sh
+            - -c
+            - exec java $JAVA_OPTS -jar ./app.jar --port=8080

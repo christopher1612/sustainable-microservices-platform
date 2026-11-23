@@ -1,0 +1,33 @@
+{
+ "comparaciones": [
+  {
+   "referencia": "base",
+   "variante": "lote",
+   "viajes": 20,
+   "errores": [],
+   "n_errores": 0
+  },
+  {
+   "referencia": "base",
+   "variante": "divisas",
+   "viajes": 20,
+   "errores": [],
+   "n_errores": 0
+  },
+  {
+   "referencia": "base",
+   "variante": "lote_divisas",
+   "viajes": 20,
+   "errores": [],
+   "n_errores": 0
+  },
+  {
+   "referencia": "base",
+   "variante": "sin_divisas",
+   "viajes": 20,
+   "errores": [],
+   "n_errores": 0
+  }
+ ],
+ "ok": true
+}

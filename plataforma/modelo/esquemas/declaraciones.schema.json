@@ -1,0 +1,1072 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:plataforma:declaraciones:1.1.0",
+ "title": "plataforma/declaraciones 1.1.0",
+ "$comment": "Además, al leerlo (recoleccion/declaraciones.py): las muestras de cuerpos de las proyecciones existen junto al archivo y coinciden con su sha256; los alias y los servicios gRPC se aplican antes de resolver destinos; una huella declarada canónica sustituye a la de los bytes en los spans cliente hacia ese proveedor o punto de acceso.",
+ "$ref": "#/$defs/DeclaracionesSistema",
+ "$defs": {
+  "ActivacionUnica": {
+   "type": "object",
+   "properties": {
+    "operacion": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "servicios": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "operacion",
+    "servicios",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Alpha": {
+   "type": "object",
+   "properties": {
+    "w_por_nucleo": {
+     "type": "number"
+    },
+    "intervalo": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "r2": {
+     "type": "number"
+    },
+    "ventanas_calibracion": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "w_por_nucleo",
+    "intervalo",
+    "r2",
+    "ventanas_calibracion",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "CarbonoIncorporado": {
+   "type": "object",
+   "description": "Carbono incorporado del equipo, para el término ``M`` del SCI (05 §5.3, enmienda E15; desde 1.3.0).",
+   "properties": {
+    "te_kgco2e": {
+     "description": "Huella de fabricación del equipo, kgCO2e",
+     "type": "number"
+    },
+    "vida_util_anios": {
+     "type": "number"
+    },
+    "fraccion_reservada": {
+     "description": "Fracción del equipo reservada a la carga, en (0, 1]",
+     "type": "number"
+    },
+    "fuente": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "te_kgco2e",
+    "vida_util_anios",
+    "fraccion_reservada",
+    "fuente",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "ClasificacionServicios": {
+   "type": "object",
+   "properties": {
+    "clases": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "aplicacion",
+       "almacen",
+       "intermediario",
+       "telemetria"
+      ]
+     }
+    },
+    "servicio_entrada": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "servicios_con_actividad_propia": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "almacenes_de": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "\\S"
+      }
+     }
+    }
+   },
+   "required": [
+    "clases",
+    "servicio_entrada",
+    "servicios_con_actividad_propia",
+    "almacenes_de"
+   ],
+   "additionalProperties": false
+  },
+  "Declaraciones": {
+   "type": "object",
+   "properties": {
+    "sin_estado": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/SinEstado"
+     }
+    },
+    "tolerancia_obsolescencia": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/ToleranciaDeclarada"
+       },
+       {
+        "$ref": "#/$defs/NoTolera"
+       }
+      ]
+     }
+    },
+    "proyecciones": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/ProyeccionMuestra"
+       },
+       {
+        "$ref": "#/$defs/ProyeccionMedida"
+       }
+      ]
+     }
+    },
+    "operacional": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/PoliticaOperacional"
+       }
+      },
+      {
+       "$ref": "#/$defs/SinPoliticasOperacionales"
+      }
+     ]
+    },
+    "factor_emision": {
+     "$ref": "#/$defs/FactorEmision"
+    },
+    "alpha": {
+     "$ref": "#/$defs/Alpha"
+    },
+    "operacion_por_firma": {
+     "$ref": "#/$defs/OperacionPorFirma"
+    },
+    "activacion_unica": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ActivacionUnica"
+     }
+    },
+    "preferencia": {
+     "$ref": "#/$defs/Preferencia"
+    },
+    "carbono_incorporado": {
+     "description": "Término M del SCI (desde 1.3.0)",
+     "$ref": "#/$defs/CarbonoIncorporado"
+    }
+   },
+   "additionalProperties": false
+  },
+  "DeclaracionesSistema": {
+   "type": "object",
+   "properties": {
+    "esquema": {
+     "const": "plataforma/declaraciones"
+    },
+    "version": {
+     "type": "string"
+    },
+    "sistema": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "descripcion": {
+     "type": "string"
+    },
+    "clasificacion_servicios": {
+     "$ref": "#/$defs/ClasificacionServicios"
+    },
+    "evidencia_clasificacion": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "alias_servicios": {
+     "description": "Nombre en la telemetría -> servicio",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "servicios_rpc": {
+     "description": "Servicio gRPC calificado -> servicio",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "puntos_de_acceso": {
+     "$ref": "#/$defs/PuntosDeAcceso"
+    },
+    "evidencia_puntos_de_acceso": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unidad_funcional": {
+     "$ref": "#/$defs/UnidadFuncionalDeclarada"
+    },
+    "trazado": {
+     "$ref": "#/$defs/TrazadoDeclarado"
+    },
+    "tamanos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TamanosDeclarados"
+     }
+    },
+    "huellas_respuesta": {
+     "description": "Desde 1.1.0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/HuellaDeclarada"
+     }
+    },
+    "declaraciones": {
+     "$ref": "#/$defs/Declaraciones"
+    },
+    "pendientes": {
+     "description": "Lo que no consta y queda ausente a propósito",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "esquema",
+    "version",
+    "sistema",
+    "clasificacion_servicios",
+    "puntos_de_acceso",
+    "unidad_funcional",
+    "trazado"
+   ],
+   "additionalProperties": false
+  },
+  "FactorEmision": {
+   "type": "object",
+   "properties": {
+    "valor_g_kwh": {
+     "type": "number"
+    },
+    "tipo": {
+     "enum": [
+      "medio",
+      "margen_combinado",
+      "margen_operacion",
+      "ciclo_de_vida"
+     ]
+    },
+    "fuente": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "anio": {
+     "type": "integer"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "valor_g_kwh",
+    "tipo",
+    "fuente",
+    "anio",
+    "url",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "FirmaDeOperacion": {
+   "type": "object",
+   "properties": {
+    "secuencia": {
+     "description": "Puntos de acceso de las llamadas de la traza, en orden",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "operacion": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "secuencia",
+    "operacion"
+   ],
+   "additionalProperties": false
+  },
+  "HuellaDeclarada": {
+   "type": "object",
+   "description": "Forma de la huella de respuesta de un proveedor o de uno de sus puntos de acceso (1.1.0).",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "description": "«MÉTODO plantilla» o método gRPC; null: todos los del proveedor",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "forma": {
+     "enum": [
+      "bytes",
+      "canonica"
+     ]
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "forma",
+    "origen",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "Muestreo": {
+   "type": "object",
+   "properties": {
+    "politica": {
+     "enum": [
+      "completo",
+      "cabecera_uniforme",
+      "otra"
+     ]
+    },
+    "tasa": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "politica",
+    "tasa"
+   ],
+   "additionalProperties": false
+  },
+  "NoTolera": {
+   "type": "object",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "no_tolera": {
+     "const": true
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "no_tolera",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "OperacionPorFirma": {
+   "type": "object",
+   "description": "Asignación declarada de operación por la secuencia de puntos de acceso (01 §1.2.6).",
+   "properties": {
+    "firmas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/FirmaDeOperacion"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "firmas",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "OperacionUF": {
+   "type": "object",
+   "properties": {
+    "servicio_entrada": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "metodo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ruta_plantilla": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "servicio_entrada",
+    "metodo",
+    "ruta_plantilla"
+   ],
+   "additionalProperties": false
+  },
+  "PlantillaRuta": {
+   "type": "object",
+   "properties": {
+    "regex": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "plantilla": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "regex",
+    "plantilla"
+   ],
+   "additionalProperties": false
+  },
+  "PoliticaOperacional": {
+   "type": "object",
+   "properties": {
+    "alcance": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "etiqueta": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "alcance",
+    "etiqueta",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "Preferencia": {
+   "type": "object",
+   "properties": {
+    "orden": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^R[1-9][0-9]*$"
+     }
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "orden",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "ProyeccionMedida": {
+   "type": "object",
+   "properties": {
+    "consumidor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "direccion": {
+     "enum": [
+      "respuesta",
+      "peticion"
+     ]
+    },
+    "bytes_usados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "metodo": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "consumidor",
+    "proveedor",
+    "punto_de_acceso",
+    "direccion",
+    "bytes_usados",
+    "metodo",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "ProyeccionMuestra": {
+   "type": "object",
+   "properties": {
+    "consumidor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "direccion": {
+     "enum": [
+      "respuesta",
+      "peticion"
+     ]
+    },
+    "campos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "muestra": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "consumidor",
+    "proveedor",
+    "punto_de_acceso",
+    "direccion",
+    "campos",
+    "muestra",
+    "sha256",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "PuntosDeAcceso": {
+   "type": "object",
+   "properties": {
+    "plantillas_ruta": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PlantillaRuta"
+     }
+    },
+    "rutas_salud": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "metodos_lectura": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "recursos_relacionados": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RecursoRelacionado"
+     }
+    }
+   },
+   "required": [
+    "plantillas_ruta",
+    "rutas_salud",
+    "metodos_lectura"
+   ],
+   "additionalProperties": false
+  },
+  "RecursoRelacionado": {
+   "type": "object",
+   "description": "Escrituras que la observación declara relacionadas con una lectura de R5 (01 §1.4.4).",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "escrituras": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "escrituras"
+   ],
+   "additionalProperties": false
+  },
+  "SinEstado": {
+   "type": "object",
+   "properties": {
+    "servicio": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "declarado": {
+     "type": "boolean"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "servicio",
+    "declarado",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "SinPoliticasOperacionales": {
+   "type": "object",
+   "properties": {
+    "sin_politicas_operacionales": {
+     "const": true
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "sin_politicas_operacionales",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "TamanosDeclarados": {
+   "type": "object",
+   "description": "Unidad y compresión de los tamaños que emiten estos servicios (05 §5.2, ``tamanos``).",
+   "properties": {
+    "servicios": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    },
+    "unidad": {
+     "enum": [
+      "carga_util",
+      "cable"
+     ]
+    },
+    "comprimido": {
+     "type": "boolean"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "servicios",
+    "unidad",
+    "comprimido",
+    "origen",
+    "evidencia"
+   ],
+   "additionalProperties": false
+  },
+  "ToleranciaDeclarada": {
+   "type": "object",
+   "properties": {
+    "proveedor": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "punto_de_acceso": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "tolerancia_s": {
+     "type": "number"
+    },
+    "clave_completa": {
+     "type": "boolean"
+    },
+    "origen": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "proveedor",
+    "punto_de_acceso",
+    "tolerancia_s",
+    "clave_completa",
+    "origen"
+   ],
+   "additionalProperties": false
+  },
+  "TrazadoDeclarado": {
+   "type": "object",
+   "properties": {
+    "muestreo": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Muestreo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "origen_muestreo": {
+     "enum": [
+      "operador",
+      "analisis_estatico",
+      "medida"
+     ]
+    },
+    "evidencia_muestreo": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "resolucion_us": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   },
+   "required": [
+    "muestreo",
+    "resolucion_us"
+   ],
+   "additionalProperties": false
+  },
+  "UnidadFuncionalDeclarada": {
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "operacion": {
+     "$ref": "#/$defs/OperacionUF"
+    },
+    "criterio_exito": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "nombre",
+    "operacion",
+    "criterio_exito"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

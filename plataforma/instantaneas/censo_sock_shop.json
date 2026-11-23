@@ -1,0 +1,284 @@
+{
+ "1": {
+  "jaeger": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r4_sin_bytes_de_arista",
+     "texto": "Alguna arista no trae bytes completos. R4 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    },
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r3_sin_ventana_de_silencio",
+     "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  },
+  "jaeger_y_front": {
+   "recomendaciones": [],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "fuentes_distintas",
+     "texto": "Jaeger y el registro del front-end no se suman. No hay un solo conjunto E.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  }
+ },
+ "5": {
+  "jaeger": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r4_sin_bytes_de_arista",
+     "texto": "Alguna arista no trae bytes completos. R4 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    },
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r3_sin_ventana_de_silencio",
+     "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  },
+  "jaeger_y_front": {
+   "recomendaciones": [],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "fuentes_distintas",
+     "texto": "Jaeger y el registro del front-end no se suman. No hay un solo conjunto E.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  }
+ },
+ "10": {
+  "jaeger": {
+   "recomendaciones": [
+    {
+     "tipo": "alternativa",
+     "regla": "R1",
+     "estado": "provisional",
+     "evidencia": "Efecto en recursos y energía no evaluado: la consolidación no se construyó ni se aplicó.",
+     "cambio": "Dos servicios que se llaman de forma síncrona y repetida para el mismo trabajo pasan a ser uno.",
+     "tradeoff": "Consolidar pierde el despliegue independiente. Ese costo no está medido.",
+     "limite": "CPU y DRAM no son el servicio. Los bytes no se convierten con una intensidad de literatura.",
+     "condicion_de_realizacion": null,
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    },
+    {
+     "tipo": "alternativa",
+     "regla": "R2",
+     "estado": "verificada",
+     "evidencia": "Efecto en recursos y energía verificado y atribuido en un sistema de referencia y un anfitrión, sujeto a la condición de realización. La energía se modela desde el tiempo de CPU, sin medidor de pared.",
+     "cambio": "Varias llamadas síncronas del mismo trabajo se envían juntas. Los servicios siguen separados.",
+     "tradeoff": "Introduce un contrato de interfaz compuesta, sustituye la semántica de fallos parciales de las lecturas individuales y traslada al proveedor el trabajo de componer la respuesta.",
+     "limite": "La energía, si el experimento la estima, no es la del servicio.",
+     "condicion_de_realizacion": "El proveedor compone la lectura agregada directamente desde su almacén de datos, sin repetir el trabajo que la agregación sustituye. Realizada como un adaptador proxy antepuesto al proveedor original, la carga se desplazó hacia este.",
+     "source": "orders",
+     "target": "user",
+     "alternativa_de": "R1-R2",
+     "k_informados": [
+      2,
+      4,
+      8
+     ],
+     "k_superados": [
+      2
+     ],
+     "k_elegido": null,
+     "q_informados": null,
+     "q_superados": null,
+     "q_elegido": null,
+     "efecto": "no_medido",
+     "hueco": "efecto_no_medido"
+    }
+   ],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r4_sin_bytes_de_arista",
+     "texto": "Alguna arista no trae bytes completos. R4 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    },
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "r3_sin_ventana_de_silencio",
+     "texto": "No hay tasa de silencio por arista. R3 no dispara.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  },
+  "jaeger_y_front": {
+   "recomendaciones": [],
+   "silencio": [
+    {
+     "tipo": "silencio",
+     "guarda": null,
+     "motivo": "fuentes_distintas",
+     "texto": "Jaeger y el registro del front-end no se suman. No hay un solo conjunto E.",
+     "etiqueta": null,
+     "k_elegido": null,
+     "hueco": "no_se_emite_regla"
+    }
+   ]
+  }
+ }
+}

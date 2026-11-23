@@ -1,0 +1,42 @@
+# Calidad · `3E8M7XQT` · primera evaluación
+
+**Estudio:** Rodríguez, Mateos-Bravo, Laso, Herrera y Berrocal, 2026, *Predictively controlling the computing continuum with distributed energy-aware orchestration*
+**PDF leído:** adjunto `H2RGQWC7` (`3E8M7XQT.pdf`), PDF pp. 1–17 (referencias omitidas), versión publicada (Journal of Systems Architecture 175 (2026) 103752, doi:10.1016/j.sysarc.2026.103752 y aviso de Elsevier con licencia CC BY, PDF p. 1)
+**Tipo:** P, porque el aporte principal es un artefacto propio: el orquestador ARAPO (arquitectura, controlador de migración de doble umbral y predicción por servicio), validado frente a una línea base reactiva
+**Bloque M:** aplica (potencia por nodo calculada con el modelo escalonado de Enokido et al. a partir de la CPU, y energía relativa durante la sobrecarga)
+
+| Ítem | Respuesta | Valor | Evidencia (PDF p. N) |
+|---|---|---:|---|
+| G1 | Sí | 1 | Objetivos (i)–(v) de la evaluación: mantener la CPU bajo control y actuar de forma proactiva, exactitud de la predicción con R², MAE y MSE, contraste de la potencia estimada con la observada, comportamiento por nivel de presión y comparación con la línea base (PDF pp. 9–10); criterio explícito de éxito («The setup is deemed satisfactory if…», PDF p. 9) |
+| G2 | Parcial | 0,5 | (1) Escenario hospitalario con nueve servicios y cuatro funcionalidades (Tablas 3–4, PDF pp. 7–8); (3) 5, 7 o 9 servicios y 25, 50 o 100 peticiones/s por servicio (Tabla 6, PDF p. 9). Falta (2): los nodos son recursos virtualizados descritos solo por RAM, número de CPU y potencias (Tabla 5, PDF p. 8), sin modelo de CPU ni de máquina anfitriona; Docker y TensorFlow se nombran sin versión y no se da sistema operativo (PDF pp. 6, 8, 16) |
+| G3 | Parcial | 0,5 | Comparación con la línea base en 3 escenarios × 3 cargas, cinco repeticiones y análisis de sensibilidad de τO (PDF pp. 8–9). La métrica de energía se calcula solo sobre los periodos de sobrecarga («Relative Energy Usage compares the energy consumed during these overload periods», PDF p. 9), de modo que no puede responder si la energía total queda «under control» (objetivo de la PDF p. 9); el anfitrión de las máquinas virtuales no se describe y el código del orquestador no se publica (PDF pp. 8, 10) |
+| G4 | Parcial | 0,5 | Sobrecarga, energía relativa y migraciones se apoyan en la Tabla 10 y la Fig. 15 (PDF pp. 15–16). Se apoyan solo en argumentación: «the resource overhead of the predictive components is negligible compared to the energy penalties of overload» (PDF p. 15), sin medir ese sobrecoste; «the findings generalize beyond Extremadura» (PDF p. 2); la baja variabilidad de las cinco repeticiones se afirma sin datos (PDF p. 9) |
+| G5 | Parcial | 0,5 | No hay sección de amenazas. Se mencionan de pasada el uso de recursos virtualizados y que sustituir los coeficientes por lecturas de vatímetro «would change absolute values but preserve trends» (PDF p. 8); el resto de §8 es trabajo futuro (PDF p. 16) |
+| G6 | Parcial | 0,5 | Sobrecarga de 28,4 % a 4,5 % y energía al 14,9 % = Tabla 10 (PDF p. 15). «R² up to 0.86» (PDF p. 1) frente a R² = 0,939 del nodo edge2 (Tabla 8 y texto, PDF pp. 11–12); el MAE de potencia de 0,40 W (PDF p. 1) no aparece en el cuerpo, que da 0,00, 0,86 y 0,65 W (Tablas 7–9, PDF pp. 10, 12–13). «The power model tracks consumption» se contrasta con el mismo mapeo aplicado a la CPU medida, no con una referencia independiente (PDF p. 8), mientras la eficacia del controlador sí se muestra frente a la línea base (R5, prueba para parte de lo afirmado) |
+| P1 | Sí | 1 | Componentes del orquestador y de los nodos con sus entradas y salidas, cuatro flujos, umbrales τO = 80 % y τP = 64 %, enfriamiento de 20 s, hiperparámetros de MEWF y supuesto de la CPU como variable de control (PDF pp. 2, 5–8, Tabla 2) |
+| P2 | Sí | 1 | Experimento en el banco de pruebas que ejecuta ARAPO con resultados de sobrecarga, migraciones, predicción y potencia (PDF pp. 10–16); la propuesta es un orquestador, no una herramienta de evaluación |
+| P3 | Sí | 1 | Línea base explícita y justificada: ARAPO sin los módulos predictivos, porque ProScale y DeepScaling no publican pesos ni hiperparámetros y así se aísla el efecto de la predicción (PDF p. 9) |
+| P4 | Parcial | 0,5 | Servicios reales con carga de Locust, pero sobre recursos virtualizados cuyos perfiles «emulate edge heterogeneity (from 1 to 16 CPUs)» (PDF p. 8), con los valores de los parámetros de potencia y su fuente (Tabla 5 y nota 1, coeficientes de Cloud Carbon Footprint, PDF p. 8) |
+| P5 | No | 0 | Ejecución comparativa de ARAPO y la línea base con la misma carga (R1: se puntúa). Revisados métodos y evaluación (§5–§6, PDF pp. 6–10): no se informan orden aleatorio o alternado, calentamiento excluido de la medida, enfriamiento entre corridas, aislamiento de procesos ajenos ni máquina dedicada; la rampa de subida es parte del perfil de carga y la sobrecarga se mide sobre toda la duración del experimento (PDF pp. 8–9) |
+| M1 | Parcial | 0,5 | Modelo de Enokido et al. con los valores Idle/Max por nodo y su fuente (Ec. 1, Tabla 5 y nota 1, PDF p. 8), alcance por nodo y tratado como estimación («per-node instantaneous power is estimated», PDF p. 8). La potencia de la correlación r = 0,96 «from profiling» (Tabla 1, PDF p. 3) no declara fuente |
+| M2 | Parcial | 0,5 | «Each experiment was repeated 5 times» (PDF p. 9), sin dispersión por condición; las Tablas 7–9 y las figuras corresponden a una corrida («In this run», PDF p. 12) |
+| M3 | Sí | 1 | Locust en modo headless con ritmo constante, 25, 50 o 100 peticiones/s por servicio (igual número de usuarios virtuales), corridas de 10 min con meseta de 8 min y operaciones por servicio (PDF pp. 7–8, Tabla 3) |
+| M4 | Sí | 1 | El reposo del modelo se declara por nodo (21,2, 4,0 y 2,0 W) y se justifica con los coeficientes de Cloud Carbon Footprint (Tabla 5 y nota 1, PDF p. 8) |
+| M5 | No | 0 | Potencia en W y MAE en W usados correctamente (Tablas 7–9), pero la energía solo se da en porcentaje relativo calculado sobre los periodos de sobrecarga, que difieren entre condiciones (PDF pp. 9, 15): no hay unidad de trabajo declarada ni inferible común a las condiciones comparadas |
+| M6 | No | 0 | La diferencia de energía del resumen y la conclusión («energy usage during overload falls to 14.9% of the reactive baseline», PDF pp. 1, 15) se apoya solo en porcentajes, sin prueba ni intervalo (Tabla 10, PDF p. 15) |
+| M7 | Sí | 1 | `https://doi.org/10.5281/zenodo.17955897` con los CSV, las figuras y los cuadernos de análisis (PDF pp. 10, 13) |
+
+**Rigor (G + tipo):** 0,64 (7,0 / 11)
+**Metrología (M):** 0,57 (4,0 / 7)
+**Global:** 0,61 (11,0 / 18) → banda media
+
+**Observaciones:**
+
+- G3 (valor menor Parcial; alternativo Sí, si la restricción de la métrica de energía a los periodos de sobrecarga se juzga solo en M5): global 11,5/18 = 0,64 → media.
+- P4 (valor menor Parcial; alternativo Sí, si los servicios ejecutados sobre recursos virtualizados cuentan como sistema real en hardware real): global 11,5/18 = 0,64 → media.
+- P5 (valor menor No; alternativo Parcial, si la rampa de subida hasta el régimen estacionario cuenta como calentamiento): global 11,5/18 = 0,64 → media.
+- M1 (valor menor Parcial; alternativo Sí, si solo se juzga la fuente de las cifras de resultados y no la de la correlación de la Tabla 1): global 11,5/18 = 0,64 → media.
+- M5 (valor menor No; alternativo Parcial, si la corrida de 10 min se acepta como unidad funcional inferible): global 11,5/18 = 0,64 → media. Con las cinco alternativas a la vez: 13,5/18 = 0,75 → alta.
+- Toda la potencia y la energía se calculan con un modelo a partir de la CPU; no hay medición física de potencia. La serie «observada» es el mismo mapeo aplicado a la CPU medida (PDF p. 8), de modo que el MAE de potencia contrasta el modelo consigo mismo. Además, la energía no entra en la decisión del controlador, que actúa sobre la CPU (PDF pp. 5, 10). Las puntuaciones altas de M3–M4 reflejan las lecturas para modelos, no una medición; se anota para la síntesis.
+- La cifra de 0,40 W del resumen no se localizó en el cuerpo (Tablas 7–9 y texto de §6–§7, PDF pp. 10–15; la Fig. 14, PDF p. 16, da el MAE de la CPU, no de la potencia).
+- Relación de línea: el predictor MEWF que usa ARAPO es de Laso et al. [13] (PDF pp. 4, 6), del mismo grupo de la Universidad de Extremadura; ese trabajo figura como candidato BS035 de la búsqueda suplementaria (no recuperado). Si se incluyera, ambos contarían como un estudio en la confianza por hallazgo.

@@ -1,0 +1,138 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.0.0",
+ "sistema": "online-boutique",
+ "descripcion": "Online Boutique v0.10.7 en las copias de campaña (ob-x, ob-a, ob-b; imágenes tesis-ob-*:0.10.7-x): lo que ya se sabe (operaciones/relectura.py, 06 §6.4–§6.5, informe 11 y la preparación de B0–B3). Lo que no consta queda en «pendientes» y el motor se abstiene.",
+ "clasificacion_servicios": {
+  "clases": {
+   "traceservice": "telemetria",
+   "redis-cart": "almacen"
+  },
+  "servicio_entrada": "frontend",
+  "servicios_con_actividad_propia": [],
+  "almacenes_de": {
+   "cartservice": [
+    "redis-cart"
+   ]
+  }
+ },
+ "evidencia_clasificacion": [
+  "06 §6.5 y operaciones/relectura.py: traceservice es la llamada del exportador OpenTelemetry al colector",
+  "Online Boutique: cartservice guarda el carrito en redis-cart",
+  "plataforma/entorno/segundo_sistema/boutique-x/componentes/trazas: el colector (opentelemetrycollector) y Jaeger de la copia solo existen en los censos y no reciben llamadas de aplicación"
+ ],
+ "puntos_de_acceso": {
+  "plantillas_ruta": [
+   {
+    "regex": "/product/[^/]+",
+    "plantilla": "/product/{id}"
+   }
+  ],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": [
+   "hipstershop.AdService/GetAds",
+   "hipstershop.CartService/GetCart",
+   "hipstershop.CurrencyService/Convert",
+   "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "hipstershop.ProductCatalogService/GetProduct",
+   "hipstershop.ProductCatalogService/GetProducts",
+   "hipstershop.ProductCatalogService/ListProducts",
+   "hipstershop.RecommendationService/ListRecommendations",
+   "hipstershop.ShippingService/GetQuote"
+  ]
+ },
+ "evidencia_puntos_de_acceso": [
+  "06 §6.5: la regla por defecto parte la página de producto en nueve operaciones; se declara /product/{id}",
+  "operaciones/relectura.py (LECTURAS_BOUTIQUE): métodos que no modifican estado en los protos del sistema",
+  "plataforma/refactor/boutique/fuentes/productcatalogservice/tesis_lote.go: GetProducts (brazo lote de B2) recorre el catálogo en memoria por identificador, la misma búsqueda de GetProduct, sin escribir"
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "frontend",
+   "metodo": "POST",
+   "ruta_plantilla": "/cart/checkout"
+  },
+  "criterio_exito": 200
+ },
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "origen_muestreo": "operador",
+  "evidencia_muestreo": [
+   "06 §6.10: capturas al 100 % sin la política declarada en el formato"
+  ],
+  "resolucion_us": {}
+ },
+ "tamanos": [
+  {
+   "servicios": [
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/boutique/fuentes/comun/tesis_observacion.go: en los spans cliente y servidor de los servicios Go, rpc.request.size y rpc.response.size suman el campo Length de stats.InPayload y stats.OutPayload, el tamaño del mensaje sin comprimir y sin marco gRPC ni HTTP/2; Online Boutique no activa compresión gRPC",
+    "plataforma/refactor/boutique/fuentes/productcatalogservice/tesis_observacion_test.go: en una llamada real por un servidor en memoria los tamaños de los spans cliente y servidor son proto.Size de los mensajes"
+   ]
+  },
+  {
+   "servicios": [
+    "recommendationservice"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/refactor/boutique/fuentes/recommendationservice/tesis_observacion.py: rpc.request.size y rpc.response.size son ByteSize() del mensaje (serializado, sin comprimir) en request_hook y response_hook del cliente gRPC"
+   ]
+  }
+ ],
+ "declaraciones": {
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  },
+  "sin_estado": [
+   {
+    "servicio": "currencyservice",
+    "declarado": true,
+    "origen": "operador",
+    "evidencia": [
+     "plataforma/entorno/campana/b-declaraciones.json (sin_estado.currencyservice), protocoloB3.md §3",
+     "src/currencyservice/server.js (v0.10.7): getSupportedCurrencies y convert leen data/currency_conversion.json con require() (módulo en caché, fichero de la imagen, sin escritura) y devuelven una función pura de la petición; sin variables de módulo mutables entre llamadas ni acceso a almacén, red o disco salvo el exportador de trazas y el perfilador (desactivado por DISABLE_PROFILER)",
+     "El único efecto lateral por llamada es una línea de registro: no es estado del servicio",
+     "Oráculo: 190 740 conversiones idénticas entre el servicio real y la conversión en proceso (plataforma/refactor/boutique/oraculo/resultado.json)"
+    ]
+   }
+  ]
+ },
+ "pendientes": [
+  "tolerancia_obsolescencia (G5): ningún protocolo la declara; R5 se abstiene con tolerancia_no_declarada",
+  "proyecciones (R4): no se declaran los campos que usa cada consumidor; R4 se abstiene con proyeccion_no_declarada",
+  "operacional (G4): b-declaraciones.json propone «sin políticas operacionales» para B2 y B3; no se fusiona hasta inscribir esos protocolos (se evidencia con los volcados de manifiestos)",
+  "alpha: la calibración de E0 aún no se ha hecho; la energía asignada se abstiene",
+  "huellas_respuesta: rpc.response.hash es el hash de la serialización determinista del primer mensaje (forma bytes, la de por omisión); no se declara forma canónica",
+  "servicios sin trazado propio en v0.10.7 (cartservice, adservice, shippingservice): sus spans servidor no existen; el destino de las llamadas a ellos sale de rpc.service o rpc.method"
+ ]
+}

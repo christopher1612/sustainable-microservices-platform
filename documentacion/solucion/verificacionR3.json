@@ -1,0 +1,157 @@
+{
+  "celdas": [
+    {
+      "modo": "sondeo",
+      "etiqueta": "verificacion_de_mecanismo",
+      "cambios": 120,
+      "cambios_201": 120,
+      "completo": true,
+      "tramos_us": {
+        "meseta": [
+          1794068123253394,
+          1794068183253513
+        ],
+        "drenaje": [
+          1794068183253513,
+          1794068193253860
+        ],
+        "silencio": [
+          1794068193253860,
+          1794068253253960
+        ]
+      },
+      "duracion_meseta_s": 60.0,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "tablero",
+          "target": "estado",
+          "calls": 60,
+          "bytes": 3007,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 3007,
+          "spans_con_tamano": 60
+        }
+      ],
+      "drenaje": [
+        {
+          "source": "tablero",
+          "target": "estado",
+          "calls": 10,
+          "bytes": 510,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 510,
+          "spans_con_tamano": 10
+        }
+      ],
+      "silencio_por_arista": [
+        {
+          "source": "tablero",
+          "target": "estado",
+          "llamadas_meseta": 60,
+          "llamadas_silencio": 60,
+          "duracion_meseta_s": 60.0,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [
+          {
+            "tipo": "alternativa",
+            "regla": "R3",
+            "estado": "provisional",
+            "cambio": "Una arista que llama en periodo fijo, sin seguir al trabajo útil, pasa a recibir el aviso.",
+            "tradeoff": "El aviso puede fallar en silencio y exige un contrato nuevo. Ese costo no está medido.",
+            "limite": "Esta regla no estima energía al disparar.",
+            "source": "tablero",
+            "target": "estado",
+            "alternativa_de": null,
+            "k_informados": null,
+            "k_superados": null,
+            "k_elegido": null,
+            "q_informados": [
+              0.25,
+              0.5,
+              1.0
+            ],
+            "q_superados": [
+              0.25,
+              0.5,
+              1.0
+            ],
+            "q_elegido": null,
+            "efecto": "no_medido",
+            "hueco": "efecto_no_medido"
+          }
+        ],
+        "silencio": []
+      }
+    },
+    {
+      "modo": "aviso",
+      "etiqueta": "verificacion_de_mecanismo",
+      "cambios": 120,
+      "cambios_201": 120,
+      "completo": true,
+      "tramos_us": {
+        "meseta": [
+          1794068278361209,
+          1794068338361433
+        ],
+        "drenaje": [
+          1794068338361433,
+          1794068348361497
+        ],
+        "silencio": [
+          1794068348361497,
+          1794068408361564
+        ]
+      },
+      "duracion_meseta_s": 60.0,
+      "duracion_silencio_s": 60.0,
+      "aristas": [
+        {
+          "source": "estado",
+          "target": "tablero",
+          "calls": 120,
+          "bytes": 2052,
+          "bytes_peticion": 1812,
+          "bytes_respuesta": 240,
+          "spans_con_tamano": 120
+        },
+        {
+          "source": "tablero",
+          "target": "estado",
+          "calls": 120,
+          "bytes": 6012,
+          "bytes_peticion": 0,
+          "bytes_respuesta": 6012,
+          "spans_con_tamano": 120
+        }
+      ],
+      "drenaje": [],
+      "silencio_por_arista": [
+        {
+          "source": "estado",
+          "target": "tablero",
+          "llamadas_meseta": 120,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 60.0,
+          "duracion_silencio_s": 60.0
+        },
+        {
+          "source": "tablero",
+          "target": "estado",
+          "llamadas_meseta": 120,
+          "llamadas_silencio": 0,
+          "duracion_meseta_s": 60.0,
+          "duracion_silencio_s": 60.0
+        }
+      ],
+      "recomendacion": {
+        "recomendaciones": [],
+        "silencio": []
+      }
+    }
+  ]
+}

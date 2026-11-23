@@ -1,0 +1,200 @@
+{
+ "esquema": "plataforma/declaraciones",
+ "version": "1.1.0",
+ "sistema": "sock-shop",
+ "descripcion": "Sock Shop en las copias de campaña (ss-x y variantes): lo que la telemetría no dice y la observación necesita. Lo que no consta en el repositorio queda en «pendientes» y el motor se abstiene.",
+ "clasificacion_servicios": {
+  "clases": {
+   "carts-db": "almacen",
+   "catalogue-db": "almacen",
+   "orders-db": "almacen",
+   "user-db": "almacen",
+   "session-db": "almacen",
+   "rabbitmq": "intermediario",
+   "zipkin": "telemetria",
+   "jaeger": "telemetria"
+  },
+  "servicio_entrada": "front-end",
+  "servicios_con_actividad_propia": [],
+  "almacenes_de": {
+   "carts": [
+    "carts-db"
+   ],
+   "catalogue": [
+    "catalogue-db"
+   ],
+   "orders": [
+    "orders-db"
+   ],
+   "user": [
+    "user-db"
+   ],
+   "front-end": [
+    "session-db"
+   ],
+   "shipping": [
+    "rabbitmq"
+   ],
+   "queue-master": [
+    "rabbitmq"
+   ]
+  }
+ },
+ "evidencia_clasificacion": [
+  "plataforma/entorno/campana2/base/sock-shop.yaml: despliegues carts-db, catalogue-db, orders-db, user-db (mongo y MySQL), session-db (Redis del front-end), rabbitmq (cola de shipping y queue-master); el colector Zipkin de Jaeger es telemetría",
+  "01 §1.2.6 y 06 §6.3: entrada front-end"
+ ],
+ "puntos_de_acceso": {
+  "plantillas_ruta": [],
+  "rutas_salud": [
+   "/health",
+   "/healthz",
+   "/_healthz",
+   "/ready",
+   "/live",
+   "/metrics",
+   "grpc.health.v1.Health/Check"
+  ],
+  "metodos_lectura": []
+ },
+ "evidencia_puntos_de_acceso": [
+  "La regla por defecto de 01 §1.1 basta: los identificadores son de 24 cifras hexadecimales (mongo), UUID (catálogo) o dígitos; trazas.js normaliza igual el nombre del span de entrada",
+  "Sock Shop solo usa HTTP: no hay métodos gRPC de lectura que declarar"
+ ],
+ "unidad_funcional": {
+  "nombre": "pedido",
+  "operacion": {
+   "servicio_entrada": "front-end",
+   "metodo": "POST",
+   "ruta_plantilla": "/orders"
+  },
+  "criterio_exito": 201
+ },
+ "trazado": {
+  "muestreo": {
+   "politica": "completo",
+   "tasa": 1.0
+  },
+  "origen_muestreo": "analisis_estatico",
+  "evidencia_muestreo": [
+   "plataforma/entorno/frontend_trazas/trazas.js: toda petición entrante abre traza y toda saliente propaga X-B3-Sampled: 1; Sleuth (Java) y zipkin-go-opentracing (Go) continúan la decisión propagada"
+  ],
+  "resolucion_us": {}
+ },
+ "tamanos": [
+  {
+   "servicios": [
+    "front-end"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "plataforma/entorno/frontend_trazas/trazas.js: http.request.size y http.response.size cuentan los bytes del cuerpo escritos y leídos, sin cabeceras; Node no descomprime",
+    "documentacion/solucion/protocoloS3.md §10: las lecturas del front-end a /customers/{id}, /address y /card pesan 389, 258 y 17 B, el tamaño del cuerpo sin comprimir"
+   ]
+  },
+  {
+   "servicios": [
+    "orders"
+   ],
+   "unidad": "carga_util",
+   "comprimido": false,
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "documentacion/solucion/protocoloS3.md §3: con la imagen de observación de orders los tamaños son de carga útil sin comprimir",
+    "06 §6.3 y f1-cierre, decisión 8: la relectura leyó así http.request.size y http.response.size de orders"
+   ]
+  }
+ ],
+ "huellas_respuesta": [
+  {
+   "proveedor": "catalogue",
+   "punto_de_acceso": null,
+   "forma": "canonica",
+   "origen": "analisis_estatico",
+   "evidencia": [
+    "documentacion/solucion/protocoloS5.md: catalogue devuelve las etiquetas de cada producto en orden variable; con la huella de los bytes δ ≈ 0,22–0,27 y con la canónica δ = 0, y el candidato de R5 se evalúa con la canónica",
+    "plataforma/entorno/frontend_trazas/trazas.js: http.response.hash.canonico, SHA-256 de la forma canónica (claves ordenadas, listas de valores simples ordenadas, la misma de refactor/s5/cache.js) si la respuesta declara un Content-Type JSON"
+   ]
+  }
+ ],
+ "declaraciones": {
+  "proyecciones": [
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /customers/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "firstName",
+     "lastName",
+     "username"
+    ],
+    "muestra": "../s3/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /addresses/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "number",
+     "street",
+     "city",
+     "postcode",
+     "country"
+    ],
+    "muestra": "../s3/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   },
+   {
+    "consumidor": "orders",
+    "proveedor": "user",
+    "punto_de_acceso": "GET /cards/{id}",
+    "direccion": "respuesta",
+    "campos": [
+     "longNum",
+     "expires",
+     "ccv"
+    ],
+    "muestra": "../s3/proyeccion-muestra.jsonl",
+    "sha256": "3293ec0667720915aaee3a397bfb1b91db581922e659dd8559ebe970583d383c",
+    "origen": "analisis_estatico",
+    "evidencia": [
+     "documentacion/solucion/protocoloS3.md §3: campos que orders lee de user (OrdersController.CUSTOMER_FIELDS, ADDRESS_FIELDS, CARD_FIELDS)",
+     "plataforma/entorno/campana/s3/proyeccion.json"
+    ]
+   }
+  ],
+  "factor_emision": {
+   "valor_g_kwh": 161.6,
+   "tipo": "medio",
+   "fuente": "CENACE, Factor de emisión de CO2 del Sistema Nacional Interconectado de Ecuador, informe 2024, p. 10 (0,1616 t CO2-eq/MWh, Ecuador continental)",
+   "anio": 2024,
+   "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/09/Factor-de-emision-de-CO2-del-Sistema-Nacional-Interconectado-de-Ecuador-Informe-2024_compressed.pdf",
+   "origen": "operador",
+   "evidencia": [
+    "documentacion/mejora/especificacion/04-marco-taxonomico.md §4.4 (carbono operacional), factor principal, comprobado sobre el PDF oficial (p. 10)"
+   ]
+  }
+ },
+ "pendientes": [
+  "sin_estado: ningún protocolo declara proveedores sin estado; R1-biblioteca se abstiene",
+  "tolerancia_obsolescencia (G5): ningún protocolo la declara; R5 se abstiene con tolerancia_no_declarada",
+  "operacional (G4): no hay declaración del operador; G4 se evidencia con el volcado de manifiestos si se da",
+  "alpha: la calibración de E0 aún no se ha hecho; la energía asignada se abstiene",
+  "servicios_con_actividad_propia: no se ha verificado si queue-master o shipping abren trazas propias"
+ ]
+}

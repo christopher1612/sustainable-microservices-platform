@@ -1,0 +1,301 @@
+# Shared by ss-a and ss-b, so both copies stay identical except for R2.
+# - nodeSelector: every service and its twin run on the same node (the
+#   placement sock-shop had when it was exported).
+# - tracing off: the control_observacion.py switch (JAVA_OPTS flag, payment
+#   without ZIPKIN). The census pass turns it on separately.
+# - imagePullPolicy IfNotPresent: the copies run the images already cached
+#   on the nodes, the same ones sock-shop runs.
+# - rabbitmq: open-file limit 65536 (the same wrapper catalogue-db already
+#   uses). With the node default of 2147483584, erl_child_setup spends about
+#   20 minutes closing descriptors on every spawn and the broker never idles.
+# - front-end: CPU limit 1000m instead of 300m in both copies (D5). The pilot
+#   showed front-end pinned at 300m and throttled already at 10 users.
+# - user and carts: CPU limit 1000m instead of 300m in both copies (D5, second
+#   application). The re-pilot showed the R2 user proxy pinned at 300m from
+#   10 users in copy B and carts pinned from 20 users in copy A.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: carts
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: catalogue-db
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: front-end
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders-db
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: payment
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: queue-master
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: session-db
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: user-db
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: user
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: carts-db
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker2
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: catalogue
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker2
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker2
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: rabbitmq
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker2
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: shipping
+    spec:
+      template:
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: tesis-worker2
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: carts
+    spec:
+      template:
+        spec:
+          containers:
+          - name: carts
+            env:
+            - name: JAVA_OPTS
+              value: -Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false -Dzipkin_host=zipkin.jaeger.svc.cluster.local
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders
+    spec:
+      template:
+        spec:
+          containers:
+          - name: orders
+            env:
+            - name: JAVA_OPTS
+              value: -Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false -Dzipkin_host=zipkin.jaeger.svc.cluster.local
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: queue-master
+    spec:
+      template:
+        spec:
+          containers:
+          - name: queue-master
+            env:
+            - name: JAVA_OPTS
+              value: -Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false -Dzipkin_host=zipkin.jaeger.svc.cluster.local
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: shipping
+    spec:
+      template:
+        spec:
+          containers:
+          - name: shipping
+            env:
+            - name: JAVA_OPTS
+              value: -Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false -Dzipkin_host=zipkin.jaeger.svc.cluster.local
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: payment
+    spec:
+      template:
+        spec:
+          containers:
+          - name: payment
+            env:
+            - name: ZIPKIN
+              $patch: delete
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: carts-db
+    spec:
+      template:
+        spec:
+          containers:
+          - name: carts-db
+            imagePullPolicy: IfNotPresent
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: orders-db
+    spec:
+      template:
+        spec:
+          containers:
+          - name: orders-db
+            imagePullPolicy: IfNotPresent
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: rabbitmq
+    spec:
+      template:
+        spec:
+          containers:
+          - name: rabbitmq
+            imagePullPolicy: IfNotPresent
+            command:
+            - sh
+            - -c
+            - ulimit -n 65536 && exec docker-entrypoint.sh rabbitmq-server
+          - name: rabbitmq-exporter
+            imagePullPolicy: IfNotPresent
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: front-end
+    spec:
+      template:
+        spec:
+          containers:
+          - name: front-end
+            resources:
+              limits:
+                cpu: 1000m
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: carts
+    spec:
+      template:
+        spec:
+          containers:
+          - name: carts
+            resources:
+              limits:
+                cpu: 1000m
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: user
+    spec:
+      template:
+        spec:
+          containers:
+          - name: user
+            resources:
+              limits:
+                cpu: 1000m

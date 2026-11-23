@@ -1,0 +1,60 @@
+{
+ "nombre": "e0-capacidad-fina",
+ "descripcion": "E0, parte A, refinamiento: un peldaño de 45 viajes/s entre la última tasa que pasó (40) y la primera que falló (50) en e0-capacidad.json.",
+ "regla_generador": "emision",
+ "out": "material-local/campanas/e0/e0-capacidad-fina.json",
+ "precondiciones": "campana",
+ "estado_esperado": {
+  "no_turbo": 1,
+  "epp": [
+   "performance"
+  ]
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "ref": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "C45",
+   "tasa": 45
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 30,
+  "medida_s": 60,
+  "drenaje_max_s": 120
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 1
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "calentar",
+   "tipo": "calentar",
+   "tasa": 10,
+   "segundos": 120
+  },
+  {
+   "id": "cap-C45",
+   "tipo": "ventana",
+   "brazo": "ref",
+   "nivel": "C45",
+   "etiqueta": "capacidad"
+  }
+ ]
+}

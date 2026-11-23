@@ -1,0 +1,65 @@
+{
+ "nombre": "humo-bloque",
+ "descripcion": "Prueba de humo del arnés: un bloque ABBA de dos brazos idénticos en la copia ss-x, ventanas cortas. No es una campaña. Con el turbo activo el paquete ronda 92 °C casi en reposo, así que esta prueba relaja el umbral de temperatura (97 °C en la precondición y 99 °C en la ventana); las capturas formales usan no_turbo=1 y los umbrales inscritos.",
+ "out": "material-local/tmp/entorno/humo-bloque.json",
+ "precondiciones": {
+  "base": "humo",
+  "temp_max_c": 97
+ },
+ "confinamiento": "auto",
+ "copias": {
+  "ss-x": {
+   "nodeport": 30103
+  }
+ },
+ "brazos": {
+  "A": {
+   "copia": "ss-x",
+   "banderas": []
+  },
+  "B": {
+   "copia": "ss-x",
+   "banderas": []
+  }
+ },
+ "niveles": [
+  {
+   "nombre": "L40",
+   "tasa": 20
+  }
+ ],
+ "ventana": {
+  "reposo_s": 30,
+  "rampa_s": 20,
+  "medida_s": 60,
+  "drenaje_max_s": 90
+ },
+ "parada": {
+  "reintentos": 0,
+  "tope_horas": 1
+ },
+ "pasos": [
+  {
+   "id": "pre",
+   "tipo": "precondiciones"
+  },
+  {
+   "id": "reposo",
+   "tipo": "reposo",
+   "segundos": 30
+  },
+  {
+   "id": "blq",
+   "tipo": "bloques",
+   "bloques": 1,
+   "semilla": 20261114,
+   "niveles": [
+    "L40"
+   ],
+   "diseno": "abba"
+  }
+ ],
+ "estado_esperado": {
+  "temp_max_c": 99
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "name": "campana3",
+ "out": "documentacion/solucion/campana3.json",
+ "freq_ref_khz": 2529964.49,
+ "steps": [
+  {
+   "id": "tracing-on",
+   "type": "tracing",
+   "enabled": true
+  },
+  {
+   "id": "warm-tracing",
+   "type": "warm",
+   "users": 10,
+   "seconds": 120
+  },
+  {
+   "id": "census-A",
+   "type": "census",
+   "copy": "A"
+  },
+  {
+   "id": "census-B",
+   "type": "census",
+   "copy": "B"
+  },
+  {
+   "id": "tracing-off",
+   "type": "tracing",
+   "enabled": false
+  },
+  {
+   "id": "warm",
+   "type": "warm",
+   "users": 10,
+   "seconds": 900
+  },
+  {
+   "id": "equivalence-A",
+   "type": "equivalence",
+   "arm": "A"
+  },
+  {
+   "id": "equivalence-B",
+   "type": "equivalence",
+   "arm": "B"
+  },
+  {
+   "id": "blocks",
+   "type": "blocks",
+   "levels": [
+    10,
+    20
+   ],
+   "blocks": 10,
+   "first": 1,
+   "last": 5,
+   "seed": 20261112,
+   "pause": 0
+  },
+  {
+   "id": "swap",
+   "type": "swap",
+   "seconds": 900
+  },
+  {
+   "id": "equivalence-A-swapped",
+   "type": "equivalence",
+   "arm": "A"
+  },
+  {
+   "id": "equivalence-B-swapped",
+   "type": "equivalence",
+   "arm": "B"
+  },
+  {
+   "id": "blocks",
+   "type": "blocks",
+   "levels": [
+    10,
+    20
+   ],
+   "blocks": 10,
+   "first": 6,
+   "last": 10,
+   "seed": 20261112,
+   "pause": 0
+  },
+  {
+   "id": "calibration",
+   "type": "calibration",
+   "cores": [
+    0,
+    1,
+    2,
+    4,
+    6
+   ],
+   "seconds": 60
+  },
+  {
+   "id": "tracing-on-end",
+   "type": "tracing",
+   "enabled": true
+  },
+  {
+   "id": "warm-tracing-end",
+   "type": "warm",
+   "users": 10,
+   "seconds": 120
+  },
+  {
+   "id": "census-A-end",
+   "type": "census",
+   "copy": "A"
+  },
+  {
+   "id": "census-B-end",
+   "type": "census",
+   "copy": "B"
+  },
+  {
+   "id": "tracing-off-end",
+   "type": "tracing",
+   "enabled": false
+  }
+ ]
+}

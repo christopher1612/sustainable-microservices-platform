@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "processes": {"p1": {"serviceName": "a"}},
+      "spans": [
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://b/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://c/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://d/x"}]},
+        {"processID": "p1", "operationName": "call", "tags": [{"key": "span.kind", "value": "client"}, {"key": "http.url", "value": "http://e/x"}]}
+      ]
+    }
+  ]
+}

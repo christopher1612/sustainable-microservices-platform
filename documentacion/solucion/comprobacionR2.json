@@ -1,0 +1,13 @@
+{
+  "admitidos": 30,
+  "truncado": false,
+  "censo": true,
+  "llamadas": {
+    "carts": 30,
+    "payment": 30,
+    "shipping": 30,
+    "user": 30
+  },
+  "orders_user": 30,
+  "esperado_user": 30
+}

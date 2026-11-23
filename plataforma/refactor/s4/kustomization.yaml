@@ -1,0 +1,19 @@
+# Componente de kustomize: caso construido «estado del envío» para R3 (campaña S4).
+# Añade envios y seguimiento (imagen tesis-envio:1.0, plataforma/refactor/construir.sh envio) y
+# deja queue-master en cero réplicas, porque envios ocupa su papel de consumidor de shipping-task
+# (dos consumidores de la misma cola se repartirían los mensajes).
+# Uso en un overlay:
+#   components:
+#   - ../../../refactor/s4      (ruta relativa al overlay)
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+- despliegue.yaml
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: queue-master
+    spec:
+      replicas: 0

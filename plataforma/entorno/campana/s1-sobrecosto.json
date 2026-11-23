@@ -1,0 +1,37 @@
+{
+ "nombre": "s1-sobrecosto",
+ "descripcion": "S1, paso 5 (captura complementaria, descriptiva): sobrecosto del trazado del front-end. Dos bloques a 10 viajes/s en ss-x con las imágenes de referencia, A = trazado del front-end apagado, B = encendido (solo el front-end; el resto de la copia sin trazado), en orden ABBA y BAAB fijados de antemano; el trazado se conmuta con frontend_trazas/conmutar.py entre ventanas, lo que reinicia el pod del front-end (protocoloS1.md §8).",
+ "out": "material-local/campanas/s1/s1-sobrecosto.json",
+ "precondiciones": "humo",
+ "regla_generador": "emision",
+ "regla_pasos_sin_respuesta": true,
+ "reglas_e0": {"ref_nucleos": 0.0407},
+ "umbral_majfault": 10,
+ "confinamiento": "auto",
+ "copias": {"ss-x": {"nodeport": 30103}},
+ "brazos": {
+  "sin_trazas": {"copia": "ss-x", "banderas": []},
+  "con_trazas": {"copia": "ss-x", "banderas": []}
+ },
+ "niveles": [{"nombre": "C10", "tasa": 10.0}],
+ "ventana": {"reposo_s": 30, "rampa_s": 60, "medida_s": 60, "drenaje_max_s": 120},
+ "parada": {"reintentos": 0, "tope_horas": 2},
+ "pasos": [
+  {"id": "pre", "tipo": "precondiciones"},
+  {"id": "calentar", "tipo": "calentar", "tasa": 10, "segundos": 300, "brazos": ["sin_trazas"]},
+  {"id": "b1-1", "tipo": "ventana", "brazo": "sin_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "on-b1", "tipo": "trazado", "copia": "ss-x", "encender": true, "todo": false},
+  {"id": "b1-2", "tipo": "ventana", "brazo": "con_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "b1-3", "tipo": "ventana", "brazo": "con_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "off-b1", "tipo": "trazado", "copia": "ss-x", "encender": false, "todo": false, "overlay": "plataforma/entorno/campana/ss-x"},
+  {"id": "b1-4", "tipo": "ventana", "brazo": "sin_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "on-b2a", "tipo": "trazado", "copia": "ss-x", "encender": true, "todo": false},
+  {"id": "b2-1", "tipo": "ventana", "brazo": "con_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "off-b2a", "tipo": "trazado", "copia": "ss-x", "encender": false, "todo": false, "overlay": "plataforma/entorno/campana/ss-x"},
+  {"id": "b2-2", "tipo": "ventana", "brazo": "sin_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "b2-3", "tipo": "ventana", "brazo": "sin_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "on-b2b", "tipo": "trazado", "copia": "ss-x", "encender": true, "todo": false},
+  {"id": "b2-4", "tipo": "ventana", "brazo": "con_trazas", "nivel": "C10", "etiqueta": "sobrecosto"},
+  {"id": "off-b2b", "tipo": "trazado", "copia": "ss-x", "encender": false, "todo": false, "overlay": "plataforma/entorno/campana/ss-x"}
+ ]
+}

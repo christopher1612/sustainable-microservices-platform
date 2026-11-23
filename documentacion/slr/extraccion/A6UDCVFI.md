@@ -1,0 +1,66 @@
+# Fila de extracción · `A6UDCVFI`
+
+**Estado:** admitida por la dirección. El PDF recuperado tiene 53 páginas. El abstract afirma que gRPC reduce el consumo frente a MQTT. El experimento mide throughput, error, CCU y CPU/RAM con JMeter y htop. No hay julios ni vatios propios. No es una regla.
+
+**Paper:** Nguyen, Ha, Le, Luong, Vo, Nguyen, Nguyen, Dao y Nguyen. *BMDD: a novel approach for IoT platform (broker-less and microservice architecture, decentralized identity, and dynamic transmission messages).* PeerJ Comput. Sci. 8:e950.  
+**PDF local:** `/home/chris/Zotero/storage/DMA4VANV/Nguyen et al. - 2022 - BMDD A novel approach for IoT platform (broker-less and microservice architecture, decentralized id.pdf` (53 páginas; capa de texto leída con `pdftotext -f N -l N -layout`). Las citas usan la página del PDF (1–53). El folio impreso `N/53` coincide con la página del PDF en p. 2–53; PDF p. 1 no imprime `1/53`. Cabecera de cita: *PeerJ Comput. Sci. 8:e950*. Figuras 1–31: diagramas; valores internos de Figs. 22–25 (carga y RTT) y 29–31 (Wireshark) no leíbles en capa de texto. No se usó la web. No se infiere lo que el paper no escribe. No se usa el abstract como texto completo.
+
+Fuente de la fila: `documentacion/slr/protocoloExtraccion.md`.
+
+| Campo | Registro |
+|---|---|
+| Clave y DOI | `A6UDCVFI`. DOI 10.7717/peerj-cs.950, impreso en PDF p. 1 (`DOI 10.7717/peerj-cs.950`) y en el pie *How to cite*. Received 2 November 2021; accepted 25 March 2022; published 22 April 2022 (PDF p. 1). |
+| Atributo verde | El paper nombra *power consumption*, *energy consumption* y *energy usage*. Puede anclarse como factor de plataforma IoT / protocolo (gRPC frente a MQTT), no como atributo de calidad verde de software. *Greenability*, SCI, carbono, agua: no reportado. El cuerpo cita a Asghari, Rahmani & Javadi (2019): «energy consumption (18%)» entre aspectos para evaluar una plataforma IoT (PDF p. 2) y anuncia que evaluará esos factores salvo el costo. La sección Evaluation no incluye energía: «evaluate the performance, load capacity, and availability of BMDD» (PDF p. 35). El cierre afirma «low power consumption» (PDF p. 46) sin dato. CPU/RAM % de htop no es energía. Citas: «Some of IoT platform evaluation are energy consumption and reliability related to the protocol used in IoT platforms» (PDF p. 3); multiplexing HTTP/2 «saves energy during data transmission» (PDF p. 12). |
+| Métrica, unidad, fuente | Señal de los experimentos: *throughput* (`request/s`), *error* (%), CCU, RTT del streaming, número de mensajes sin error, y «CPU and RAM usage» en % (PDF p. 35–40). Herramientas: Apache Jmeter «to simulate the number of concurrent users (CCUs)» (PDF p. 36); htop «to evaluate CPU and RAM usage for two services CDC and CDS of broker-less architecture» (PDF p. 39–40); Wireshark para paquetes (PDF p. 43). Banco: VM EC2 Singapore, 1 vCPU / 1 GB / 8 GB SSD / Ubuntu 16.04 (Tabla 2, PDF p. 36); Raspberry Pi 3 Model B como gateway (Tabla 3, PDF p. 36). El paper dice *measure* del transfer rate (PDF p. 37) y *evaluate* / *record* / *monitoring* de CPU/RAM y carga. Julios, vatios, kWh, RAPL, Scaphandre, CodeCarbon, medidor de enchufe: no reportado. Energía o potencia de MQTT frente a gRPC en sus pruebas: no reportada (Tabla 4 solo gRPC). Intensidad de carbono, SCI, energía por microservicio/contenedor/petición: no reportado. El 50 % de potencia QoS-0 vs QoS-2 es de Toldinas et al. (2019), no de este experimento (PDF p. 3). |
+| Clase | Plataforma. Propone e implementa BMDD (capas thing / edge / cloud; CSC, CDC, CSS, CDS, DID, RBAC, Kafka, OMS) y la ensaya en seis escenarios (PDF p. 23–46). No es revisión. No es solo medición. Los contrastes broker-less/gRPC vs brokering/MQTT y DID vs SSO son ensayos de la plataforma, no un catálogo de tácticas de MSA. |
+| Condición de activación | Ausente. No hay umbral numérico, smell ni métrica estática que dispare el cambio a gRPC, broker-less o microservicios. El umbral de 180 lpm / 5 min es de la aplicación de salud (PDF p. 27), no de la táctica. «depending on the field of application, the response time of the IoT platform may be distinct» (PDF p. 3) no activa un cambio. Carga de Jmeter: se incrementa CCU o mensajes hasta error; no hay plan de umbral de diseño. |
+| Táctica y trade-off | Cambio propuesto: plataforma broker-less + microservicios; DID (Sidetree / ION) frente a SSO/OAuth; RBAC; gRPC + cola Kafka frente a MQTT; mensajes dinámicos (`Any`) (PDF p. 4–5, 23–25). Costo que el paper reconoce: microservicios «The only weakness of the microservice architecture is the complex deployment» (PDF p. 18, cita Gos & Zabierowski, 2020); gRPC «does not support message caching» y por eso añaden Kafka (PDF p. 16); despliegue de producción (Docker, Jenkins, Kubernetes, ELK) «beyond the scope of the article» (PDF p. 35–36); PoC en EC2 gratuita (PDF p. 35). Trade-off MQTT QoS fiabilidad vs energía: citado de Toldinas, no medido aquí (PDF p. 3). Keep-alive MQTT «to reduce energy consumption» con debilidad de disponibilidad (PDF p. 12). Una táctica de plataforma o de protocolo no se convierte en regla de refactorización. Un CCU o un % de este paper no es un resultado de esta tesis. |
+| Evidencia | Seis escenarios en EC2 + Raspberry Pi + Jmeter + htop + Wireshark. Citas y páginas abajo. Páginas PDF 1–53 verificadas en capa de texto. Valores internos de Figs. 22–25 y 29–31: no verificables. |
+| Limitación declarada | No hay sección *Limitations* ni amenazas a la validez. Alcances que el paper escribe: evaluación detallada de requisitos de seguridad «beyond the scope of this paper» (PDF p. 8); embebido del dispositivo «beyond the scope of this article» (PDF p. 23); producción CI/CD «beyond the scope» (PDF p. 35–36); futuro trabajo en PDF p. 46–47. Ver bloque. |
+| Sirve a | Taxonomía (nombres *broker-less*, *microservice*, gRPC, MQTT, Kafka, DID; *energy/power consumption* como factor de plataforma IoT). Límite de medición (reclama menos potencia y no la mide; htop de % CPU/RAM no es J ni W; Jmeter mide carga, no energía). No a regla. Capa operacional de un sistema en ejecución (Kafka, LB) nombrada, no evaluada como táctica verde. |
+
+## Evidencia (citas breves, páginas del PDF)
+
+1. Objeto. Título *BMDD: a novel approach for IoT platform (broker-less and microservice architecture, decentralized identity, and dynamic transmission messages)* (PDF p. 1). Keywords: «Internet of Things, Broker-less architecture, Microservice architecture, Decentralized identity, Dynamic message, IoT platform, gRPC protocol, Role-based access control, Kafka message queue» (PDF p. 2). Subjects: «Computer Architecture, Computer Networks and Communications» (PDF p. 2).
+
+2. Identificadores. Autores Lam Tran Thanh Nguyen et al.; *PeerJ Comput. Sci. 8:e950*; DOI `10.7717/peerj-cs.950` (PDF p. 1). Additional Information: PDF p. 47.
+
+3. Reclamo de energía (cuerpo, no sustituye a la Evaluation). Factores de plataforma: «response time (27%), cost (18%), energy consumption (18%), reliability (14%), availability (14%), throughput (5%) and security (4%)» (PDF p. 2). «Excluding the cost factor, in this article, we will evaluate the fundamental factors of the IoT platform» (PDF p. 2). MQTT QoS: «energy usage and response time have to trade-off»; «the power consumption of QoS-0 level is only about 50% compared to QoS-2 level» según Toldinas et al. (2019) (PDF p. 3). QoS-2 MQTT «increase the energy usage» (PDF p. 11). Keep-alive «to reduce energy consumption» (PDF p. 12). Multiplexación HTTP/2 de gRPC «saves energy during data transmission» (PDF p. 12). Conclusión: «thanks to the gRPC protocol benefit, BMDD have an excellent performance as well as low power consumption» (PDF p. 46). Ninguna de estas frases trae un julio o un vatio propio.
+
+4. Arquitectura BMDD. Tres capas (PDF p. 23–25, Fig. 9). Thing: gateway con CDC y CSC, gRPC hacia el edge. Edge: CSS, CDS, LB. Cloud: DID, RBAC, MQ (Kafka), OMS, DPS, RTM, DBL. «All messages exchanged between services in BMDD must go through Kafka» (PDF p. 16). Microservicios: «The only weakness of the microservice architecture is the complex deployment» (PDF p. 18).
+
+5. Banco y alcance del PoC. «the services are deployed on Amazon EC2 virtual machines (VMs) in Singapore» (PDF p. 35). Tabla 2: 1 vCPU, 1 GB RAM, 8 GB SSD, Ubuntu 16.04 (PDF p. 36). «we only use Amazon EC2 for implementing the proof-of-concept of the BMDD platform» (PDF p. 35). Gateway: Raspberry Pi module B, Tabla 3 (PDF p. 36). Jmeter: *throughput* (request/s) y *error* (%); «Error is defined as an overloaded service condition leading to the service being idle or unresponsive» (PDF p. 36). Evaluation: «performance, load capacity, and availability» (PDF p. 35). Energía no está en esa lista.
+
+6. Escenario 1 (carga, recolección). Broker-less/gRPC vs brokering/MQTT. Cuerpo: «the broker-less architecture using the gRPC protocol provides two times higher throughput»; «better load capacity (700 CCUs) compared to brokering architecture (500 CCUs)» (PDF p. 37). Discusión: «the BMDD can handle 600 CCUs without error while systems using MQTT only have a maximum of 400 CCUs»; «throughput two times higher» (PDF p. 46). Se registran ambas parejas; no se reconcilian. Puntos de Figs. 22–23: no verificables en capa de texto.
+
+7. Escenario 2 (streaming). «measure the message transfer rate»; RTT «from when the message is sent at CDC to when it is received in MQ» (PDF p. 37–38). Discusión: «the BMDD can stream 50,000 messages without error while the maximum of the system using MQTT is 400 messages» (PDF p. 46). Esas cifras no aparecen en la prosa de Evaluation; Figs. 24–25 no leíbles. Tabla 4, solo broker-less/gRPC, htop (PDF p. 40): CDC en Pi, 50 000 msgs: CPU 0,3 % / RAM 2,5 %; 100 000: 0,7 % / 2,7 %. CDS en EC2, 50 000: CPU 8,2 % / RAM 1,9 %; 100 000: 10,5 % / 2,1 %. «at no-load and 10,000 messages, we recorded a consumption level of 0»; «resource consumption is very low for the high load case (50,000–10,000 messages)» (PDF p. 40; el rango 50 000–10 000 está así en el PDF). El paper llama *consumption* a CPU/RAM, no a energía.
+
+8. Escenario 3 (autenticación). SSO (CAS Apereo + OAuth) vs DID, ambos en EC2 Tabla 2; Jmeter (PDF p. 40–41). Tablas 5–6, SSO: request token falla en 500 CCU (error 13,3 %); resolve error 9,8 % en 500 CCU (PDF p. 42). Tablas 7–8, DID: request token 0 % error hasta 2 000 CCU (throughput 191,6 request/s); resolve 5 % error en 1 000 CCU y «–» en 2 000 (PDF p. 42). Introducción: DID «only about 0.9 s–1.1 s» (PDF p. 4); esa latencia no reaparece en las tablas.
+
+9. Escenarios 4–6. Disponibilidad: apagan CSS y el broker MQTT; BMDD sigue transfiriendo datos y pierde el control; MQTT se detiene entero (PDF p. 41–42). Mensaje dinámico: gateway con CSC+CDC en Go sobre Pi; gRPC en otros módulos «perfectly possible» (PDF p. 43); no hay métrica. Seguridad: Wireshark; MQTT en claro («topic is “thanh-lam” and message is “Hello Thanh Lam”»); gRPC «packet encryption» (PDF p. 44). DID vía «Microsoft ION platform» (PDF p. 44). Figs. 29–31: no verificables.
+
+10. Cierre y trabajo futuro. Cinco contribuciones «demonstrated through the five test scenarios» (PDF p. 46); el Evaluation lista seis. Futuro: «The current performance can be executed in 500 CCU» (PDF p. 46); filtro con IA; FHE en Kafka; ABAC (PDF p. 46–47). Código en GitHub (PDF p. 29 y 48).
+
+## Limitación declarada (el paper)
+
+- «It was beyond the scope of this paper to provide a detailed assessment of data security requirements» (PDF p. 8).
+- El embebido de información en el dispositivo «is beyond the scope of this article» (PDF p. 23).
+- Docker, Jenkins, Kubernetes, ELK: «beyond the scope of the article» (PDF p. 35–36).
+- «we only use Amazon EC2 for implementing the proof-of-concept» (PDF p. 35).
+- Futuro trabajo: rendimiento / error en «massive request token»; 500 CCU actuales; filtrado inteligente; FHE; ABAC (PDF p. 46–47).
+- Amenazas a la validez, sección *Limitations*, repeticiones del load test, medición de energía o potencia, sonda distinta de htop/Jmeter/Wireshark: no reportado.
+
+## Campos o subcampos no reportados
+
+- Medición propia de *power consumption* / *energy consumption* (J, W, kWh) de BMDD o del contraste gRPC vs MQTT.
+- *Greenability*, SCI, carbono, agua, intensidad de carbono.
+- RAPL, Scaphandre, PowerStat, CodeCarbon, medidor de enchufe u otra sonda energética.
+- Energía o potencia por microservicio, contenedor, petición o mensaje.
+- Condición de activación explícita (umbral, smell, métrica estática) para aplicar broker-less, gRPC o microservicios.
+- Número de repeticiones, calentamiento y plan de carga más allá de «gradually increased» CCU/mensajes.
+- Sección de amenazas a la validez o *Limitations*.
+- Valores internos de las Figuras 22–25 (throughput, CCU, RTT, mensajes) y 29–31 (capturas).
+- Reconciliación de CCU: 700 vs 500 (PDF p. 37), 600 vs 400 (PDF p. 46) y «500 CCU» del futuro trabajo (PDF p. 46); de «50,000–10,000 messages» (PDF p. 40) con las columnas 50 000 y 100 000 de la Tabla 4; de 0,9 s–1,1 s (PDF p. 4) con Tablas 7–8.
+- Folio impreso `1/53` en PDF p. 1.
+
+Un % de CPU, un CCU o la frase «low power consumption» no es un resultado de esta tesis. El cambio gRPC / broker-less / microservicios no se copia como regla de refactorización.

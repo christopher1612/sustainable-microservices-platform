@@ -1,0 +1,1235 @@
+{
+ "meta": {
+  "params": {
+   "name": "sintetico"
+  },
+  "arms": {
+   "A": {},
+   "B": {}
+  }
+ },
+ "steps": {
+  "blocks-L10-b1-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 1,
+     "position": 1,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:10:01Z",
+     "utc_close": "2026-01-01T01:10:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 51.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 114.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3110.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b1-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 1,
+     "position": 2,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:10:02Z",
+     "utc_close": "2026-01-01T01:10:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 41.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 102.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3010.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b1-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 1,
+     "position": 3,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:10:03Z",
+     "utc_close": "2026-01-01T01:10:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 41.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 102.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3010.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b1-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 1,
+     "position": 4,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:10:04Z",
+     "utc_close": "2026-01-01T01:10:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 51.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 114.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3110.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b2-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 2,
+     "position": 1,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:10:01Z",
+     "utc_close": "2026-01-01T02:10:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 42.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 104.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3020.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b2-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 2,
+     "position": 2,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:10:02Z",
+     "utc_close": "2026-01-01T02:10:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 52.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 116.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3120.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b2-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 2,
+     "position": 3,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:10:03Z",
+     "utc_close": "2026-01-01T02:10:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 52.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 116.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3120.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b2-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 2,
+     "position": 4,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:10:04Z",
+     "utc_close": "2026-01-01T02:10:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 42.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 104.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3020.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b3-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 3,
+     "position": 1,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:10:01Z",
+     "utc_close": "2026-01-01T03:10:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 53.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 118.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3130.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b3-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 3,
+     "position": 2,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:10:02Z",
+     "utc_close": "2026-01-01T03:10:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 43.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 106.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3030.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b3-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 10,
+     "block": 3,
+     "position": 3,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:10:03Z",
+     "utc_close": "2026-01-01T03:10:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 43.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 106.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3030.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L10-b3-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 10,
+     "block": 3,
+     "position": 4,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:10:04Z",
+     "utc_close": "2026-01-01T03:10:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 53.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 118.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3130.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 1000,
+      "throughput_per_s": 5.555555555555555,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b1-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 1,
+     "position": 1,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:20:01Z",
+     "utc_close": "2026-01-01T01:20:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 51.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 114.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3110.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b1-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 1,
+     "position": 2,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:20:02Z",
+     "utc_close": "2026-01-01T01:20:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 41.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 102.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3010.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b1-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 1,
+     "position": 3,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:20:03Z",
+     "utc_close": "2026-01-01T01:20:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 41.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 102.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3010.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b1-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 1,
+     "position": 4,
+     "order": "ABBA",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T01:20:04Z",
+     "utc_close": "2026-01-01T01:20:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 51.0
+        },
+        "srv-b": {
+         "cpu_s": 31.0
+        },
+        "_total": {
+         "cpu_s": 114.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3110.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b2-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 2,
+     "position": 1,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:20:01Z",
+     "utc_close": "2026-01-01T02:20:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 42.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 104.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3020.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b2-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 2,
+     "position": 2,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:20:02Z",
+     "utc_close": "2026-01-01T02:20:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 52.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 116.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3120.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b2-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 2,
+     "position": 3,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:20:03Z",
+     "utc_close": "2026-01-01T02:20:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 52.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 116.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3120.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b2-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 2,
+     "position": 4,
+     "order": "BAAB",
+     "phase": "inicial",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T02:20:04Z",
+     "utc_close": "2026-01-01T02:20:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 42.0
+        },
+        "srv-b": {
+         "cpu_s": 32.0
+        },
+        "_total": {
+         "cpu_s": 104.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3020.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b3-1": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 3,
+     "position": 1,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:20:01Z",
+     "utc_close": "2026-01-01T03:20:31Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 53.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 118.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3130.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b3-2": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 3,
+     "position": 2,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:20:02Z",
+     "utc_close": "2026-01-01T03:20:32Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 43.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 106.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3030.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b3-3": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "B",
+     "namespace": "ns-b",
+     "level": 20,
+     "block": 3,
+     "position": 3,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": true,
+     "reasons": [],
+     "utc_open": "2026-01-01T03:20:03Z",
+     "utc_close": "2026-01-01T03:20:33Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-b": {
+        "srv-a": {
+         "cpu_s": 43.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 106.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3030.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": true
+  },
+  "blocks-L20-b3-4": {
+   "type": "window",
+   "attempts": [
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 3,
+     "position": 4,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": false,
+     "reasons": [
+      "swap: pswpout +700 over 90 pages allowed"
+     ],
+     "utc_open": "2026-01-01T03:20:04Z",
+     "utc_close": "2026-01-01T03:20:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 53.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 118.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3130.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    },
+    {
+     "copy": "A",
+     "namespace": "ns-a",
+     "level": 20,
+     "block": 3,
+     "position": 4,
+     "order": "ABBA",
+     "phase": "intercambio",
+     "valid": false,
+     "reasons": [
+      "swap: pswpout +500 over 90 pages allowed"
+     ],
+     "utc_open": "2026-01-01T03:20:04Z",
+     "utc_close": "2026-01-01T03:20:34Z",
+     "counters": {
+      "duration_s": 180.0,
+      "cpu": {
+       "_missing": [],
+       "ns-a": {
+        "srv-a": {
+         "cpu_s": 53.0
+        },
+        "srv-b": {
+         "cpu_s": 33.0
+        },
+        "_total": {
+         "cpu_s": 118.0
+        }
+       }
+      },
+      "rapl_j": {
+       "package": 3130.0,
+       "dram": 300.0
+      },
+      "host_cpu_s": 900.0
+     },
+     "journeys": {
+      "orders_in_window": 2000,
+      "throughput_per_s": 11.11111111111111,
+      "order_latency_p50_s": 0.05,
+      "order_latency_p95_s": 0.2,
+      "journey_latency_p50_s": 0.4
+     }
+    }
+   ],
+   "final": true,
+   "valid": false
+  }
+ }
+}

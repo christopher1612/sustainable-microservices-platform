@@ -1,0 +1,1127 @@
+{
+ "censos": {
+  "censo-divisas": {
+   "admitidos": 40,
+   "archivo_trazas": "b2-viajes/censo-divisas-jaeger.json.gz",
+   "aristas_trazas": 12,
+   "errores": [],
+   "jaeger_estable": true,
+   "llamadas_por_viaje_contadores": 59.0,
+   "llamadas_por_viaje_trazas": 64.0,
+   "ok": true,
+   "por_arista_trazas": {
+    "checkoutservice→cartservice": 2.0,
+    "checkoutservice→emailservice": 1.0,
+    "checkoutservice→paymentservice": 1.0,
+    "checkoutservice→productcatalogservice": 2.0,
+    "checkoutservice→shippingservice": 2.0,
+    "frontend→adservice": 3.0,
+    "frontend→cartservice": 7.0,
+    "frontend→checkoutservice": 1.0,
+    "frontend→productcatalogservice": 33.0,
+    "frontend→recommendationservice": 5.0,
+    "frontend→shippingservice": 2.0,
+    "recommendationservice→productcatalogservice": 5.0
+   },
+   "sha256_trazas": "9a8edc6262ad246b987c392e79345364607613c20ef9bd0fdeac16d4df7bd529",
+   "truncado": false,
+   "variante": "divisas",
+   "viajes": 40
+  },
+  "censo-fin": {
+   "admitidos": 40,
+   "archivo_trazas": "b2-viajes/censo-fin-jaeger.json.gz",
+   "aristas_trazas": 14,
+   "errores": [],
+   "jaeger_estable": true,
+   "llamadas_por_viaje_contadores": 60.0,
+   "llamadas_por_viaje_trazas": 65.0,
+   "ok": true,
+   "por_arista_trazas": {
+    "checkoutservice→cartservice": 2.0,
+    "checkoutservice→currencyservice": 3.0,
+    "checkoutservice→emailservice": 1.0,
+    "checkoutservice→paymentservice": 1.0,
+    "checkoutservice→productcatalogservice": 1.0,
+    "checkoutservice→shippingservice": 2.0,
+    "frontend→adservice": 3.0,
+    "frontend→cartservice": 7.0,
+    "frontend→checkoutservice": 1.0,
+    "frontend→currencyservice": 22.0,
+    "frontend→productcatalogservice": 10.0,
+    "frontend→recommendationservice": 5.0,
+    "frontend→shippingservice": 2.0,
+    "recommendationservice→productcatalogservice": 5.0
+   },
+   "sha256_trazas": "aafc99ed44a16f5a1a04345c7970e5bdedddc936b70914a02762272e3e0951fa",
+   "truncado": false,
+   "variante": "lote",
+   "viajes": 40
+  },
+  "censo-lote": {
+   "admitidos": 40,
+   "archivo_trazas": "b2-viajes/censo-lote-jaeger.json.gz",
+   "aristas_trazas": 14,
+   "errores": [],
+   "jaeger_estable": true,
+   "llamadas_por_viaje_contadores": 60.0,
+   "llamadas_por_viaje_trazas": 65.0,
+   "ok": true,
+   "por_arista_trazas": {
+    "checkoutservice→cartservice": 2.0,
+    "checkoutservice→currencyservice": 3.0,
+    "checkoutservice→emailservice": 1.0,
+    "checkoutservice→paymentservice": 1.0,
+    "checkoutservice→productcatalogservice": 1.0,
+    "checkoutservice→shippingservice": 2.0,
+    "frontend→adservice": 3.0,
+    "frontend→cartservice": 7.0,
+    "frontend→checkoutservice": 1.0,
+    "frontend→currencyservice": 22.0,
+    "frontend→productcatalogservice": 10.0,
+    "frontend→recommendationservice": 5.0,
+    "frontend→shippingservice": 2.0,
+    "recommendationservice→productcatalogservice": 5.0
+   },
+   "sha256_trazas": "d7331e3a5e7677e9429cdc03d18b68925281269257210d87b19b58b334ebba5f",
+   "truncado": false,
+   "variante": "lote",
+   "viajes": 40
+  },
+  "censo-ref": {
+   "admitidos": 40,
+   "archivo_trazas": "b2-viajes/censo-ref-jaeger.json.gz",
+   "aristas_trazas": 14,
+   "errores": [],
+   "jaeger_estable": true,
+   "llamadas_por_viaje_contadores": 84.0,
+   "llamadas_por_viaje_trazas": 89.0,
+   "ok": true,
+   "por_arista_trazas": {
+    "checkoutservice→cartservice": 2.0,
+    "checkoutservice→currencyservice": 3.0,
+    "checkoutservice→emailservice": 1.0,
+    "checkoutservice→paymentservice": 1.0,
+    "checkoutservice→productcatalogservice": 2.0,
+    "checkoutservice→shippingservice": 2.0,
+    "frontend→adservice": 3.0,
+    "frontend→cartservice": 7.0,
+    "frontend→checkoutservice": 1.0,
+    "frontend→currencyservice": 22.0,
+    "frontend→productcatalogservice": 33.0,
+    "frontend→recommendationservice": 5.0,
+    "frontend→shippingservice": 2.0,
+    "recommendationservice→productcatalogservice": 5.0
+   },
+   "sha256_trazas": "b052f8afa0989fff208354d5789a09030477c76744e30da6f249f6b1d659534f",
+   "truncado": false,
+   "variante": "base",
+   "viajes": 40
+  }
+ },
+ "controles_negativos": {
+  "cpu_adservice_divisas": {
+   "equivalente": false,
+   "hl_relativo": -0.050901,
+   "ic90_relativo": [
+    -0.057265,
+    -0.044928
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    1.0,
+    1.53e-05
+   ]
+  },
+  "cpu_adservice_lote": {
+   "equivalente": true,
+   "hl_relativo": -0.007661,
+   "ic90_relativo": [
+    -0.013425,
+    -0.000873
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    0.000458,
+    0.000183
+   ]
+  },
+  "cpu_cartservice_divisas": {
+   "equivalente": false,
+   "hl_relativo": -0.024407,
+   "ic90_relativo": [
+    -0.025481,
+    -0.023663
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    1.0,
+    1.53e-05
+   ]
+  },
+  "cpu_cartservice_lote": {
+   "equivalente": true,
+   "hl_relativo": -0.003291,
+   "ic90_relativo": [
+    -0.004064,
+    -0.002584
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    1.53e-05,
+    1.53e-05
+   ]
+  },
+  "cpu_currencyservice_lote": {
+   "equivalente": false,
+   "hl_relativo": -0.020588,
+   "ic90_relativo": [
+    -0.022493,
+    -0.019138
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    0.817,
+    1.53e-05
+   ]
+  },
+  "cpu_shippingservice_divisas": {
+   "equivalente": false,
+   "hl_relativo": -0.047178,
+   "ic90_relativo": [
+    -0.049004,
+    -0.045534
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    1.0,
+    1.53e-05
+   ]
+  },
+  "cpu_shippingservice_lote": {
+   "equivalente": true,
+   "hl_relativo": 0.016783,
+   "ic90_relativo": [
+    0.014832,
+    0.018536
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    1.53e-05,
+    0.00258
+   ]
+  }
+ },
+ "descriptivos": {
+  "balance_lote": {
+   "criterio": "neta si el aumento de productcatalogservice no supera la bajada de frontend (estimaciones HL)",
+   "delta_frontend_us_por_viaje": {
+    "hl": -6304.639142767,
+    "ic95_walsh": [
+     -6463.436571061,
+     -6145.803596682
+    ],
+    "n": 16
+   },
+   "delta_productcatalogservice_us_por_viaje": {
+    "hl": -6617.041786437,
+    "ic95_walsh": [
+     -6713.387618991,
+     -6523.642800628
+    ],
+    "n": 16
+   },
+   "delta_suma_us_por_viaje": {
+    "hl": -12924.403520046,
+    "ic95_walsh": [
+     -13181.377180486,
+     -12667.429859606
+    ],
+    "n": 16
+   },
+   "lectura": "neta"
+  },
+  "cpu_namespace_ms_por_viaje": {
+   "L40": {
+    "divisas": 70.1574,
+    "lote": 80.4033,
+    "ref": 94.635
+   },
+   "L75": {
+    "divisas": 71.3329,
+    "lote": 81.5715,
+    "ref": 95.3948
+   }
+  },
+  "cpu_por_llamada_eliminada": {
+   "divisas": {
+    "cpu_us_por_llamada_eliminada": -968.646,
+    "delta_cpu_us_por_viaje": {
+     "hl": -24243.263844208,
+     "ic95_walsh": [
+      -24415.2375835,
+      -24088.786387054
+     ],
+     "n": 16
+    },
+    "llamadas_eliminadas_por_viaje": 25.028,
+    "nota": "llamadas de frontend y checkoutservice por los contadores (sin rec→pcat, que no cambia)"
+   },
+   "lote": {
+    "cpu_us_por_llamada_eliminada": -584.849,
+    "delta_cpu_us_por_viaje": {
+     "hl": -14049.241482686,
+     "ic95_walsh": [
+      -14248.745347683,
+      -13896.240243117
+     ],
+     "n": 16
+    },
+    "llamadas_eliminadas_por_viaje": 24.022,
+    "nota": "llamadas de frontend y checkoutservice por los contadores (sin rec→pcat, que no cambia)"
+   }
+  },
+  "llamadas_por_viaje_contadores": {
+   "divisas": 58.998,
+   "lote": 60.004,
+   "ref": 84.026
+  },
+  "manipulacion_por_ventana": {
+   "divisas": {
+    "co_llamadas.por_servicio.cartservice": 2.0,
+    "co_llamadas.por_servicio.currencyservice": 0.0,
+    "co_llamadas.por_servicio.emailservice": 1.0,
+    "co_llamadas.por_servicio.paymentservice": 1.0,
+    "co_llamadas.por_servicio.productcatalogservice": 2.0,
+    "co_llamadas.por_servicio.shippingservice": 2.0,
+    "f_llamadas.por_servicio.adservice": 3.0,
+    "f_llamadas.por_servicio.cartservice": 7.0,
+    "f_llamadas.por_servicio.checkoutservice": 1.0,
+    "f_llamadas.por_servicio.currencyservice": 0.0,
+    "f_llamadas.por_servicio.productcatalogservice": 33.0,
+    "f_llamadas.por_servicio.recommendationservice": 5.0,
+    "f_llamadas.por_servicio.shippingservice": 2.0
+   },
+   "lote": {
+    "co_llamadas.por_servicio.cartservice": 2.0,
+    "co_llamadas.por_servicio.currencyservice": 3.0,
+    "co_llamadas.por_servicio.emailservice": 1.0,
+    "co_llamadas.por_servicio.paymentservice": 1.0,
+    "co_llamadas.por_servicio.productcatalogservice": 1.0,
+    "co_llamadas.por_servicio.shippingservice": 2.0,
+    "f_llamadas.por_servicio.adservice": 3.0,
+    "f_llamadas.por_servicio.cartservice": 7.001,
+    "f_llamadas.por_servicio.checkoutservice": 1.0,
+    "f_llamadas.por_servicio.currencyservice": 22.002,
+    "f_llamadas.por_servicio.productcatalogservice": 10.001,
+    "f_llamadas.por_servicio.recommendationservice": 5.001,
+    "f_llamadas.por_servicio.shippingservice": 2.0
+   },
+   "ref": {
+    "co_llamadas.por_servicio.cartservice": 2.0,
+    "co_llamadas.por_servicio.currencyservice": 3.0,
+    "co_llamadas.por_servicio.emailservice": 1.0,
+    "co_llamadas.por_servicio.paymentservice": 1.0,
+    "co_llamadas.por_servicio.productcatalogservice": 2.0,
+    "co_llamadas.por_servicio.shippingservice": 2.0,
+    "f_llamadas.por_servicio.adservice": 3.001,
+    "f_llamadas.por_servicio.cartservice": 7.002,
+    "f_llamadas.por_servicio.checkoutservice": 1.001,
+    "f_llamadas.por_servicio.currencyservice": 22.007,
+    "f_llamadas.por_servicio.productcatalogservice": 33.012,
+    "f_llamadas.por_servicio.recommendationservice": 5.002,
+    "f_llamadas.por_servicio.shippingservice": 2.001
+   }
+  },
+  "por_nivel": {
+   "L40": {
+    "divisas": {
+     "hl_relativo": -0.258406,
+     "ic95_relativo": [
+      -0.262029,
+      -0.25725
+     ],
+     "n": 8
+    },
+    "lote": {
+     "hl_relativo": -0.150748,
+     "ic95_relativo": [
+      -0.15438,
+      -0.149965
+     ],
+     "n": 8
+    }
+   },
+   "L75": {
+    "divisas": {
+     "hl_relativo": -0.25217,
+     "ic95_relativo": [
+      -0.252674,
+      -0.250897
+     ],
+     "n": 8
+    },
+    "lote": {
+     "hl_relativo": -0.144967,
+     "ic95_relativo": [
+      -0.145941,
+      -0.144469
+     ],
+     "n": 8
+    }
+   }
+  },
+  "servicios": {
+   "adservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 1.3546,
+     "lote": 1.4284,
+     "ref": 1.4276
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.073174169,
+      "ic95_walsh": [
+       -0.085292893,
+       -0.062276508
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.050901,
+     "ic95_relativo": [
+      -0.059017,
+      -0.044048
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.010990962,
+      "ic95_walsh": [
+       -0.020902332,
+       0.003788366
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.007661,
+     "ic95_relativo": [
+      -0.014524,
+      0.002163
+     ],
+     "n": 16
+    }
+   },
+   "cartservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 11.2737,
+     "lote": 11.5182,
+     "ref": 11.5467
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.282173097,
+      "ic95_walsh": [
+       -0.297172911,
+       -0.271717117
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.024407,
+     "ic95_relativo": [
+      -0.02574,
+      -0.023598
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.038062682,
+      "ic95_walsh": [
+       -0.048457325,
+       -0.027314906
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.003291,
+     "ic95_relativo": [
+      -0.004192,
+      -0.002371
+     ],
+     "n": 16
+    }
+   },
+   "checkoutservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 3.4527,
+     "lote": 4.3029,
+     "ref": 4.6573
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -1.194849246,
+      "ic95_walsh": [
+       -1.20645681,
+       -1.181438712
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.25704,
+     "ic95_relativo": [
+      -0.258261,
+      -0.255676
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.343443665,
+      "ic95_walsh": [
+       -0.352258684,
+       -0.335872767
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.073856,
+     "ic95_relativo": [
+      -0.075673,
+      -0.072422
+     ],
+     "n": 16
+    }
+   },
+   "currencyservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 0.0156,
+     "lote": 13.7927,
+     "ref": 14.0811
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -14.057663793,
+      "ic95_walsh": [
+       -14.08808702,
+       -14.028076663
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.998946,
+     "ic95_relativo": [
+      -0.99918,
+      -0.998715
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.289128884,
+      "ic95_walsh": [
+       -0.319960053,
+       -0.266348049
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.020588,
+     "ic95_relativo": [
+      -0.022759,
+      -0.018972
+     ],
+     "n": 16
+    }
+   },
+   "emailservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 1.5558,
+     "lote": 1.5655,
+     "ref": 1.6009
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.036467453,
+      "ic95_walsh": [
+       -0.041016045,
+       -0.030992122
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.022982,
+     "ic95_relativo": [
+      -0.025512,
+      -0.01959
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.026375233,
+      "ic95_walsh": [
+       -0.030537081,
+       -0.022519908
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.016436,
+     "ic95_relativo": [
+      -0.019101,
+      -0.014153
+     ],
+     "n": 16
+    }
+   },
+   "frontend": {
+    "cpu_ms_por_viaje": {
+     "divisas": 23.5454,
+     "lote": 24.4041,
+     "ref": 30.7138
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -7.194626144,
+      "ic95_walsh": [
+       -7.467467914,
+       -6.891037967
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.234125,
+     "ic95_relativo": [
+      -0.240655,
+      -0.226699
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -6.304639143,
+      "ic95_walsh": [
+       -6.463436571,
+       -6.145803597
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.205154,
+     "ic95_relativo": [
+      -0.207866,
+      -0.202232
+     ],
+     "n": 16
+    }
+   },
+   "paymentservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 0.8019,
+     "lote": 0.7922,
+     "ref": 0.8042
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.00329319,
+      "ic95_walsh": [
+       -0.009694779,
+       0.001125983
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.003948,
+     "ic95_relativo": [
+      -0.012204,
+      0.001608
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.008254361,
+      "ic95_walsh": [
+       -0.011168225,
+       -0.005328184
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.010318,
+     "ic95_relativo": [
+      -0.014033,
+      -0.006597
+     ],
+     "n": 16
+    }
+   },
+   "productcatalogservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 12.4546,
+     "lote": 6.2452,
+     "ref": 12.8535
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.412685019,
+      "ic95_walsh": [
+       -0.432750079,
+       -0.392788626
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.031996,
+     "ic95_relativo": [
+      -0.033581,
+      -0.030577
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -6.617041786,
+      "ic95_walsh": [
+       -6.713387619,
+       -6.523642801
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.51456,
+     "ic95_relativo": [
+      -0.519164,
+      -0.510296
+     ],
+     "n": 16
+    }
+   },
+   "recommendationservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 13.659,
+     "lote": 14.0772,
+     "ref": 14.6085
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.864017241,
+      "ic95_walsh": [
+       -0.939220371,
+       -0.80568367
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.059007,
+     "ic95_relativo": [
+      -0.062811,
+      -0.056405
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.475238677,
+      "ic95_walsh": [
+       -0.521788916,
+       -0.41782088
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.032944,
+     "ic95_relativo": [
+      -0.035216,
+      -0.028394
+     ],
+     "n": 16
+    }
+   },
+   "redis-cart": {
+    "cpu_ms_por_viaje": {
+     "divisas": 0.719,
+     "lote": 0.7578,
+     "ref": 0.7663
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.048689657,
+      "ic95_walsh": [
+       -0.050775829,
+       -0.046061871
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.063071,
+     "ic95_relativo": [
+      -0.067187,
+      -0.058886
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": -0.00951126,
+      "ic95_walsh": [
+       -0.010546833,
+       -0.008049978
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.012592,
+     "ic95_relativo": [
+      -0.013668,
+      -0.010457
+     ],
+     "n": 16
+    }
+   },
+   "shippingservice": {
+    "cpu_ms_por_viaje": {
+     "divisas": 1.9241,
+     "lote": 2.0541,
+     "ref": 2.0246
+    },
+    "divisas_vs_ref": {
+     "delta_ms": {
+      "hl": -0.095456901,
+      "ic95_walsh": [
+       -0.099948497,
+       -0.09076767
+      ],
+      "n": 16
+     },
+     "hl_relativo": -0.047178,
+     "ic95_relativo": [
+      -0.049335,
+      -0.045162
+     ],
+     "n": 16
+    },
+    "lote_vs_ref": {
+     "delta_ms": {
+      "hl": 0.033876952,
+      "ic95_walsh": [
+       0.029868973,
+       0.038247685
+      ],
+      "n": 16
+     },
+     "hl_relativo": 0.016783,
+     "ic95_relativo": [
+      0.014727,
+      0.019021
+     ],
+     "n": 16
+    }
+   }
+  }
+ },
+ "efecto_minimo_detectable_b0": {
+  "relativo": 0.001248,
+  "unidades": 16
+ },
+ "equivalencia_funcional": {
+  "equivalencia": {
+   "codigo": 0,
+   "ok": true
+  }
+ },
+ "esquema": "b2/resultados",
+ "hipotesis": {
+  "H1": {
+   "cola": "menor",
+   "contraste": "log(lote/ref)",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": -0.147923,
+     "ic95_relativo": [
+      -0.15067,
+      -0.145679
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    },
+    "cpu_par_H1": {
+     "contrastada": true,
+     "hl_relativo": -0.275055,
+     "ic95_relativo": [
+      -0.278077,
+      -0.271813
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    },
+    "instrucciones_namespace": {
+     "hl_relativo": -0.155275,
+     "ic95_relativo": [
+      -0.157222,
+      -0.153692
+     ],
+     "n": 16
+    },
+    "instrucciones_par_H1": {
+     "hl_relativo": -0.279851,
+     "ic95_relativo": [
+      -0.283215,
+      -0.276682
+     ],
+     "n": 16
+    },
+    "rapl_package": {
+     "contrastada": true,
+     "hl_relativo": -0.083556,
+     "ic95_relativo": [
+      -0.088967,
+      -0.078166
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    }
+   },
+   "nivel_holm": 0.025
+  },
+  "H2": {
+   "cola": "menor",
+   "contraste": "log(divisas/ref)",
+   "metricas": {
+    "cpu_namespace": {
+     "contrastada": true,
+     "hl_relativo": -0.255316,
+     "ic95_relativo": [
+      -0.258145,
+      -0.252631
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    },
+    "cpu_par_H2": {
+     "contrastada": true,
+     "hl_relativo": -0.453892,
+     "ic95_relativo": [
+      -0.456334,
+      -0.451151
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    },
+    "instrucciones_namespace": {
+     "hl_relativo": -0.233161,
+     "ic95_relativo": [
+      -0.234669,
+      -0.231193
+     ],
+     "n": 16
+    },
+    "instrucciones_par_H2": {
+     "hl_relativo": -0.410518,
+     "ic95_relativo": [
+      -0.412966,
+      -0.407557
+     ],
+     "n": 16
+    },
+    "rapl_package": {
+     "contrastada": true,
+     "hl_relativo": -0.153816,
+     "ic95_relativo": [
+      -0.15906,
+      -0.146683
+     ],
+     "n": 16,
+     "p": 1.53e-05,
+     "rechaza": true
+    }
+   },
+   "nivel_holm": 0.05
+  }
+ },
+ "kernel": [
+  "7.2.11-arch1-1"
+ ],
+ "latencia_p95_no_inferioridad": {
+  "divisas": {
+   "hl_relativo": -0.324124,
+   "ic90_relativo": [
+    -0.335485,
+    -0.314899
+   ],
+   "margen": 0.05,
+   "n": 16,
+   "no_inferior": true,
+   "p": 1.53e-05
+  },
+  "lote": {
+   "hl_relativo": -0.126403,
+   "ic90_relativo": [
+    -0.135411,
+    -0.118259
+   ],
+   "margen": 0.05,
+   "n": 16,
+   "no_inferior": true,
+   "p": 1.53e-05
+  }
+ },
+ "latencia_por_paso_nota": null,
+ "latencia_por_paso_p95": {
+  "divisas": {
+   "GET /": {
+    "hl_relativo": -0.714685,
+    "ic95_relativo": [
+     -0.730088,
+     -0.698266
+    ],
+    "n": 16
+   },
+   "GET /cart": {
+    "hl_relativo": -0.306805,
+    "ic95_relativo": [
+     -0.324799,
+     -0.28729
+    ],
+    "n": 16
+   },
+   "GET /product/{id}": {
+    "hl_relativo": -0.195739,
+    "ic95_relativo": [
+     -0.211365,
+     -0.182377
+    ],
+    "n": 16
+   },
+   "POST /cart": {
+    "hl_relativo": -0.130623,
+    "ic95_relativo": [
+     -0.15062,
+     -0.113464
+    ],
+    "n": 16
+   },
+   "POST /cart/checkout": {
+    "hl_relativo": -0.277881,
+    "ic95_relativo": [
+     -0.288702,
+     -0.267653
+    ],
+    "n": 16
+   }
+  },
+  "lote": {
+   "GET /": {
+    "hl_relativo": -0.040192,
+    "ic95_relativo": [
+     -0.051525,
+     -0.02834
+    ],
+    "n": 16
+   },
+   "GET /cart": {
+    "hl_relativo": -0.180293,
+    "ic95_relativo": [
+     -0.190673,
+     -0.168432
+    ],
+    "n": 16
+   },
+   "GET /product/{id}": {
+    "hl_relativo": -0.128477,
+    "ic95_relativo": [
+     -0.137824,
+     -0.118321
+    ],
+    "n": 16
+   },
+   "POST /cart": {
+    "hl_relativo": -0.060322,
+    "ic95_relativo": [
+     -0.073042,
+     -0.047577
+    ],
+    "n": 16
+   },
+   "POST /cart/checkout": {
+    "hl_relativo": -0.133266,
+    "ic95_relativo": [
+     -0.143242,
+     -0.123965
+    ],
+    "n": 16
+   }
+  }
+ },
+ "p_principal": {
+  "H1": 1.53e-05,
+  "H2": 1.53e-05
+ },
+ "protocolo": "documentacion/solucion/protocoloB2.md",
+ "sensibilidad": {
+  "modelo": {
+   "divisas_vs_ref": -0.255445,
+   "lote_vs_ref": -0.148244,
+   "ventanas": 48
+  },
+  "sin_primer_bloque": {
+   "divisas": {
+    "hl_relativo": -0.255414,
+    "ic95_relativo": [
+     -0.258298,
+     -0.252631
+    ],
+    "n": 14
+   },
+   "lote": {
+    "hl_relativo": -0.147741,
+    "ic95_relativo": [
+     -0.15059,
+     -0.145441
+    ],
+    "n": 14
+   }
+  }
+ },
+ "tasa_lograda": {
+  "divisas": {
+   "equivalente": true,
+   "hl_relativo": 0.005129,
+   "ic90_relativo": [
+    -0.009245,
+    0.014897
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    0.0041,
+    0.00539
+   ]
+  },
+  "lote": {
+   "equivalente": true,
+   "hl_relativo": 0.004565,
+   "ic90_relativo": [
+    -0.003941,
+    0.014476
+   ],
+   "margen": 0.02,
+   "n": 16,
+   "p_tost": [
+    0.000153,
+    0.00319
+   ]
+  }
+ },
+ "unidades": {
+  "completas": 16,
+  "descartadas": [],
+  "por_nivel": {
+   "L40": 8,
+   "L75": 8
+  },
+  "repeticiones_usadas": []
+ },
+ "ventanas": {
+  "invalidas": [],
+  "total": 48,
+  "validas": 48
+ },
+ "version": 1
+}
