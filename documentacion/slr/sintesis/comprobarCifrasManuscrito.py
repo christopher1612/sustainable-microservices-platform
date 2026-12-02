@@ -455,6 +455,12 @@ def esperadas(f):
 
 # --- Comprobaciones sobre el texto del manuscrito ----------------------------------------------
 
+# DOI del registro de cribado -> DOI impreso en el artículo, que es el que usa citas.bib.
+# BS155: el paquete de candidatos dio 10.24193/ubbi.2026.05 y el PDF imprime
+# 10.24193/subbi.2026.05; ambos resuelven al mismo artículo (busquedaSuplementaria/fichas/BS155.md).
+DOI_IMPRESO = {"10.24193/ubbi.2026.05": "10.24193/subbi.2026.05"}
+
+
 def claves_bib_por_doi():
     bib = (TESIS / "citas.bib").read_text(encoding="utf-8")
     mapa = {}
@@ -462,6 +468,9 @@ def claves_bib_por_doi():
         d = re.search(r"doi\s*=\s*\{([^}]*)\}", m.group(2), re.I)
         if d:
             mapa[d.group(1).lower()] = m.group(1)
+    for registro, impreso in DOI_IMPRESO.items():
+        if impreso in mapa:
+            mapa.setdefault(registro, mapa[impreso])
     return mapa
 
 

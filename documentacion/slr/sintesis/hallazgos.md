@@ -107,7 +107,7 @@ matriz de extracción registra el mismo doble uso en otros estudios (`BQVSGLUX`,
 `AJBUF7FZ`; `../extraccion/matrizAtributoTactica.md`), que no se recuentan aquí porque la
 matriz no da la página de cada frase.
 
-### H3. La unidad funcional cambia la conclusión: energía total frente a energía por unidad de trabajo
+### H3. La elección de la unidad funcional condiciona la conclusión: energía total frente a energía por unidad de trabajo
 
 **Afirmación.** Elegir la energía total o la energía por petición (o la marginal frente a la global)
 lleva a conclusiones distintas sobre la misma táctica; una táctica puede bajar la energía por petición y no
@@ -313,8 +313,9 @@ diseño medidas.
 - Grupo 1: `44ALZ2L7` (B, prep.): más redundancia sube la potencia (matriz de extracción; cifras del
   resumen y del cuerpo no reconciliadas, PDF p. 1, 19).
 - [OF] `BS155` (A, pub.): «most of the energy saving comes from choosing replica counts […] and from
-  powering down an unused node» (PDF p. 20); `BN090` (M, prep.): ahorro sobre todo por hosts ociosos en
-  bajo consumo (PDF p. 11); `BS212` (B, pub.): con plataforma fija la energía normalizada pasa de 0,50 a
+  powering down an unused node» (PDF p. 20); `BN090` (M, prep.): ahorro conjunto al combinar *brownout*,
+  aplazamiento de cargas por lotes y consolidación, sin separar la contribución de cada mecanismo (PDF
+  p. 11–12); `BS212` (B, pub.): con plataforma fija la energía normalizada pasa de 0,50 a
   0,68, el mayor efecto de la ablación (PDF p. 10).
 
 **Líneas en el corpus:** 6. **Banda:** alta 1 (`2PLYRDJJ`), media 2 (grupo 4 por `R3BKH983`,
@@ -348,11 +349,12 @@ cambia en el corpus (los tres son publicados).
 
 ## 5. Herramientas y plataformas (P3)
 
-### H13. Hay herramientas para medir en integración continua, atribuir a trazas, detectar anomalías y adaptar en ejecución, pero ninguna cierra el paso de la observación a una decisión de diseño validada con medición
+### H13. Hay herramientas para medir en integración continua, atribuir a trazas, detectar anomalías y adaptar en ejecución, pero ninguna lleva la observación a una decisión de diseño de forma automática, mediante reglas sobre magnitudes observables, ni verifica su efecto en lazo cerrado
 
 **Afirmación.** La literatura incluida ofrece herramientas que observan la energía en ejecución y la
-llevan a un artefacto de desarrollo u operación; la más cercana a informar el diseño termina en una
-optimización manual, y la que busca refactorizaciones lo hace sobre modelos, no sobre observaciones.
+llevan a un artefacto de desarrollo u operación; la más cercana a informar el diseño (`NS7ULEKG`)
+recorre el camino de forma manual y por argumentación sin reglas, y la que busca refactorizaciones lo hace
+sobre modelos, no sobre observaciones.
 
 **Estudios.** `DHXHSJRB` (M, prep.): PPTAMη mide CPU y DRAM en cada *commit* en GitLab CI (PDF p. 1–3).
 `WYX84M93` (M, prep.): GOXN compara alternativas de diseño de observabilidad con un modelo por servicio
@@ -360,20 +362,21 @@ optimización manual, y la que busca refactorizaciones lo hace sobre modelos, no
 interacción «under joule budgets» (PDF p. 8). `Q6K44ERE` (A, pub.) evalúa detección de anomalías y causa
 raíz de energía y recomienda iForest y RCD (PDF p. 1, 15, 17, 21). `AJBUF7FZ` (M, pub.) adapta en ejecución
 el algoritmo de un servicio (PDF p. 17–18). `NS7ULEKG` (M, pub.): de la observación a las causas raíz y de
-ahí, por argumento y sin regla, a las optimizaciones (PDF p. 4–5). `KGNC2NVS` (A, pub.) busca
-refactorizaciones con potencia estimada desde modelos UML/LQN, no desde observaciones (PDF p. 2–3, 7).
-`T7P48XJA` (M, pub.) monitoriza potencia por contenedor con eBPF (PDF p. 1, 11).
+ahí, por argumento y sin regla, a dos optimizaciones medidas luego en un recorrido manual (PDF p. 4–6).
+`KGNC2NVS` (A, pub.) busca refactorizaciones con potencia estimada desde modelos UML/LQN, no desde
+observaciones (PDF p. 2–3, 7). `T7P48XJA` (M, pub.) monitoriza potencia por contenedor con eBPF (PDF p. 1, 11).
 
 **Líneas:** 7 (grupo 2 por `G8UK2MG7` y `AJBUF7FZ`). **Banda alta:** 3. **Coherencia:** sin contradicción.
 **Confianza: alta** para la existencia de las herramientas y para la ausencia, en este corpus, de una que
-lleve la observación a una decisión de diseño validada.
+lleve la observación a una decisión de diseño de forma automática, mediante reglas observables, con
+verificación en lazo cerrado.
 
 **Sensibilidad.** (a) Sin banda baja: no cambia. (b) Sin preprint: `Q6K44ERE`, `KGNC2NVS`, `AJBUF7FZ`,
 `NS7ULEKG`, `T7P48XJA`: sigue **alta** (dos de banda alta).
 
-### H14. Un perfil medido de un servicio aislado no predice su consumo en ejecución conjunta
+### H14. La suma de perfiles de carga medidos por separado no predice su ejecución simultánea
 
-**Estudios.** `6IH2RRGU` (M, prep.): la suma de dos perfiles aislados tiende a ser menor que la ejecución
+**Estudios.** `6IH2RRGU` (M, prep.): la suma de dos perfiles de usuario ejecutados por separado tiende a ser menor que la ejecución
 simultánea (PDF p. 6), y concluye que hace falta medir en ejecución (PDF p. 6). **Confianza: baja** (un
 estudio). **Sensibilidad:** sin preprint no queda ninguno.
 
@@ -465,7 +468,7 @@ Se presentan como tales; ninguna se alisa:
 |---|---|---|---|---|---|
 | H1 | Energía de máquina; atribución por servicio estimada y sin referencia | Alta | Igual | Alta | Media |
 | H2 | Misma cifra llamada medición y estimación | Alta | Igual | Alta | Baja |
-| H3 | La unidad funcional cambia la conclusión | Alta | Igual | Alta | Sin sustento |
+| H3 | La elección de la unidad funcional condiciona la conclusión | Alta | Igual | Alta | Sin sustento |
 | H4 | Observar cuesta energía, según la herramienta | Alta | Igual | Alta | Baja |
 | H5 | Más servicios, más energía sin réplicas, con excepciones explicadas | Media | Igual | Media | Baja |
 | H6 | El efecto de las tácticas de diseño depende de la carga | Alta | Igual | Alta | Sin sustento en el corpus; baja con [OF] |
@@ -475,8 +478,8 @@ Se presentan como tales; ninguna se alisa:
 | H10 | Degradación funcional con rebote | Baja | Baja | Baja | Sin sustento |
 | H11 | El ahorro operacional viene del despliegue | Media | Alta | Media | Baja |
 | H12 | El carbono depende de dónde y cuándo | Media | Igual | Baja | Media |
-| H13 | Herramientas sin cierre observación → diseño | Alta | Igual | Alta | Alta |
-| H14 | Perfil aislado no predice ejecución conjunta | Baja | Igual | Baja | Sin sustento |
+| H13 | Herramientas sin paso automático y verificado de la observación al diseño | Alta | Igual | Alta | Alta |
+| H14 | Perfiles de carga medidos por separado no predicen su ejecución simultánea | Baja | Igual | Baja | Sin sustento |
 
 Lectura de conjunto: los hallazgos de confianza alta sobre medición (H1–H4) y sobre la dependencia de la
 carga (H6) descansan casi enteros en preprints; sin ellos bajan a media o baja, o se quedan sin
